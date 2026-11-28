@@ -1,0 +1,200 @@
+{
+ "template": {
+  "id": "heat-supplier-A",
+  "layout": "A",
+  "source_sheet": "06.21"
+ },
+ "bindings": [
+  {
+   "id": "b-org",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "B1",
+   "source": "object.organisation"
+  },
+  {
+   "id": "b-passport",
+   "kind": "composite",
+   "sheet": "form",
+   "cell": "B3",
+   "text": "Адрес: {{object.address}} Телефон: {{object.phone}} Ответственный: {{object.responsible}} Тепловычислитель: {{device.model}} №{{device.serial}}"
+  },
+  {
+   "id": "b-open-date",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "B9",
+   "source": "period.start_date",
+   "format": {
+    "type": "date",
+    "pattern": "dd.mm.yyyy"
+   }
+  },
+  {
+   "id": "b-close-date",
+   "kind": "derived",
+   "sheet": "form",
+   "cell": "B10",
+   "expression": "last_daily.date"
+  },
+  {
+   "id": "b-open-m1",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "F9",
+   "source": "counters.opening.m1"
+  },
+  {
+   "id": "b-open-m2",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "G9",
+   "source": "counters.opening.m2"
+  },
+  {
+   "id": "b-open-q",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "P9",
+   "source": "counters.opening.q"
+  },
+  {
+   "id": "b-open-hours",
+   "kind": "field",
+   "sheet": "form",
+   "cell": "S9",
+   "source": "counters.opening.hours"
+  },
+  {
+   "id": "b-close-m1",
+   "kind": "derived",
+   "sheet": "form",
+   "cell": "F10",
+   "expression": "counters.opening.m1 + agg(b3.K, sum)"
+  },
+  {
+   "id": "b-close-m2",
+   "kind": "derived",
+   "sheet": "form",
+   "cell": "G10",
+   "expression": "counters.opening.m2 + agg(b3.L, sum)"
+  },
+  {
+   "id": "b-close-q",
+   "kind": "derived",
+   "sheet": "form",
+   "cell": "P10",
+   "expression": "counters.opening.q + agg(b3.T, sum)"
+  },
+  {
+   "id": "b-close-hours",
+   "kind": "derived",
+   "sheet": "form",
+   "cell": "S10",
+   "expression": "counters.opening.hours + agg(b3.E, sum)"
+  },
+  {
+   "id": "b3",
+   "kind": "table",
+   "sheet": "form",
+   "anchor": "B15",
+   "orientation": "rows",
+   "capacity": 34,
+   "dataset": "daily",
+   "columns": {
+    "B": "date",
+    "E": "hours",
+    "K": "m1",
+    "L": "m2",
+    "M": "imbalance",
+    "N": "t1",
+    "O": "t2",
+    "P": "dt",
+    "T": "q"
+   },
+   "overflow": "BLOCK",
+   "underflow": "keep-template-formulas"
+  },
+  {
+   "id": "b-tot-e",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "E49",
+   "fn": "sum",
+   "of": "b3.E",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-k",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "K49",
+   "fn": "sum",
+   "of": "b3.K",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-l",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "L49",
+   "fn": "sum",
+   "of": "b3.L",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-m",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "M49",
+   "fn": "avg",
+   "of": "b3.M",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-n",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "N49",
+   "fn": "avg",
+   "of": "b3.N",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-o",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "O49",
+   "fn": "avg",
+   "of": "b3.O",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-p",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "P49",
+   "fn": "avg",
+   "of": "b3.P",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-q",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "Q49",
+   "fn": "sum",
+   "of": "b3.Q",
+   "mode": "platform-value"
+  },
+  {
+   "id": "b-tot-t",
+   "kind": "aggregate",
+   "sheet": "form",
+   "cell": "T49",
+   "fn": "sum",
+   "of": "b3.T",
+   "mode": "platform-value"
+  }
+ ]
+}

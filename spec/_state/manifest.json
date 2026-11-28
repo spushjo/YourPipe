@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {"id": "00-README", "tier": "low", "depends_on": [], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "01-product-brief", "tier": "low", "depends_on": ["02-domain-model"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "02-domain-model", "tier": "high", "depends_on": [], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "03-ux-spec", "tier": "medium", "depends_on": ["01-product-brief", "02-domain-model"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "04-design-system", "tier": "medium", "depends_on": ["03-ux-spec"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "05-technical-architecture", "tier": "medium", "depends_on": ["02-domain-model", "06-template-builder-spec"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "06-template-builder-spec", "tier": "high", "depends_on": ["02-domain-model"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "06b-excel-fill-engine-spec", "tier": "high", "depends_on": ["02-domain-model", "06-template-builder-spec"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "07-validation-rules", "tier": "high", "depends_on": ["02-domain-model"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "08-import-spec", "tier": "high", "depends_on": ["02-domain-model", "07-validation-rules"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "09-research", "tier": "medium", "depends_on": [], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "10-adr", "tier": "medium", "depends_on": ["09-research"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "11-quality", "tier": "medium", "depends_on": ["02-domain-model", "06-template-builder-spec", "06b-excel-fill-engine-spec", "07-validation-rules", "08-import-spec"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "12-build-plan", "tier": "medium", "depends_on": ["05-technical-architecture", "13-development-method"], "status": "verified", "review_rounds": 1, "open_blockers": 0},
+    {"id": "13-development-method", "tier": "medium", "depends_on": [], "status": "verified", "review_rounds": 1, "open_blockers": 0}
+  ],
+  "gates": {"lint": "passing", "golden_proof": "passing"}
+}

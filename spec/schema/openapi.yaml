@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: YourPipe API (draft, generated — never hand-edit)
+  version: 0.1.0
+paths:
+  /api/v1/periods:
+    post:
+      summary: Create period
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [objectId, startDate, endDate]
+              properties:
+                objectId: {type: string}
+                startDate: {type: string, format: date}
+                endDate: {type: string, format: date}
+      responses:
+        '201': {description: Created}
+        '409': {description: period_overlap}
+  /api/v1/periods/{id}/reports:
+    post:
+      summary: Generate report (idempotent)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [templateVersionId]
+              properties:
+                templateVersionId: {type: string}
+      responses:
+        '201': {description: Queued}
+        '422': {description: table_overflow}
+  /api/v1/reports/{id}/download:
+    get:
+      summary: Download report file
+      responses:
+        '200': {description: File}
+        '404': {description: not_found}
