@@ -1,6 +1,6 @@
 # Glossary
 
-One name for each thing, in documents, code and database. The Russian words are what users read; the names on the right are proposals until `01-domain-model` settles them. "Confirm" marks a meaning taken from context that the customer has not confirmed.
+One name for each thing, in documents, code and database. The Russian words are what users read; the names on the right are proposals until `data-model.md` settles them. "Confirm" marks a meaning taken from context that the customer has not confirmed.
 
 ## The business
 

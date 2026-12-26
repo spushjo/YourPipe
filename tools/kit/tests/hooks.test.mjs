@@ -55,7 +55,8 @@ test("each stage may write what it owns", () => {
   on("architecture/modules");
   assert.equal(edit(".claude/rules/backend.md").status, 0);
   assert.equal(edit(".claude/settings.json").status, 2);
-  on("spec/01-domain-model");
+  on("spec/data-model");
+  assert.equal(edit("docs/discovery/evidence.md").status, 0);
   assert.equal(edit("docs/discovery/glossary.md").status, 0);
   assert.equal(edit("docs/discovery/decisions.md").status, 2);
   on("retro/2027-02");

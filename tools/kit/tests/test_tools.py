@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -134,7 +135,7 @@ DECISIONS = """# Decisions
 | D-02 | Who signs a report | open | spec | - |
 """
 ADR = "# ADR-0001: Modules\n\nStatus: Accepted. Date: 2027-01-05.\n"
-DOC = """# 01 Domain model
+DOC = """# Data model
 
 Summary: the nouns.
 Read this when: you name something.
@@ -156,7 +157,7 @@ verify: protected-check kit-check spec-check backlog-check slice-check
 def feature(fid, **over):
     base = {"id": fid, "title": f"Feature {fid}", "milestone": "M0", "module": "metering", "risk": "normal", "depends_on": [],
             "user_story": "As an operator, I want a thing, so that it works.",
-            "acceptance": [{"given": "a", "when": "b", "then": "c"}], "spec_refs": ["docs/spec/01-domain-model.md"], "passes": False}
+            "acceptance": [{"given": "a", "when": "b", "then": "c"}], "spec_refs": ["docs/spec/data-model.md"], "passes": False}
     return base | over
 
 
@@ -233,6 +234,22 @@ class Stage(Repo):
         self.assertEqual(code, 3, out)
         self.assertIn("no ADR on main", out)
 
+    def test_the_whole_specification_waits_for_every_decision_a_document_needs(self):
+        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/architecture.md": DOC,
+                  "docs/discovery/decisions.md": DECISIONS.replace("| open | spec |", "| open | 04-journals, screens |")})
+        self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
+        self.assertEqual(self.run_check("stage", "--require", "spec", "--doc", "periods")[0], 0)
+        for doc in ("journals", "screens", "all"):
+            code, out = self.run_check("stage", "--require", "spec", "--doc", doc)
+            self.assertEqual(code, 3, doc)
+            self.assertIn("Run /discover first", out)
+
+    def test_every_document_has_its_entry_and_every_module_its_document(self):
+        entries = (ROOT / ".claude/skills/spec/documents.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^## (.+)$", entries, re.M), check.DOCS)
+        modules = (ROOT / "docs/spec/architecture.md").read_text(encoding="utf-8").split("## Modules", 1)[1].split("\n## ", 1)[0]
+        self.assertLessEqual(set(re.findall(r"^\| `([a-z]+)` \|", modules, re.M)), set(check.DOCS))
+
     def test_malformed_table_is_an_error_not_a_pass(self):
         self.add({"docs/discovery/decisions.md": DECISIONS.replace("| D-02 | Who signs a report | open |", "| D-02 | Who signs a report | maybe |")})
         self.assertEqual(self.run_check("stage", "--require", "architecture")[0], 1)
@@ -240,7 +257,7 @@ class Stage(Repo):
 
 class Spec(Repo):
     def test_a_good_document_passes_and_each_fault_is_named(self):
-        self.add({"docs/spec/01-domain-model.md": DOC})
+        self.add({"docs/spec/data-model.md": DOC})
         self.assertEqual(self.run_check("spec")[0], 0)
         for fault, text in {
             "Summary": DOC.replace("Summary: the nouns.\n", ""),
@@ -251,16 +268,25 @@ class Spec(Repo):
             "TBD": DOC + "\nTBD\n",
         }.items():
             with self.subTest(fault):
-                write(self.root, {"docs/spec/01-domain-model.md": text})
+                write(self.root, {"docs/spec/data-model.md": text})
                 code, out = self.run_check("spec")
                 self.assertEqual(code, 1)
                 self.assertIn(fault, out)
 
 
+    def test_what_rests_on_a_default_is_listed_by_heading(self):
+        self.add({"docs/discovery/decisions.md": DECISIONS.replace("| open |", "| default |"),
+                  "docs/spec/data-model.md": DOC + "\n## Signing\n\nThe owner signs (D-02).\n"})
+        code, out = self.run_check("spec")
+        self.assertEqual(code, 0)
+        self.assertIn("- D-02: data-model, Signing", out)
+        self.assertNotIn("- D-01", out)
+
+
 class Backlog(Repo):
     def setUp(self):
         super().setUp()
-        self.add({"docs/spec/01-domain-model.md": DOC, "docs/backlog/feature_list.schema.json": (ROOT / "docs/backlog/feature_list.schema.json").read_text(encoding="utf-8")})
+        self.add({"docs/spec/data-model.md": DOC, "docs/backlog/feature_list.schema.json": (ROOT / "docs/backlog/feature_list.schema.json").read_text(encoding="utf-8")})
 
     def put(self, *features):
         write(self.root, {"docs/backlog/feature_list.json": backlog(*features)})
@@ -301,12 +327,15 @@ class Protected(Repo):
         self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "retro/2027-02")[0], 0)
 
     def test_a_name_is_settled_where_it_is_written_and_a_decision_is_not(self):
-        git(self.root, "switch", "-q", "-c", "spec/01-domain-model")
+        git(self.root, "switch", "-q", "-c", "spec/data-model")
         self.add({"docs/discovery/glossary.md": "| x | y | z |\n"})
         self.assertEqual(self.run_check("protected", "--against", "main")[0], 0)
         self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "feat/F-001-x")[0], 1)
         self.add({"docs/discovery/decisions.md": DECISIONS + "\n"})
-        self.assertIn("docs/discovery/decisions.md", self.run_check("protected", "--against", "main")[1])
+        self.add({"docs/discovery/evidence.md": "| E-01 | x |\n"})
+        out = self.run_check("protected", "--against", "main")[1]
+        self.assertIn("docs/discovery/decisions.md", out)
+        self.assertNotIn("docs/discovery/evidence.md", out)
 
     def test_the_root_takes_nothing_new(self):
         git(self.root, "switch", "-q", "-c", "feat/F-001-x")

@@ -4,7 +4,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 ## How work moves
 
-- One session does one stage or one feature and opens one pull request. A person merges. Merged on `main` means approved; work on a branch is a proposal.
+- One session does one stage or one feature and opens one pull request; `/spec` first opens another for the owner's answers. A person merges. Merged on `main` means approved; work on a branch is a proposal.
 - The owner starts each stage with a skill: `/discover`, `/architect`, `/spec`, `/screens`, `/backlog`, `/feature`, `/retro`. `python3 tools/kit/check.py stage` shows where the project stands.
 - The files in this repository are the memory between sessions. Put what a later session has to know into one, in the same pull request: a name into the glossary, a choice into an ADR or the spec. The Handover that ends a pull request says only what is unfinished; it stays on GitHub, and few sessions read it. Your own memory folder is for the owner's preferences, not for facts about the project.
 - Run the kit's commands and follow what they print. Read the source of `tools/kit/` and the other stages' skills only when your task is to change them.

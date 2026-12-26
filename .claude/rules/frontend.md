@@ -5,11 +5,11 @@ paths:
 
 # Frontend rules
 
-Screens, texts and components are specified in `docs/spec/07-ux.md`, the approved look in `docs/design/`, versions and folders in `docs/spec/architecture.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
+Screens, texts and components are specified in `docs/spec/screens.md`, the approved look in `docs/design/`, versions and folders in `docs/spec/architecture.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
 
 ## What this is
 
-Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; `07-ux` names the few tasks that must work on a phone.
+Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; `docs/spec/screens.md` names the few tasks that must work on a phone.
 
 ## Layers (Feature-Sliced Design)
 

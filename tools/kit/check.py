@@ -3,6 +3,7 @@
 
     python3 tools/kit/check.py stage                       where the project stands
     python3 tools/kit/check.py stage --require spec        exit 3 while an earlier stage is not approved
+    python3 tools/kit/check.py stage --require spec --doc all   exit 3 while a decision that a document needs is open
     python3 tools/kit/check.py spec                        links, headers, open decisions in docs/spec and docs/adr
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
@@ -21,17 +22,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-DOCS = ["00-product", "01-domain-model", "02-readings", "03-periods", "04-journals", "05-accounts",
-        "06-api", "07-ux", "08-testing", "09-operations"]
+# In writing order, as .claude/skills/spec/documents.md describes them.
+DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations"]
+# decisions.md still uses the first names, and only a discover/ branch may change it. Delete this once it has the new ones.
+RENAMED = {"02-readings": "ingestion", "03-periods": "periods", "04-journals": "journals", "05-accounts": "accounts", "09-operations": "operations"}
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
     "spec": ["docs/spec/architecture.md"],
-    "design": ["docs/spec/07-ux.md"],
+    "design": ["docs/spec/screens.md"],
     "backlog": ["docs/spec/architecture.md", *[f"docs/spec/{d}.md" for d in DOCS], "docs/design/approved.md"],
     "build": ["docs/backlog/feature_list.json"],
 }
-RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec 07-ux", "backlog": "/spec and /screens", "build": "/backlog"}
+RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
@@ -81,7 +84,7 @@ def decisions(text: str | None) -> dict[str, dict]:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if len(cells) != 5 or not re.fullmatch(r"D-\d{2}", cells[0]) or cells[2] not in STATUSES or cells[0] in rows:
             raise Broken(f"{DECISIONS}: can't read this row (ID | Decision | {', '.join(sorted(STATUSES))} | Blocks | Source): {line[:100]}")
-        blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
+        blocks = [] if cells[3] in ("-", "") else [RENAMED.get(b.strip(), b.strip()) for b in cells[3].split(",")]
         for b in blocks:
             if b not in STAGES and b not in DOCS:
                 raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a spec document")
@@ -92,11 +95,11 @@ def decisions(text: str | None) -> dict[str, dict]:
 
 
 def closed_by(stage: str, found: dict[str, dict], doc: str | None = None) -> list[str]:
-    """Open decisions that keep a stage shut: those of this stage, of an earlier one, or of the document at hand."""
+    """Open decisions that keep a stage shut: those of this stage, of an earlier one, or of the document at hand ("all" for every one)."""
     upto = set(STAGES[: STAGES.index(stage) + 1])
-    if stage in ("backlog", "build"):
+    if stage in ("backlog", "build") or doc == "all":
         upto |= set(DOCS)
-    if doc:
+    elif doc:
         upto.add(doc)
     return [f"{i}: {d['text']}" for i, d in found.items() if d["status"] == "open" and upto & set(d["blocks"])]
 
@@ -117,11 +120,12 @@ def stage(repo: Repo, require: str | None, doc: str | None) -> int:
         if shut:
             print(f"GATE CLOSED for {require}{f' ({doc})' if doc else ''}. Approved work is what {ref} holds, and it lacks:")
             print("\n".join(f"- {s}" for s in shut))
-            print(f"Run {RUN_FIRST[require]} first, have a person merge its pull request, then `git fetch`.")
+            first = "/discover" if all(s.startswith("open decision") for s in shut) else RUN_FIRST[require]
+            print(f"Run {first} first, have a person merge its pull request, then `git fetch`.")
             return 3
         print(f"Gate open for {require}: everything it needs is on {ref}.")
         others = [f"{i}: {d['text']} (blocks {', '.join(d['blocks']) or 'nothing'})" for i, d in found.items() if d["status"] == "open"]
-        print("Decisions still open, none of which blocks this stage:\n" + "\n".join(f"- {o}" for o in others) if others else "No decision is open.")
+        print("Decisions still open, and what each one blocks:\n" + "\n".join(f"- {o}" for o in others) if others else "No decision is open.")
         return 0
     for s in STAGES:
         shut = gate(repo, ref, s)
@@ -158,8 +162,18 @@ def broken_link(repo: Repo, base: Path, target: str) -> str | None:
     return None
 
 
+def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str]]:
+    """Each default decision a document cites, with the heading it stands under: what to rewrite when the answer changes."""
+    out, heading = [], "top"
+    for line in without_code(text).splitlines():
+        if m := re.match(r"#{1,6} (.+)", line):
+            heading = m[1].strip()
+        out += [(i, f"{name}, {heading}") for i in re.findall(r"\bD-\d{2}\b", line) if found.get(i, {}).get("status") == "default"]
+    return list(dict.fromkeys(out))
+
+
 def spec(repo: Repo) -> int:
-    bad = []
+    bad, defaults = [], {}
     found = decisions(repo.here(DECISIONS))
     files = [p for d in ("docs/spec", "docs/adr") for p in sorted((repo.root / d).glob("*.md")) if p.name != "README.md"]
     adrs = {m[1] for p in files if (m := re.match(r"(\d{4})-", p.name))}
@@ -167,6 +181,8 @@ def spec(repo: Repo) -> int:
         name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
         plain = without_code(text)
         if name.startswith("docs/spec/"):
+            for i, where in resting(p.stem, text, found):
+                defaults.setdefault(i, []).append(where)
             bad += [f"{name}: no line starts with '{w}'" for w in ("Summary:", "Read this when:") if not re.search(f"^{w} \\S", text, re.M)]
         elif not re.search(r"^Status: (Proposed|Accepted|Superseded by ADR-\d{4})\b", text, re.M):
             bad.append(f"{name}: needs a line 'Status: Proposed', 'Accepted' or 'Superseded by ADR-NNNN'")
@@ -183,6 +199,9 @@ def spec(repo: Repo) -> int:
             if err:
                 bad.append(f"{name}: link {err}")
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
+    if defaults:
+        print("Rests on a default, to be rewritten if the answer changes:")
+        print("\n".join(f"- {i}: {'; '.join(w)}" for i, w in sorted(defaults.items())))
     return 1 if bad else 0
 
 
@@ -343,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="what", required=True)
     s = sub.add_parser("stage")
     s.add_argument("--require", choices=STAGES)
-    s.add_argument("--doc", choices=DOCS)
+    s.add_argument("--doc", choices=[*DOCS, "all"])
     sub.add_parser("spec")
     for name in ("backlog", "protected"):
         s = sub.add_parser(name)

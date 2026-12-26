@@ -3,7 +3,7 @@
 
     python3 tools/kit/models.py show                    who works with which model and effort
     python3 tools/kit/models.py apply                   copy the choices to where Claude Code reads them (make models)
-    python3 tools/kit/models.py start "spec 02-readings"    open a stage with its model for the whole session (make start RUN=...)
+    python3 tools/kit/models.py start spec                    open a stage with its model for the whole session (make start RUN=...)
     python3 tools/kit/models.py usage [--days 30]       what the night runs cost, by model and by feature (make usage)
 
 A model or effort named in a skill holds only for the turn that starts it, so `start` also passes both to the session,
@@ -85,7 +85,7 @@ def read(root: Path = ROOT) -> dict:
 
 
 def choice(settings: dict, words: str, risk: str = "normal") -> dict:
-    """The model and effort for a command such as "spec 02-readings" or "feature F-012"."""
+    """The model and effort for a command such as "spec D-16" or "feature F-012"."""
     name = words.strip().lstrip("/").split(" ")[0]
     if name == "feature":
         return settings["features"][risk]

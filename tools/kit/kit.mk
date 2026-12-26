@@ -28,7 +28,7 @@ protected-check: ## Files this branch may not change, and strays in the root (to
 models: ## Apply .claude/models.toml (who works with which model) and show the result
 	$(PYTHON) tools/kit/models.py apply
 
-start: ## Open a stage with its model for the whole session: make start RUN="spec 02-readings"
+start: ## Open a stage with its model for the whole session: make start RUN=spec
 	@$(PYTHON) tools/kit/models.py start "$(RUN)"
 
 DAYS ?= 30

@@ -5,13 +5,13 @@ max_turns: 25
 allowed_tools: [Read, Glob, Grep, Agent]
 ---
 
-<document name="03-periods.md">
+<document name="periods.md">
 ## A day without readings
 
 A day without readings when the journal is created takes all values of the last day that has readings. The day is stored as an estimate, with the day its values came from.
 </document>
 
-<document name="04-journals.md">
+<document name="journals.md">
 ## Estimated days on the form
 
 An estimated day shows the mean of the period's days with readings. Its row is set in italics and the note under the table reads «* расчётное значение».

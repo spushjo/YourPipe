@@ -57,7 +57,7 @@ class NightRun(unittest.TestCase):
             (self.bin / name).chmod((self.bin / name).stat().st_mode | stat.S_IXUSR)
         git(self.root.parent, "init", "-q", "-b", "main", str(self.root))
         write(self.root, {"docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/adr/0001-modules.md": ADR,
-                          "docs/spec/01-domain-model.md": DOC, ".claude/models.toml": MODELS.replace("[stages]", "[stages]\nspec = {}"), ".gitignore": "runs/\n__pycache__/\n"})
+                          "docs/spec/data-model.md": DOC, ".claude/models.toml": MODELS.replace("[stages]", "[stages]\nbacklog = {}"), ".gitignore": "runs/\n__pycache__/\n"})
         self.features = [feature("F-001"), feature("F-002"), feature("F-003", module="journal", risk="high"), feature("F-004", depends_on=["F-001"])]
         self.plan = {"runs": {}}
 
@@ -98,7 +98,7 @@ class NightRun(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("open decision D-02", r.stdout)
         self.assertEqual(self.calls, [])
-        self.assertEqual(self.night("--stage", "spec 00-product").returncode, 0, "a stage checks its own gate when it starts")
+        self.assertEqual(self.night("--stage", "backlog").returncode, 0, "a stage checks its own gate when it starts")
         self.assertEqual(len(self.calls), 1)
 
     def test_a_ruleset_counts_as_protection(self):
@@ -117,7 +117,7 @@ class NightRun(unittest.TestCase):
             self.assertEqual(call["args"][call["args"].index(flag) + 1], value)
 
     def test_blocker_reaches_the_morning_report(self):
-        self.plan["runs"]["F-001"] = {"result": "Blocker: no rule for a replaced meter\nEvidence: 03-periods.md\nOptions: A / B; recommended: A\nNeeded from: owner\n\nStatus: BLOCKED",
+        self.plan["runs"]["F-001"] = {"result": "Blocker: no rule for a replaced meter\nEvidence: periods.md\nOptions: A / B; recommended: A\nNeeded from: owner\n\nStatus: BLOCKED",
                                       "session_id": "abc", "permission_denials": [{"tool_name": "Bash"}]}
         self.night("--max", "1")
         self.assertIn("Blocker: no rule for a replaced meter", self.report)
@@ -182,16 +182,16 @@ class NightRun(unittest.TestCase):
 
     def test_another_stage_runs_before_there_is_a_backlog(self):
         self.features = []
-        r = self.night("--stage", "spec 02-readings")
+        r = self.night("--stage", "backlog M1")
         self.assertEqual(r.returncode, 0, r.stdout)
         args = self.calls[0]["args"]
-        self.assertEqual(args[args.index("-p") + 1], "/spec 02-readings")
-        self.assertEqual(args[args.index("--worktree") + 1], "spec-02-readings")
+        self.assertEqual(args[args.index("-p") + 1], "/backlog M1")
+        self.assertEqual(args[args.index("--worktree") + 1], "backlog-m1")
         self.assertIn("pull/99", self.report)
 
     def test_a_stage_that_needs_a_person_is_refused(self):
         env = os.environ | {"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}
-        for stage in ("discover", "/screens round 1", "architect", "retro"):
+        for stage in ("discover", "spec", "/screens round 1", "architect", "retro"):
             r = subprocess.run([sys.executable, str(self.root / "tools/kit/night_run.py"), "--stage", stage], env=env, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 2, stage)
             self.assertIn("need a person", r.stderr)
@@ -213,6 +213,7 @@ class NightRun(unittest.TestCase):
         self.assertEqual((args[args.index("--model") + 1], args[args.index("--effort") + 1]), ("claude-opus-5-6", "xhigh"))
 
     def test_a_stage_without_a_choice_starts_nothing(self):
+        write(self.root, {".claude/models.toml": MODELS})
         r = self.night("--stage", "backlog")
         self.assertEqual(r.returncode, 1)
         self.assertIn("'backlog' is not a stage", r.stdout)

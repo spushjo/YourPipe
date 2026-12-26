@@ -89,6 +89,14 @@
       "why": "a name is settled in the document that first needs it; a feature proposes one in the pull request's Handover and /retro collects it"
     },
     {
+      "path": "docs/discovery/evidence.md",
+      "branches": [
+        "discover/",
+        "spec/"
+      ],
+      "why": "what the files show is found by reading them (/discover) or by computing from them (/spec); a feature reports it in the pull request's Handover"
+    },
+    {
       "path": "docs/discovery/",
       "branches": [
         "discover/"

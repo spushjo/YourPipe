@@ -31,11 +31,7 @@ In the morning, read `runs/<date and time>/report.md`: what to review, what is s
 
 The runner refuses to start when `main` is unprotected or the settings are invalid, gives every session its own copy of the code, never runs two in the same module, and stops after two failures in a row. For the first nights, use a machine or virtual machine that holds nothing else of value.
 
-A document of the specification can be written overnight in the same way:
-
-```sh
-python3 tools/kit/night_run.py --stage spec
-```
+The specification is not written this way, because it begins with your answers. Start it with `make start RUN=spec`, answer its questions, merge the decisions, say whether its page on the product is right, and then leave it alone until the pull request is ready.
 
 Keep merging by hand until about twenty normal-risk pull requests in a row needed no repair afterwards. Then you have grounds to let GitHub merge those automatically. High-risk ones stay with you: reported numbers, isolation between organisations, access, money and stored data.
 

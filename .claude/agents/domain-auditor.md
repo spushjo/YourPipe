@@ -39,6 +39,6 @@ Then one line, `Verdict: PASS` or `Verdict: FAIL`. It is FAIL when there is any 
 If the text is sound, say so in one line and stop. A finding made up to fill the table costs a day of someone's work.
 
 <example>
-Useful: "03-periods, Averages: 'mean of the period's daily temperatures' does not say whether days without readings count. October 2026 gives 42.70 °C with them and 75.91 °C without. SILENT."
+Useful: "periods, Averages: 'mean of the period's daily temperatures' does not say whether days without readings count. October 2026 gives 42.70 °C with them and 75.91 °C without. SILENT."
 Not useful: "Consider adding more detail about temperature handling."
 </example>
