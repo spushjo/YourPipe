@@ -87,7 +87,7 @@ June 2026 follows 63 days without any journal, and the running totals began agai
 2. On eight days the meter lost more than an hour each, 184.48 hours together. The platform shows them with their temperatures, 18 to 20 °C in both pipes on the first seven, and asks for the cause (D-18). Until it is named, the period can't be closed.
 3. "The heat was off": the period's heat is 23.30 Gcal. "The meter failed": the formula on the form adds 8.82 Gcal, in its own box and in the period's total, and not in the closing reading (D-33). The hours and the choice are on record either way.
 4. The mean supply temperature is 72.71 °C, over the 21 days on which the meter worked, and not the 51.96 of the old sheet (D-34).
-5. Had readings been missing, or the meter failed, for more than 15 days, the keeper would enter the heat the supplier calculated for the whole period and name its document (D-16).
+5. Had readings been missing, or the meter failed, for more than 15 days, the keeper would enter the heat the supplier calculated for the whole period and name its document. The missing days would stay empty; if their readings came later, a corrected journal would count what was measured (D-16).
 
 ## Capabilities of the first version
 
@@ -105,7 +105,7 @@ June 2026 follows 63 days without any journal, and the running totals began agai
 | C-10 | The platform estimates missing days and marks them | 22 and 23 October 2026 are recognisable on the paper, and no idle day is ever repeated |
 | C-11 | A keeper names the cause of lost hours | 26 May to 22 June 2026 gives 23.30 or 32.12 Gcal, by the cause |
 | C-12 | A keeper enters the heat the supplier calculated when 15 days are exceeded | the period's total is this heat, and the journal names the document |
-| C-13 | A keeper closes a period and gets the journal as PDF and Excel | the sample's form comes out, and the mean supply temperature in October's first journal is 75.91 °C over the 16 days with readings, not 42.70 |
+| C-13 | A keeper closes a period and gets the journal as PDF and Excel | the sample's form comes out, and the first journal for 6 to 23 October 2026 has a mean supply temperature of 75.91 °C over its 16 days with readings, not 42.70 |
 | C-14 | A keeper marks a journal as sent, accepted or returned | the overview shows which journals are still open |
 | C-15 | The platform prepares a corrected journal whenever a sent number changes; a keeper checks and sends it | October's difference is settled before November is closed |
 | C-16 | Any member follows a number to where it came from | from a cell to the file's line, the person or the rule |
