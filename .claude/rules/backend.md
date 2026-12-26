@@ -38,7 +38,7 @@ One Go program made of modules. The map, the paths of a request and an event, an
 - "Not yours" is answered exactly like "does not exist": `fault.NotFound`, same code.
 - `Store.Unscoped` only for tables on the list in the table test. Background work acts for one organisation, `scope.System(organisation)`.
 - Migrations: next number in your module, forward only, never edit a released one, and the version now running must still work on the result. Remove a column one release after its last use.
-- Quantities, volumes and hours are `decimal.Decimal`, `numeric` or `jsonb`, never `float64`: sums would depend on the order. Round only where `01-domain-model` says.
+- Quantities, volumes and hours are `decimal.Decimal`, `numeric` or `jsonb`, never `float64`: sums would depend on the order. Round only where `docs/spec/data-model.md` says.
 - Nothing is deleted that another module may point to; archive it.
 
 ## Routes and errors

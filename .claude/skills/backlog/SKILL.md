@@ -37,7 +37,7 @@ Milestone M0 is a walking skeleton: one of the real meter files goes in, one tot
 ## Check
 
 1. `make backlog-check` passes, and shows how many features are ready in how many modules.
-2. Every heading in `docs/spec/` that demands behaviour is covered by a feature or named as deliberately left out. Put that table in the pull request.
+2. Every capability of `docs/spec/product.md` and every heading in `docs/spec/` that demands behaviour is covered by a feature or named as deliberately left out. Put that table in the pull request.
 3. Give the `spec-critic` agent four features with the files their `spec_refs` name: the first, the riskiest, the one with the most dependencies, and one screen. If any is NOT READY, the gap is usually in the spec: fix it there in the same pull request if it is small, otherwise end with `Status: BLOCKED` and say which document needs `/spec` again.
 
 ## Finish

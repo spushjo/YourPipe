@@ -29,6 +29,6 @@ If nothing stops you, say READY and list at most three OPEN points. Do not searc
 On a repeat round, read the documents again from the start before you look at the earlier findings, then say which are resolved.
 
 <example>
-Useful: "02-readings, Duplicates, BLOCKING: 'a repeated file is ignored' does not say what makes a file repeated. I could compare the file's bytes, or the meter and days inside it. The second also swallows a corrected export."
+Useful: "ingestion, Duplicates, BLOCKING: 'a repeated file is ignored' does not say what makes a file repeated. I could compare the file's bytes, or the meter and days inside it. The second also swallows a corrected export."
 Not useful: "The section on duplicates could be clearer."
 </example>

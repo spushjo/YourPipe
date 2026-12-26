@@ -47,7 +47,7 @@ Calls go only in these directions. News in the other direction travels as an eve
 
 This differs from the design we set out to test in two places:
 
-1. **`periods` and `journals` are two modules, not one.** The spec's own list (`02` to `05` in `.claude/skills/spec/documents.md`) has 27 points that demand behaviour. With one module for both, 14 of them (52 %) lie in it; split, the largest module has 8 (30 %). Unattended runs never put two sessions into one module, so the largest share caps what a night can do at once: 1.9 against 3.4 sessions on average. The calls between the two are one: `periods.close`, which returns the frozen statement.
+1. **`periods` and `journals` are two modules, not one.** The spec's own list (the entries of the five modules in `.claude/skills/spec/documents.md`, as they were then) has 27 points that demand behaviour. With one module for both, 14 of them (52 %) lie in it; split, the largest module has 8 (30 %). Unattended runs never put two sessions into one module, so the largest share caps what a night can do at once: 1.9 against 3.4 sessions on average. The calls between the two are one: `periods.close`, which returns the frozen statement.
 2. **Device profiles belong to `ingestion`, not to `metering`.** The code that follows a profile is there. In `metering`, every new option of a profile would change two modules.
 
 ## Measured

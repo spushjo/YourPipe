@@ -36,7 +36,7 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 A table is called what the [glossary](../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../adr/0007-users-and-organisations.md#decision)).
 
-`01-domain-model` settles entities and fields and may add tables. It may not move one to another owner without a new ADR. Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
+`data-model.md` settles entities and fields and may add tables. It may not move one to another owner without a new ADR. Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
 
 Points that are easy to put in the wrong place:
 
@@ -231,10 +231,10 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 
 ## Left to later documents
 
-- Fields, precision, and what a day is: `01-domain-model`. The fields of a profile, the checks, what happens when two profiles of one model read a file, and which import states exist beside `received`, `waiting` and `accepted`: `02-readings`.
-- How a missing day is estimated and a difference settled: `03-periods`. The spike copied days as the old journal does, only to have a number.
-- How the PDF is made: `04-journals`. It happens in `journals`, in the background, and the result is stored as bytes.
-- Whether public addresses keep the module's name, which gives `/api/v1/periods/periods/{id}`: `06-api`. Without it, taking `ingestion` out needs a list of its resources in the `Caddyfile`.
-- What the subscription counts and what its limit stops: `05-accounts`. The architecture only makes the count exact.
-- The audit log: `05-accounts` says which facts, and names the owner in the module table.
-- Deployment, backups, and how long done events are kept: `09-operations`.
+- Fields, precision, and what a day is: `data-model.md`. The checks on readings: `metering.md`. The fields of a profile, what happens when two profiles of one model read a file, and which import states exist beside `received`, `waiting` and `accepted`: `ingestion.md`.
+- How a missing day is estimated and a difference settled: `periods.md`. The spike copied days as the old journal does, only to have a number.
+- How the PDF is made: `journals.md`. It happens in `journals`, in the background, and the result is stored as bytes.
+- Whether public addresses keep the module's name, which gives `/api/v1/periods/periods/{id}`: `api.md`. Without it, taking `ingestion` out needs a list of its resources in the `Caddyfile`.
+- What the subscription counts and what its limit stops: `accounts.md`. The architecture only makes the count exact.
+- The audit log: `accounts.md` says which facts, and names the owner in the module table.
+- Deployment, backups, and how long done events are kept: `operations.md`.

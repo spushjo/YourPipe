@@ -1,106 +1,121 @@
 # The specification, in writing order
 
-Each entry says what the document must settle, not what the answer is. "Needs" are the documents that must be on `main` first; `02` and `05` can be written at the same time.
+Eleven documents, beside `architecture.md` and `scenarios.md`, which exist. Each says what it must settle, not what the answer is.
 
-| Document | Needs | Reviewers |
+A module has the document of its name: `accounts`, `metering`, `ingestion`, `periods`, `journals`. Whoever builds in a module finds its rules there. The other six are about the whole product. A document that outgrows 400 lines is split by topic into `<document>-<topic>.md`, linked from the first.
+
+| What | Has its home in | The others |
 | --- | --- | --- |
-| [00-product](#00-product) | architecture | spec-critic |
-| [01-domain-model](#01-domain-model) | 00 | spec-critic |
-| [02-readings](#02-readings) | 01 | spec-critic, domain-auditor |
-| [05-accounts](#05-accounts) | 01 | spec-critic |
-| [03-periods](#03-periods) | 02 | spec-critic, domain-auditor |
-| [04-journals](#04-journals) | 03 | spec-critic, domain-auditor |
-| [06-api](#06-api) | 02, 04, 05 | spec-critic |
-| [07-ux](#07-ux) | 04, 05, 06 | spec-critic |
-| [08-testing](#08-testing) | 03, 06, 07 | spec-critic, domain-auditor |
-| [09-operations](#09-operations) | architecture, 05 | spec-critic |
+| Why a thing exists and for whom | `product` | name the capability, `C-NN` |
+| An entity, its fields, types and units | `data-model` | use the names |
+| A rule, its limits and its error codes | the module's document | link to the heading |
+| A request | `api` | name the action |
+| A Russian text | `screens`; for the printed form, `journals` | name the error code or the element |
 
-## 00-product
+## product
 
-- Who uses it and for what: the person who keeps the journals, the one who signs, who runs an organisation, the platform's own support.
-- What the first version does, and what it deliberately does not. The owner wants a general solution, so say which generality is built now and which is only not prevented.
-- Three to six measures of success, each with today's value and how the product will measure it. The evidence gives some: 19 unmarked copies of days in 13 sheets, 7.0 % of the reported heat in them. Time per journal and the share the supplier returns must come from the owner.
-- What happens to an organisation's existing journals.
+The page the owner reads in full, and every later choice is measured against. In plain words, at most 150 lines, without tables of the database or names of endpoints.
 
-## 01-domain-model
+- The problem, told with October 2026: what one person does today, where the numbers go wrong, and what that costs whom.
+- Who uses it, what each wants to be finished with, and what they fear: the person who keeps the journals, the one who signs, who runs an organisation, the platform administrator. And the supplier, who only receives.
+- The promise in one sentence, and three to five principles that settle a dispute between two good answers, such as "an estimate is always recognisable, even if the journal looks worse". Each names what it costs.
+- Three to five journeys, step by step, with the real files: a month from the export to the sent journal; readings that arrive after sending; an organisation from sign-up to its first journal, contract data and opening readings included; a new meter model. Later documents are checked against them.
+- The capabilities of the first version, numbered `C-01` onwards, one line each: who can do what, and how one would see that it works. The backlog covers these.
+- What it deliberately does not do, and for each whether it is only not built or also not prevented. The owner wants a general solution, so say which generality is built now.
+- Three to six measures of success, each with today's value and how the product measures it. The evidence gives some: 19 unmarked copies of days in 13 sheets, 7.0 % of the reported heat in them. Time per journal and the share the supplier returns must come from the owner.
+
+## data-model
 
 - Every entity, its fields with type and unit, its owner module, and its place under organisation and building.
 - The difference between the place where heat is measured and the device that measures it. The device is replaced or reset, the place stays, and running totals restart.
-- What is stored as received, what is derived, and what is frozen when a journal is sent.
+- What is stored as received, what is derived, and what is frozen when a period is closed and when a journal is sent.
+- The list of quantities for heat, water and electricity, each with its unit and how it adds up.
 - Units and precision for volume, mass, heat, temperature and hours, and where rounding is allowed.
 - What a "day" is: time zone, the meter's report hour, and which day a reading stamped 0:00 belongs to.
+- The states of everything that has states, in one place: who or what moves it from one to the next, and what can't be undone.
 - The invariants, numbered `I-01` onwards, each with the test that would break it. Isolation between organisations is the first.
 
-## 02-readings
+## accounts
 
-- The canonical quantities every meter is translated into, wide enough for water and electricity without a new table.
-- What a device profile can describe (columns, units, header lines, encoding, decimal sign, date order, channels, status codes) and where it ends and a driver begins.
-- How an administrator creates a profile and tries it on a sample file before anyone relies on it.
-- The steps of an import from file to accepted readings, and what the person sees and decides at each.
-- The same file twice; overlapping files; a later file with other values for a known day. Which value counts, and how the change is traced.
-- The checks on readings, each with its limit, its severity and an example: continuity, date order, impossible or negative values, return above supply, heat that does not match volume and temperatures, totals that restart.
+- User, organisation, membership, building: who creates each, how one is changed, archived or removed, and what moving a building to another organisation does to its history.
+- Roles, and one table of who may do what, down to each action the other documents name.
+- Invitations, sign-in, a forgotten password, sessions, leaving staff, and access for the platform's support with a trace of its use.
+- Subscriptions by building or by meter: when units are counted, what the limit stops and what it never stops, how a payment becomes known, what happens when it lapses, and what an organisation can always take out.
+- Which facts are kept as an audit log, by which module, and for how long.
+- Personal data: what is stored about users and signers, and what remains when one asks to be removed.
+
+## metering
+
+- Metering points and meters: adding one, replacing or resetting the device, and where the first opening readings come from when there is no journal before.
+- Which value counts when the same day arrives again with other values, how the change is traced, and what a person may enter or correct by hand.
+- The checks on readings, each with its limit, its severity, its code and an example: continuity, impossible or negative values, return above supply, heat that does not match volume and temperatures, totals that restart. And one that must stay quiet: the change of mode in November 2026.
+- What each severity stops, and who may go on in spite of it.
 - Where each value came from: file, line, person, time.
+
+## ingestion
+
+- What a device profile can describe (columns, units, header lines, encoding, decimal sign, date order, channels, status codes) and where it ends and a driver begins. The profile of the sample's Эльф-03, complete.
+- How a platform administrator creates a profile and tries it on a sample file before anyone relies on it. What a new version of a profile does to earlier imports.
+- The steps of an import from file to accepted readings, and what the person sees and decides at each. The states beside `received`, `waiting` and `accepted`.
+- The same file twice; overlapping files; several files at once; a file for an unknown meter; two profiles that both read it; one bad line among good ones; dates that could be either order.
 - The contract a polling driver will have to meet later. Nothing else about polling.
 
-## 03-periods
+## periods
 
 - How a period's first and last day are set. The sample has periods of 28 to 32 days ending on the 22nd or 23rd, two of them split when heating started.
 - How a missing day is estimated, how it is marked, and until when it may stay an estimate.
 - What happens when the real reading arrives after the journal was sent, shown with 22 and 23 October 2026.
-- A meter replaced or reset inside a period or between two.
+- A meter replaced or reset inside a period or between two. Days that no period covers, as in spring 2026.
 - Downtime: which status codes count, how hours are summed, when the correction of point 61 of the methodology applies, when the 15-day limit of point 62 does, and what a planned shutdown is. Use June 2026.
 - Totals, averages and the carry-over from one period to the next. Averages over days with readings only.
 - Volume and mass: which one each column holds, and the density formula if mass is computed (point 22).
-- The states of a period and who may move it from one to the next.
-- The reference script and its comparison with all 13 sheets, every difference explained.
+- What closing a period checks, and what it freezes.
+- The reference scripts and their comparison with all 13 sheets, every difference explained.
 
-## 04-journals
+## journals
 
-- What a journal template can express as data, and how the sample form is expressed in it.
+- What a journal template can express as data, how the sample form is expressed in it, and how a platform administrator makes and tries a new one.
 - Template versions, and how a journal sent years ago is produced again unchanged.
-- The fields a supplier requires, and what stops a journal that lacks one. In the sample the contract number, the identifier and all device settings are empty.
-- The exact Excel and PDF output for the sample form, and the test that compares it with the original cell by cell.
+- The fields a supplier requires, who enters them and when, and what stops a journal that lacks one. In the sample the contract number, the identifier and all device settings are empty.
+- The exact Excel and PDF output for the sample form, how the PDF is made, and the test that compares the Excel file with the original cell by cell.
 - How estimates, corrections and downtime appear on the form in a way the supplier accepts.
-- The states of a journal: draft, checked, sent, accepted, returned; signatures; what a correction after sending looks like.
+- How a journal is checked, signed, sent, accepted or returned, and what a correction after sending looks like.
+- What happens to the journals an organisation already has: kept as files, read in, or left where they are.
 
-## 05-accounts
+## api
 
-- User, organisation, membership, building: who creates each, and what moving a building to another organisation does to its history.
-- Roles, and one table of who may do what, down to each action the other documents name.
-- Invitations, sign-in, sessions, leaving staff, and access for the platform's support with a trace of its use.
-- Subscriptions by building or by meter: when units are counted, what the limit stops and what it never stops, what happens when payment lapses, and what an organisation can always take out.
-- Which facts are kept as an audit log, and for how long.
-
-## 06-api
-
-- Conventions: addresses, errors, paging, time, units, versions, limits.
-- Every endpoint: method, path, module, role, request, response, and what an id of another organisation returns.
+- Conventions: addresses, and whether they keep the module's name as in `/api/v1/periods/periods/{id}`; names of fields and error codes; paging, time, units, versions, limits.
+- Every request in a table for each module: method, path, who may, what it does, the entity or fields it takes and gives, its error codes. The exact types are not repeated here: `data-model` has the fields, and once a module is built, its generated description in `backend/api/` is exact.
+- What an id of another organisation returns.
 - Which requests may be repeated safely, and how. Imports and exports as jobs: how a client follows one.
 - How the routes are declared once per module, and how the OpenAPI document and the frontend types are generated from that.
 
-## 07-ux
+## screens
 
 - The monthly round: how a person with 50 buildings sees which periods need them, problems first.
-- Every screen with its purpose, content, states (loading, empty, error, no access) and exact Russian text.
+- A map of the screens, then each with its purpose, its journey and capability, content, states (loading, empty, error, no access) and exact Russian text, the text for every error code included.
 - The month view: up to 32 days by the 18 columns of the form, ten of which the sample fills, with estimated, corrected and problem days recognisable without colour.
+- The first day of a new organisation, when everything is empty.
 - The import with problems, the settling of estimates, and the creation of a device profile.
-- Which tasks work on a phone. The rest are designed for 1280 px and wider.
+- What the product tells people unasked, how and when: a period that ends without readings, a returned journal, a subscription about to lapse.
+- Which tasks work on a phone, and at what width. The rest are designed for 1280 px and wider. Whether there is a dark theme.
 - For each part of a screen, the DTF component it uses. DTF has no table, file upload or date picker: name the DTF parts each of these is made from.
 - Keyboard use and accessibility.
 
-## 08-testing
+## testing
 
 - The kinds of tests, what each must catch, where it runs and how long it may take. WTrain's guard and scratch tests are the starting point.
 - The reference files as the only source of expected numbers.
-- The isolation suite: every endpoint, job and export, asked with an id of another organisation.
+- The isolation suite: every request, job and export, asked with an id of another organisation.
 - The cases from the real files that every release must pass, in a table.
 - How an unattended session proves a screen works.
-- A map from each invariant to its test.
+- A map from each invariant and each capability to its test.
 
-## 09-operations
+## operations
 
 - Environments, deployment, and migrations while the previous version is still serving.
-- Where data lives and any legal limits on that, backups, and how a restore is rehearsed.
-- What is logged and measured, and what must never be.
+- Where data lives and any legal limits on that, personal data included; backups, and how a restore is rehearsed.
+- How the product sends mail, and what still works while it can't.
+- What is logged and measured, the measures of success among them, and what must never be.
 - Secrets, limits per organisation, and what one heavy organisation can't do to the others.
 - What wakes a person up, and what they do then.

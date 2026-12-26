@@ -26,14 +26,14 @@ The request, empty to continue: $ARGUMENTS
 ## Prepare
 
 1. Find where the work stands: an open pull request on a `design/` branch, its comments, and the comments on the design itself. If there is none, branch `design/<topic>` from `origin/main` and start with round 1.
-2. Read `docs/spec/07-ux.md` and the documents it links to. It decides which screens, states and words exist; DTF decides how they look.
+2. Read `docs/spec/screens.md` and the documents it links to. It decides which screens, states and words exist; DTF decides how they look.
 3. Open the DTF design system (the link is in `CLAUDE.md`) with the Artifact tool: `project/README.md`, `project/guidelines/page-layout.md`, `project/components/index.d.ts` and the README of each component you use. Note its version. If you can't open it, or this session can't make an artifact of the Design type, stop with `Status: BLOCKED` and ask the owner to sign in to the claude.ai account that owns DTF; don't work from memory, and don't build the screens as plain web pages instead.
 4. See what WTrain already solved: `docs/design/dtf-map.json`, `docs/design/dtf-measurements.json` and `frontend/src/shared/ui/` at the commit in `docs/setup/from-wtrain.md`. It has a plain data table, badges, form fields and states in DTF's look.
 5. Fill the screens with real rows from `tools/reference/expected/` and `docs/discovery/sources/`. Invented numbers hide the problems real ones have: long values, zeros, a day that is missing.
 
 ## Round 1: two screens
 
-Make these in one artifact of the Design type, which is what `/design` makes, in the light theme, at 1280 px and at the width `07-ux.md` gives for phones:
+Make these in one artifact of the Design type, which is what `/design` makes, in the light theme, at 1280 px and at the width `screens.md` gives for phones:
 
 - the month view of one meter for October 2026, with its two estimated days and the totals;
 - an import where some rows have problems.
@@ -46,9 +46,9 @@ Put the design's link and the scores in a draft pull request and ask the owner t
 
 ## Round 2: the rest
 
-Once the owner has approved the two screens, apply their comments, then design every other screen of `07-ux.md` with its states, and the dark theme if the document asks for one. Review as before.
+Once the owner has approved the two screens, apply their comments, then design every other screen of `screens.md` with its states, and the dark theme if the document asks for one. Review as before.
 
-The journal that is printed or sent is not a DTF screen. It follows the supplier's form in `docs/spec/04-journals.md`.
+The journal that is printed or sent is not a DTF screen. It follows the supplier's form in `docs/spec/journals.md`.
 
 ## Record and finish
 

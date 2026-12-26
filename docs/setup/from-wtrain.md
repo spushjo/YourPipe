@@ -26,7 +26,7 @@ This matters twice. A part that shares its types, errors and tables with the res
 
 | WTrain | Here | Why |
 | --- | --- | --- |
-| The specification was written in one unattended go, with defaults in place of the owner's answers (`docs/spec/PLAN.md`). | Stages with a gate between them. A gate opens when the earlier work is merged. | The look was rejected and redone in seven pull requests (F-056 and F-057). A wrong rule about estimates would cost more than a wrong look. |
+| The specification was written in one unattended go, with defaults in place of the owner's answers (`docs/spec/PLAN.md`). | Stages with a gate between them. A gate opens when the earlier work is merged. `/spec` also writes everything in one go, but after the owner has answered every open decision and read one page on the product. | The look was rejected and redone in seven pull requests (F-056 and F-057). A wrong rule about estimates would cost more than a wrong look. |
 | "Change only `passes` in the backlog" and similar rules stand in the guide. | A hook and a CI check enforce them (`tools/kit/protected.json`). | Claude's documentation: a written rule is followed nearly always, a hook always. Nobody is watching at night. |
 | A session may report DONE when its message mentions `make verify`. | `make verify` records the commit it passed on, and the Stop hook looks for that record. | A message can be wrong. The hook's test shows that the claim alone is refused. |
 | The session that builds a feature also proves it; only the look has a separate reviewer. | `/code-review` reads every feature, `acceptance-checker` uses the high-risk ones and compares their numbers. `domain-auditor` checks the rules once, in the spec. | Anthropic's work on long-running agents found that agents judge their own work too kindly. |
@@ -66,4 +66,4 @@ This matters twice. A part that shares its types, errors and tables with the res
 | `frontend/` configuration, `src/shared/`, `src/widgets/app-shell/`, `src/features/switch-theme/` | the 24 components of the kit, the API client, formatting, the frame | text in Russian; remove the outbox; the table needs fixed headers, wide layouts and marks for days |
 | `.claude/rules/frontend.md` | the layers, styles and accessibility rules | remove the outbox and unit rules; numbers are formatted for Russian; the phone is not the main screen |
 | `docs/design/`, `tools/dtfmeasure/` | the map and the measuring script | measured on DTF version `1798130632-5d3d`; on 26 December 2026 the design system was at `1798264816-71c6`, so measure again |
-| `tools/speccheck/` | nothing now; `tools/kit/check.py` covers what is needed | its check that every endpoint appears in a feature is worth adding once `06-api` exists |
+| `tools/speccheck/` | nothing now; `tools/kit/check.py` covers what is needed | its check that every endpoint appears in a feature is worth adding once `docs/spec/api.md` exists |

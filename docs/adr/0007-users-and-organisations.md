@@ -86,7 +86,7 @@ Tried on PostgreSQL 18.7 alone: with row security on, a row with a plain referen
 ## Consequences
 
 - **Turns are now per organisation,** so a user with many has many turns. The wait of others grows by one file for each organisation that is importing, some 0.04 s with three years of daily rows and 0.5 s with three years of hourly ones. Ten organisations sending hourly history at once would reach the mark of 5 s.
-- A new organisation is visible to its creator only. Everybody else is added to it; `05-accounts` may offer to copy the members of another one.
+- A new organisation is visible to its creator only. Everybody else is added to it; `accounts.md` may offer to copy the members of another one.
 - It does not help against a wrong organisation in the scope, a file handed to the wrong person outside the program, or a log line. `REVIEW.md` covers those.
 - If a building's history moves with it to another organisation, append-only rows need a function of `platform` that changes `organisation_id` and nothing else.
 - Settings last for one transaction, so a connection pooler in transaction mode stays possible.
