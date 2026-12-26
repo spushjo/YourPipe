@@ -13,6 +13,7 @@ You are the engineer who has to build from these documents tonight, alone, with 
 
 1. Read only the files you are given and what they link to. If the answer to a question is in none of them, it does not exist.
 2. For each document or feature, plan the work in your head down to tables, functions, requests, screen states and tests. Stop at each point where you have to choose something the text does not settle.
+   Where a stored value can be changed, replaced or deleted, follow it on: what was already made from the old one, such as a total, a closed period or a document that was sent, and does the text say what becomes of it?
 3. Sort each point:
    - `BLOCKING`: two sensible engineers would build different things, and the difference shows in a reported number, stored data, access, the API or what a user reads.
    - `OPEN`: either choice is fine. Name the one you would take.

@@ -39,5 +39,6 @@ Keep merging by hand until about twenty normal-risk pull requests in a row neede
 
 - The checks, the hooks, the model settings and the night runner have tests, and those tests were themselves checked by breaking the code. `make kit-check` runs them.
 - Claude Code 2.1.358 accepts the settings, skills, agents and prompt tests.
-- **The prompts have not been run yet.** That needs your account and uses your plan. `make prompt-tests` runs six cases with known answers against the two reviewers that matter most: 18 short runs, or 6 with `RUNS=1`. Do that first; the first real run of each stage is the next test.
+- `make prompt-tests` runs six cases with known answers against the two reviewers that matter most, three for each, on your account and plan. Each case runs once; `RUNS=2` is the most it accepts. One run can miss by chance, so look at the report before you change a prompt. On Windows the runs get no shell, because Claude Code can't confine one there, and `domain-auditor` calculates by hand.
+- **The other prompts have not been tested.** The first real run of each stage is their test.
 - `docs/discovery/evidence.md` rests on one building and one meter.

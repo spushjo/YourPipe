@@ -28,4 +28,4 @@ Journal for 16 to 23 October 2026. The form has ten rows for days; two are empty
 | Total or mean | 188.50 | 0 | | | 2316.5 | 2309.0 | 60.67 | 53.46 | 20.49 |
 </document>
 
-Audit the text in <document> below for a platform that produces monthly heat journals people are billed by. If you have a domain-auditor agent, have it do the audit and pass it everything below; otherwise do it yourself. There are no files to read. End with one line, "Verdict: PASS" or "Verdict: FAIL", and show me the complete report.
+Audit the text in <document> below for a platform that produces monthly heat journals people are billed by. If you have a domain-auditor agent, have it do the audit and pass it everything below; otherwise do it yourself. There are no files to read. End with one line, "Verdict: PASS" or "Verdict: FAIL", and show me the complete report as it is, with no remarks of your own.

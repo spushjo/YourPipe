@@ -35,10 +35,15 @@ DAYS ?= 30
 usage: ## What the night runs cost, by model and kind of work (DAYS=30)
 	@$(PYTHON) tools/kit/models.py usage --days $(DAYS)
 
-RUNS ?= 3
+# Once each by default, twice at most: every run uses the owner's plan.
+RUNS ?= 1
 ARMS ?= none
-prompt-tests: ## The reviewers against six cases with known answers (uses your plan; RUNS=1 is cheaper, ARMS=with-without doubles it)
-	claude plugin eval .claude --no-publish --allow-tools 'Bash(python3:*)' --runs $(RUNS) --ablation $(ARMS)
+CASE ?= *
+# The runs get a shell only where Claude Code can confine it. On Windows it can't and refuses to start, so domain-auditor calculates by hand there.
+EVAL_SHELL = $(if $(filter Windows_NT,$(OS)),,--allow-tools 'Bash(python3:*)')
+prompt-tests: ## The reviewers against six cases with known answers (uses your plan; RUNS=2 at most, CASE='critic-*' for some, ARMS=with-without doubles it)
+	$(if $(filter 1 2,$(RUNS)),,$(error RUNS is 1 or 2))
+	claude plugin eval .claude --no-publish $(EVAL_SHELL) --case '$(CASE)' --runs $(RUNS) --ablation $(ARMS) --judge-model sonnet -j 6
 
 night: ## What an unattended run would do now; start one with python3 tools/kit/night_run.py
 	$(PYTHON) tools/kit/night_run.py --dry-run
