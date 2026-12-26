@@ -72,6 +72,6 @@ Leave out what the code will show. Settle only what the scenarios need: an exten
 
 ## 6. Review and finish
 
-Give the `spec-critic` agent the new documents and two tasks to plan from them: "add a module for water meters" and "move ingestion into its own service". Fix what is BLOCKING or a CONFLICT and ask again, for at most three rounds.
+Give the `spec-critic` agent the new documents and two tasks to plan from them: "add a module for water meters" and "move ingestion into its own service". Fix what is BLOCKING or a CONFLICT and ask again, for at most three rounds. After READY, ask again only if you changed a decision, not for wording.
 
 Run `make verify`, push and open the pull request with the drill table and the three choices the owner should judge first. `Status: DONE` when the documents are complete and the critic says READY. If two sound designs differ in something only the owner can weigh, such as running costs, set out both and end with `Status: BLOCKED`.

@@ -50,7 +50,7 @@ Settle names, structure, order and wording yourself, and any case where both ans
 
 ## 5. Have it checked
 
-Run `make spec-check`. Then give the reviewers named in the entry the file paths, without your reasoning; run them at the same time. Fix every `BLOCKING`, `CONFLICT`, `UNTESTABLE`, `WRONG`, `SILENT` and `UNSOURCED` finding, then ask again. A finding you believe is mistaken may stay if you can point to the line that settles it; say so in the pull request. After three rounds, stop and list what is still open.
+Run `make spec-check`. Then give the reviewers named in the entry the file paths, without your reasoning; run them at the same time. Fix every `BLOCKING`, `CONFLICT`, `UNTESTABLE`, `WRONG`, `SILENT` and `UNSOURCED` finding, then ask again, but only the reviewer that objected. One that passed is asked again only if a later fix changed a rule it had judged. A finding you believe is mistaken may stay if you can point to the line that settles it; say so in the pull request. After three rounds, stop and list what is still open.
 
 ## 6. Finish
 
