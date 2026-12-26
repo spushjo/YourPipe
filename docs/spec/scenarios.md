@@ -3,7 +3,7 @@
 Summary: twelve situations that hurt if the architecture gets them wrong, each with a pass mark that can be checked. The architecture was chosen by them, and a change to it is judged by them again.
 Read this when: you propose a change to the module map, to contracts, events, isolation or storage, or you want to know why a rule in `.claude/rules/backend.md` exists.
 
-They were written before the design. "Files changed" counts files under `backend/` that are not tests, apart from start-up (`backend/cmd/`) and `deploy/`.
+They were written before the design. "Files changed" counts files under `backend/` that are not tests, apart from start-up (`backend/cmd/`, `backend/internal/app/`) and `deploy/`.
 
 | No. | Situation | Pass mark | Comes from |
 | --- | --- | --- | --- |
