@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+We are building a web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Today people do this by hand in Excel, and the numbers decide what residents pay. Customers have organisations, organisations have buildings, buildings have meters. A user sees only their own organisations. Customers subscribe by building or by meter. A new meter model is configuration, not code.
+
+## How work moves
+
+- One session does one stage or one feature and opens one pull request. A person merges. Merged on `main` means approved; work on a branch is a proposal.
+- The owner starts each stage with a skill: `/discover`, `/architect`, `/spec`, `/screens`, `/backlog`, `/feature`, `/retro`. `python3 tools/kit/check.py stage` shows where the project stands.
+- Git is the memory between sessions: `git log`, and the Handover section that ends every pull request.
+- When sources disagree, this is the order: `docs/discovery/decisions.md`, then `docs/adr/`, then `docs/spec/`, then the code. Report the contradiction; don't settle it quietly.
+- Settle small things yourself and say so in the pull request. What changes a reported number, stored data, who can see what, the API contract or the price is the owner's decision: record a blocker.
+
+## What the files won't tell you
+
+- The sample journal is evidence, not an answer key. `docs/discovery/evidence.md` lists where it is wrong, cell by cell.
+- The last days of nearly every period have no readings when the journal is due. The old journal hides this by copying earlier days. We mark such days as estimated and settle the difference later (D-02).
+- Meter exports arrive with dates in US order (`10/20/2026`), journals in Russian order (`20.10.2026`). One value can't tell you which; consecutive days can.
+- `V1` and `V2` are cubic metres. The old journal writes them into its tonnes columns unchanged.
+- A meter's running total can restart under the same serial number, as it did in spring 2026.
+- Use the names in `docs/discovery/glossary.md`, in code too.
+
+## Commands
+
+- `make verify` is the gate before a pull request, and CI runs the same. It records a pass for the exact commit, and `/feature` can't report DONE without that record.
+- `.claude/models.toml` decides which model and effort each stage and reviewer uses. When you start one of the reviewers, don't choose a model for it.
+- `make help` lists every target. `make spec-check`, `make backlog-check` and `make slice-check` are the fast ones.
+- `python3 tools/kit/journal_check.py JOURNAL.xlsx [METER.csv]` finds the known kinds of mistakes in a journal.
+
+## Conventions
+
+- Documents, code, commits and pull requests are in English. The interface is in Russian and goes through the translation files.
+- Conventional Commits. Branches are `<stage or type>/<topic>`: `discover/`, `architecture/`, `spec/`, `design/`, `backlog/`, `feat/F-NNN-`, `fix/`, `retro/`. The name decides which files the branch may change (`tools/kit/protected.json`).
+- The root folder is full. New files go into `backend/`, `frontend/`, `deploy/`, `tests/`, `docs/` or `tools/`; a hook refuses anything else.
+- Pinned versions, no `^` or `~`. Generated files are changed through their source.
+- The look follows the DTF design system: https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon. Its name, logo, illustrations, fonts and bundle stay out of this repository.
+- WTrain (https://github.com/spushjo/WTrain, commit `7c264c8`) is where proven parts come from. `docs/setup/from-wtrain.md` says which, and what to change on the way.

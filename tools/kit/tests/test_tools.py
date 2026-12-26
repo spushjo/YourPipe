@@ -1,0 +1,318 @@
+"""Tests of the kit's own tools. Run: python3 -m unittest discover -s tools/kit/tests"""
+import contextlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+KIT = Path(__file__).resolve().parents[1]
+ROOT = KIT.parents[1]
+sys.path.insert(0, str(KIT))
+
+import check  # noqa: E402
+import journal_check  # noqa: E402
+import slice_check  # noqa: E402
+
+SOURCES = ROOT / "docs/discovery/sources"
+
+
+def write(root: Path, files: dict[str, str]) -> None:
+    for name, text in files.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                          capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+
+def quiet(fn, *args, **kwargs):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = fn(*args, **kwargs)
+    return code, out.getvalue()
+
+
+class JournalCheck(unittest.TestCase):
+    """The numbers here were first found with a separate openpyxl script, then written down."""
+
+    @classmethod
+    def setUpClass(cls):
+        book = journal_check.read_workbook(str(SOURCES / "journal_reports_example.xlsx"))
+        meter = journal_check.read_meter_csv(str(SOURCES / "one_input_example1.csv"))
+        cls.found = journal_check.check(book, meter)
+
+    def of(self, kind):
+        return [f for f in self.found if f["check"] == kind]
+
+    def test_copied_days(self):
+        self.assertEqual(len(self.of("copied-day")), 19)
+        self.assertEqual(len({f["sheet"] for f in self.of("copied-day")}), 10)
+
+    def test_wrong_dates(self):
+        self.assertEqual({(f["sheet"], f["cell"]) for f in self.of("opening-date")}, {("12.25", "B9"), ("08.26", "B9")})
+        self.assertEqual([(f["sheet"], f["cell"]) for f in self.of("date-jump")], [("02.26", "V45")])
+
+    def test_averages_count_empty_rows(self):
+        self.assertEqual(len({f["sheet"] for f in self.of("diluted-average")}), 12)
+        october = next(f for f in self.of("diluted-average") if f["sheet"] == "10.26 2" and f["cell"] == "N49")
+        self.assertIn("42.70", october["finding"])
+        self.assertIn("75.91", october["finding"])
+
+    def test_june_downtime(self):
+        june = next(f for f in self.of("downtime-dropped") if f["sheet"] == "06.26")
+        self.assertIn("184.48 h", june["finding"])
+        self.assertIn("8.82 Gcal", june["finding"])
+
+    def test_meter_file_proves_the_copies(self):
+        self.assertEqual([f["cell"] for f in self.of("differs-from-meter")], ["Y31:AC31", "Y32:AC32"])
+        self.assertIn("%m/%d/%Y", self.of("meter-file")[0]["finding"])
+
+    def test_clean_sheet_gives_no_finding(self):
+        cells = {"B9": 46000.0, "B10": 46003.0, "F49": 0.0, "S11": 72.0, "P11": 6.0, "N49": 71.0, "O49": 61.0}
+        for i, r in enumerate((15, 16, 17)):
+            cells |= {f"V{r}": 46001.0 + i, f"X{r}": 24.0, f"Y{r}": 2.0 + i / 10, f"Z{r}": 200.0 + i, f"AA{r}": 199.0 + i,
+                      f"AB{r}": 70.0 + i, f"AC{r}": 60.0 + i, f"I{r}": 200.0 + i, f"K{r}": 195.5 + i}
+        kinds = {f["check"] for f in journal_check.check([("clean", cells)]) if f["sheet"] == "clean"}
+        self.assertEqual(kinds, set())
+
+
+class SliceCheck(unittest.TestCase):
+    def test_boundaries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            write(root, {
+                "backend/go.mod": "module example.com/p\n\ngo 1.27\n",
+                "backend/internal/modules/metering/store.sql": "CREATE TABLE IF NOT EXISTS reading (id uuid primary key);\n",
+                "backend/internal/modules/metering/contract/api.go": "package contract\n",
+                "backend/internal/modules/journal/good.go": 'package journal\n\nimport "example.com/p/internal/modules/metering/contract"\n\nvar _ = "the reading of a book"\n',
+            })
+            modules = root / "backend/internal/modules"
+            self.assertEqual(slice_check.crossings(root, modules, "contract"), [])
+            self.assertEqual(slice_check.table_crossings(root, modules), [])
+            write(root, {
+                "backend/internal/modules/journal/bad.go": 'package journal\n\nimport (\n\t"fmt"\n\tstore "example.com/p/internal/modules/metering/internal/store"\n)\n\nconst q = `SELECT id FROM reading`\n',
+                "backend/internal/modules/journal/gorm.go": 'package journal\n\nfunc f(db DB) { db.Table("reading") }\n',
+            })
+            self.assertEqual(len(slice_check.crossings(root, modules, "contract")), 1)
+            self.assertEqual(len(slice_check.table_crossings(root, modules)), 2)
+
+
+DECISIONS = """# Decisions
+
+| ID | Decision | Status | Blocks | Source |
+| --- | --- | --- | --- | --- |
+| D-01 | One service for many customers | decided | - | owner |
+| D-02 | Who signs a report | open | spec | - |
+"""
+ADR = "# ADR-0001: Modules\n\nStatus: Accepted. Date: 2027-01-05.\n"
+DOC = """# 01 Domain model
+
+Summary: the nouns.
+Read this when: you name something.
+
+Rests on D-01. See [decisions](../discovery/decisions.md#decisions).
+"""
+
+
+# Not the project's own Makefile: that one grows with the product, and these tests must not mind.
+MAKEFILE = """SHELL := /bin/bash
+include tools/kit/kit.mk
+
+.PHONY: verify
+verify: protected-check kit-check spec-check backlog-check slice-check
+\t@$(PYTHON) tools/kit/check.py stamp
+"""
+
+
+def feature(fid, **over):
+    base = {"id": fid, "title": f"Feature {fid}", "milestone": "M0", "module": "metering", "risk": "normal", "depends_on": [],
+            "user_story": "As an operator, I want a thing, so that it works.",
+            "acceptance": [{"given": "a", "when": "b", "then": "c"}], "spec_refs": ["docs/spec/01-domain-model.md"], "passes": False}
+    return base | over
+
+
+def backlog(*features):
+    return json.dumps({"$schema": "./feature_list.schema.json", "features": list(features)}, indent=2)
+
+
+class Repo(unittest.TestCase):
+    """Runs check.py against a small repository."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        git(self.root, "init", "-q", "-b", "main")
+        write(self.root, {"docs/discovery/decisions.md": DECISIONS, "Makefile": MAKEFILE,
+                          **{f"tools/kit/{f}": (KIT / f).read_text(encoding="utf-8") for f in ("kit.mk", "protected.json")}})
+        self.commit()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def commit(self, **files):
+        write(self.root, {k.replace("__", "/"): v for k, v in files.items()})
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "--allow-empty", "-m", "x")
+
+    def add(self, files):
+        write(self.root, files)
+        self.commit()
+
+    def run_check(self, *args):
+        return quiet(check.main, ["--repo", str(self.root), *args])
+
+
+class Stage(Repo):
+    def test_open_decision_blocks_only_its_stage(self):
+        self.assertEqual(self.run_check("stage", "--require", "architecture")[0], 0)
+        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/architecture.md": DOC})
+        code, out = self.run_check("stage", "--require", "spec")
+        self.assertEqual(code, 3)
+        self.assertIn("D-02", out)
+        self.add({"docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |")})
+        self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
+
+    def test_work_on_a_branch_does_not_open_the_gate(self):
+        """Each of the three conditions counts only once it is on main, so each is tried alone on a branch."""
+        files = {"docs/spec/architecture.md": DOC, "docs/adr/0001-modules.md": ADR,
+                 "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |")}
+        words = {"docs/spec/architecture.md": "docs/spec/architecture.md is not on main", "docs/adr/0001-modules.md": "no ADR on main",
+                 "docs/discovery/decisions.md": "open decision D-02"}
+        start = git(self.root, "rev-parse", "HEAD").strip()
+        for late, expected in words.items():
+            with self.subTest(late):
+                git(self.root, "switch", "-q", "-C", "main", start)
+                self.add({k: v for k, v in files.items() if k != late})
+                git(self.root, "switch", "-q", "-C", "architecture/modules")
+                self.add({late: files[late]})
+                code, out = self.run_check("stage", "--require", "spec")
+                self.assertEqual(code, 3, out)
+                self.assertIn(expected, out)
+                git(self.root, "switch", "-q", "main")
+                git(self.root, "merge", "-q", "--ff-only", "architecture/modules")
+                self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
+
+    def test_a_proposed_adr_does_not_open_the_gate(self):
+        self.add({"docs/spec/architecture.md": DOC, "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"),
+                  "docs/adr/0001-modules.md": ADR.replace("Accepted", "Proposed")})
+        code, out = self.run_check("stage", "--require", "spec")
+        self.assertEqual(code, 3, out)
+        self.assertIn("no ADR on main", out)
+
+    def test_malformed_table_is_an_error_not_a_pass(self):
+        self.add({"docs/discovery/decisions.md": DECISIONS.replace("| D-02 | Who signs a report | open |", "| D-02 | Who signs a report | maybe |")})
+        self.assertEqual(self.run_check("stage", "--require", "architecture")[0], 1)
+
+
+class Spec(Repo):
+    def test_a_good_document_passes_and_each_fault_is_named(self):
+        self.add({"docs/spec/01-domain-model.md": DOC})
+        self.assertEqual(self.run_check("spec")[0], 0)
+        for fault, text in {
+            "Summary": DOC.replace("Summary: the nouns.\n", ""),
+            "D-99": DOC + "\nAs D-99 says.\n",
+            "D-02": DOC + "\nAs D-02 says.\n",
+            "missing.md": DOC + "\n[gone](missing.md)\n",
+            "#nowhere": DOC + "\n[gone](../discovery/decisions.md#nowhere)\n",
+            "TBD": DOC + "\nTBD\n",
+        }.items():
+            with self.subTest(fault):
+                write(self.root, {"docs/spec/01-domain-model.md": text})
+                code, out = self.run_check("spec")
+                self.assertEqual(code, 1)
+                self.assertIn(fault, out)
+
+
+class Backlog(Repo):
+    def setUp(self):
+        super().setUp()
+        self.add({"docs/spec/01-domain-model.md": DOC, "docs/backlog/feature_list.schema.json": (ROOT / "docs/backlog/feature_list.schema.json").read_text(encoding="utf-8")})
+
+    def put(self, *features):
+        write(self.root, {"docs/backlog/feature_list.json": backlog(*features)})
+
+    def test_order_and_references(self):
+        self.put(feature("F-001"), feature("F-002", depends_on=["F-001"]))
+        self.assertEqual(self.run_check("backlog")[0], 0)
+        self.put(feature("F-001", depends_on=["F-002"]), feature("F-002"))
+        self.assertIn("F-002", self.run_check("backlog")[1])
+        self.put(feature("F-001", spec_refs=["docs/spec/gone.md"]))
+        self.assertEqual(self.run_check("backlog")[0], 1)
+        self.put(feature("F-001", risk="huge"))
+        self.assertEqual(self.run_check("backlog")[0], 1)
+
+    def test_only_passes_may_change_on_a_feature_branch(self):
+        self.put(feature("F-001"), feature("F-002"))
+        self.commit()
+        git(self.root, "switch", "-q", "-c", "feat/F-001-x")
+        self.put(feature("F-001", passes=True), feature("F-002"))
+        self.assertEqual(self.run_check("backlog", "--against", "main")[0], 0)
+        self.put(feature("F-001", passes=True, acceptance=[{"given": "a", "when": "b", "then": "easier"}]), feature("F-002"))
+        self.assertIn("acceptance", self.run_check("backlog", "--against", "main")[1])
+        self.put(feature("F-001", passes=True), feature("F-002", passes=True))
+        self.assertIn("one feature", self.run_check("backlog", "--against", "main")[1])
+        git(self.root, "switch", "-q", "-c", "backlog/reorder")
+        self.assertEqual(self.run_check("backlog", "--against", "main")[0], 0)
+
+
+class Protected(Repo):
+    def test_a_feature_branch_may_not_touch_the_rules(self):
+        git(self.root, "switch", "-q", "-c", "feat/F-001-x")
+        self.add({"backend/internal/modules/metering/a.go": "package metering\n"})
+        self.assertEqual(self.run_check("protected", "--against", "main")[0], 0)
+        self.add({".claude/settings.json": "{}"})
+        code, out = self.run_check("protected", "--against", "main")
+        self.assertEqual(code, 1)
+        self.assertIn(".claude/settings.json", out)
+        self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "retro/2027-02")[0], 0)
+
+    def test_the_root_takes_nothing_new(self):
+        git(self.root, "switch", "-q", "-c", "feat/F-001-x")
+        self.add({"deploy/compose.yml": "services: {}\n"})
+        self.assertEqual(self.run_check("protected", "--against", "main")[0], 0)
+        self.add({"NOTES.md": "x\n", "scripts/a.sh": "x\n"})
+        code, out = self.run_check("protected", "--against", "main")
+        self.assertEqual(code, 1)
+        self.assertIn("NOTES.md: does not belong in the root", out)
+        self.assertIn("scripts: does not belong in the root", out)
+
+
+class Stamp(Repo):
+    def test_the_stamp_belongs_to_one_clean_tree(self):
+        self.assertEqual(self.run_check("stamp")[0], 0)
+        self.assertEqual(self.run_check("stamp", "--verify")[0], 0)
+        write(self.root, {"late.txt": "changed after the check"})
+        self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
+        self.add({"a.txt": "1"})
+        self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
+        write(self.root, {"b.txt": "2"})
+        self.assertIn("not recorded", self.run_check("stamp")[1])
+        self.commit()
+        self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
+
+    def test_a_weaker_gate_gets_no_record(self):
+        last = "\t@$(PYTHON) tools/kit/check.py stamp"
+        self.add({"Makefile": MAKEFILE.replace("verify: ", "verify: lint ") + "\nlint:\n\t@echo lint\n"})
+        self.assertEqual(self.run_check("stamp")[0], 0, "a feature may add its own checks")
+        for text, words in {
+            MAKEFILE.replace(" slice-check", ""): "no longer runs `slice_check.py imports`",
+            MAKEFILE + "\nkit-check:\n\t@echo fine\n": "no longer runs `config_check.py`",
+            MAKEFILE.replace(last, f"{last}\n\t@echo one more check"): "goes on after the record",
+            MAKEFILE.replace(last, ""): "goes on after the record",
+        }.items():
+            with self.subTest(words):
+                self.add({"Makefile": text})
+                code, out = self.run_check("stamp")
+                self.assertEqual(code, 1, out)
+                self.assertIn(words, out)
+                self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

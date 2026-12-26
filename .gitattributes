@@ -1,0 +1,6 @@
+# The same line endings on every system.
+* text=auto eol=lf
+
+# A customer's files are evidence and stay byte for byte as they were received.
+# Without this line Git for Windows rewrites the line endings of a CSV on its way into the repository.
+docs/discovery/sources/** -text

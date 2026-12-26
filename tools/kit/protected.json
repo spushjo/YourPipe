@@ -1,0 +1,89 @@
+{
+  "about": "Which branches may change which files. Read by .claude/hooks/guard.mjs while an agent works and by tools/kit/check.py in CI. The first rule that matches a path wins; a path no rule names is free.",
+  "root": {
+    "entries": [
+      ".claude",
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "Makefile",
+      "README.md",
+      "REVIEW.md",
+      "backend",
+      "deploy",
+      "docs",
+      "frontend",
+      "tests",
+      "tools"
+    ],
+    "why": "the root stays small: put it in the folder it belongs to (README.md, 'Where things are'). A person adds a root entry on a kit/ branch"
+  },
+  "rules": [
+    {
+      "path": "docs/backlog/feature_list.json",
+      "branches": [
+        "*"
+      ],
+      "why": "the backlog has its own rule: outside backlog/ branches only one feature's passes may change"
+    },
+    {
+      "path": "docs/backlog/feature_list.schema.json",
+      "branches": [
+        "retro/",
+        "kit/"
+      ],
+      "why": "the format of the backlog is part of the kit; its tests rely on it"
+    },
+    {
+      "path": ".claude/rules/",
+      "branches": [
+        "architecture/",
+        "retro/",
+        "kit/"
+      ],
+      "why": "a session does not rewrite the rules it works under; put the proposal in the pull request's Handover and /retro collects it"
+    },
+    {
+      "path": ".claude/CLAUDE.md",
+      "branches": [
+        "architecture/",
+        "retro/",
+        "kit/"
+      ],
+      "why": "every session pays for each line here; put the proposal in the pull request's Handover and /retro collects it"
+    },
+    {
+      "path": ".claude/",
+      "branches": [
+        "retro/",
+        "kit/"
+      ],
+      "why": "a session does not rewrite the rules it works under; put the proposal in the pull request's Handover and /retro collects it"
+    },
+    {
+      "path": "REVIEW.md",
+      "branches": [
+        "architecture/",
+        "retro/",
+        "kit/"
+      ],
+      "why": "the author of a change does not change how it is reviewed"
+    },
+    {
+      "path": "tools/kit/",
+      "branches": [
+        "retro/",
+        "kit/"
+      ],
+      "why": "these are the checks that decide whether unattended work counts as done"
+    },
+    {
+      "path": "docs/discovery/",
+      "branches": [
+        "discover/"
+      ],
+      "why": "decisions and evidence belong to the owner and the customer; record a missing decision as a blocker instead"
+    }
+  ]
+}

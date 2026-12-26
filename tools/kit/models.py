@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Which model does which work: reads .claude/models.toml, the one place where that is decided.
+
+    python3 tools/kit/models.py show                    who works with which model and effort
+    python3 tools/kit/models.py apply                   copy the choices to where Claude Code reads them (make models)
+    python3 tools/kit/models.py start "spec 02-readings"    open a stage with its model for the whole session (make start RUN=...)
+    python3 tools/kit/models.py usage [--days 30]       what the night runs cost, by model and by feature (make usage)
+
+A model named in a skill holds only for the turn that starts it, so `start` also passes it to the session.
+Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime as dt
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FILE = ".claude/models.toml"
+FAMILIES = ("opus", "sonnet", "haiku", "fable")
+MODEL = re.compile(rf"(?:{'|'.join(FAMILIES)})(?:\[1m\])?|claude-[a-z0-9]+(?:-[a-z0-9]+)+(?:\[1m\])?")
+EFFORT = ("low", "medium", "high", "xhigh", "max")
+NIGHT = {"features": int, "parallel": int, "feature_budget": (int, float), "total_budget": (int, float), "fallback": list}
+GROUPS = ("stages", "features", "reviewers")
+
+
+class Wrong(Exception):
+    """models.toml says something that would not work."""
+
+
+def load(text: str) -> dict:
+    """The settings with every gap filled from [default]. Raises Wrong with every fault it finds."""
+    try:
+        raw = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as e:
+        raise Wrong(f"{FILE}: {e}") from None
+    bad = [f"[{k}] is not a section; use default, {', '.join(GROUPS)} or night" for k in raw if k not in ("default", "night", *GROUPS)]
+
+    def entry(where: str, value: object, base: dict) -> dict:
+        if not isinstance(value, dict):
+            bad.append(f"{where} should look like {{ model = \"opus\", effort = \"high\" }}")
+            return base
+        bad.extend(f"{where}: '{k}' is not a setting; use model or effort" for k in value if k not in ("model", "effort"))
+        merged = base | {k: v for k, v in value.items() if k in ("model", "effort")}
+        if not MODEL.fullmatch(str(merged.get("model"))):
+            bad.append(f"{where}: model '{merged.get('model')}' is neither {', '.join(FAMILIES)} nor a full name such as claude-opus-5-6")
+        if merged.get("effort") not in EFFORT:
+            bad.append(f"{where}: effort '{merged.get('effort')}' is not one of {', '.join(EFFORT)}")
+        return merged
+
+    default = entry("default", raw.get("default", {}), {})
+    out: dict = {"default": default}
+    for group in GROUPS:
+        out[group] = {name: entry(f"{group}.{name}", v, default) for name, v in raw.get(group, {}).items()}
+    bad.extend(f"features.{r} is missing" for r in ("normal", "high") if r not in out["features"])
+    night = raw.get("night", {})
+    for k, kind in NIGHT.items():
+        v = night.get(k)
+        if not isinstance(v, kind) or isinstance(v, bool) or (k != "fallback" and v <= 0):
+            bad.append(f"night.{k} is missing or not {'a list of models' if k == 'fallback' else 'a number above 0'}")
+        elif k == "fallback":
+            bad.extend(f"night.fallback: '{m}' is not a model" for m in v if not MODEL.fullmatch(str(m)))
+    bad.extend(f"night.{k} is not a setting; use {', '.join(NIGHT)}" for k in night if k not in NIGHT)
+    out["night"] = night
+    if bad:
+        raise Wrong("\n".join(f"{FILE}: {b}" for b in dict.fromkeys(bad)))
+    return out
+
+
+def read(root: Path = ROOT) -> dict:
+    p = root / FILE
+    if not p.is_file():
+        raise Wrong(f"{FILE} is missing")
+    return load(p.read_text(encoding="utf-8"))
+
+
+def choice(settings: dict, words: str, risk: str = "normal") -> dict:
+    """The model and effort for a command such as "spec 02-readings" or "feature F-012"."""
+    name = words.strip().lstrip("/").split(" ")[0]
+    if name == "feature":
+        return settings["features"][risk]
+    if name not in settings["stages"]:
+        raise Wrong(f"'{name}' is not a stage; use feature, {', '.join(settings['stages'])}")
+    return settings["stages"][name]
+
+
+def with_fields(text: str, fields: dict[str, str]) -> str:
+    """The same file with these front matter fields set, right after its description."""
+    head, body = re.match(r"(---\n.*?\n)(---\n.*)", text, re.S).groups()
+    head = re.sub(r"^(?:model|effort):.*\n", "", head, flags=re.M)
+    lines = "".join(f"{k}: {v}\n" for k, v in fields.items())
+    return re.sub(r"^(description:.*\n)", lambda m: m[1] + lines, head, count=1, flags=re.M) + body
+
+
+def wanted(root: Path, settings: dict) -> dict[Path, str]:
+    """Every file that repeats a choice, as it should read."""
+    out: dict[Path, str] = {}
+    bad = []
+    for group, pattern, name_of in (("stages", "skills/*/SKILL.md", lambda p: p.parent.name), ("reviewers", "agents/*.md", lambda p: p.stem)):
+        files = {name_of(p): p for p in sorted((root / ".claude").glob(pattern))}
+        files.pop("feature", None)  # its model depends on the risk, so the session that starts it brings it
+        bad += [f"{group}.{n} is missing" for n in files if n not in settings[group]]
+        bad += [f"{group}.{n} has no file" for n in settings[group] if n not in files]
+        out |= {p: with_fields(p.read_text(encoding="utf-8"), settings[group][n]) for n, p in files.items() if n in settings[group]}
+    if bad:
+        raise Wrong("\n".join(f"{FILE}: {b}" for b in bad))
+    p = root / ".claude/settings.json"
+    config = json.loads(p.read_text(encoding="utf-8"))
+    if config.get("model") != settings["default"]["model"]:
+        first = {"$schema": config.pop("$schema")} if "$schema" in config else {}
+        config.pop("model", None)
+        out[p] = json.dumps(first | {"model": settings["default"]["model"]} | config, indent=2, ensure_ascii=False) + "\n"
+    return out
+
+
+def out_of_date(root: Path) -> list[Path]:
+    return [p for p, text in wanted(root, read(root)).items() if p.read_text(encoding="utf-8") != text]
+
+
+def apply(root: Path) -> int:
+    settings = read(root)
+    stale = {p: t for p, t in wanted(root, settings).items() if p.read_text(encoding="utf-8") != t}
+    for p, text in stale.items():
+        p.write_text(text, encoding="utf-8")
+        print(f"updated {p.relative_to(root).as_posix()}")
+    if not stale:
+        print("everything already agrees with models.toml")
+    print()
+    return show(settings)
+
+
+def show(settings: dict) -> int:
+    rows = [("any other session", settings["default"] | {"effort": "(choose with /effort)"})]
+    rows += [(f"/{n}", v) for n, v in settings["stages"].items()]
+    rows += [(f"/feature, {n} risk", v) for n, v in settings["features"].items()] + list(settings["reviewers"].items())
+    for name, v in rows:
+        print(f"  {name:26} {v['model']:20} {v['effort']}")
+    n = settings["night"]
+    print(f"\n  a night: features {n['features']}, at once {n['parallel']}, ${n['feature_budget']:g} each, ${n['total_budget']:g} in all; "
+          f"fallback: {', '.join(n['fallback']) or 'none'}")
+    return 0
+
+
+def start(settings: dict, words: str) -> int:
+    import check  # only here: the other commands need no repository
+
+    words = words.strip().lstrip("/")
+    risk = "normal"
+    if words.split(" ")[0] == "feature":
+        repo = check.Repo(str(ROOT))
+        text = repo.on(repo.main_ref(), check.FEATURES)
+        features = check.load_features(text) if text else []
+        asked = re.search(r"F-\d{3}", words)
+        found = [f for f in features if f["id"] == asked[0]] if asked else check.ready(features)
+        risk = found[0]["risk"] if found else "high"  # a fix, or nothing planned yet: the careful choice
+    c = choice(settings, words, risk)
+    exe = shutil.which("claude")
+    if not exe:
+        raise Wrong("Claude Code is not installed: https://code.claude.com/docs")
+    print(f"/{words} with {c['model']}, effort {c['effort']}")
+    return subprocess.call([exe, "--model", c["model"], "--effort", c["effort"], f"/{words}"], cwd=ROOT)
+
+
+# ---------------------------------------------------------------- what it cost
+
+def usage(log: Path, days: int) -> int:
+    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    runs = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()] if log.is_file() else []
+    runs = [r for r in runs if r["at"][:10] >= since]
+    if not runs:
+        print(f"no night runs in the last {days} days on this machine. For sessions you start yourself, type /usage in Claude Code")
+        return 0
+    total = sum(r["cost"] for r in runs)
+    print(f"{len(runs)} night runs in the last {days} days, about ${total:.2f}\n")
+
+    groups = collections.defaultdict(list)
+    for r in runs:
+        groups[r["work"], r["model"], r["effort"]].append(r)
+    print(f"{'work':24}{'model':20}{'effort':8}{'runs':>5}{'done':>6}{'$ per done':>12}{'minutes':>9}")
+    for (work, model, effort), rs in sorted(groups.items()):
+        done = sum(r["status"] == "DONE" for r in rs)
+        per = f"{sum(r['cost'] for r in rs) / done:.2f}" if done else "-"
+        print(f"{work:24}{model:20}{effort:8}{len(rs):5}{done:6}{per:>12}{sum(r['minutes'] for r in rs) / len(rs):9.0f}")
+
+    by_model = collections.Counter()
+    for r in runs:
+        by_model.update(r["models"])
+    print("\nwhere the money went (reviewers and Claude Code's own helpers included)")
+    for model, cost in by_model.most_common():
+        print(f"  {model:32} ${cost:8.2f}  {100 * cost / (sum(by_model.values()) or 1):3.0f} %")
+    dear = sorted(runs, key=lambda r: -r["cost"])[:3]
+    print("\nmost expensive: " + ", ".join(f"{r['id']} ${r['cost']:.2f} ({r['status']})" for r in dear))
+    if min(len(rs) for rs in groups.values()) < 10:
+        print("With fewer than ten runs in a row of the table, a difference between models may be chance.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for s in (sys.stdout, sys.stderr):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="what", required=True)
+    sub.add_parser("show")
+    sub.add_parser("apply")
+    sub.add_parser("start").add_argument("words")
+    sub.add_parser("usage").add_argument("--days", type=int, default=30)
+    a = p.parse_args(argv)
+    try:
+        if a.what == "usage":
+            return usage(ROOT / "runs/usage.jsonl", a.days)
+        if a.what == "apply":
+            return apply(ROOT)
+        return show(read()) if a.what == "show" else start(read(), a.words)
+    except Wrong as e:
+        print(e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,8 @@
+{
+  "name": "journal-kit",
+  "version": "0.1.0",
+  "description": "Stage prompts and reviewers for the journal platform. The manifest exists so that `make prompt-tests` can measure them against a run without them.",
+  "author": {
+    "name": "The studio"
+  }
+}

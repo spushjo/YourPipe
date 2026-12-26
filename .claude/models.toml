@@ -1,0 +1,47 @@
+# Which Claude model does which work, how hard it thinks, and what a night may cost.
+#
+# To change something: edit this file on a kit/<topic> branch, run `make models`, commit, merge.
+# `make models` copies the values to where Claude Code reads them; `make verify` fails if they differ.
+# `make usage` shows what each choice cost and delivered.
+#
+# model   "opus", "sonnet", "haiku" or "fable" is always the newest of that family. A full name, such as
+#         "claude-opus-5-6", stays on that version until you change it.
+# effort  "low", "medium", "high", "xhigh" or "max". More effort costs more and takes longer.
+#
+# Whatever an entry leaves out comes from [default]. Its model is also the one that any other session in
+# this repository starts with; their effort is chosen in the session, with /effort.
+
+[default]
+model = "opus"
+effort = "medium"
+
+# The stages you start.
+[stages]
+discover  = { effort = "high" }
+architect = { effort = "xhigh" }   # few runs, and every later one builds on them
+spec      = { effort = "high" }
+screens   = { effort = "high" }
+backlog   = { effort = "high" }
+retro     = { effort = "high" }
+
+# /feature, by the risk the backlog gives it. Try a cheaper model on "normal" first, never on "high":
+# those features touch reported numbers, customer isolation, access, money or stored data.
+[features]
+normal = { effort = "medium" }
+high   = { effort = "high" }
+
+# The agents that check work they did not make. A weaker reviewer saves little and misses quietly,
+# so run `make prompt-tests` before and after a change to spec-critic or domain-auditor.
+[reviewers]
+spec-critic        = { effort = "high" }
+domain-auditor     = { effort = "high" }
+acceptance-checker = { effort = "high" }
+design-reviewer    = { effort = "high" }
+
+# Unattended runs. Options of night_run.py win over these for one night.
+[night]
+features = 1          # how many to start
+parallel = 1          # how many at once, never two in one module
+feature_budget = 10   # most dollars for one feature
+total_budget = 30     # most dollars for the night
+fallback = []         # models to use while the chosen one is overloaded, for example ["sonnet"]; empty: none

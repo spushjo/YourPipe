@@ -1,0 +1,62 @@
+"""config_check.py against a small kit with one silent mistake at a time."""
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from test_tools import KIT, write
+from test_models import MODELS
+
+SKILL, AGENT = ".claude/skills/build/SKILL.md", ".claude/agents/critic.md"
+SETTINGS, GRADER = ".claude/settings.json", ".claude/evals/gaps/graders/verdict.md"
+FILES = {
+    ".claude/models.toml": MODELS,
+    ".claude/CLAUDE.md": "# Guide\n\nThe facts are in `docs/discovery/evidence.md`.\n",
+    "docs/discovery/evidence.md": "# Evidence\n",
+    SETTINGS: '{"model": "opus", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.mjs"]}]}]}}',
+    ".claude/hooks/stop.mjs": "",
+    SKILL: "---\nname: build\ndescription: Build the next feature of the backlog.\nmodel: opus\neffort: high\ndisable-model-invocation: true\n---\n\nBuild it.\n",
+    AGENT: "---\nname: critic\ndescription: Reads a document as the person who builds from it.\nmodel: sonnet\neffort: medium\ntools: Read\n---\n\nRead it.\n",
+    ".claude/evals/gaps/prompt.md": "Give the document to the critic.\n",
+    GRADER: "---\ntype: regex\n---\n\nNOT READY\n",
+}
+
+
+class ConfigCheck(unittest.TestCase):
+    def result(self, **changed):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, FILES | changed | {f"tools/kit/{f}": (KIT / f).read_text(encoding="utf-8") for f in ("config_check.py", "models.py")})
+            # An empty PATH keeps the claude command out, so that only the checks written here answer.
+            r = subprocess.run([sys.executable, str(root / "tools/kit/config_check.py")], env=os.environ | {"PATH": ""}, capture_output=True, text=True, encoding="utf-8")
+            return r.returncode, r.stdout + r.stderr
+
+    def test_a_sound_kit_passes(self):
+        code, out = self.result()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 skills, 1 agents, 1 prompt tests", out)
+
+    def test_silent_mistakes_are_named(self):
+        for name, old, new, words in (
+            (SKILL, "disable-model-invocation:", "disable-model-invocations:", "'disable-model-invocations' is not a field"),
+            (SKILL, "---\nname", "\n---\nname", "must start on line 1"),
+            (SKILL, "effort: high", "effort: low", "SKILL.md: model or effort differs"),
+            (AGENT, "model: sonnet", "model: opus", "critic.md: model or effort differs"),
+            (SETTINGS, "opus", "haiku", "settings.json: model or effort differs"),
+            (".claude/models.toml", "critic", "critics", "reviewers.critic is missing"),
+            (AGENT, "name: critic", "name: critics", "name should be 'critic'"),
+            (SETTINGS, "hooks/stop.mjs", "hooks/end.mjs", "hook script .claude/hooks/end.mjs does not exist"),
+            (".claude/CLAUDE.md", "evidence.md", "findings.md", "names docs/discovery/findings.md"),
+            (GRADER, "type: regex", "type: regexp", "type should be one of"),
+        ):
+            with self.subTest(words):
+                self.assertIn(old, FILES[name])
+                code, out = self.result(**{name: FILES[name].replace(old, new, 1)})
+                self.assertEqual(code, 1, out)
+                self.assertIn(words, out)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""The kit's gates and checks. An agent can't talk its way past these.
+
+    python3 tools/kit/check.py stage                       where the project stands
+    python3 tools/kit/check.py stage --require spec        exit 3 while an earlier stage is not approved
+    python3 tools/kit/check.py spec                        links, headers, open decisions in docs/spec and docs/adr
+    python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
+    python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
+    python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
+
+Approved means merged: a stage counts only when its output is on main, and only a person merges.
+Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DOCS = ["00-product", "01-domain-model", "02-readings", "03-periods", "04-journals", "05-accounts",
+        "06-api", "07-ux", "08-testing", "09-operations"]
+STAGES = ["architecture", "spec", "design", "backlog", "build"]
+NEEDS = {
+    "architecture": [],
+    "spec": ["docs/spec/architecture.md"],
+    "design": ["docs/spec/07-ux.md"],
+    "backlog": ["docs/spec/architecture.md", *[f"docs/spec/{d}.md" for d in DOCS], "docs/design/approved.md"],
+    "build": ["docs/backlog/feature_list.json"],
+}
+RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec 07-ux", "backlog": "/spec and /screens", "build": "/backlog"}
+DECISIONS = "docs/discovery/decisions.md"
+FEATURES = "docs/backlog/feature_list.json"
+STATUSES = {"decided", "default", "open"}
+# What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
+GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
+        "check.py backlog", "slice_check.py imports", "slice_check.py tables"]
+
+
+class Broken(Exception):
+    """A file the checks rely on can't be read as expected."""
+
+
+class Repo:
+    def __init__(self, root: str):
+        self.root = Path(root).resolve()
+
+    def git(self, *args: str) -> str | None:
+        r = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True, encoding="utf-8")
+        return r.stdout if r.returncode == 0 else None
+
+    def main_ref(self) -> str:
+        for ref in ("origin/main", "main"):
+            if self.git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"):
+                return ref
+        raise Broken("there is no main branch yet: commit the kit to main first")
+
+    def on(self, ref: str, path: str) -> str | None:
+        return self.git("show", f"{ref}:{path}")
+
+    def here(self, path: str) -> str | None:
+        p = self.root / path
+        return p.read_text(encoding="utf-8") if p.is_file() else None
+
+    def branch(self) -> str:
+        return os.environ.get("GITHUB_HEAD_REF") or (self.git("branch", "--show-current") or "").strip()
+
+
+# ---------------------------------------------------------------- decisions and stages
+
+def decisions(text: str | None) -> dict[str, dict]:
+    if text is None:
+        raise Broken(f"{DECISIONS} is missing")
+    rows = {}
+    for line in text.splitlines():
+        if not re.match(r"\|\s*D-", line):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if len(cells) != 5 or not re.fullmatch(r"D-\d{2}", cells[0]) or cells[2] not in STATUSES or cells[0] in rows:
+            raise Broken(f"{DECISIONS}: can't read this row (ID | Decision | {', '.join(sorted(STATUSES))} | Blocks | Source): {line[:100]}")
+        blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
+        for b in blocks:
+            if b not in STAGES and b not in DOCS:
+                raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a spec document")
+        rows[cells[0]] = {"text": cells[1], "status": cells[2], "blocks": blocks}
+    if not rows:
+        raise Broken(f"{DECISIONS} has no decision rows")
+    return rows
+
+
+def closed_by(stage: str, found: dict[str, dict], doc: str | None = None) -> list[str]:
+    """Open decisions that keep a stage shut: those of this stage, of an earlier one, or of the document at hand."""
+    upto = set(STAGES[: STAGES.index(stage) + 1])
+    if stage in ("backlog", "build"):
+        upto |= set(DOCS)
+    if doc:
+        upto.add(doc)
+    return [f"{i}: {d['text']}" for i, d in found.items() if d["status"] == "open" and upto & set(d["blocks"])]
+
+
+def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
+    missing = [f"{p} is not on {ref}" for p in NEEDS[stage] if repo.on(ref, p) is None]
+    if stage != "architecture" and not any("Status: Accepted" in (repo.on(ref, p) or "") for p in
+                                           (repo.git("ls-tree", "-r", "--name-only", ref, "docs/adr/") or "").split()):
+        missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
+    return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
+
+
+def stage(repo: Repo, require: str | None, doc: str | None) -> int:
+    ref = repo.main_ref()
+    found = decisions(repo.on(ref, DECISIONS))
+    if require:
+        shut = gate(repo, ref, require, doc)
+        if shut:
+            print(f"GATE CLOSED for {require}{f' ({doc})' if doc else ''}. Approved work is what {ref} holds, and it lacks:")
+            print("\n".join(f"- {s}" for s in shut))
+            print(f"Run {RUN_FIRST[require]} first, have a person merge its pull request, then `git fetch`.")
+            return 3
+        print(f"Gate open for {require}: everything it needs is on {ref}.")
+        others = [f"{i}: {d['text']} (blocks {', '.join(d['blocks']) or 'nothing'})" for i, d in found.items() if d["status"] == "open"]
+        print("Decisions still open, none of which blocks this stage:\n" + "\n".join(f"- {o}" for o in others) if others else "No decision is open.")
+        return 0
+    for s in STAGES:
+        shut = gate(repo, ref, s)
+        print(f"{'open  ' if not shut else 'closed'} {s}" + (f": {shut[0]}" + (f" (and {len(shut) - 1} more)" if len(shut) > 1 else "") if shut else ""))
+    written = [d for d in ["architecture", *DOCS] if repo.on(ref, f"docs/spec/{d}.md") is not None]
+    print(f"spec documents on {ref}: {', '.join(written) or 'none'}")
+    return 0
+
+
+# ---------------------------------------------------------------- spec documents
+
+def without_code(text: str) -> str:
+    text = re.sub(r"^(```|~~~).*?^\1\s*$", "", text, flags=re.M | re.S)
+    return re.sub(r"`[^`\n]*`", "", text)
+
+
+def anchors(text: str) -> set[str]:
+    seen: dict[str, int] = {}
+    out = set()
+    for h in re.findall(r"^#{1,6} (.+?)\s*#*$", re.sub(r"^(```|~~~).*?^\1\s*$", "", text, flags=re.M | re.S), re.M):
+        slug = re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")
+        out.add(slug if slug not in seen else f"{slug}-{seen[slug]}")
+        seen[slug] = seen.get(slug, 0) + 1
+    return out
+
+
+def broken_link(repo: Repo, base: Path, target: str) -> str | None:
+    path, _, anchor = target.partition("#")
+    file = (base / path).resolve() if path else None
+    if file and not file.exists():
+        return f"{target} does not exist"
+    if anchor and file and file.suffix == ".md" and anchor not in anchors(file.read_text(encoding="utf-8")):
+        return f"{target}: no such heading (#{anchor})"
+    return None
+
+
+def spec(repo: Repo) -> int:
+    bad = []
+    found = decisions(repo.here(DECISIONS))
+    files = [p for d in ("docs/spec", "docs/adr") for p in sorted((repo.root / d).glob("*.md")) if p.name != "README.md"]
+    adrs = {m[1] for p in files if (m := re.match(r"(\d{4})-", p.name))}
+    for p in files:
+        name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
+        plain = without_code(text)
+        if name.startswith("docs/spec/"):
+            bad += [f"{name}: no line starts with '{w}'" for w in ("Summary:", "Read this when:") if not re.search(f"^{w} \\S", text, re.M)]
+        elif not re.search(r"^Status: (Proposed|Accepted|Superseded by ADR-\d{4})\b", text, re.M):
+            bad.append(f"{name}: needs a line 'Status: Proposed', 'Accepted' or 'Superseded by ADR-NNNN'")
+        bad += [f"{name}: '{w}' left in the text" for w in sorted(set(re.findall(r"\b(TBD|TODO|FIXME)\b|\?\?\?", plain))) if w]
+        for i in sorted(set(re.findall(r"\bD-\d{2}\b", plain))):
+            if i not in found:
+                bad.append(f"{name}: cites {i}, which decisions.md does not have")
+            elif found[i]["status"] == "open":
+                bad.append(f"{name}: rests on {i}, which is still open")
+        bad += [f"{name}: cites ADR-{n}, which does not exist" for n in sorted(set(re.findall(r"\bADR-(\d{4})\b", plain)) - adrs)]
+        for target in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", plain):
+            own = target.startswith("#")
+            err = broken_link(repo, p.parent, p.name + target if own else target)
+            if err:
+                bad.append(f"{name}: link {err}")
+    print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- backlog
+
+def validate(value, schema: dict, root: dict, where: str = "$") -> list[str]:
+    """The part of JSON Schema that feature_list.schema.json uses."""
+    if "$ref" in schema:
+        node = root
+        for key in schema["$ref"].removeprefix("#/").split("/"):
+            node = node[key]
+        return validate(value, node, root, where)
+    kinds = {"object": dict, "array": list, "string": str, "boolean": bool}
+    if "type" in schema and not isinstance(value, kinds[schema["type"]]):
+        return [f"{where}: should be {schema['type']}"]
+    bad = []
+    if "const" in schema and value != schema["const"]:
+        bad.append(f"{where}: should be {schema['const']!r}")
+    if "enum" in schema and value not in schema["enum"]:
+        bad.append(f"{where}: {value!r} is not one of {schema['enum']}")
+    if isinstance(value, str):
+        if "pattern" in schema and not re.search(schema["pattern"], value):
+            bad.append(f"{where}: {value[:60]!r} does not match {schema['pattern']}")
+        if len(value) < schema.get("minLength", 0) or len(value) > schema.get("maxLength", 10**9):
+            bad.append(f"{where}: length {len(value)} is out of range")
+    if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            bad.append(f"{where}: needs at least {schema['minItems']} entries")
+        for i, item in enumerate(value):
+            bad += validate(item, schema.get("items", {}), root, f"{where}[{i}]")
+    if isinstance(value, dict):
+        props = schema.get("properties", {})
+        bad += [f"{where}: '{k}' is missing" for k in schema.get("required", []) if k not in value]
+        if schema.get("additionalProperties") is False:
+            bad += [f"{where}: '{k}' is not a known field" for k in value if k not in props]
+        for k, sub in props.items():
+            if k in value:
+                bad += validate(value[k], sub, root, f"{where}.{k}")
+    return bad
+
+
+def load_features(text: str | None) -> list[dict]:
+    try:
+        return json.loads(text or "")["features"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Broken(f"{FEATURES} can't be read: {e}") from e
+
+
+def ready(features: list[dict]) -> list[dict]:
+    done = {f["id"] for f in features if f["passes"]}
+    return [f for f in features if not f["passes"] and done.issuperset(f["depends_on"])]
+
+
+def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
+    text = repo.here(FEATURES)
+    if text is None:
+        print("no backlog yet")
+        return 0
+    features = load_features(text)
+    schema = json.loads(repo.here("docs/backlog/feature_list.schema.json"))
+    bad = validate(json.loads(text), schema, schema)
+    if not bad:
+        seen: set[str] = set()
+        for f in features:
+            if f["id"] in seen:
+                bad.append(f"{f['id']} appears twice")
+            bad += [f"{f['id']} depends on {d}, which does not come before it" for d in f["depends_on"] if d not in seen]
+            bad += [f"{f['id']}: {e}" for r in f["spec_refs"] if (e := broken_link(repo, repo.root, r))]
+            seen.add(f["id"])
+    branch = branch or repo.branch()
+    before = repo.on(against, FEATURES) if against else None
+    if before is not None and not branch.startswith("backlog/"):
+        old, new = {f["id"]: f for f in load_features(before)}, {f["id"]: f for f in features}
+        if list(old) != list(new):
+            bad.append("features were added, removed or reordered; that belongs on a backlog/ branch")
+        flipped = []
+        for i in old.keys() & new.keys():
+            changed = sorted(k for k in old[i].keys() | new[i].keys() if old[i].get(k) != new[i].get(k))
+            if changed == ["passes"] and new[i]["passes"] is True:
+                flipped.append(i)
+            elif changed:
+                bad.append(f"{i}: {', '.join(changed)} changed; a feature branch may only set passes to true")
+        if len(flipped) > 1:
+            bad.append(f"passes was set for {', '.join(sorted(flipped))}; one pull request delivers one feature")
+    print("\n".join(bad) if bad else f"{len(features)} features, {sum(f['passes'] for f in features)} pass")
+    if not bad:
+        start = ready(features)
+        print(f"ready to start: {', '.join(f['id'] for f in start) or 'none'} ({len({f['module'] for f in start})} modules)")
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- protected files and the stamp
+
+def rule_for(rules: list[dict], path: str) -> dict | None:
+    return next((r for r in rules if path == r["path"] or (r["path"].endswith("/") and path.startswith(r["path"]))), None)
+
+
+def allowed(rule: dict | None, branch: str) -> bool:
+    return rule is None or "*" in rule["branches"] or any(branch.startswith(b) for b in rule["branches"])
+
+
+def protected(repo: Repo, against: str, branch: str | None) -> int:
+    branch = branch or repo.branch()
+    table = json.loads((Path(__file__).parent / "protected.json").read_text(encoding="utf-8"))
+    rules, root = table["rules"], table["root"]
+    changed = repo.git("diff", "--name-only", f"{against}...HEAD")
+    if changed is None:
+        raise Broken(f"can't compare with {against}; is it fetched?")
+    bad = [(p, r) for p in changed.splitlines() if not allowed(r := rule_for(rules, p), branch)]
+    for p, r in bad:
+        print(f"{p}: not on branch '{branch}', only on {', '.join(r['branches'])}: {r['why']}")
+    stray = [x for x in (repo.git("ls-tree", "--name-only", "HEAD") or "").splitlines() if x not in root["entries"]]
+    for x in stray:
+        print(f"{x}: does not belong in the root; {root['why']}")
+    print(f"{len(changed.splitlines())} changed files, {len(bad)} protected, {len(stray)} out of place")
+    return 1 if bad or stray else 0
+
+
+def weakened(repo: Repo) -> list[str]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MAKE") and k != "MFLAGS"}  # not the options of the make that called us
+    r = subprocess.run(["make", "-n", "verify"], cwd=repo.root, env=env, capture_output=True, text=True, encoding="utf-8")
+    if r.returncode or not r.stdout.strip():
+        raise Broken(f"`make -n verify` shows no plan: {r.stderr.strip()[-300:]}")
+    bad = [f"`make verify` no longer runs `{c}`" for c in GATE if c not in r.stdout]
+    if "check.py stamp" not in r.stdout.strip().splitlines()[-1]:
+        bad.append("`make verify` goes on after the record is made; `check.py stamp` has to be its last step")
+    return bad
+
+
+def stamp(repo: Repo, verify: bool) -> int:
+    path = (repo.git("rev-parse", "--git-path", "kit-verify") or "").strip()
+    tree = (repo.git("rev-parse", "HEAD^{tree}") or "").strip()
+    if not path or not tree:
+        raise Broken("not a git repository with a commit")
+    file = repo.root / path
+    dirty = bool((repo.git("status", "--porcelain") or "").strip())
+    if verify:
+        ok = not dirty and file.is_file() and file.read_text(encoding="utf-8").strip() == tree
+        print("make verify passed on this commit" if ok else "make verify has not passed on what is committed now")
+        return 0 if ok else 1
+    if bad := weakened(repo):
+        print("\n".join([*bad, "Put it back. If the gate itself has to change, that belongs on a kit/ or retro/ branch."]))
+        return 1
+    if dirty:
+        print("not recorded: the checks passed, but there are uncommitted changes. Commit them and run make verify again")
+        return 0
+    file.write_text(tree + "\n", encoding="utf-8")
+    print("recorded: make verify passed on this commit")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for s in (sys.stdout, sys.stderr):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--repo", default=str(Path(__file__).resolve().parents[2]))
+    sub = p.add_subparsers(dest="what", required=True)
+    s = sub.add_parser("stage")
+    s.add_argument("--require", choices=STAGES)
+    s.add_argument("--doc", choices=DOCS)
+    sub.add_parser("spec")
+    for name in ("backlog", "protected"):
+        s = sub.add_parser(name)
+        s.add_argument("--against", default=None)
+        s.add_argument("--branch")
+    s = sub.add_parser("stamp")
+    s.add_argument("--verify", action="store_true")
+    a = p.parse_args(argv)
+    repo = Repo(a.repo)
+    try:
+        if a.what == "stage":
+            return stage(repo, a.require, a.doc)
+        if a.what == "spec":
+            return spec(repo)
+        if a.what == "backlog":
+            return backlog(repo, a.against, a.branch)
+        if a.what == "protected":
+            return protected(repo, a.against or repo.main_ref(), a.branch)
+        return stamp(repo, a.verify)
+    except Broken as e:
+        print(f"check.py: {e}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

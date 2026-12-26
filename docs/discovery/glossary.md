@@ -1,0 +1,50 @@
+# Glossary
+
+One name for each thing, in documents, code and database. The Russian words are what users read; the names on the right are proposals until `01-domain-model` settles them. "Confirm" marks a meaning taken from context that the customer has not confirmed.
+
+## The business
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Заказчик, клиент | Who has the subscription; may run several organisations | customer |
+| Управляющая организация | A company that manages buildings | organisation |
+| Дом, объект | The place that is heated | building |
+| Узел учёта | The point where heat enters a building and is measured; it stays when the device is replaced | metering point |
+| Теплосчётчик, тепловычислитель | The device; has a model and a serial number | meter |
+| Теплоснабжающая организация | Who sells the heat and accepts the journal | heat supplier |
+| Журнал учёта, отчёт о теплопотреблении | The monthly report for one metering point | journal |
+| Отчётный период | The days one journal covers | period |
+| Архив прибора, посуточный архив | What the meter stores and exports, one row per day | meter archive, daily reading |
+| Показания на начало / на конец | Running totals at the edges of a period | opening reading, closing reading |
+| Профиль прибора | The description that lets the platform read a model's files | device profile |
+| Форма, шаблон журнала | The supplier's layout of a journal | journal template |
+| Расчётное значение | A value entered for a day without readings, marked as such | estimate |
+| Корректировка, перерасчёт | The later settlement between an estimate and the real reading | correction |
+
+## The form and the meter archive
+
+| On the form | In the archive | Meaning | Unit | Name |
+| --- | --- | --- | --- | --- |
+| Сутки | Дата | The day a row describes; confirm whether it starts or ends at the time shown | - | day |
+| Qот | Q1_под | Heat for heating | Gcal | heat |
+| Qг | - | Heat for hot water; empty in the sample | Gcal | hot water heat |
+| V1, V2 | V1_под, V1_обр | Volume in the supply and return pipe | m³ | supply volume, return volume |
+| М1, М2 | - | Mass in the supply and return pipe; the sample shows the volume here | t | supply mass, return mass |
+| t1, t2 | T1_под, T1_обр | Mean temperature in the supply and return pipe | °C | supply temperature, return temperature |
+| dt | - | t1 − t2 | °C | temperature difference |
+| Погрешность расходомеров | - | V1 − V2 | m³ | flow difference |
+| Тш | Наработка | Hours of normal operation | h | hours worked |
+| Тн | - | Hours of abnormal operation; always 0 in the sample | h | hours lost |
+| НС | Причина ненаработки | Why the meter did not work normally | code | status code |
+| Ти, ДС, V3, М3, t3 | - | Empty in the sample; confirm | - | - |
+| - | Наработка_2, Причина ненаработки_2, Vc | A second channel, perhaps make-up water; confirm | - | - |
+| tхв | - | Temperature of cold water; empty in the sample | °C | cold water temperature |
+| Qкорр, Qи, Траб, Тнш | - | Correction, measured heat, hours worked and hours lost in the formula of point 61 | - | correction, measured heat, hours worked, hours lost |
+
+## Status codes seen
+
+| Code | Meaning, to confirm |
+| --- | --- |
+| Ok | Normal operation |
+| Vпод_min, Vобр_min | Flow in the supply or return pipe below the meter's minimum |
+| Tпод_Тобр | Temperature difference too small, or return warmer than supply |

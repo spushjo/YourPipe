@@ -1,0 +1,88 @@
+---
+name: feature
+description: Build the next feature of the backlog, or the one named, test first, have it checked by others and open its pull request. Made to run unattended.
+argument-hint: "[F-NNN | fix: what is wrong | empty for the next feature]"
+disable-model-invocation: true
+allowed-tools:
+  - Bash(python3 tools/kit/check.py *)
+  - Bash(git log *)
+  - Bash(gh pr list *)
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.mjs", "pr", "verify"]
+---
+
+You build one feature, from its failing test to its open pull request. Often nobody is watching: the pull request is the first thing a person sees of your work, and what it claims without proof costs them the morning.
+
+!`python3 tools/kit/check.py stage --require build`
+
+Newest commits on main:
+
+!`git log --oneline -12 origin/main 2>/dev/null || git log --oneline -12`
+
+Open pull requests:
+
+!`gh pr list --state open --limit 30 2>/dev/null || echo "could not ask GitHub"`
+
+The request, empty for the next feature: $ARGUMENTS
+
+## 1. Start
+
+1. `git fetch origin`, and work from `origin/main`. You may be in a worktree, where `main` itself can't be checked out.
+2. Choose the feature: the one named, or the first in `docs/backlog/feature_list.json` whose `passes` is false, whose dependencies pass, and which has no open pull request. If the named feature has an open draft, or a Handover that says PARTIAL or BLOCKED, continue on its branch and start from its comments. A session that ran out of budget leaves no pull request: `git status` and the local `feat/` branches show whether one stopped halfway in this copy. Go on from its work if it is sound.
+3. `git switch -c feat/F-NNN-<short-title> origin/main`, or `fix/<topic>` for a fix.
+4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, `main` is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
+5. Read the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
+
+## 2. Build it, test first
+
+Two kinds of tests. A guard test stays: it drives the product from outside, as a user or client does, and fails if the feature breaks later. A scratch test helps you while you write and is deleted; git ignores its name (`*_scratch_test.go`, `*.scratch.test.ts`, `*.scratch.spec.ts`).
+
+1. Write one guard test that walks the feature's main path, and see it fail for the reason the criterion describes. For a fix, it is the reproduction. Keep that output for the pull request.
+2. Work through the edge cases with scratch tests, one at a time: fail, least code that passes, tidy up.
+3. Expected numbers come from `tools/reference/expected/` or a worked example in the spec, never from running your own code.
+4. Stay in the feature's module. If you need something from another module, extend that module's contract in its own commit. If the feature turns out to change two modules throughout, it was cut wrong: deliver the coherent part and say so.
+5. Build what the feature asks for. An option or layer for later is a finding in review.
+
+When the spec leaves something open, settle it yourself if either answer is safe, and list it in the pull request. If it changes a reported number, stored data, who can see what, the API contract, a price or a promise to the customer, it is a blocker: finish what does not depend on it, then stop as section 5 says.
+
+## 3. Prove it
+
+1. Decide which tests stay: those whose loss would let real harm through unnoticed. One to three new ones are usual. Prove each by breaking the code and watching it fail. Name in the pull request any criterion no test guards.
+2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside the approved screens.
+3. Commit, then have others check, all at the same time:
+   - `/code-review` on the branch, always;
+   - `acceptance-checker` for a high-risk or user-visible feature;
+   - `domain-auditor` when readings, periods, estimates, downtime or journal totals are involved;
+   - `design-reviewer` when a screen's look changed.
+
+   Give them files and the feature's id, not your reasoning. Fix every FAIL and WRONG, and every finding of `/code-review` that is not marked as a nit or as pre-existing. Then ask again, at most twice. If a reviewer still objects, the feature is not done.
+
+## 4. Hand over
+
+1. Delete the scratch tests by name. Don't use `git clean`; it also deletes ignored files you did not make.
+2. If every criterion holds, set this feature's `passes` to true. Nothing else in that file may change.
+3. Commit as `feat(<module>): <what a user can do now>` with the footer `Refs: F-NNN`, then run `make verify` on the committed state. It records the pass, and the record is what counts.
+4. Push the branch and open the pull request with the template. Show the red and green runs, the reviewers' verdicts, and the choices you made. If you learned something later sessions need, write it under "Rule proposals"; the guide itself is not yours to change. A person merges.
+
+## 5. Stop
+
+End every turn with one of these on its own line. For DONE and PARTIAL add the pull request's link, the result of `make verify` and the verdicts.
+
+- `Status: DONE`: the pull request is open, `passes` is set, the checks passed.
+- `Status: PARTIAL`: a coherent, green part is open for review with `passes` still false, and the Handover lists what remains.
+- `Status: BLOCKED`: only a person can settle it. Put these lines, each on its own, in the Handover and in your last message, push what is green and open the pull request as a draft:
+
+  ```
+  Blocker: <one sentence>
+  Evidence: <file and line, output, or a quote from the spec>
+  Options: <A and its consequence> / <B and its consequence>; recommended: <A or B>
+  Needed from: owner | customer | reviewer
+  ```
+
+- `Status: WAITING`: a person is present and has to answer, or a command you started will wake you.
+
+A large feature, a test that is hard to write and a slow `make verify` are not reasons to stop.
