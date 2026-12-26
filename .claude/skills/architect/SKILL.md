@@ -31,7 +31,7 @@ Read `docs/spec/architecture.md`, `docs/spec/scenarios.md` and the ADRs the ques
 
 1. Name the situation that goes wrong today. If `scenarios.md` does not have it, add it with a pass mark before you look for a solution, so that it judges the design and is not fitted to it.
 2. Compare keeping things as they are with at least one alternative, by the scenarios the question touches. Say what each costs a small team whose code is mostly written by agents.
-3. If the answer depends on speed, isolation or how far a change spreads, measure it: the smallest trial that can fail, on a branch `spike/<topic>` that is never merged. `docs/adr/README.md` names the last spike, which already runs from a meter file to a journal, and `tools/kit/slice_check.py` counts units, imports and tables. If reasoning settles it, build nothing.
+3. If the answer depends on speed, isolation or how far a change spreads, measure it: the smallest trial that can fail, on a branch `spike/<topic>` that is never merged. `docs/adr/README.md` names the last spike, which already runs from a meter file to a journal, and `tools/kit/slice_check.py` counts units, imports and tables. If several protections guard the same thing, take away all but one, for each of them in turn. If reasoning settles it, build nothing.
 4. If the number is not better, change the design rather than the wording, or keep what is there and say so.
 
 Settle only what the question needs. An extension point without a scenario is speculation.
