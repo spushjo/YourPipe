@@ -6,6 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import config_check  # noqa: E402
+
 from test_tools import KIT, write
 from test_models import MODELS
 
@@ -38,6 +42,14 @@ class ConfigCheck(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("1 skills, 1 agents, 1 prompt tests", out)
 
+    def test_only_the_known_warning_of_claude_code_is_harmless(self):
+        report = "⚠ Found 1 warning:\n\n  {0} root: CLAUDE.md at the plugin root is not loaded as project context.\n\nProvides:\n\n  {0} skills: kit:spec\n"
+        for mark in (">", "❯"):
+            with self.subTest(mark):
+                self.assertTrue(config_check.harmless(report.format(mark)))
+                self.assertFalse(config_check.harmless(report.format(mark).replace("\n\nProvides", f"\n  {mark} agents: unknown field\n\nProvides")))
+        self.assertFalse(config_check.harmless("✖ Found 1 error:\n\n  ❯ skills: no description\n"))
+
     def test_silent_mistakes_are_named(self):
         for name, old, new, words in (
             (SKILL, "disable-model-invocation:", "disable-model-invocations:", "'disable-model-invocations' is not a field"),
@@ -45,6 +57,7 @@ class ConfigCheck(unittest.TestCase):
             (SKILL, "effort: high", "effort: low", "SKILL.md: model or effort differs"),
             (AGENT, "model: sonnet", "model: opus", "critic.md: model or effort differs"),
             (SETTINGS, "opus", "haiku", "settings.json: model or effort differs"),
+            (SETTINGS, "medium", "xhigh", "settings.json: model or effort differs"),
             (".claude/models.toml", "critic", "critics", "reviewers.critic is missing"),
             (AGENT, "name: critic", "name: critics", "name should be 'critic'"),
             (SETTINGS, "hooks/stop.mjs", "hooks/end.mjs", "hook script .claude/hooks/end.mjs does not exist"),
@@ -57,7 +70,6 @@ class ConfigCheck(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn(words, out)
 
-            (SETTINGS, "medium", "xhigh", "settings.json: model or effort differs"),
 
 if __name__ == "__main__":
     unittest.main()
