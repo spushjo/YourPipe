@@ -41,6 +41,18 @@ One name for each thing, in documents, code and database. The Russian words are 
 | tхв | - | Temperature of cold water; empty in the sample | °C | cold water temperature |
 | Qкорр, Qи, Траб, Тнш | - | Correction, measured heat, hours worked and hours lost in the formula of point 61 | - | correction, measured heat, hours worked, hours lost |
 
+## From the architecture
+
+Names the architecture uses that the tables above lack. Users have not seen them yet: the document that first shows one to them adds the Russian word.
+
+| Name | Meaning |
+| --- | --- |
+| quantity | What is measured, such as heat, supply volume or cold water volume. The list ships with the program (ADR-0004) |
+| import | One uploaded file and what became of it |
+| statement | The frozen figures of a closed period. A journal is made from it and never computed again |
+| supplier | Who accepts a journal, for heat or anything else; the heat supplier is one of them |
+| unit | What a subscription counts: a building or a meter (D-05) |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |

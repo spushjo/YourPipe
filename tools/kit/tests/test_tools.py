@@ -2,11 +2,13 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 KIT = Path(__file__).resolve().parents[1]
 ROOT = KIT.parents[1]
@@ -102,6 +104,15 @@ class SliceCheck(unittest.TestCase):
             self.assertEqual(len(slice_check.crossings(root, modules, "contract")), 1)
             self.assertEqual(len(slice_check.table_crossings(root, modules)), 2)
 
+    def test_the_environment_does_not_rename_the_contract(self):
+        """Windows sets PUBLIC=C:\\Users\\Public for every program; the root Makefile may still choose another name."""
+        with tempfile.TemporaryDirectory() as tmp:
+            write(Path(tmp), {"tools/kit/kit.mk": (KIT / "kit.mk").read_text(encoding="utf-8"), "Makefile": MAKEFILE, "own.mk": MAKEFILE + "PUBLIC = open\n"})
+            for makefile, name in (("Makefile", "contract"), ("own.mk", "open")):
+                out = subprocess.run(["make", "-n", "-f", makefile, "slice-check"], cwd=tmp, env=os.environ | {"PUBLIC": r"C:\Users\Public"},
+                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout
+                self.assertIn(f"--public {name}\n", out)
+
 
 DECISIONS = """# Decisions
 
@@ -145,6 +156,11 @@ class Repo(unittest.TestCase):
     """Runs check.py against a small repository."""
 
     def setUp(self):
+        # In CI this names the pull request's own branch, and check.py would take it for the small repository's.
+        hidden = mock.patch.dict(os.environ)
+        hidden.start()
+        self.addCleanup(hidden.stop)
+        os.environ.pop("GITHUB_HEAD_REF", None)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()
         git(self.root, "init", "-q", "-b", "main")
@@ -271,6 +287,14 @@ class Protected(Repo):
         self.assertEqual(code, 1)
         self.assertIn(".claude/settings.json", out)
         self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "retro/2027-02")[0], 0)
+
+    def test_a_name_is_settled_where_it_is_written_and_a_decision_is_not(self):
+        git(self.root, "switch", "-q", "-c", "spec/01-domain-model")
+        self.add({"docs/discovery/glossary.md": "| x | y | z |\n"})
+        self.assertEqual(self.run_check("protected", "--against", "main")[0], 0)
+        self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "feat/F-001-x")[0], 1)
+        self.add({"docs/discovery/decisions.md": DECISIONS + "\n"})
+        self.assertIn("docs/discovery/decisions.md", self.run_check("protected", "--against", "main")[1])
 
     def test_the_root_takes_nothing_new(self):
         git(self.root, "switch", "-q", "-c", "feat/F-001-x")

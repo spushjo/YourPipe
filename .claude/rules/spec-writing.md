@@ -13,7 +13,7 @@ The reader is a session that builds from this text at night with nobody to ask. 
 - State where a rule comes from: `D-NN`, a finding in `docs/discovery/evidence.md`, a numbered point of the methodology, or the customer's contract. A rule you had to choose yourself says so and says why.
 - Give every rule about numbers a worked example from the real files. Numbers come from a script in `tools/reference/`, between `<!-- BEGIN GENERATED: name -->` and `<!-- END GENERATED -->`, never typed.
 - Describe what happens at the edges: missing, late, repeated, contradicting and zero input. "Handled gracefully" and "as appropriate" settle nothing.
-- Use the names in `docs/discovery/glossary.md`. A new name goes into the glossary through the pull request's Handover.
+- Use the names in `docs/discovery/glossary.md`. Add a new one there in the same pull request.
 - Interface text appears once, in Russian, exactly as the user will read it.
 - Leave out what the code will show better: class diagrams, file lists that restate the tree, code longer than a signature.
 - Past about 400 lines a document is read badly and costs every session that opens it. Split it by topic.

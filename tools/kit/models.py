@@ -6,7 +6,8 @@
     python3 tools/kit/models.py start "spec 02-readings"    open a stage with its model for the whole session (make start RUN=...)
     python3 tools/kit/models.py usage [--days 30]       what the night runs cost, by model and by feature (make usage)
 
-A model named in a skill holds only for the turn that starts it, so `start` also passes it to the session.
+A model or effort named in a skill holds only for the turn that starts it, so `start` also passes both to the session,
+and `apply` writes those of [default] to settings.json for every later turn.
 Standard library only.
 """
 from __future__ import annotations
@@ -56,6 +57,8 @@ def load(text: str) -> dict:
         return merged
 
     default = entry("default", raw.get("default", {}), {})
+    if default.get("effort") == "max":  # Claude Code would refuse the settings file
+        bad.append("default: effort 'max' can't be what every session starts with; use xhigh or less")
     out: dict = {"default": default}
     for group in GROUPS:
         out[group] = {name: entry(f"{group}.{name}", v, default) for name, v in raw.get(group, {}).items()}
@@ -113,10 +116,11 @@ def wanted(root: Path, settings: dict) -> dict[Path, str]:
         raise Wrong("\n".join(f"{FILE}: {b}" for b in bad))
     p = root / ".claude/settings.json"
     config = json.loads(p.read_text(encoding="utf-8"))
-    if config.get("model") != settings["default"]["model"]:
+    want = {"model": settings["default"]["model"], "effortLevel": settings["default"]["effort"]}
+    if any(config.get(k) != v for k, v in want.items()):
         first = {"$schema": config.pop("$schema")} if "$schema" in config else {}
-        config.pop("model", None)
-        out[p] = json.dumps(first | {"model": settings["default"]["model"]} | config, indent=2, ensure_ascii=False) + "\n"
+        rest = {k: v for k, v in config.items() if k not in want}
+        out[p] = json.dumps(first | want | rest, indent=2, ensure_ascii=False) + "\n"
     return out
 
 
@@ -137,7 +141,7 @@ def apply(root: Path) -> int:
 
 
 def show(settings: dict) -> int:
-    rows = [("any other session", settings["default"] | {"effort": "(choose with /effort)"})]
+    rows = [("any other session", settings["default"])]
     rows += [(f"/{n}", v) for n, v in settings["stages"].items()]
     rows += [(f"/feature, {n} risk", v) for n, v in settings["features"].items()] + list(settings["reviewers"].items())
     for name, v in rows:

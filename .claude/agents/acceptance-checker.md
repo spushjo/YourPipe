@@ -1,6 +1,6 @@
 ---
 name: acceptance-checker
-description: Checks a finished feature by using it, criterion by criterion, and tries to break it. Use on every high-risk or user-visible feature before its pull request is reported as done. Pass the feature id and how to start the app, not your reasoning.
+description: Checks a finished feature by using it, criterion by criterion, and tries to break it. Use on every high-risk feature before its pull request is reported as done. Pass the feature id and how to start the app, not your reasoning.
 model: sonnet
 effort: high
 tools: Read, Grep, Glob, Bash

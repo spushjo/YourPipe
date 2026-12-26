@@ -62,7 +62,8 @@ class Models(unittest.TestCase):
         self.assertEqual(self.text("skills/spec/SKILL.md"), SKILL.replace("effort: low\n", "").replace("document.\n", "document.\nmodel: opus\neffort: high\n"))
         self.assertIn("model: sonnet\neffort: medium\ntools: Read", self.text("agents/critic.md"))
         self.assertNotIn("model: opus", self.text("skills/feature/SKILL.md"))  # it depends on the risk
-        self.assertEqual(list(json.loads(self.text("settings.json"))), ["$schema", "model", "permissions"])
+        self.assertEqual(list(json.loads(self.text("settings.json"))), ["$schema", "model", "effortLevel", "permissions"])
+        self.assertEqual(json.loads(self.text("settings.json"))["effortLevel"], "medium")
         self.assertEqual(models.out_of_date(self.root), [])
 
     def test_faults_are_named(self):
@@ -70,6 +71,7 @@ class Models(unittest.TestCase):
             ('model = "opus"', 'model = "opsu"', "model 'opsu' is neither"),
             ('effort = "medium"', 'effort = "extreme"', "effort 'extreme' is not one of"),
             ('normal = { model', 'normal = { modle', "'modle' is not a setting"),
+            ('effort = "medium"', 'effort = "max"', "default: effort 'max' can't be"),
             ("[night]", "[nights]", "[nights] is not a section"),
             ("total_budget = 30", 'total_budget = "30"', "night.total_budget is missing or not"),
             ("normal = ", "low = ", "features.normal is missing"),

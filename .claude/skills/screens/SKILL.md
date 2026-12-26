@@ -40,7 +40,7 @@ Make these in one artifact of the Design type, which is what `/design` makes, in
 
 Give the brief what a designer would need: who looks at the screen and why, the one thing they must not miss, the content, the DTF components by name, and what each new component is made from. End it with the sentence "Make visuals look better." Claude's documentation reports that this plain request improves most visual work on the current model.
 
-Compare each screen with the closest DTF render at the same width before you show it to anyone. Then have the `design-reviewer` agent score the pairs, and fix what it finds, for at most three rounds. Don't list a deviation just to get a PASS.
+Compare each screen with the closest DTF render at the same width before you show it to anyone. Then have the `design-reviewer` agent score the pairs, and fix what it finds, for at most three rounds; in a repeat round, pass only the pairs that failed or changed. Don't list a deviation just to get a PASS.
 
 Put the design's link and the scores in a draft pull request and ask the owner two things: do these two screens look right, and what looks wrong? End with `Status: WAITING`. Don't start on other screens.
 

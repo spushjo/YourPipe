@@ -12,7 +12,7 @@ WTrain's backend is cut by technical layer: `controller`, `service`, `model`, `a
 | Features that had to edit the central route file | 15 of 19 | 0 | the same command, last line |
 | Services that import the web layer | 7 of 8 | 0 | `slice_check.py imports` and the linter |
 | Services that use another area's tables | user in 5, exercise in 4, workout in 3 services | each table used by one module | `slice_check.py tables` |
-| Files outside a part that change when it becomes its own process | not possible without moving shared packages | 0, apart from start-up and deployment | the extraction drill in `/architect` |
+| Files outside a part that change when it becomes its own process | not possible without moving shared packages | 0, apart from start-up and deployment | the extraction drill in ADR-0001 |
 
 The first number comes from a full clone at the commit above:
 
@@ -29,7 +29,7 @@ This matters twice. A part that shares its types, errors and tables with the res
 | The specification was written in one unattended go, with defaults in place of the owner's answers (`docs/spec/PLAN.md`). | Stages with a gate between them. A gate opens when the earlier work is merged. | The look was rejected and redone in seven pull requests (F-056 and F-057). A wrong rule about estimates would cost more than a wrong look. |
 | "Change only `passes` in the backlog" and similar rules stand in the guide. | A hook and a CI check enforce them (`tools/kit/protected.json`). | Claude's documentation: a written rule is followed nearly always, a hook always. Nobody is watching at night. |
 | A session may report DONE when its message mentions `make verify`. | `make verify` records the commit it passed on, and the Stop hook looks for that record. | A message can be wrong. The hook's test shows that the claim alone is refused. |
-| The session that builds a feature also proves it; only the look has a separate reviewer. | `acceptance-checker` uses the feature, `domain-auditor` checks the numbers. | Anthropic's work on long-running agents found that agents judge their own work too kindly. |
+| The session that builds a feature also proves it; only the look has a separate reviewer. | `/code-review` reads every feature, `acceptance-checker` uses the high-risk ones and compares their numbers. `domain-auditor` checks the rules once, in the spec. | Anthropic's work on long-running agents found that agents judge their own work too kindly. |
 | `REVIEW.md` lies in `.claude/`, and every review has to be told to read it. | `REVIEW.md` lies at the root. | `/code-review` reads it there by itself since Claude Code 2.1.333. |
 | A session starts with `git switch main`. | Sessions branch from `origin/main`. | The old command fails in a second worktree, which parallel sessions need. |
 | Every session appends its defaults to `open-questions.md`, now 125 KB and the largest document. | Decisions are a short table that a script reads. Choices made while building go into the pull request. | Every session that opens the file pays for all of it. |

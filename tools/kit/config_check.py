@@ -35,6 +35,13 @@ def front_matter(path: Path) -> tuple[dict[str, str], str] | None:
     return {k: v.strip().strip("\"'") for k, v in re.findall(r"^([A-Za-z_-]+):[ \t]*(.*)$", m[1], re.M)}, m[2]
 
 
+def harmless(report: str) -> bool:
+    """Whether `claude plugin validate` only minds that a plugin would not load CLAUDE.md. The kit is a plugin only so
+    that its prompts can be tested, so that is no fault here. The mark before a finding depends on the terminal."""
+    found = [x for part in re.findall(r"Found \d+ (?:error|warning)s?:\n(.*?)(?=\n\S|\Z)", report, re.S) for x in re.findall(r"^\s*[>❯] (.*)", part, re.M)]
+    return bool(found) and all(x.startswith("root: CLAUDE.md at the plugin root") for x in found)
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     bad: list[str] = []
@@ -94,9 +101,7 @@ def main() -> int:
     if exe := shutil.which("claude"):
         asked = "agrees"
         r = subprocess.run([exe, "plugin", "validate", "--strict", str(claude)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        # The kit is a plugin only so that its prompts can be tested. That a plugin would not load CLAUDE.md is no fault here.
-        found = [x for part in re.findall(r"Found \d+ (?:error|warning)s?:\n(.*?)(?=\n\S|\Z)", r.stdout, re.S) for x in re.findall(r"> (.*)", part)]
-        if r.returncode and not (found and all(x.startswith("root: CLAUDE.md at the plugin root") for x in found)):
+        if r.returncode and not harmless(r.stdout):
             bad.append(f"claude plugin validate: {(r.stdout + r.stderr).strip()[:1500]}")
         r = subprocess.run([exe, "doctor"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if "Invalid settings" in r.stdout:

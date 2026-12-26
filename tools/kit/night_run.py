@@ -41,6 +41,7 @@ LOG = threading.Lock()
 ENV = {
     "KIT_UNATTENDED": "1",  # the Stop hook then refuses to wait for an answer
     "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",  # reviewers finish before the turn does, so its end is really the end
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",  # its notes would steer every later session without a person having seen them
     "BASH_DEFAULT_TIMEOUT_MS": "1200000",  # make verify runs for minutes, and may no longer move to the background
     "BASH_MAX_TIMEOUT_MS": "1200000",
 }

@@ -6,7 +6,8 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 - One session does one stage or one feature and opens one pull request. A person merges. Merged on `main` means approved; work on a branch is a proposal.
 - The owner starts each stage with a skill: `/discover`, `/architect`, `/spec`, `/screens`, `/backlog`, `/feature`, `/retro`. `python3 tools/kit/check.py stage` shows where the project stands.
-- Git is the memory between sessions: `git log`, and the Handover section that ends every pull request.
+- The files in this repository are the memory between sessions. Put what a later session has to know into one, in the same pull request: a name into the glossary, a choice into an ADR or the spec. The Handover that ends a pull request says only what is unfinished; it stays on GitHub, and few sessions read it. Your own memory folder is for the owner's preferences, not for facts about the project.
+- Run the kit's commands and follow what they print. Read the source of `tools/kit/` and the other stages' skills only when your task is to change them.
 - When sources disagree, this is the order: `docs/discovery/decisions.md`, then `docs/adr/`, then `docs/spec/`, then the code. Report the contradiction; don't settle it quietly.
 - Settle small things yourself and say so in the pull request. What changes a reported number, stored data, who can see what, the API contract or the price is the owner's decision: record a blocker.
 
@@ -22,7 +23,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 ## Commands
 
 - `make verify` is the gate before a pull request, and CI runs the same. It records a pass for the exact commit, and `/feature` can't report DONE without that record.
-- `.claude/models.toml` decides which model and effort each stage and reviewer uses. When you start one of the reviewers, don't choose a model for it.
+- `.claude/models.toml` decides which model and effort each stage and reviewer uses. When you start one of the reviewers, don't choose a model for it; start any other agent with `model: sonnet`, and only when it saves this session a lot of reading.
 - `make help` lists every target. `make spec-check`, `make backlog-check` and `make slice-check` are the fast ones.
 - `python3 tools/kit/journal_check.py JOURNAL.xlsx [METER.csv]` finds the known kinds of mistakes in a journal.
 

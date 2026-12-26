@@ -1,6 +1,6 @@
 ---
 name: domain-auditor
-description: Audits heat-metering numbers, units, periods and rules in a document, reference result or feature against the evidence and the decisions. Use before anything about readings, periods, estimates, downtime or journals is handed over. Pass file paths, not your reasoning.
+description: Audits heat-metering numbers, units, periods and rules in a spec document or reference result against the evidence and the decisions. Use before a document or reference script about readings, periods, estimates, downtime or journals is handed over, not for code that follows an audited one. Pass file paths, not your reasoning.
 model: sonnet
 effort: high
 tools: Read, Grep, Glob, Bash

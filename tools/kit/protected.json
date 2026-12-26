@@ -79,6 +79,16 @@
       "why": "these are the checks that decide whether unattended work counts as done"
     },
     {
+      "path": "docs/discovery/glossary.md",
+      "branches": [
+        "discover/",
+        "architecture/",
+        "spec/",
+        "retro/"
+      ],
+      "why": "a name is settled in the document that first needs it; a feature proposes one in the pull request's Handover and /retro collects it"
+    },
+    {
       "path": "docs/discovery/",
       "branches": [
         "discover/"

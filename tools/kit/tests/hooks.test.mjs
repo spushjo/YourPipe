@@ -41,7 +41,7 @@ after(() => rmSync(repo, { recursive: true, force: true }));
 test("a feature session may change code and may not change its own rules", () => {
   on("feat/F-001-x");
   assert.equal(edit("backend/internal/modules/metering/new.go").status, 0);
-  for (const path of [".claude/settings.json", ".claude/hooks/guard.mjs", ".claude/CLAUDE.md", "REVIEW.md", "tools/kit/check.py", "docs/backlog/feature_list.schema.json", "docs/discovery/decisions.md"]) {
+  for (const path of [".claude/settings.json", ".claude/hooks/guard.mjs", ".claude/CLAUDE.md", "REVIEW.md", "tools/kit/check.py", "docs/backlog/feature_list.schema.json", "docs/discovery/decisions.md", "docs/discovery/glossary.md"]) {
     const r = edit(path);
     assert.equal(r.status, 2, `${path} should be blocked`);
     assert.match(r.stderr, /can't change on branch 'feat\/F-001-x'/);
@@ -55,6 +55,9 @@ test("each stage may write what it owns", () => {
   on("architecture/modules");
   assert.equal(edit(".claude/rules/backend.md").status, 0);
   assert.equal(edit(".claude/settings.json").status, 2);
+  on("spec/01-domain-model");
+  assert.equal(edit("docs/discovery/glossary.md").status, 0);
+  assert.equal(edit("docs/discovery/decisions.md").status, 2);
   on("retro/2027-02");
   assert.equal(edit(".claude/settings.json").status, 0);
 });

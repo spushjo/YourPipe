@@ -16,7 +16,7 @@ What Claude's own documentation recommends in December 2026, and where this kit 
 | Separate the agent that makes from the agent that judges, and turn "is it good?" into criteria that can be scored. [9] | The reviewers have fixed verdicts, and the design has eight scores with a pass mark. |
 | Good examples steer more reliably than description. Use a few that resemble the real case. [1] | Each reviewer has a pair, one useful finding and one useless one. `/retro` adds real misses, which teach more than invented ones. |
 | Choose effort by the kind of work: medium for clear tasks, higher where something is easily overlooked. The highest level tends to overthink ordinary work. [2][4] | Set in one file, `.claude/models.toml`, together with the model: per stage, per reviewer, and for features by risk. |
-| A new session remembers nothing, so each one has to leave clear records for the next. [10] | Every pull request ends with a Handover, and every stage begins by reading the newest ones. |
+| A new session remembers nothing, so each one has to leave clear records for the next. [10] | Lasting knowledge goes into the documents, which every stage reads. The Handover of a pull request holds only what is unfinished. |
 | Keep state that a program reads in a structured file, and use git as the history. [1] | The backlog is JSON with a schema; progress is the merged pull requests. |
 | Before a run without you: it must know what done means, be able to check itself, be limited in what it may touch, have something that stops it, and hand its result to a person. [2] | The five parts of `tools/kit/night_run.py` and of `docs/setup/first-steps.md`, "The first night". |
 | Opus 5.6 keeps visual work simple unless asked, and one plain sentence asking for better visuals helps. [4] | The last sentence of the design brief in `/screens`. |
@@ -37,7 +37,7 @@ Capital letters and "very important" to make a rule stick, "think hard" and "be 
 
 1. Describe what went wrong, with the pull request where it happened.
 2. Add it as a case in `.claude/evals/`: the situation, and what a good answer contains. Add a second case where the prompt should stay quiet.
-3. Change the prompt. `make prompt-tests` runs each case with this kit and without it, and shows the difference. It uses your plan.
+3. Change the prompt. Run `make prompt-tests` before and after, and compare. It uses your plan. `ARMS=with-without` also runs each case without the kit, at twice the usage, to show whether a reviewer is worth having at all.
 4. Keep the change if the score rises and the quiet case stays quiet. `/retro` does all of this for you.
 
 If a prompt gets longer and the score does not move, take the addition out again.

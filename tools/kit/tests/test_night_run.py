@@ -25,7 +25,7 @@ else:
     def note(**facts):
         with open(os.environ["FAKE_LOG"], "a") as log:
             log.write(json.dumps({"id": fid} | facts) + "\n")
-    note(args=a, unattended=os.environ.get("KIT_UNATTENDED"), foreground=os.environ.get("CLAUDE_CODE_DISABLE_BACKGROUND_TASKS"))
+    note(args=a, unattended=os.environ.get("KIT_UNATTENDED"), foreground=os.environ.get("CLAUDE_CODE_DISABLE_BACKGROUND_TASKS"), no_own_memory=os.environ.get("CLAUDE_CODE_DISABLE_AUTO_MEMORY"))
     met, give_up = plan.get("waits_for", {}).get(fid), time.time() + 60
     while met and f'"id": "{met}"' not in open(os.environ["FAKE_LOG"]).read() and time.time() < give_up:
         time.sleep(0.05)
@@ -112,7 +112,7 @@ class NightRun(unittest.TestCase):
         self.assertEqual(self.ids(), ["F-002", "F-003"])
         self.assertIn("F-001 waits for you", self.report)
         call = next(c for c in self.calls if c["id"] == "F-003")
-        self.assertEqual((call["unattended"], call["foreground"]), ("1", "1"))
+        self.assertEqual((call["unattended"], call["foreground"], call["no_own_memory"]), ("1", "1", "1"))
         for flag, value in (("--effort", "high"), ("--permission-prompts", "none"), ("--permission-mode", "auto"), ("--max-budget-usd", "10"), ("--worktree", "f-003"), ("--model", "opus"), ("--fallback-model", "sonnet")):
             self.assertEqual(call["args"][call["args"].index(flag) + 1], value)
 

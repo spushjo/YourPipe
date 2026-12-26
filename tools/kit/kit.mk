@@ -1,9 +1,9 @@
 # The kit's targets. The root Makefile includes this file; product targets go in the root Makefile.
 PYTHON ?= python3
 BASE ?= $(shell git rev-parse --verify --quiet origin/main >/dev/null && echo origin/main || echo main)
-# Where backend modules live, and the package each opens to the others. Set both in the root Makefile if /architect decides otherwise.
-MODULES ?= backend/internal/modules
-PUBLIC ?= contract
+# Where backend modules live, and the package each opens to the others. Set both in the root Makefile, after the include, if /architect decides otherwise; the environment is ignored, because Windows sets PUBLIC itself.
+MODULES = backend/internal/modules
+PUBLIC = contract
 
 .PHONY: kit-check spec-check backlog-check slice-check protected-check prompt-tests night models start usage
 
@@ -36,8 +36,9 @@ usage: ## What the night runs cost, by model and kind of work (DAYS=30)
 	@$(PYTHON) tools/kit/models.py usage --days $(DAYS)
 
 RUNS ?= 3
-prompt-tests: ## The reviewers against six cases with known answers, with and without this kit (uses your plan; RUNS=1 is cheaper)
-	claude plugin eval .claude --no-publish --allow-tools 'Bash(python3:*)' --runs $(RUNS)
+ARMS ?= none
+prompt-tests: ## The reviewers against six cases with known answers (uses your plan; RUNS=1 is cheaper, ARMS=with-without doubles it)
+	claude plugin eval .claude --no-publish --allow-tools 'Bash(python3:*)' --runs $(RUNS) --ablation $(ARMS)
 
 night: ## What an unattended run would do now; start one with python3 tools/kit/night_run.py
 	$(PYTHON) tools/kit/night_run.py --dry-run
