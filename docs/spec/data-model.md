@@ -86,6 +86,8 @@ A user has at most one subscription, and it covers every organisation whose `sub
 | `supplier_heat` | organisation, fixed | `period_id`; `heat numeric`, null to take it back; `document text`. The newest row counts |
 | `statement` | organisation, fixed | `period_id`; `version integer`, from 1; `rules_version integer`; `content jsonb` ([below](#the-statement)) |
 | `correction` | organisation, fixed | `period_id`; `statement_id`: the statement it contradicts; `kind` (`day`, `cause`, `supplier_heat`, `opening`, `end`); `day date?`; `was jsonb`; `is jsonb`; `key text`: names the new fact |
+| `activity` | organisation | a signal that somebody works on a period: `period_id?`; `person text`, a random number for one day; `at`; deleted once counted ([why](operations.md#measures-of-success)) |
+| `periods_measure` | open: counts, no content | `organisation_id`; `month date`; `name text`; `value numeric` |
 | `periods_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
 A correction is unique by statement, kind, day and `key`, where `key` is the id of the row that brought the new fact. It is **open** while its statement is the newest of the period, and **settled** once the period has a newer one. So nobody has to mark it.
@@ -118,6 +120,7 @@ A correction is unique by statement, kind, day and `key`, where `key` is the id 
 | `journal_mark` | organisation, fixed | `journal_id`; `state` (`ready`, `failed`, `sent`, `accepted`, `returned`, `replaced`); `on_day date?`; `reason text?` |
 | `journal_file` | organisation, fixed | `journal_id`; `format` (`pdf`, `xlsx`); `sha256`; `bytes`; unique by journal and format |
 | `old_journal` | organisation | a journal from before the platform: `building_id`; `name text`; `note text?`; `size`; `sha256`; `bytes`; `removed_at?`, which hides it |
+| `journals_measure` | open: counts, no content | as `periods_measure` |
 | `journals_change` | organisation, fixed | see below |
 
 `building_supplier`, `journal_mark` and `old_journal` are new beside the architecture's list. The state of a journal is its newest mark, so that the journal itself can be a table that nothing changes.
