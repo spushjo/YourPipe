@@ -192,6 +192,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
 | `build` *, `e2e` * | both images; the journeys against them |
+| `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
 ## Configuration
@@ -245,3 +246,4 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 - Addresses, and why they keep the module's name: [api.md](api.md).
 - What the subscription counts and what its limit stops: [accounts-subscription.md](accounts-subscription.md). Which facts are recorded: [accounts.md](accounts.md#record-of-changes).
 - Deployment, backups, and how long done events are kept: [operations.md](operations.md).
+- Which test proves what, and where expected numbers come from: [testing.md](testing.md).
