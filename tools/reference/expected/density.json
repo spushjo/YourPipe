@@ -1,0 +1,34 @@
+[
+ {
+  "temperature": "0",
+  "density": "999.84"
+ },
+ {
+  "temperature": "20",
+  "density": "998.2"
+ },
+ {
+  "temperature": "50",
+  "density": "988.04"
+ },
+ {
+  "temperature": "65.54",
+  "density": "980.26"
+ },
+ {
+  "temperature": "75.45",
+  "density": "974.58"
+ },
+ {
+  "temperature": "90",
+  "density": "965.32"
+ },
+ {
+  "temperature": "105.41",
+  "density": "954.41"
+ },
+ {
+  "temperature": "150",
+  "density": "916.83"
+ }
+]
