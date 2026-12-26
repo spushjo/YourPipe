@@ -37,7 +37,7 @@ A document of the specification can be written overnight in the same way:
 python3 tools/kit/night_run.py --stage spec
 ```
 
-Keep merging by hand until about twenty normal-risk pull requests in a row needed no repair afterwards. Then you have grounds to let GitHub merge those automatically. High-risk ones stay with you: reported numbers, customer isolation, access, money and stored data.
+Keep merging by hand until about twenty normal-risk pull requests in a row needed no repair afterwards. Then you have grounds to let GitHub merge those automatically. High-risk ones stay with you: reported numbers, isolation between organisations, access, money and stored data.
 
 ## What is tested, and what is not
 

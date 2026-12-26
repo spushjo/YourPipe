@@ -1,6 +1,6 @@
 # ADR-0003: The database refuses what the code forgot
 
-Status: Accepted
+Status: Superseded by ADR-0007
 
 Date: 2026-12-26
 

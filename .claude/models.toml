@@ -26,7 +26,7 @@ backlog   = { effort = "high" }
 retro     = { effort = "high" }
 
 # /feature, by the risk the backlog gives it. Try a cheaper model on "normal" first, never on "high":
-# those features touch reported numbers, customer isolation, access, money or stored data.
+# those features touch reported numbers, isolation between organisations, access, money or stored data.
 [features]
 normal = { effort = "medium" }
 high   = { effort = "high" }

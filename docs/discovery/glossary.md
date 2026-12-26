@@ -6,8 +6,12 @@ One name for each thing, in documents, code and database. The Russian words are 
 
 | Russian | Meaning | Name |
 | --- | --- | --- |
-| Заказчик, клиент | Who has the subscription; may run several organisations | customer |
+| Пользователь | A person who signs in | user |
 | Управляющая организация | A company that manages buildings | organisation |
+| Участник | That a user belongs to an organisation, and their role there | membership |
+| Подписка | What a user pays for; covers one or more organisations | subscription |
+| Заказчик, клиент | The user who pays for a subscription. "Customer" in this folder means them; it is a word for talking to people, not for code. In the older ADRs read "organisation" (ADR-0007) | - |
+| Администратор платформы | A user who works for us and keeps device profiles and journal templates; that opens no organisation | platform administrator |
 | Дом, объект | The place that is heated | building |
 | Узел учёта | The point where heat enters a building and is measured; it stays when the device is replaced | metering point |
 | Теплосчётчик, тепловычислитель | The device; has a model and a serial number | meter |
