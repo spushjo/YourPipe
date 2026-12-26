@@ -37,7 +37,7 @@ Capital letters and "very important" to make a rule stick, "think hard" and "be 
 
 1. Describe what went wrong, with the pull request where it happened.
 2. Add it as a case in `.claude/evals/`: the situation, and what a good answer contains. Add a second case where the prompt should stay quiet.
-3. Change the prompt. `make prompt-tests` runs each case with this kit and without it, and shows the difference. It uses your plan.
+3. Change the prompt. Run `make prompt-tests` before and after, and compare. It uses your plan. `ARMS=with-without` also runs each case without the kit, at twice the usage, to show whether a reviewer is worth having at all.
 4. Keep the change if the score rises and the quiet case stays quiet. `/retro` does all of this for you.
 
 If a prompt gets longer and the score does not move, take the addition out again.
