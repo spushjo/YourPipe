@@ -48,7 +48,7 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 
 ### The first platform administrator
 
-`server -platform-administrator <email>` sets the mark on a confirmed user, `-remove` before the email takes it away. It runs on the server with the owner's rights. No request does this.
+`server -platform-administrator <email>` sets the mark on a user, `-remove` before the email takes it away. It runs on the server with the owner's rights. No request does this.
 
 ## Backups
 
@@ -59,7 +59,7 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 
 ## Mail
 
-Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [screens.md](screens.md#messages-and-mail). Each mail is plain text with one link at most and never carries a reading, a file or a password.
+Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [screens.md](screens-texts.md#messages-and-mail). Each mail is plain text with one link at most and never carries a reading, a file or a password.
 
 While mail can't be sent, everything goes on except what needs a link: signing up, a forgotten password, a new address and accepting an invitation. Messages on the page appear anyway. Mails wait and are [tried again](accounts.md#what-people-are-told).
 

@@ -40,11 +40,15 @@ class Day:
     copied_from: dt.date | None = None
     cause: str | None = None  # heat_off, meter_failed
 
-    def value(self, name: str) -> Decimal:
+    def value(self, name: str) -> Decimal | None:
         r = self.reading
         if r is None:
-            return D(0)
+            return None
         return {"m1": lambda: mass(r.v1, r.t1), "m2": lambda: mass(r.v2, r.t2), "lost": lambda: DAY_HOURS - r.hours}.get(name, lambda: getattr(r, name))()
+
+    def counting_cause(self) -> str | None:
+        """A cause counts only while the day has a reading that lost more than an hour; late readings can make it void."""
+        return self.cause if self.source == "reading" and not normal(self.reading) else None
 
 
 @dataclass
@@ -56,7 +60,7 @@ class Period:
     supplier_heat: Decimal | None = None
 
     def total(self, name: str, days=None) -> Decimal:
-        return sum((d.value(name) for d in (self.days if days is None else days)), D(0))
+        return sum((d.value(name) for d in (self.days if days is None else days) if d.reading), D(0))
 
     def closing(self) -> dict[str, Decimal]:
         return {q: self.opening[q] + self.total(q) for q in QUANTITIES}
@@ -69,19 +73,22 @@ class Period:
         days = self.worked()
         return rounded(sum((value(d.reading) for d in days), D(0)) / len(days)) if days else None
 
+    def failed(self) -> list[Day]:
+        return [d for d in self.days if d.counting_cause() == "meter_failed"]
+
     def failed_hours(self) -> Decimal:
-        return self.total("lost", [d for d in self.days if d.cause == "meter_failed"])
+        return self.total("lost", self.failed())
 
     def correction(self) -> Decimal:
-        """Point 61: measured heat / hours worked x hours lost, for the days whose cause is a failed meter (D-18)."""
+        """Point 61: measured heat / hours worked x hours lost, for the days whose cause is a failed meter (D-18). None beside the supplier's heat (D-16)."""
+        if self.needs_supplier():
+            return D("0.00")
         real = [d for d in self.days if d.source == "reading"]
-        worked = self.total("hours", real)
-        return rounded(self.total("heat", real) * self.failed_hours() / worked) if worked else D("0.00")
+        return rounded(self.total("heat", real) * self.failed_hours() / self.total("hours", real)) if self.failed() else D("0.00")
 
     def needs_supplier(self) -> bool:
-        """More than 15 days missing or failed, a gap with nothing to repeat, or a failure in a period without an hour of work."""
-        failed = self.failed_hours()
-        return any(d.source == "missing" for d in self.days) or failed > LIMIT_DAYS * DAY_HOURS or (failed > 0 and not self.total("hours", [d for d in self.days if d.source == "reading"]))
+        """More than 15 days missing, more than 15 days of failure, a gap with nothing to repeat, or a failure in a period without an hour of work."""
+        return any(d.source == "missing" for d in self.days) or too_much_failure([d.reading for d in self.days if d.source == "reading"], {d.day: d.cause for d in self.days})
 
     def heat(self) -> Decimal:
         """The heat a journal reports for the period (D-16, D-33)."""
@@ -92,6 +99,12 @@ def normal(r: Reading) -> bool:
     return DAY_HOURS - r.hours <= 1
 
 
+def too_much_failure(readings: list[Reading], causes: dict[dt.date, str]) -> bool:
+    """D-16 counts days, not hours: a day that lost 2 hours because the meter failed is a day of failure."""
+    failed = [r for r in readings if causes.get(r.day) == "meter_failed" and not normal(r)]
+    return len(failed) > LIMIT_DAYS or bool(failed and not sum(r.hours for r in readings))
+
+
 def period(first: dt.date, last: dt.date, readings: list[Reading], opening: dict[str, Decimal], causes: dict[dt.date, str] | None = None,
            before: list[Reading] = (), supplier_heat: Decimal | None = None) -> Period:
     """Fill the days: readings, and estimates that repeat the last normal days before each gap (D-16).
@@ -100,9 +113,8 @@ def period(first: dt.date, last: dt.date, readings: list[Reading], opening: dict
     known = {r.day: r for r in [*before, *readings]}
     wanted = [first + dt.timedelta(days=i) for i in range((last - first).days + 1)]
     p = Period(first, last, opening, supplier_heat=supplier_heat)
-    failed = sum((DAY_HOURS - r.hours for r in readings if (causes or {}).get(r.day) == "meter_failed"), D(0))
     source_exists = all(d in known or any(k < d and normal(r) for k, r in known.items()) for d in wanted)
-    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS and failed <= LIMIT_DAYS * DAY_HOURS and source_exists
+    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS and not too_much_failure(readings, causes or {}) and source_exists
     i = 0
     while i < len(wanted):
         if wanted[i] in known:

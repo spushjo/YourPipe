@@ -6,8 +6,11 @@ import re
 import sys
 from pathlib import Path
 
-from cases import all_cases, june, october
-from compare import codes_without_mark, compare, form
+import datetime as dt
+
+from cases import all_cases, failing, history, june, missing, october
+from compare import codes_without_mark, compare, prove
+from form import form
 from read import ROOT
 from render import BLOCKS
 
@@ -18,9 +21,13 @@ BLOCK = re.compile(r"(<!-- BEGIN GENERATED: ([a-z0-9-]+) -->\n).*?(<!-- END GENE
 def main(check: bool) -> int:
     cases = all_cases() | {"comparison": {"sheets": compare(), "codes": codes_without_mark()}}
     first, corrected, november = october()
-    cases |= {"form_october": form(first), "form_october_corrected": form(corrected), "form_november": form(november), "form_june": form(june("meter_failed"))}
+    document = "расчёт № 7 от 30.10.2026"  # made up, like every text a person types in these forms
+    cases |= {"form_october": form(first), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24))), "form_november": form(november),
+              "form_june": form(june("meter_failed"), moved=(dt.date(2026, 6, 23), "по просьбе поставщика"), opening="табло прибора"),
+              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document), "form_failed_16_days": form(failing(16), document=document)}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
-    problems = []
+    files[EXPECTED / "history.csv"] = history()
+    problems = [f"compare.py does not notice a broken rule: {what}" for what in prove()]
     for doc in sorted((ROOT / "docs").rglob("*.md")):
         old = doc.read_text(encoding="utf-8")
         unknown = {m[2] for m in BLOCK.finditer(old)} - set(BLOCKS)

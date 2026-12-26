@@ -13,18 +13,18 @@ An event is the wrong start for these. It needs a transaction that something els
 ## Decision
 
 - A module may name **timers** beside its routes: a name, a pause between two runs, and a function. `platform/timer` runs each of them in every process that runs the module, and lets only one process at a time in, with a PostgreSQL advisory lock on the name. If the process dies, the lock is free again.
-- A timer runs without an organisation. It sees only the tables without row security, so it can't touch readings, periods or journals. What must happen in an organisation it says with an event.
+- A timer runs without an organisation. It sees only the tables without row security, so it can't touch readings, periods or journals, and not the organisation, its members or its exports either. What must happen in an organisation it says with an event, which `accounts` itself may consume (`accounts.daily`).
 - Each step of a timer is safe to repeat: it takes rows that are due with `for update skip locked`, and what it did is in the row.
 - **Only `accounts` has timers in the first version:**
 
 | Timer | Pause | Does |
 | --- | --- | --- |
-| `accounts.day` | 5 minutes | publishes `accounts.day_started.v1` for each organisation where it is past 9:00 and that has no event for this day yet. `organisation` has row security, so it reads the open table `organisation_day` (id, time zone, last day started), which `accounts` keeps in step |
+| `accounts.day` | 5 minutes | publishes `accounts.day_started.v1` for each organisation where it is past 9:00 and that has no event for this day yet; for a closed one too, because its exports and its last reminder depend on it. It reads the open table `organisation_state`, which holds ids, time zone and dates and no content |
 | `accounts.mail` | 5 seconds | sends mails that are due |
-| `accounts.payments` | 5 minutes | charges renewals and retries that are due, asks about payments without a result, sends reminders |
-| `accounts.clean` | 1 hour | deletes expired links, old sessions, mails and exports, as [accounts.md](../spec/accounts.md#personal-data) says |
+| `accounts.payments` | 5 minutes | starts terms on their first day and locks or unlocks units; charges renewals and retries that are due; asks about payments without a result; sends the reminders of a subscription |
+| `accounts.clean` | 1 hour | deletes expired links, old sessions and mails, as [accounts.md](../spec/accounts.md#personal-data) says. Exports and invitations have row security; `accounts.daily` deletes them |
 
-- The other modules listen to `accounts.day_started.v1`. It names the organisation and the day. After an outage of three days there is one event, for today; consumers work with what is due by today, not with what is due exactly today.
+- The other modules listen to `accounts.day_started.v1`. It names the organisation and the day, and says whether the organisation is closed. After an outage of three days there is one event, for today; consumers work with what is due by today, not with what is due exactly today.
 - A test sets the clock: `platform/timer` and every rule about time take the time from a function that `backend/tests/world` can move.
 
 ## Alternatives

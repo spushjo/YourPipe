@@ -91,11 +91,16 @@ def june(c: dict) -> str:
 
 def limit(c: dict) -> str:
     many, some = c["over_15_days"], c["exactly_15_days"]
+    a, b = c["failed_15_days"], c["failed_16_days"]
+    copies = [d["copied_from"] for d in some["days"] if d["source"] == "estimate"]
+    lost = lambda p: n(str(sum(D(d["hours_lost"]) for d in p["days"] if d.get("cause") == "meter_failed")))  # noqa: E731
     return table(["October 2026, 6 to 23", "15 days missing (from 9 October)", "16 days missing (from 8 October)"], [
-        ["Missing days", "estimated from the last 15 normal days, which reach back to 24 September", "left empty; none is estimated"],
+        ["Missing days", f"estimated from the {len(set(copies))} normal days there are since {date(min(copies))}; the last, {date(some['last_day'])}, starts over with {date(copies[-1])}", "left empty; none is estimated"],
         ["Heat measured and estimated, Gcal", n(some["totals"]["heat"]), n(many["totals"]["heat"])],
         ["Closing heat reading", n(some["closing"]["heat"], 3), n(many["closing"]["heat"], 3)],
-        ["Heat of the period, Gcal", n(some["period_heat"]), f"{n(many['period_heat'])}, typed from the supplier's document (made-up figure)"]])
+        ["Heat of the period, Gcal", n(some["period_heat"]), f"{n(many['period_heat'])}, typed from the supplier's document (made-up figure)"]]) + "\n\n" + table(["Made up: every day has readings, and on the last days the meter failed for 12 of 24 hours", "15 such days", "16 such days"], [
+        ["Lost hours of these days", lost(a), lost(b)], ["Correction, Gcal", n(a["correction"]), f"{n(b['correction'])}, because the supplier's heat takes its place"],
+        ["Heat of the period, Gcal", n(a["period_heat"]), f"{n(b['period_heat'])}, typed from the supplier's document"]])
 
 
 def estimate_error(c: dict) -> str:
@@ -106,8 +111,15 @@ def heat_check(c: dict) -> str:
     h = c["heat_check"]
     a, b = h["largest_difference"], h["largest_percent"]
     nov = [d for d in h["days"] if d["day"] in ("2026-11-09", "2026-11-11")]
+    s = h["sizes"]
     return (f"Over {len(h['days'])} days with readings and heat the largest difference is {a['difference'].lstrip('-')} Gcal ({date(a['day'])}: meter {a['meter']}, computed {a['computed']}) and the largest share {b['percent'].lstrip('-')} % ({date(b['day'])}: {b['meter']} against {b['computed']}). "
-            + " ".join(f"On {date(d['day'])} it is {d['difference'].lstrip('-')} Gcal ({d['meter']} against {d['computed']})." for d in nov))
+            + " ".join(f"On {date(d['day'])} it is {d['difference'].lstrip('-')} Gcal ({d['meter']} against {d['computed']})." for d in nov)
+            + f"\n\nThe return volume is above the supply volume on {s['return_above']} of {s['rows']} days, by {n(s['return_above_percent'])} % at most; the supply volume is above the return volume by {n(s['supply_above_percent'])} % at most.\n\n"
+            + table(["If a profile", f"`heat_mismatch` asks on, of {s['warm']} days", "Then"], [
+                ["is right", s["asks_as_it_is"], ""],
+                ["takes GJ for Gcal", s["asks_gigajoules"], f"21 October 2026 would be {s['gigajoules_example']} against {s['computed_example']}"],
+                ["exchanges t1 and t2", s["asks_temperatures_exchanged"], ""],
+                ["exchanges V1 and V2", s["asks_volumes_exchanged"], f"`return_above_supply` asks on {s['back_volumes_exchanged']}"]]))
 
 
 def elf_import(c: dict) -> str:
@@ -120,7 +132,7 @@ def elf_import(c: dict) -> str:
 
 def water(c: dict) -> str:
     w = c["water"]
-    return "```\n" + w["file"].replace("\r\n", "\n") + "```\n\n" + table(["Day", "Total read, m³", "Stored volume, m³"], [["01.10.2026", w["cold_water_total"][0], "none: the total before it is unknown"]] + [[date(d), t, v] for d, t, v in zip(w["days"], w["cold_water_total"][1:], w["cold_water_volume"])])
+    return "```\n" + w["file"].replace("\r\n", "\n") + "```\n\n" + table(["Day", "Total in the file, m³", "Volume of the day, m³"], [[f"{date(w['opening_day'])}, opening reading", w["opening"], ""]] + [[date(d), t, v] for d, t, v in zip(w["days"], w["cold_water_total"], w["cold_water_volume"])])
 
 
 def money(c: dict) -> str:

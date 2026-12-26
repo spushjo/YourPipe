@@ -2367,6 +2367,20 @@
    "percent": "-0.1"
   }
  ],
+ "sizes": {
+  "rows": 345,
+  "warm": 338,
+  "asks_as_it_is": 0,
+  "asks_volumes_exchanged": 0,
+  "back_volumes_exchanged": 92,
+  "asks_temperatures_exchanged": 338,
+  "asks_gigajoules": 338,
+  "return_above": 51,
+  "return_above_percent": "0.97",
+  "supply_above_percent": "3.14",
+  "gigajoules_example": "11.76",
+  "computed_example": "2.8"
+ },
  "largest_difference": {
   "day": "2026-01-16",
   "meter": "6.43",

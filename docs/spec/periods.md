@@ -9,17 +9,23 @@ Fields are in [data-model.md](data-model.md#entities-of-periods), rounding in [U
 
 D-17, D-35. A building has a **closing day**, the day of the month on which its periods end: 1 to 28, or 31 for the last day of the month. 29 and 30 are not offered, because February would need a rule that nobody asked for. An administrator sets it; the sample's is 23.
 
-- **The first period** of a meter starts the day after its opening day and ends on the next closing day, that day included. The sample's meter with opening readings of 5 October 2026 has the first period 6 to 23 October.
-- **Each further one** starts the day after the one before and ends on the next closing day. Only the last can be shorter: it ends with the meter.
-- **Month.** A period is named after the month in which its closing day lies: 24 October to 23 November is November. All parts of a split period keep that name, as the sample does: `10.25` ends on 29 September and says October.
-- **When they exist.** The consumer `periods.begin` makes the periods of every meter in use up to the one that contains today, whenever a meter is added or replaced, a building restored, or a new day starts (`accounts.day_started.v1`). Making them twice makes them once.
-- **A new closing day** moves the end of every open period that has not ended yet and whose end nobody moved. A period that has ended or is closed keeps its days.
+Each period belongs to one **closing date**, such as 23 October 2026, and ends on it unless somebody moved the end.
+
+- **The first period** of a meter starts the day after its opening day. Its closing date is the first closing day from there on, the start included. The sample's meter with opening readings of 5 October 2026 has the first period 6 to 23 October.
+- **Each further one** starts the day after the one before ended. Its closing date is the first closing day **after the closing date of the one before** that is not earlier than its own first day. So a moved end changes one period and the start of the next, and the row of dates goes on: June 2026 belongs to 23 June and ends on the 22nd, July starts on 23 June and belongs to 23 July.
+- **The last** can be shorter: it ends with the meter.
+- **Month.** A period is named after the month of its closing date: 24 October to 23 November is November. All parts of a split period share the closing date, as in the sample: `10.25` ends on 29 September and says October. Two periods can have the same month in other ways too: a meter replaced in mid-month, or a new closing day.
+- **When they exist.** The consumer `periods.begin` makes the periods of every meter in use up to the one that contains today, whenever a meter is added or replaced, a point or building restored, a closing day set, or a new day starts (`accounts.day_started.v1`). Making them twice makes them once.
+- **Without a closing day** a building has no periods. The form for a new building asks for it, with 23 to 25 as examples and nothing filled in, and the building's page says what is missing. Readings are stored meanwhile.
+- **A new closing day** counts from the period after the running one: that one keeps its closing date, and the next takes the first new closing day after it. From 23 to 28 on 10 November 2026: the running period ends on 23 November, the next one on 28 November and is five days long, the one after on 28 December. The dialog shows these three before it is confirmed. As long as no period of the building is closed, all its periods are made anew with the new day; ends that were moved and splits are lost, and the dialog says so.
 
 ### Moving an end, and splitting
 
-- A keeper may **move the end** of an open period, with a reason (1 to 500 characters), up to 15 days before the closing day, or after it as long as the period has at most 34 days: that is how many rows the form has. It can't come before the period's first day, after the meter's last day, or reach the last day of the next period. The next period starts the day after and keeps its own end. June 2026: moved from the 23rd to the 22nd.
+A period has **1 to 34 days**, as many as the form has rows. Every change below is refused if it would leave this period or the next one outside of that (`periods.end`), where a next period that doesn't exist yet counts up to its closing date.
+
+- A keeper may **move the end** of an open period, with a reason (1 to 500 characters). It may be any day up to the meter's last one that keeps the limit. The next period starts the day after and keeps its own end. With a closing day of the 23rd, January can end on 20 January at the earliest, because February would otherwise have more than 34 days, and on 26 January at the latest.
 - A keeper may **split** an open period: they name the first day of the second part and the reason. Both Octobers of the sample are split where heating began. The parts are periods like any other: each has its own journal, estimates, means, and its own limit of 15 days. A part can be split again.
-- A move or split can be undone while the periods concerned are open.
+- A move or split can be undone while both periods concerned are open, under the same limit.
 - **The end of a closed period can't be moved by a person.** Its journal may be in the supplier's hands; whoever wants other days asks the supplier first. The one exception is a [replaced meter](#a-meter-that-is-replaced-or-reset).
 
 A gap between two meters belongs to no period. It is shown between them, with its days.
@@ -28,7 +34,7 @@ A gap between two meters belongs to no period. It is shown between them, with it
 
 D-16, a default until a supplier answers Q-01. Days are missing in 10 of the 13 sheets (E-01), and nearly always at the end.
 
-A day is **missing** if no value counts for it. A day is **normal** if a value counts for it and the meter lost at most 1 hour. A typed value counts like a file's.
+A day is **missing** if it lacks a value of heat, a volume, a temperature or the hours worked. A day is **normal** if it has them all and the meter lost at most 1 hour. A typed value counts like a file's. In an open period only days up to today can be missing; later ones are shown as empty.
 
 1. A **gap** is a run of missing days next to each other. Each gap is treated on its own.
 2. The estimate for a gap of *n* days repeats the last *n* normal days before the gap, in their order. They come from this period or the one before it of the same meter, not from further back and not from another meter.
@@ -55,19 +61,29 @@ The error is the sum of the differences without their signs, divided by the real
 The heat of the whole period is the figure the supplier calculated, typed by a keeper with the name of its document, if one of these holds:
 
 - more than 15 days of the period are missing, all gaps together;
-- `meter_failed` days have more than 360 lost hours, which is 15 days of 24 hours. D-18 speaks of days of failure; counting hours is my choice, so that ten half days are five days (point 62 speaks of the duration);
+- more than 15 days have the cause `meter_failed`. D-16 counts days, not hours: a day that lost two hours because the meter failed is one of them;
 - a gap has no normal day to repeat, and nobody types the days;
-- `meter_failed` days exist and the meter worked 0 hours in the whole period, so that the formula of point 61 has nothing to divide by.
+- there are `meter_failed` days and the meter worked 0 hours in the whole period, so that the formula of point 61 has nothing to divide by.
 
-Then no day is estimated: missing days stay empty, on the paper too, and the closing reading holds only what was measured. No correction for lost hours is added. Without the figure the period can't be closed: `periods.supplier_heat`. When it isn't needed it can't be entered; one that was entered stays on record and stops counting as soon as readings make it unnecessary.
+Then no day is estimated: missing days stay empty, on the paper too, and the closing reading holds only what was measured. The correction for lost hours is 0.
+
+- The figure is from 0 to 100 000 Gcal, the name of the document has 1 to 200 characters. It is entered once the period is over, and without it the period can't be closed: `periods.supplier_heat`.
+- It was calculated for certain days, so it is stored with the first and last day of the period and counts only while the period has these days. After a moved end it is asked for again.
+- When it isn't needed it can't be entered; one that was entered stays on record and stops counting as soon as readings make it unnecessary.
 
 <!-- BEGIN GENERATED: limit-15-days -->
 | October 2026, 6 to 23 | 15 days missing (from 9 October) | 16 days missing (from 8 October) |
 | --- | --- | --- |
-| Missing days | estimated from the last 15 normal days, which reach back to 24 September | left empty; none is estimated |
+| Missing days | estimated from the 14 normal days there are since 24.09.2026; the last, 23.10.2026, starts over with 24.09.2026 | left empty; none is estimated |
 | Heat measured and estimated, Gcal | 32.60 | 5.97 |
 | Closing heat reading | 178.821 | 152.191 |
 | Heat of the period, Gcal | 32.60 | 31.50, typed from the supplier's document (made-up figure) |
+
+| Made up: every day has readings, and on the last days the meter failed for 12 of 24 hours | 15 such days | 16 such days |
+| --- | --- | --- |
+| Lost hours of these days | 180.00 | 192.00 |
+| Correction, Gcal | 34.35 | 0.00, because the supplier's heat takes its place |
+| Heat of the period, Gcal | 82.44 | 61.00, typed from the supplier's document |
 <!-- END GENERATED -->
 
 ## Lost hours and their cause
@@ -82,7 +98,7 @@ D-18, a default until a supplier answers Q-05. `hours_lost` of a day is 24 minus
 
 - Measured heat and hours worked are the sums over the days with values, not over estimated ones: an estimate would let copied heat multiply itself.
 - Losses of up to 1 hour are shown and add nothing.
-- An estimated day needs no cause. If a day's value changes and it lost at most 1 hour now, its cause stays on record and no longer counts.
+- An estimated day needs no cause. A cause belongs to the day, not to the value. If the value changes and the day lost at most 1 hour now, or is missing, the cause stays on record and counts no longer: it adds nothing, and the paper doesn't show it.
 
 <!-- BEGIN GENERATED: lost-hours -->
 Of 313 days with real readings in the 13 sheets 34 have lost hours, and only 10 of them more than one hour.
@@ -149,14 +165,15 @@ A keeper closes a period from its last day on (D-32), and may do so on that day 
 | --- | --- |
 | `periods.not_over` | today is the period's last day or later |
 | `periods.earlier_open` | every earlier period of the same meter is closed |
-| `periods.earlier_correction` | the period before has no open correction and no undecided offer |
+| `periods.earlier_correction` | the period before of the same meter has no open correction and no open offer |
 | `periods.causes` | every day with more than 1 lost hour has a cause |
 | `periods.choices` | every day with a typed and a file's value is decided ([metering.md](metering.md#which-value-counts)) |
 | `periods.unanswered_checks` | every check with the severity "ask" is answered |
-| `periods.supplier_heat` | the supplier's heat is entered, where it is needed |
+| `periods.supplier_heat` | the supplier's heat for these days is entered, where it is needed |
 
 - What is empty in the contract data stops nothing (D-20).
 - The request names the figures the keeper saw, by a fingerprint of the draft statement. If something changed since, the answer is `periods.changed`, and the page shows the new figures. So nobody closes numbers they haven't seen.
+- Closing compares anew with what holds at this moment and waits for no event: readings accepted a second before are in it.
 - Closing stores the statement and publishes `periods.period_closed.v1`. From then on the period's days, causes and figures are read from the statement. Its rows elsewhere may change; that is a correction.
 - The same request sent twice gives the same statement.
 
@@ -166,15 +183,16 @@ D-25. The consumer `periods.settle` listens to accepted readings, changed or rep
 
 | Kind | Differs |
 | --- | --- |
-| `day` | the values of a day, or the day that an estimate repeats, or whether the day is a reading, typed, estimated or missing |
-| `cause` | the cause of a day, if a printed number follows from it |
+| `day` | the values of a day, the day that an estimate repeats, or what the day is: with a reading, estimated or missing |
+| `cause` | the cause of a day, if it counts in one of the two |
 | `supplier_heat` | the figure or its document, if it counts |
 | `opening` | an opening reading, because the period before got another closing one, or a typed one was corrected |
 | `end` | the last day, because the meter ended earlier |
 
 - Each difference becomes one `correction`, once. Inputs are compared, not results: new rules for rounding must not cast doubt on a journal that nobody questions.
-- A difference that changes no value and no mark is none: another file with the same values, another status code.
-- **A closed period with open corrections is closed again** by the same request. The new statement is made from what holds now, by the rules of now; the old one stays. The blockers above apply again. If there is nothing to correct, the answer is `periods.nothing_to_correct`.
+- **No difference:** another file with the same values, another status code, and a typed day for which a file brought the same values. Real readings in place of an estimate are always one, also with the same values, because the supplier was told that they were missing.
+- **Open is what differs now.** If a change is undone before the period was closed again, nothing is open any more; the `correction` rows stay as a record that there was something.
+- **A closed period with open corrections is closed again** by the same request. The new statement is made from what holds now, by the rules of now; the old one stays. The blockers above apply again. If nothing differs, the answer is `periods.nothing_to_correct`.
 - The period after it opens with the newest closing reading. If it is closed already, the comparison finds the changed `opening` and it needs a further statement too, and so on, one after the other from the oldest. A change that leaves the closing reading alone, such as another cause, stops at its period, because the correction for lost hours is not part of the reading (D-33).
 - An estimate follows its source. If the 21st of October changes and the 23rd repeats it, both are corrected; the same if the source lies in the period before.
 - Whether a journal had been sent makes no difference here. `journals` decides whether the new one stands beside the old or takes its place.
@@ -198,12 +216,14 @@ The two real days are 5.59 Gcal and 539.5 m³ where 5.69 and 588.3 had been esti
 
 The request comes to `periods`, which checks what `metering` can't know, calls `metering.replace_meter`, and then makes the new periods. Rules for the dates are in [metering.md](metering.md#replacing-or-resetting-a-meter).
 
-- The period that contains the old meter's last day ends on it, whatever its closing day was. Open periods of the old meter after that day disappear. The new meter's first period starts the day after its opening day and ends on the next closing day. So the month has two journals, both with its name, each with one device (D-35).
+- The period that contains the old meter's last day ends on it, whatever its closing day was. Open periods of the old meter after that day are void (`removed_at`). The new meter's first period starts the day after its opening day, like [every first one](#first-and-last-day). So the month has two journals, both with its name, each with one device (D-35).
 - **If the last day lies inside the newest closed period,** that period becomes shorter: a correction of the kind `end`, and a corrected journal. This happens when a replacement in the last days of a month is learned of afterwards.
 - If the last day lies before the newest closed period, the answer is `periods.closed_after`: a whole journal would have to vanish. In practice it can't arise, because a period without readings of its meter isn't closed without somebody entering the supplier's figure.
 - The period of the old meter before the change need not be closed before the new one's periods can be.
 
-The opening day of a meter can be corrected here as well, while its first period is open.
+- **Taking it back:** a keeper can undo a replacement or reset that was entered by mistake, with a reason, as long as no period of the new meter is closed and the old one's shortened period has not been closed since: otherwise `periods.closed_after`. The old meter has no last day again, its periods are made as before, the new row is void, and a correction of the kind `end` that nobody has acted on is gone. Typed days of the new meter are then outside, and the dialog says how many there are.
+
+**The opening day** of a meter can be corrected here as well, while its first period is open. All its periods are made anew; ends that were moved and splits are lost, and the dialog says so.
 
 **Spring 2026** (E-07): last day 23 March, opening day 25 May. March ends as it was, 63 days are a gap, and the first period of the new chain runs from 26 May. Its end is moved to 22 June.
 
@@ -258,9 +278,11 @@ A cell can have two findings. All differences are explained:
 | E-03 | means that count empty rows as 0 | the platform: 75.91 °C, not 42.70 |
 | E-04 | dates in the wrong month | the platform |
 | E-05 | lost hours shown as 0 | the platform |
-| E-06 | volume in the columns for tonnes, and empty columns for volume | the platform (D-19). It is most of the differences, because it concerns four cells of every day |
+| E-06 | volume in the columns for tonnes (K and L of every day, row 49, rows 9 to 11), and nothing in the boxes for volume (rows 9 to 11 and 49) | the platform (D-19). It is most of the differences, because it concerns two cells of every day |
 | E-08 | rounded closing readings, up to 0.58 h by the end of a chain | the platform |
 | E-10 | June's means count seven days on which nothing flowed | the platform (D-34) |
+
+The scripts check both sides of each difference: that the sheet shows what the finding says, and that ours follows from the sheet's own real days. Six rules broken on purpose, such as masses that are 1.5 times too large, each make them fail.
 
 Not compared: columns that the sample fills with 0 and the platform leaves empty, because nobody measured them ([list](journals.md#what-stands-in-each-cell)). In all 13 sheets the daily heat, volumes and temperatures of the real days are the same in both.
 
@@ -268,12 +290,12 @@ Not compared: columns that the sample fills with 0 and the platform leaves empty
 
 | Operation | Answers |
 | --- | --- |
-| `periods.close` | the statement, or the first blocker. For `journals` only |
-| `periods.statement` | a statement by id; the newest of a period; for a list of periods, whether they have open corrections |
+| `periods.close` | the statement, the serial number and model of its meter as they are now, or the first blocker. For `journals` only |
+| `periods.statement` | a statement by id, or the newest of a period, with the same two and with `outdated_since`; for a list of periods, whether they have open corrections |
 | `periods.overview` | the periods of a month or of points, each with its blockers and the numbers of missing, estimated, typed and suspicious days |
 
 It publishes `periods.period_closed.v1` (period, statement, version) and `periods.correction_found.v1` (period).
 
 ## Errors
 
-Beside the blockers: `periods.period`, `periods.statement` (not found); `periods.closed`, `periods.changed`, `periods.nothing_to_correct`, `periods.closed_after`, `periods.supplier_heat_not_needed` (conflict); `periods.end`, `periods.split_day`, `periods.reason`, `periods.cause_not_needed`, `periods.closing_day` (invalid). Blockers are of the kind `conflict`.
+Beside the blockers: `periods.period`, `periods.statement` (not found); `periods.closed`, `periods.changed`, `periods.nothing_to_correct`, `periods.closed_after`, `periods.supplier_heat_not_needed` (conflict); `periods.end`, `periods.split_day`, `periods.cause_not_needed`, `periods.closing_day` (invalid). Blockers are of the kind `conflict`.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import replace
 from decimal import Decimal
 
 from read import Reading, archive, excel_day, export, number, workbook
@@ -51,7 +52,7 @@ def day_json(d) -> dict:
         out["copied_from"] = d.copied_from.isoformat()
     if d.source == "missing":
         return out
-    if d.cause:
+    if d.counting_cause():
         out["cause"] = d.cause
     r = d.reading
     out |= {"status": list(r.status) if d.source == "reading" else [], "hours_worked": text(r.hours), "hours_lost": text(d.value("lost")),
@@ -89,7 +90,7 @@ def june(cause: str, last: dt.date | None = None) -> Period:
     p, nxt = made[RESET], made["07.26"]
     last = last or p.last
     days = [d.reading for d in [*p.days, *nxt.days] if d.source == "reading" and d.day <= last]
-    return period(p.first, last, days, p.opening, {r.day: cause for r in days if not normal(r)})
+    return period(p.first, last, days, p.opening, {r.day: cause for r in days})  # also on days that lost an hour or less, where it must not count
 
 
 def missing(first_missing: dt.date, supplier_heat: str | None = None) -> Period:
@@ -99,6 +100,23 @@ def missing(first_missing: dt.date, supplier_heat: str | None = None) -> Period:
     real = [d.reading for d in p.days if d.source == "reading" and d.day < first_missing]
     return period(p.first, p.last, real, p.opening, before=[d.reading for d in prev.days if d.source == "reading"],
                   supplier_heat=D(supplier_heat) if supplier_heat else None)
+
+
+def failing(days: int) -> Period:
+    """Made up: October 2026 as its corrected journal has it, but on its last days the meter failed for 12 of 24 hours."""
+    p = october()[1]
+    rows = [d.reading for d in p.days]
+    rows = [replace(r, hours=D(12)) if r in rows[-days:] else r for r in rows]
+    return period(p.first, p.last, rows, p.opening, {r.day: "meter_failed" for r in rows}, supplier_heat=D("61.00") if days > 15 else None)
+
+
+def history() -> str:
+    """The real days of the workbook as the meter's own file would hold them, so that a test can bring them in like a user."""
+    lines = ["Архив прибора:Эльф (19503113).Посуточный архив,,,,,,,,,,", "Дата,Причина ненаработки,Наработка,Q1_под,V1_под,V1_обр,T1_под,T1_обр,Причина ненаработки_2,Наработка_2,Vc"]
+    for p in journals().values():
+        for r in (d.reading for d in p.days if d.source == "reading"):
+            lines.append(",".join([f"{r.day.month}/{r.day.day}/{r.day.year} 0:00", ";".join(r.status) + ";" if r.status else "Ok", *(text(x) for x in (r.hours, r.heat, r.v1, r.v2, r.t1, r.t2)), "", "", ""]))
+    return "\n".join(lines) + "\n"
 
 
 def estimate_error() -> list[dict]:
@@ -129,7 +147,19 @@ def heat_check() -> dict:
         by_volume = mass(r.v1, r.t1) * (r.t1 - r.t2) / 1000
         out.append({"day": r.day.isoformat(), "meter": text(r.heat), "computed": text(rounded(by_volume)), "difference": text(rounded(by_volume - r.heat)),
                     "percent": text(rounded((by_volume / r.heat - 1) * 100, D("0.1")))})
-    return {"days": out, "largest_difference": max(out, key=lambda x: abs(D(x["difference"]))), "largest_percent": max(out, key=lambda x: abs(D(x["percent"])))}
+    # What the checks of metering.md would say if a profile had two columns exchanged, and how far the two volumes lie apart.
+    asks = lambda heat, v1, t1, t2: abs((c := mass(v1, t1) * (t1 - t2) / 1000) - heat) > D("0.05") and abs(c - heat) > heat * D("0.05")  # noqa: E731
+    back = lambda v1, v2: v2 - v1 > 1 and v2 > v1 * D("1.02")  # noqa: E731
+    share = lambda a, b: text(rounded((a / b - 1) * 100))  # noqa: E731
+    warm = [r for r in rows if r.hours and r.heat]
+    flowing = [r for r in rows if r.v1 and r.v2]
+    fixed = next(r for r in rows if r.day == dt.date(2026, 10, 21))
+    sizes = {"rows": len(rows), "warm": len(warm), "asks_as_it_is": sum(asks(r.heat, r.v1, r.t1, r.t2) for r in warm),
+             "asks_volumes_exchanged": sum(asks(r.heat, r.v2, r.t1, r.t2) for r in warm), "back_volumes_exchanged": sum(back(r.v2, r.v1) for r in rows),
+             "asks_temperatures_exchanged": sum(asks(r.heat, r.v1, r.t2, r.t1) for r in warm), "asks_gigajoules": sum(asks(r.heat * D("4.1868"), r.v1, r.t1, r.t2) for r in warm),
+             "return_above": sum(r.v2 > r.v1 for r in rows), "return_above_percent": max((share(r.v2, r.v1) for r in flowing), key=D), "supply_above_percent": max((share(r.v1, r.v2) for r in flowing), key=D),
+             "gigajoules_example": text(rounded(fixed.heat * D("4.1868"))), "computed_example": text(rounded(mass(fixed.v1, fixed.t1) * (fixed.t1 - fixed.t2) / 1000))}
+    return {"days": out, "sizes": sizes, "largest_difference": max(out, key=lambda x: abs(D(x["difference"]))), "largest_percent": max(out, key=lambda x: abs(D(x["percent"])))}
 
 
 def volume_as_mass() -> dict:
@@ -141,11 +171,12 @@ def volume_as_mass() -> dict:
 
 
 def water() -> dict:
-    """A made-up file of a cold water meter (S-10): a running total, and one day with the total read by the platform as a difference."""
+    """A made-up file of a cold water meter (S-10) that has only a running total, and the meter's opening reading of the day before."""
+    opened = "116.054"
     totals = ["118.204", "120.377", "121.950", "124.081", "126.500"]
     lines = ["Счётчик ВСХ-15;0012345", "Дата;Объём, м3"] + [f"{d:02d}.10.2026;{t.replace('.', ',')}" for d, t in enumerate(totals, 1)]
-    return {"file": "\r\n".join(lines) + "\r\n", "serial_number": "0012345", "cold_water_total": totals, "days": ["2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05"],
-            "cold_water_volume": [text(D(b) - D(a)) for a, b in zip(totals, totals[1:])], "total": text(D(totals[-1]) - D(totals[0]))}
+    return {"file": "\r\n".join(lines) + "\r\n", "serial_number": "0012345", "opening_day": "2026-09-30", "opening": opened, "cold_water_total": totals,
+            "days": [f"2026-10-0{d}" for d in range(1, 6)], "cold_water_volume": [text(D(b) - D(a)) for a, b in zip([opened, *totals], totals)], "total": text(D(totals[-1]) - D(opened))}
 
 
 def money() -> dict:
@@ -172,6 +203,7 @@ def all_cases() -> dict[str, object]:
         "october_corrected": period_json(corrected), "november": period_json(november),
         "june_heat_off": period_json(off), "june_meter_failed": period_json(failed),
         "over_15_days": period_json(many), "exactly_15_days": period_json(some),
+        "failed_15_days": period_json(failing(15)), "failed_16_days": period_json(failing(16)),
         "density": [{"temperature": t, "density": text(density(D(t)))} for t in ("0", "20", "50", "65.54", "75.45", "90", "105.41", "150")],
         "estimate_error": estimate_error(), "heat_check": heat_check(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(),
     }

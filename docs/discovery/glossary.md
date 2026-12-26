@@ -62,6 +62,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | Russian | Meaning | Name |
 | --- | --- | --- |
 | День окончания периода | The day of the month on which a building's periods end | closing day |
+| - | The day on which a period ends unless somebody moved its end: a closing day in a certain month | closing date |
 | Срок сдачи | The day of the month on which the supplier wants the journal | due day |
 | Причина потери часов | Why a meter lost more than an hour: the heat was off, or the meter failed | cause (`heat_off`, `meter_failed`) |
 | Расчёт поставщика | The heat the supplier calculated for a whole period, with its document | supplier's heat |
@@ -75,6 +76,8 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | Доступ для поддержки | The time in which our support may look into an organisation | support access |
 | Пояснения | The second sheet of a journal, which explains estimates, causes and changes | explanations |
 | Полная выгрузка | One file with everything of an organisation | full download |
+| Оплаченный срок | What was paid for: a number of units from a first to a last day | term |
+| Оплачено до | The last day of the last term | paid date |
 | Модель прибора | What a profile is made for | device model |
 | Образец | A file on which a profile is tried | sample |
 

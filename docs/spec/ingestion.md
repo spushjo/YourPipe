@@ -9,7 +9,7 @@ Fields are in [data-model.md](data-model.md#entities-of-ingestion). What happens
 
 - A keeper drops one or many files, each up to 20 MB. The interface sends each in a request of its own, so that one bad file stops nothing. They name the organisation and nothing else: no building, no model.
 - Any file is taken, also one that nobody can read yet, because it may be the sample for a new profile. Only an empty file (`ingestion.empty`) and one above 20 MB (`ingestion.too_large`) are refused. The name is kept as it was, at most 255 characters.
-- **The same bytes again** in the same organisation answer with the import that exists, whatever its state, and change nothing. If that import was dropped, it is taken up again.
+- **The same bytes again** in the same organisation answer with the import that exists, whatever its state, and change nothing. If that import was dropped, it is `received` once more and read.
 - So the order "file A, then B, then A again" leaves B's values: A was uploaded before B and is not uploaded a second time. Whoever wants A's value back types it, with a reason.
 - The request answers at once with the import in the state `received`. The page follows it and may be left.
 
@@ -44,7 +44,7 @@ A profile is data (ADR-0004). It describes a table with one row per day and says
 | `header_row` | the row with the column titles, from 1 | 1 to 50 |
 | `day` | the column of the date | `title`; `patterns`, a list; `day_shift`, 0 or −1 ([what a day is](data-model.md#what-a-day-is)) |
 | `columns[]` | one for each quantity | `title`; `quantity` from the [list](data-model.md#quantities); `unit` |
-| `status` | the column with status codes | `title`; `separator`; `codes[]`, each with `code`, `text` in Russian and `normal` |
+| `status` | the column with status codes | `title`; `separator`; `codes[]`, each with `code`, `text` in Russian and `normal`. Empty pieces and codes marked `normal` are not stored; the others are, also unknown ones |
 | `decimal_signs` | how decimals are written in texts | `.`, `,` or both. A number with both signs in it is invalid. Spaces inside a number are ignored |
 | `no_value` | texts that mean "nothing" | such as `-` |
 | `skip_rows` | rows to pass over silently | beginnings of the first cell, such as `Итого` |
@@ -58,7 +58,7 @@ A profile is data (ADR-0004). It describes a table with one row per day and says
 
 ### The profile of the Эльф-03
 
-Ships with the program as version 1, published (D-21). It is written after the sample file and the archive pasted into the journal.
+Ships with the program as version 1 of "Посуточный архив", published (D-21). It is written after the sample file and the archive pasted into the journal.
 
 ```json
 {
@@ -67,7 +67,7 @@ Ships with the program as version 1, published (D-21). It is written after the s
   "sheet": 1,
   "serial_number": {"row": 1, "column": 1, "after": "Эльф (", "before": ")"},
   "header_row": 2,
-  "day": {"title": "Дата", "patterns": ["M/D/YYYY H:mm", "M/D/YYYY", "DD.MM.YYYY H:mm:ss", "DD.MM.YYYY H:mm", "DD.MM.YYYY"], "day_shift": 0},
+  "day": {"title": "Дата", "patterns": ["M/D/YYYY H:mm", "M/D/YYYY", "D/M/YYYY H:mm", "D/M/YYYY", "DD.MM.YYYY H:mm:ss", "DD.MM.YYYY H:mm", "DD.MM.YYYY"], "day_shift": 0},
   "columns": [
     {"title": "Наработка", "quantity": "hours_worked", "unit": "h"},
     {"title": "Q1_под", "quantity": "heat", "unit": "Gcal"},
@@ -88,7 +88,7 @@ Ships with the program as version 1, published (D-21). It is written after the s
 }
 ```
 
-The columns `Причина ненаработки_2`, `Наработка_2` and `Vc` are not read: nobody knows what they measure (Q-15). They stay in the stored file. The texts of the codes are to be confirmed, as the glossary says; they are shown and decide nothing.
+The columns `Причина ненаработки_2`, `Наработка_2` and `Vc` are not read: nobody knows what they measure (Q-15). They stay in the stored file. The texts of the codes are to be confirmed, as the glossary says; they are shown and decide nothing. The day-first patterns with a slash are there although the sample has none, so that a file from a computer with other settings is [recognised or asked about](#dates-in-either-order) and never read with day and month exchanged.
 
 <!-- BEGIN GENERATED: elf-import -->
 Result: 34 readings, 20.10.2026 to 22.11.2026, heat 100.80 Gcal, supply 7 167.20 m³, return 7 107.00 m³, 815.88 hours. Line 3 is 20.10.2026: 2.88 Gcal, 296 and 294.6 m³, 75.45 and 65.54 °C, 24 hours.
@@ -99,9 +99,9 @@ Result: 34 readings, 20.10.2026 to 22.11.2026, heat 100.80 Gcal, supply 7 167.20
 The consumer `ingestion.import` does this for one import after another. It ends in one step: everything taken, or nothing.
 
 1. The reader opens the file. If it can't: `ingestion.unreadable`.
-2. Every published profile for this format is tried. A profile **fits** if it finds all its column titles in the header row and a serial number.
-3. For each serial number found, `metering.find_meter` is asked for the meters of this organisation.
-4. The profile whose model is the model of the meter is taken. Models are compared without regard to case, spaces and hyphens, and with every name in `also_called`.
+2. Every **published** profile for this format is tried; a model has at most one published version of each of its profiles ([versions](#versions-of-a-profile)). A profile **fits** if it finds all its column titles in the header row and a serial number.
+3. For each serial number found, `metering.find_meter` is asked for the meters of this organisation. **One of them is meant:** the one in use; if none is, the one whose last day is the latest; if there is none with a last day, an archived one.
+4. The profile whose model is the model of that meter is taken. Models are compared without regard to case, spaces and hyphens, and with every name in `also_called`.
 
 | Found | Result |
 | --- | --- |
@@ -109,39 +109,46 @@ The consumer `ingestion.import` does this for one import after another. It ends 
 | a profile fits, no meter has the number | waits: `ingestion.unknown_meter`, with number and model. The page offers to add the meter with both filled in |
 | a profile fits, the meter has another model | waits: `ingestion.other_model`, with both names. The page offers to correct the model of the meter |
 | several profiles of the right model fit | if they give the same days and values, the one published last is taken; if not, it waits: `ingestion.two_profiles`, and a platform administrator has to make them distinct |
-| the meter's building is archived, or its unit locked | waits: `ingestion.building_archived`, `accounts.unit_locked` |
+| `accounts.check_write` refuses for the building or the point | waits, with its code: `accounts.building_archived`, `accounts.unit_locked`. That the subscription lapsed after the upload stops nothing here |
+| the metering point is archived | waits: `ingestion.point_archived` |
 
-5. The lines are read, the days found ([below](#dates-in-either-order)), and `metering.accept` takes them.
+5. The lines are read, the days found ([below](#dates-in-either-order)), and `metering.accept` takes them for the point of that meter.
 6. The import is `accepted` with its result, or `waiting` with a reason.
 
-A waiting import is taken up by itself when a meter with its serial number is added, corrected or replaced, and when a building is restored or a unit unlocked. After a new profile a person presses "read again", because a profile serves everybody and background work never crosses organisations.
+A device that was moved has meters at two points. Its file, which may hold the days of both places, goes to the place where it is now; the days before are counted as outside. Whoever still lacks days of the old place types them there. This keeps one import to one point, and the case is rare.
+
+**A waiting import is taken up by itself** when a meter with its serial number is added, corrected or replaced; when its metering point or building is restored; and when units of the organisation are unlocked (`accounts.units_changed.v1`). After a new profile a person presses "read again", because a profile serves everybody and background work never crosses organisations. When the organisation is closed (`accounts.organisation_closed.v1`), its waiting imports are dropped.
 
 ## Lines
 
-Rows after the header are read until the end of the file. A row that is empty, or begins with a text of `skip_rows`, is passed over. Every other row is a day or a refused line:
+Rows after the header are read until the end of the file. A row that is empty, or begins with a text of `skip_rows`, is passed over. Every other row is a **line**. First the file as a whole is judged, in this order, and the first that applies ends it:
 
-| Code | When |
+1. No line is a day under any pattern: `ingestion.no_days`.
+2. The order of day and month can't be told: `ingestion.date_order` ([below](#dates-in-either-order)).
+3. More than half of the days stand on several lines with different values, as in an hourly archive: `ingestion.not_daily`.
+4. More than half of the lines are refused by the table below, so the profile probably doesn't fit: `ingestion.mostly_bad`.
+5. Every day that is left lies outside the [days of the device](metering.md#replacing-or-resetting-a-meter): `ingestion.days_outside`, with both ranges. The usual reason is a wrong opening day.
+
+In each case nothing is taken and the import waits. Otherwise the good lines are taken, the import is `accepted`, and its result lists each refused line with number, code and the text of the row. Its day has no reading, so `periods` will estimate it, and the keeper can type it.
+
+| Code of a line | When |
 | --- | --- |
-| `bad_day` | the day fits no pattern |
+| `bad_day` | the day doesn't fit the pattern |
 | `bad_number` | a value of the profile is no number, or longer than [allowed](data-model.md#units-precision-and-rounding); with the column's title |
 | `no_value` | a value of the profile is missing; with the column's title |
-| `same_day_twice` | two lines have the same day and other values: both are refused. If they are equal, the second is passed over |
+| `same_day_twice` | two or more lines have the same day and different values: all of them are refused. If they are equal, the first is taken and the others are passed over |
 | the checks with the severity "refuse" | `metering` judged it ([checks](metering.md#checks-on-readings)) |
 
-- **One bad line among good ones:** the good ones are taken, the import is `accepted`, and its result lists each refused line with number, code and the text of the row. Its day has no reading, so `periods` will estimate it, and the keeper can type it.
-- If more than half of the lines are refused, the profile probably doesn't fit: nothing is taken, `ingestion.mostly_bad`.
-- If no line is a day: `ingestion.no_days`. If days have several rows, as in an hourly archive: `ingestion.not_daily`.
-- If every day lies outside the meter's days: `ingestion.days_outside`, with both ranges. The usual reason is a wrong opening day.
-- At most 1 000 refused lines are listed; the number is always exact.
+At most 1 000 refused lines are listed; the number is always exact.
 
 ## Dates in either order
 
 The Эльф-03's file has `10/20/2026`, the archive in the journal `20.10.2026`, and `11/5/2026` alone could be the 5th of November or the 11th of May.
 
-1. Every pattern of the profile that fits **all** lines is a candidate. For a cell that is a real date there is only one.
-2. With one candidate, it is taken. With several, the one in which more lines are exactly one day after the line before wins. In the sample the month-first pattern gives 33 of 33; a day-first one would fit only 12 of the 34 lines and be no candidate.
-3. If two are equal, as with a file of one line, the import waits: `ingestion.date_order`. The page shows the first and last day in both readings, and the keeper chooses. The choice holds for this import only.
-4. If no pattern fits all lines, the one that fits most is taken and the others are refused as `bad_day`; the rule about half of the lines then applies.
+1. A pattern is a **candidate** if no other pattern fits more lines. A cell that is a real date fits every pattern and is taken as it is.
+2. With one candidate, it is taken. With several, the one in which more lines are exactly one day after the line before wins. In the sample the month-first pattern fits all 34 lines, and 33 of them follow the one before; a day-first one fits only 12 lines and is no candidate.
+3. If two are equal and would give different days, as with a file of one line, the import waits: `ingestion.date_order`. The page shows the first and last day in both readings, and the keeper chooses. The choice is stored with the import (`date_pattern`) and used whenever it is read again.
+4. Lines that don't fit the pattern taken are refused as `bad_day`, such as a remark under the table.
 5. The lines need not be in order. Whether days are missing in between is not judged here.
 
 ## States of an import
@@ -150,29 +157,34 @@ The Эльф-03's file has `10/20/2026`, the archive in the journal `20.10.2026`
 | --- | --- | --- |
 | `received` | stored, will be read by itself | to one of the next two, within seconds |
 | `accepted` | its days are taken; `result` has the counts | a keeper may have it read again |
-| `waiting` | nothing was taken; `reason_code` says why and `reason_data` with what | by itself, by "read again", or it is dropped |
-| `dropped` | a keeper said it is not needed | uploading it again takes it up |
+| `waiting` | nothing was ever taken from it; `reason_code` says why and `reason_data` with what | by itself, by "read again", or it is dropped |
+| `dropped` | a keeper said it is not needed, or the organisation was closed | uploading it again takes it up |
 
-The **result** counts days that are new, changed, the same, stored without counting (an earlier upload), offered against a typed value, outside the meter, and refused lines, and has the first and last day. The page also shows how many days of the file have a check to answer.
+The **result** counts days that are new, changed, the same, stored without counting (an earlier upload), offered against a typed value, outside the meter, and refused lines, and has the first and last day and every status code that the profile doesn't know, with its days. The page also shows how many days of the file have a check to answer.
 
-`ingestion.failed` is a fault of ours after eight attempts; the text says so and asks to try later. Every other reason names what the person can do ([texts](screens.md#why-a-file-waits)).
+`ingestion.failed` is a fault of ours after eight attempts; the text says so and asks to try later. Every other reason names what the person can do ([texts](screens-texts.md#why-a-file-waits)).
 
 ### Reading an import again
 
-A keeper can do it with any import that is waiting or accepted. Use it after a new profile, or after correcting an opening day. The moment of upload stays the first one, so old values never win over newer files. If a new version of the profile reads the same file differently, the new reading of it counts, because of two revisions with the same upload the higher one wins.
+A keeper can do it with any import that is waiting or accepted. Use it after a new profile, or after correcting an opening day. The moment of upload stays the first one, so old values never win over newer files.
+
+- If the profile now reads the file differently, its new values take the place of those it brought before ([rule](metering.md#which-value-counts)); going back to the values of the first version works the same way.
+- **If an accepted import can't be read any more,** because its profile was withdrawn or its building archived, it stays `accepted` with the result it had, and the page adds why the last attempt failed (`reason_code`). What it brought stays.
 
 ## Making a device profile
 
 For platform administrators (C-23), in the interface.
 
-1. They choose a model or add one, with the names people type for it (`also_called`). Such a name is a setting for everybody: two models can't share one (`ingestion.name_taken`).
+1. They choose a model or add one, with the names people type for it (`also_called`). Such a name is a setting for everybody: two models can't share one (`ingestion.name_taken`). A model may have several profiles, each with a name, because one device can be read out by several programs.
 2. They fill the profile beside a **sample**, a file that is stored with the profile and with no organisation. The form shows the first rows of the sample and offers its titles for the columns.
 3. **Trying it** reads the sample with exactly the import's code and shows what would come out: serial number, days, values in the platform's units, status codes, refused lines, the results of the checks (`metering.check`), and which other published profiles fit the same sample. Nothing is stored as a reading.
-4. **Publishing** needs a trial of this exact definition that gave at least one day and no `two_profiles`: otherwise `ingestion.not_tried`. A published version never changes. It takes the place of the version before.
-5. A change is a new version, as a draft that starts from the last one.
+4. **Publishing** needs a good trial of this exact definition, one that gave at least one day and no `two_profiles`: otherwise `ingestion.not_tried`. The draft keeps a hash of the definition that was tried.
 
+### Versions of a profile
+
+- A published version never changes. A change is a new version of the same name, as a draft that starts from the last one. When it is published, the version before is `replaced` and tried on no file any more.
 - **What a new version does to earlier imports: nothing.** Their readings stay, and each names the version that read it. If the old version was wrong, the organisations concerned read their files again; the list of a version's use shows the number of imports and organisations, without names.
-- A profile can be withdrawn. Files for it then wait with `ingestion.no_profile`.
+- The published version can be withdrawn. Files for it then wait with `ingestion.no_profile`; the version before doesn't come back by itself.
 - Samples are seen by platform administrators only and deleted 30 days after upload, or by hand. They may contain a serial number and one building's consumption, so they are kept no longer than the work takes. A trial after that needs the file again.
 
 ## What a polling driver will deliver
@@ -184,6 +196,10 @@ Not built in the first version (D-11). What is fixed now, so that it can be adde
 - if the protocol delivers values and no file, the driver writes them as CSV with titles, and a profile reads it;
 - a driver never talks to `metering` or `periods`.
 
+## The meaning of a status code
+
+`metering` stores codes as the meter wrote them. The interface asks `ingestion` for the Russian texts of a model's codes, from its published profiles, and shows a code without a text as it is.
+
 ## Errors
 
-`ingestion.import`, `ingestion.profile`, `ingestion.model` (not found); `ingestion.empty`, `ingestion.too_large`, `ingestion.profile_incomplete`, `ingestion.profile_field` with the field (invalid); `ingestion.not_tried`, `ingestion.published`, `ingestion.name_taken`, `ingestion.not_waiting` (conflict). The reasons of a waiting import are named above.
+`ingestion.import`, `ingestion.profile`, `ingestion.model`, `ingestion.sample` (not found); `ingestion.empty`, `ingestion.too_large`, `ingestion.date_pattern`, `ingestion.profile_incomplete`, `ingestion.profile_field` with the field (invalid); `ingestion.not_tried`, `ingestion.published`, `ingestion.name_taken`, `ingestion.not_waiting` (conflict). The reasons of a waiting import are named above.

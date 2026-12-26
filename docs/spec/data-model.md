@@ -24,18 +24,19 @@ Alternative considered: one row for each device and a table of its chains. It wo
 
 | Entity | Kind | Fields |
 | --- | --- | --- |
-| `user_account` | open: read before anybody is known | `email text`, in lower case, unique; `name text`; `password_hash text`; `email_confirmed_at timestamptz?`; `platform_administrator boolean`; `trial_used_at timestamptz?`; `removed_at timestamptz?` |
+| `user_account` | open: read before anybody is known | `email text?`, in lower case, unique; `name text`; `password_hash text?`; `platform_administrator boolean`; `trial_used_at timestamptz?`; `removed_at timestamptz?`. Email and password are null once the account is removed |
 | `session` | open: read before anybody is known | `token_hash bytea`; `user_id`; `last_used_at`; `ended_at timestamptz?`; `support_access_id uuid?`, set while a platform administrator looks into an organisation |
-| `user_link` | open: used before sign-in | a link sent by mail: `token_hash`; `user_id`; `purpose` (`confirm_email`, `change_email`, `reset_password`); `email`; `expires_at`; `used_at?` |
-| `organisation` | organisation; its own id is `organisation_id` | `name text`; `time_zone text`, an IANA name; `subscription_id uuid?`; `uncovered_since date?`; `closed_at timestamptz?`; `remove_after date?` |
-| `organisation_day` | open: timers have no organisation ([ADR-0008](../adr/0008-work-at-a-set-time.md)) | `organisation_id`; `time_zone`; `last_day_started date?`; no row once it is closed |
+| `user_link` | open: used before sign-in | a link sent by mail: `token_hash`; `purpose` (`sign_up`, `change_email`, `reset_password`); `user_id?`, null for `sign_up`; `email`; `name text?`, only for `sign_up`; `expires_at`; `used_at?`; `replaced_at?` |
+| `organisation` | organisation; its own id is `organisation_id` | `name text`; `time_zone text`, an IANA name; `closed_at timestamptz?`; `remove_after date?` |
+| `organisation_state` | open: timers and payments have no organisation ([ADR-0008](../adr/0008-work-at-a-set-time.md)); ids and dates only | `organisation_id`; `time_zone`, kept in step with the organisation; `subscription_id?`; `uncovered_since date?`, set while no subscription covers it; `closed boolean`; `last_day_started date?` |
 | `membership` | organisation, and each user reads their own rows | `user_id`; `role` (`administrator`, `journal_keeper`, `viewer`); `support_access_id uuid?`; `ends_at timestamptz?`, only for support; `work_mail boolean`; `ended_at timestamptz?`; `ended_by?` |
 | `invitation` | organisation | `email`; `role`; `token_hash`; `expires_at`; `accepted_at?`; `withdrawn_at?` |
 | `building` | organisation | `address text`; `name text?`, what the staff call it; `archived_at?` |
-| `subscription` | open: covers several organisations, holds none of their data | `user_id`, unique: the payer; `time_zone text`; `counts` (`building`, `meter`); `paid_units integer`; `term` (`month`, `year`)`?`; `term_starts date`; `paid_until date`; `anchor_day smallint?`; `unit_price numeric(12,2)?`; `next_unit_price numeric(12,2)?`; `trial boolean`; `renews boolean`; `next_units integer?`; `next_term?`; `cancelled_at?`; `choice_until date?` |
-| `unit` | organisation | `unit_id`: the id of the building or metering point it stands for; `kind` (`building`, `meter`); `subscription_id?`; `claimed_at`; `released_at?`; `locked_at?`; `kept boolean`, named by the payer |
-| `price` | open: the same for everybody; fixed | `counts`; `term`; `amount numeric(12,2)` in roubles; `valid_from timestamptz` |
-| `payment` | open: belongs to a user, like the subscription | `subscription_id`; `provider` (`tbank`, `invoice`); `reason` (`first`, `renewal`, `more_units`); `amount numeric(12,2)`; `units integer`; `term`; `unit_price`; `covers_from date`, `covers_until date`; `state`; `provider_payment_id text?`; `error_code text?`; `paid_at?`; `receipt_url text?`; `refunded numeric(12,2)`, noted by hand; `invoice_number text?`; `note text?` |
+| `subscription` | open: covers several organisations, holds none of their data | `user_id`, unique: the payer; `time_zone text`; `used_buildings integer`, `used_meters integer`: the units not released, changed only under this row's lock; `renews boolean`; `next_units integer?`; `next_length?` (`month`, `year`); `next_price numeric(12,2)?`; `anchor_day smallint?`; `cancelled_at?`; `choice_until date?` |
+| `term` | open, as `subscription` | what was paid for: `subscription_id`; `payment_id?`, null for the trial; `counts` (`building`, `meter`); `units integer`; `length` (`trial`, `month`, `year`, `other`); `works_from date`, `first_day date`, `last_day date`; `unit_price numeric(12,2)?`; `withdrawn_at?` |
+| `unit` | open: counted across organisations; ids and dates only | `unit_id`: the id of the building or metering point it stands for; `kind` (`building`, `meter`); `organisation_id`; `building_id`; `claimed_at`; `released_at?`; `released_with_building boolean`; `locked_at?`; `kept boolean`, named by the payer |
+| `price` | open: the same for everybody; fixed | `counts`; `length` (`month`, `year`); `amount numeric(12,2)` in roubles; `valid_from timestamptz` |
+| `payment` | open: belongs to a user, like the subscription | `subscription_id`; `provider` (`tbank`, `invoice`); `reason` (`term`, `renewal`, `more_units`); `amount numeric(12,2)`; `counts`; `units integer`; `length`; `unit_price`; `first_day date`, `last_day date`; `keep uuid[]`; `takes_over uuid?`, an organisation to be put under the subscription; `state`; `provider_payment_id text?`; `error_code text?`; `paid_at?`; `receipt_url text?`; `refunded numeric(12,2)`, noted by hand; `invoice_number text?`; `note text?` |
 | `payment_card` | open, as `payment` | `subscription_id`, unique; `provider`; `token text`, the provider's name for the card; `masked text`, such as `*1234`; `expires text` |
 | `support_access` | open: read by a platform administrator before they are let in | `organisation_id`; `organisation_name text`; `opened_by`; `ends_at`; `ended_at?`; `ended_by?`; `note text` |
 | `support_use` | organisation, fixed | `support_access_id`; `user_id`; `at`; `method`; `path`; `object_id uuid?` |
@@ -44,21 +45,21 @@ Alternative considered: one row for each device and a table of its chains. It wo
 | `export`, `export_file` | organisation | [the full download](accounts.md#the-full-download) |
 | `accounts_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
-A user has at most one subscription, and it covers every organisation whose `subscription_id` names it ([rules](accounts.md)).
+A user has at most one subscription, and it covers every organisation whose row in `organisation_state` names it ([rules](accounts-subscription.md#which-organisations-a-subscription-covers)). Whether it is on trial, paid, overdue or lapsed follows from its terms.
 
 ## Entities of metering
 
 | Entity | Kind | Fields |
 | --- | --- | --- |
-| `quantity` | open: the same for everybody | `name text`, the key; `resource` (`heat`, `water`, `electricity`); `unit text`; `adds` (`sum`, `mean`, `total`); `total_of text?`: for a running total, the daily quantity it adds up |
+| `quantity` | open: the same for everybody | `name text`, the key; `resource?` (`heat`, `water`, `electricity`), null for one that every resource has; `unit text`; `adds` (`sum`, `mean`, `total`); `total_of text?`: for a running total, the daily quantity it adds up |
 | `metering_point` | organisation | `building_id`; `name text`, "Ввод 1" if nobody names it; `resource`; `archived_at?` |
-| `meter` | organisation | `metering_point_id`; `device_id uuid`: the same for all rows of one device; `serial_number text`; `model text`, as chosen or typed; `opening_day date`; `opening jsonb`: running totals by quantity; `opening_source text`: where they were read; `last_day date?`, null while in use |
+| `meter` | organisation | `metering_point_id`; `device_id uuid`: the same for all rows of one device; `serial_number text`; `model text`, as chosen or typed; `opening_day date`; `opening jsonb`: running totals by quantity; `opening_source text`: where they were read; `last_day date?`, null while in use; `in_use boolean`: no last day, and its point is not archived; `removed_at?`: the replacement that made it was taken back |
 | `meter_replacement` | organisation, fixed | `metering_point_id`; `kind` (`replaced`, `reset`); `old_meter_id`; `new_meter_id`; `reason text` |
-| `reading` | organisation, fixed | `metering_point_id`; `device_id`; `day date`; `hour smallint?`, null for a whole day; `revision integer`; `values jsonb`; `status_codes text[]`; `source` (`file`, `hand`); `counts_from timestamptz`; `offered boolean`; `chosen_from uuid?`; `import_id uuid?`; `line integer?`; `reason text?` |
+| `reading` | organisation, fixed | `metering_point_id`; `device_id`; `day date`; `hour smallint?`, null for a whole day; `revision integer`; `values jsonb?`, null when a typed day was taken back and nothing is left; `status_codes text[]`; `source` (`file`, `hand`); `uploaded_at timestamptz?`: when its file was uploaded; `counts boolean`; `offered boolean`; `chosen_from uuid?`; `import_id uuid?`; `line integer?`; `reason text?` |
 | `check_answer` | organisation, fixed | `reading_id`; `check text`: the code of the check; `note text` |
 | `metering_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
-- `serial_number` is unique in an organisation among meters without a `last_day`. The same device can so come back later, or move to another building.
+- `serial_number` is unique in an organisation, without regard to the case of letters, among meters that are `in_use`. The same device can so come back later, or move to another building.
 - `opening` and `closing` use the names of the daily quantities: `{"heat": "17.551", "supply_volume": "525.491"}` is what the meter had counted by the end of `opening_day`.
 - `reading` is unique by organisation, point, day, hour (null counts as equal) and revision. Which revision counts is settled in [metering.md](metering.md#which-value-counts).
 - `hour` is always null in the first version. Hourly archives are not read (`product.md`, What it leaves out), and the column costs nothing now and a rebuilt key later.
@@ -68,9 +69,9 @@ A user has at most one subscription, and it covers every organisation whose `sub
 | Entity | Kind | Fields |
 | --- | --- | --- |
 | `device_model` | open: the same for everybody | `name text`, unique; `also_called text[]`: how people typed it; `resource` |
-| `device_profile` | open: the same for everybody | `device_model_id`; `version integer`; `state` (`draft`, `published`, `withdrawn`); `definition jsonb` ([fields](ingestion.md#what-a-device-profile-describes)); `published_at?`; `published_by?` |
+| `device_profile` | open: the same for everybody | `device_model_id`; `name text`: which of the model's exports it reads, such as "Посуточный архив"; `version integer`; `state` (`draft`, `published`, `replaced`, `withdrawn`); `definition jsonb` ([fields](ingestion.md#what-a-device-profile-describes)); `tried bytea?`: hash of the definition that the last good trial had; `published_at?`; `published_by?` |
 | `profile_sample` | open: the trial of a platform administrator, stored with no organisation | `device_profile_id`; `name text`; `bytes bytea`; `delete_after date` |
-| `import` | organisation | `import_file_id`; `state`; `reason_code text?`; `reason_data jsonb?`; `serial_number text?`; `meter_id?`; `metering_point_id?`; `device_profile_id?`; `first_day date?`; `last_day date?`; `result jsonb?`: the counts and refused lines; `finished_at?`; `dropped_by?` |
+| `import` | organisation | `import_file_id`; `state`; `reason_code text?`; `reason_data jsonb?`; `serial_number text?`; `meter_id?`; `metering_point_id?`; `device_profile_id?`; `date_pattern text?`, if a keeper chose one; `first_day date?`; `last_day date?`; `result jsonb?`: the counts, refused lines and unknown status codes; `finished_at?`; `dropped_by?` |
 | `import_file` | organisation, fixed | `name text`; `size integer`; `sha256 bytea`; `bytes bytea`; unique by organisation and `sha256` |
 | `ingestion_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
@@ -81,16 +82,16 @@ A user has at most one subscription, and it covers every organisation whose `sub
 | Entity | Kind | Fields |
 | --- | --- | --- |
 | `closing_day` | organisation, fixed | `building_id`; `day smallint`, 1 to 28, or 31 for the last day of the month. The newest row counts |
-| `period` | organisation | `metering_point_id`; `building_id`; `meter_id`; `first_day date`; `last_day date`; `month date`: the first of the month it is named after; `end_moved boolean`; `end_reason text?`; `split_after boolean`: the next period was split off this one; `state` (`open`, `closed`); `removed_at?`: an open one that a replaced meter made void |
+| `period` | organisation | `metering_point_id`; `building_id`; `meter_id`; `first_day date`; `last_day date`; `closing_date date`: the closing day it belongs to, also if its end was moved; `month date`: the first of that day's month; `end_reason text?`, if the end was moved; `split_reason text?`, if it was split off the one before; `state` (`open`, `closed`); `outdated_since timestamptz?`: its newest statement differs from what holds now; `removed_at?`: made void before it was closed |
 | `lost_hours_cause` | organisation, fixed | `metering_point_id`; `day date`; `cause` (`heat_off`, `meter_failed`); `note text?`. The newest row of a day counts |
-| `supplier_heat` | organisation, fixed | `period_id`; `heat numeric`, null to take it back; `document text`. The newest row counts |
+| `supplier_heat` | organisation, fixed | `period_id`; `first_day`, `last_day`: the period's days when it was entered; `heat numeric`, null to take it back; `document text`. The newest row counts, as long as the period still has these days |
 | `statement` | organisation, fixed | `period_id`; `version integer`, from 1; `rules_version integer`; `content jsonb` ([below](#the-statement)) |
 | `correction` | organisation, fixed | `period_id`; `statement_id`: the statement it contradicts; `kind` (`day`, `cause`, `supplier_heat`, `opening`, `end`); `day date?`; `was jsonb`; `is jsonb`; `key text`: names the new fact |
 | `activity` | organisation | a signal that somebody works on a period: `period_id?`; `person text`, a random number for one day; `at`; deleted once counted ([why](operations.md#measures-of-success)) |
 | `periods_measure` | open: counts, no content | `organisation_id`; `month date`; `name text`; `value numeric` |
 | `periods_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
-A correction is unique by statement, kind, day and `key`, where `key` is the id of the row that brought the new fact. It is **open** while its statement is the newest of the period, and **settled** once the period has a newer one. So nobody has to mark it.
+A correction is unique by statement, kind, day and `key`, where `key` is the id of the row that brought the new fact. The rows are the record of what was found and when. Whether a period **has open corrections** is `outdated_since`: `periods` sets it when it finds a difference and clears it when there is none any more, because the period was closed again or a change was undone.
 
 ### The statement
 
@@ -99,9 +100,11 @@ A correction is unique by statement, kind, day and `key`, where `key` is the id 
 | Key | Holds |
 | --- | --- |
 | `first_day`, `last_day`, `month` | the days, and the month in the heading |
-| `meter` | `meter_id`, `serial_number`, `model` |
+| `meter_id` | the meter. Its serial number and model are not here but in the journal, because they are no figures and may be corrected |
 | `opening`, `closing` | running totals: `heat`, `supply_volume`, `return_volume`, `supply_mass`, `return_mass`, `hours_worked` |
-| `days[]` | `day`; `source` (`reading`, `hand`, `estimate`, `missing`); `reading_id`; `copied_from`, a day, for an estimate; `status_codes`; `cause`; and the values: `hours_worked`, `hours_lost`, `supply_volume`, `return_volume`, `supply_mass`, `return_mass`, `flow_difference`, `supply_temperature`, `return_temperature`, `temperature_difference`, `heat` |
+| `opening_source` | where the opening readings were read; only in the first period of a meter |
+| `moved_end`, `split` | `from`, the closing day, and `reason`; `day`, the first of the second part, and `reason`: in both parts |
+| `days[]` | `day`; `source` (`reading`, `hand`, `estimate`, `missing`); `reading_id`; `copied_from`, a day, for an estimate; `reason`, for a typed day; `status_codes`; `cause`; and the values: `hours_worked`, `hours_lost`, `supply_volume`, `return_volume`, `supply_mass`, `return_mass`, `flow_difference`, `supply_temperature`, `return_temperature`, `temperature_difference`, `heat` |
 | `totals` | the same quantities as `opening`, and `hours_lost` |
 | `means` | `flow_difference`, `supply_temperature`, `return_temperature`, `temperature_difference`, and `days`: over how many |
 | `correction` | `heat`, `measured_heat`, `hours_worked`, `failed_hours` |
@@ -114,16 +117,17 @@ A correction is unique by statement, kind, day and `key`, where `key` is the id 
 | --- | --- | --- |
 | `supplier` | organisation | `name text`; `resource`; `journal_template_id`; `archived_at?` |
 | `supplier_requisite` | organisation, fixed | what a form asks for and no meter knows: `building_id`; `metering_point_id?`, null if it holds for the whole building; `field text`, a name from the template; `value text`. The newest row counts |
-| `building_supplier` | organisation | `building_id`, unique; `supplier_id`; `due_day smallint?`, 1 to 31: the day the supplier wants the journal |
-| `journal_template` | open: the same for everybody | `name text`; `standard boolean`; `version integer`; `state` (`draft`, `published`, `withdrawn`); `definition jsonb` ([fields](journals.md#what-a-journal-template-describes)); `workbook bytea`; `published_at?` |
-| `journal` | organisation, fixed | `period_id`; `statement_id`; `correction_number integer`, 0 for the first; `journal_template_id`; `requisites jsonb`, as they were; `building_address text`; `organisation_name text`; `month date`, `first_day`, `last_day`, for lists |
+| `building_supplier` | organisation | `building_id`, unique; `supplier_id?`; `due_day smallint?`, 1 to 31: the day the supplier wants the journal |
+| `journal_template` | open: the same for everybody | `name text`; `standard boolean`; `version integer`; `state` (`draft`, `published`, `replaced`, `withdrawn`); `definition jsonb` ([fields](journals.md#what-a-journal-template-describes)); `workbook bytea`; `tried bytea?`, as for a profile; `published_at?` |
+| `template_trial` | open: made from a made-up period | `journal_template_id`, unique; `xlsx bytea`; `pdf bytea`; `made_at` |
+| `journal` | organisation, fixed | `period_id`; `statement_id`; `correction_number integer`, 0 for the first; `journal_template_id`; `serial_number text`, `model text`; `requisites jsonb`, as they were; `building_address text`; `organisation_name text`; `month date`, `first_day`, `last_day`, for lists |
 | `journal_mark` | organisation, fixed | `journal_id`; `state` (`ready`, `failed`, `sent`, `accepted`, `returned`, `replaced`); `on_day date?`; `reason text?` |
 | `journal_file` | organisation, fixed | `journal_id`; `format` (`pdf`, `xlsx`); `sha256`; `bytes`; unique by journal and format |
 | `old_journal` | organisation | a journal from before the platform: `building_id`; `name text`; `note text?`; `size`; `sha256`; `bytes`; `removed_at?`, which hides it |
 | `journals_measure` | open: counts, no content | as `periods_measure` |
 | `journals_change` | organisation, fixed | see below |
 
-`building_supplier`, `journal_mark` and `old_journal` are new beside the architecture's list. The state of a journal is its newest mark, so that the journal itself can be a table that nothing changes.
+The state of a journal is its newest mark, so that the journal itself can be a table that nothing changes.
 
 ## Record of changes
 
@@ -141,14 +145,16 @@ The list ships with `metering` ([ADR-0004](../adr/0004-configuration-and-drivers
 | `hot_water_heat` | heat | Gcal | sum | 2 |
 | `supply_volume`, `return_volume` | heat | m³ | sum | 2 |
 | `supply_temperature`, `return_temperature`, `cold_water_temperature` | heat | °C | mean | 2 |
-| `hours_worked` | all | h | sum | 2 |
+| `hours_worked` | every one | h | sum | 2 |
 | `heat_total`, `supply_volume_total`, `return_volume_total`, `hours_worked_total` | as the quantity | as the quantity | total | 2 |
 | `cold_water_volume`, `hot_water_volume` | water | m³ | sum | 3 |
 | `cold_water_total`, `hot_water_total` | water | m³ | total | 3 |
 | `electricity`, `electricity_day`, `electricity_night` | electricity | kWh | sum | 2 |
 | `electricity_total`, `electricity_day_total`, `electricity_night_total` | electricity | kWh | total | 2 |
 
-- **sum**: the period's value is the sum of its days. **mean**: the plain mean over the days that count for it (D-34). **total**: a running total; the value of a day is this total minus the one of the day before, and is unknown if that one is missing. `metering.days` returns the difference under the name in `total_of`. A value the file gives for the day itself wins over a difference.
+- **sum**: the period's value is the sum of its days. **mean**: the plain mean over the days that count for it (D-34). **total**: a running total at the end of the day.
+- **A total is stored as it was read,** never a difference. `metering.days` computes the value of the day each time: this total minus the one of the day before, and gives it under the name in `total_of`. For the first day of a meter, the opening reading is the day before. A value the file gives for the day itself wins over a difference.
+- **If the day before has no total, or a higher one, the day has no value,** and `periods` treats it as missing, like every day without one (D-16). That is rough, because the next total says what the gap consumed as a whole. No file with totals only has been seen yet; the first real one may bring a finer rule.
 - A cold water meter whose file has only running totals, made up for S-10:
 
 <!-- BEGIN GENERATED: water -->
@@ -162,9 +168,10 @@ The list ships with `metering` ([ADR-0004](../adr/0004-configuration-and-drivers
 05.10.2026;126,500
 ```
 
-| Day | Total read, m³ | Stored volume, m³ |
+| Day | Total in the file, m³ | Volume of the day, m³ |
 | --- | --- | --- |
-| 01.10.2026 | 118.204 | none: the total before it is unknown |
+| 30.09.2026, opening reading | 116.054 |  |
+| 01.10.2026 | 118.204 | 2.15 |
 | 02.10.2026 | 120.377 | 2.173 |
 | 03.10.2026 | 121.950 | 1.573 |
 | 04.10.2026 | 124.081 | 2.131 |
@@ -198,7 +205,7 @@ Everything else is exact. A sum is taken over exact values and rounded when it i
 
 ## What a day is
 
-- A day is the calendar date the meter prints. A row stamped `21.10.2026 0:00` is the day 21 October 2026. The sample supports it: the journal treats its rows this way, and so does the owner's reading of it. If a model stamps the end of a day instead, its profile says `day_shift: -1`, and the row above would be 20 October. The glossary marks this as unconfirmed for the Эльф-03. A wrong shift would move every value by one day, change the edges of each period and nothing inside it.
+- A day is the calendar date the meter prints. A row stamped `21.10.2026 0:00` is the day 21 October 2026. That is my reading of the sample, whose journal puts the row stamped `21.10.2026` into the line of the 21st; nobody who knows the device has confirmed it. If a model stamps the end of a day instead, its profile says `day_shift: -1`, and the row above would be 20 October. A wrong shift would move every value by one day, change the edges of each period and nothing inside it.
 - A day has 24 hours. The meter's report hour, the hour at which its day begins, is a field for the form and moves nothing.
 - "Today" is the date in the time zone of the organisation. It decides from when a period can be closed (D-32), when reminders go out and when a paid term ends. No reported number depends on it.
 - A user who works for organisations in two zones sees each in its own.
@@ -207,10 +214,10 @@ Everything else is exact. A sum is taken over exact values and rounded when it i
 
 | | What | Where |
 | --- | --- | --- |
-| As received | the file, byte for byte; every value of every line taken, in the platform's units, with import and line; every value typed, with person, moment and reason; opening readings | `import_file`, `reading`, `meter` |
+| As received | the file, byte for byte; every value of every line taken, in the platform's units, with import and line; the status codes that don't mean "normal"; every value typed, with person, moment and reason; opening readings | `import_file`, `reading`, `meter` |
 | Derived each time | the value that counts for a day, the results of checks, estimates, masses, totals and means of an open period, open corrections, the state of a subscription | nowhere |
 | Frozen when a period is closed | the statement: all days with their sources, all totals, the version of the rules | `statement` |
-| Frozen when the journal is made | contract data, address, organisation name, template version, both files | `journal`, `journal_file` |
+| Frozen when the journal is made | serial number and model, contract data, address, organisation name, template version, both files | `journal`, `journal_file` |
 
 A sent journal is shown from the last two rows. Nothing is computed for it again (S-05). A journal that was closed and never sent is frozen too; what changes is that a newer one takes its place.
 
@@ -220,24 +227,24 @@ Who or what moves a thing, and what can't be undone. "Lapsed", "open" and simila
 
 | Thing | States and moves | Can't be undone |
 | --- | --- | --- |
-| user | unconfirmed → confirmed, by the link in the mail → removed, by the person | removed: email and password are erased, the name stays in the records of organisations |
-| invitation | open → accepted, by the invited; → withdrawn, by an administrator; → *expired* after 7 days | all but open |
+| user | (link sent) → active, by opening the link and choosing a password → removed, by the person | removed: email and password are erased, the name stays in the records of organisations |
+| invitation | open → accepted, by the invited; → withdrawn, by an administrator or a newer one; → *expired* after 7 days | all but open |
 | membership | active → ended, by an administrator or the person | ended; a new invitation makes a new one |
 | organisation | active → closed, by an administrator → its data removed after 3 years, by the platform | both |
-| subscription | *trial*, *paid*, *overdue* (14 days after `paid_until`), *lapsed*; each follows from dates and payments ([table](accounts-subscription.md#what-a-lapsed-subscription-stops)) | |
-| unit | active ↔ locked, by a renewal for fewer or by the payer; → released, by archiving | |
-| building, metering point | active ↔ archived, by an administrator; a keeper may archive a point | |
-| meter | in use → ended with a last day, by a replacement or reset | the last day, once a period that ends there is closed |
-| payment | `created` → `paid`, `failed`, by the provider's message or an answer to our question | paid and failed |
+| subscription | *trial*, *paid*, *overdue* (14 days after the last paid day), *lapsed*; each follows from its terms ([table](accounts-subscription.md#what-a-lapsed-subscription-stops)) | |
+| unit | active ↔ locked, by a term with fewer or by the payer; → released, by archiving; → active again, by restoring | |
+| building, metering point | active ↔ archived; a building by an administrator, a point by a keeper too | |
+| meter | in use → ended with a last day, by a replacement or reset; back, by [taking it back](periods.md#a-meter-that-is-replaced-or-reset) | the last day, once a period that ends there is closed |
+| payment | `created` → `paid`, `failed`, by the provider's message or an answer to our question; → `abandoned`, by a newer one; `failed`, `abandoned` → `paid`, if the provider says so later; `paid` → `withdrawn`, only an invoice, by a platform administrator | withdrawn; a paid card payment |
 | support access | open → ended, by an administrator, or by time | ended |
-| import | `received` → `accepted`, `waiting`; `waiting` or `accepted` → `received`, when a keeper has it read again; `waiting` → `dropped`, by a keeper | dropped; what an accepted one has brought stays |
-| device profile, journal template | `draft` → `published`, `withdrawn`, by a platform administrator | published: a version never changes again; withdrawn can't return, a new version can |
-| reading | *counts*, *offered* (waits for a person's choice), *superseded* | nothing is deleted |
+| import | `received` → `accepted` or `waiting`, by the platform; `waiting` → `received`, by itself or by a keeper; `accepted` → `received`, by a keeper; `waiting` → `dropped`, by a keeper or because the organisation was closed; `dropped` → `received`, by uploading the file again | what an accepted one has brought: it can become neither `waiting` nor `dropped` any more |
+| device profile, journal template | `draft` → `published`, by a platform administrator; → `replaced`, by the next version; → `withdrawn`, by a platform administrator | published: a version never changes again. Withdrawn: it doesn't return, and neither does the version before it; a new one can be made |
+| reading | it *counts*, is an *offer* that waits for a person's choice, or is only kept | nothing is deleted |
 | period | `open` → `closed`, by a keeper. A closed one has *open corrections* or none | closed: it never opens again, it gets a further statement |
 | journal | (making) → `ready` or `failed`, by the platform; `ready` → `sent`, by a keeper; `sent` → `accepted` or `returned`; `accepted` → `returned`; `ready`, `failed` → `replaced`, by a newer one | sent, and the file |
 | mail | `waiting` → `sent`, or `failed` after the last attempt | sent, failed |
 
-A mark set by mistake: a keeper may take back `sent`, `accepted` or `returned` by setting the mark before it again, with a reason, as long as no newer journal of the period exists. `sent` can be taken back only on the same calendar day, because the paper is out. Both marks stay in the record.
+A mark set by mistake: a keeper may take back `sent`, `accepted` or `returned` by setting the mark before it again, with a reason, as long as no newer journal of the period exists. `sent` can be taken back only on the calendar day on which it was recorded, in the organisation's time zone, because the paper is out. Both marks stay in the record.
 
 ## Invariants
 
@@ -249,15 +256,15 @@ Hold always, after any sequence of requests, events and crashes. The test breaks
 | I-02 | A sent journal, its files and its statement stay byte for byte what they were | after new readings, a new template, new rules and a new address, compare the files; try `update` and `delete` as the program's role |
 | I-03 | Every day of a statement has exactly one source, and the printed journal marks each day that is not a file's reading | close a period with all four sources, and compare the sheet's marks with the statement |
 | I-04 | Closing = opening + the sum of the days, and the next period of the same meter opens with this closing | sum the days of every statement in `tools/reference/expected/`; close October again with other readings and look at November |
-| I-05 | Every day of a point from its first opening day on lies in exactly one period, or in a gap between two meters | move an end, split, replace, reset, in every order; count the days |
+| I-05 | Every day of a point after its first opening day, up to the end of its last period, lies in exactly one period or in one gap between two meters | move an end, split, replace, reset, take back, change the closing day, in every order; count the days |
 | I-06 | An estimate repeats a day of the same meter with real readings and at most 1 lost hour, and never another estimate | a gap whose neighbours are an idle day, an estimate, and another meter's day |
 | I-07 | Every value of a day that counts, and every replaced one, names its file and line, or its person, moment and reason | import, correct, import again; ask for the origin of each |
 | I-08 | Active, unlocked units never exceed the paid number because of something added, whatever runs at the same time | two hundred additions at once at the limit (S-08) |
-| I-09 | One new fact gives one correction, however often its news arrives | deliver each event twice, and kill the process between the steps (S-04) |
+| I-09 | One new fact gives one correction, however often its news arrives, and a change that was undone leaves none open | deliver each event twice, and kill the process between the steps (S-04); type a day of a closed period and take it back |
 | I-10 | No period is closed while a cause, a choice, an answer to a check or a needed supplier's heat is missing, while an earlier period of the meter is open, or while a correction or a returned journal of the period before is unsettled | for each of them, a period with exactly this one missing |
 | I-11 | A mean counts only days with real readings on which the meter worked | June 2026 gives 72.71 °C, October 75.91 °C |
 | I-12 | An import is taken whole or not at all | kill the process in the middle of a file of 1 000 days |
 | I-13 | Nothing an organisation stored is deleted before 3 years after it was closed, except personal data of a user who asked | run the removal a day early |
 | I-14 | A card is charged only by a request of the payer, or by the renewal they agreed to, at most once for each | send the request and the provider's message twice; ask as another administrator |
 | I-15 | A platform administrator without open access sees nothing of an organisation, and every use of an access is listed | I-01 with a platform administrator; end the access while they read |
-| I-16 | The same inputs and rules give the same statement, in whatever order the readings came | import the days in random order and compare |
+| I-16 | The same inputs and rules give the same statement, in whatever order files with the same moments of upload are read | read the files in every order and compare |
