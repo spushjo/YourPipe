@@ -28,18 +28,20 @@ Alternative considered: one row for each device and a table of its chains. It wo
 | `session` | open: read before anybody is known | `token_hash bytea`; `user_id`; `last_used_at`; `ended_at timestamptz?`; `support_access_id uuid?`, set while a platform administrator looks into an organisation |
 | `user_link` | open: used before sign-in | a link sent by mail: `token_hash`; `user_id`; `purpose` (`confirm_email`, `change_email`, `reset_password`); `email`; `expires_at`; `used_at?` |
 | `organisation` | organisation; its own id is `organisation_id` | `name text`; `time_zone text`, an IANA name; `subscription_id uuid?`; `uncovered_since date?`; `closed_at timestamptz?`; `remove_after date?` |
-| `membership` | organisation, and each user reads their own rows | `user_id`; `role` (`administrator`, `journal_keeper`, `viewer`); `support_access_id uuid?`; `ends_at timestamptz?`, only for support; `ended_at timestamptz?`; `ended_by?` |
+| `organisation_day` | open: timers have no organisation ([ADR-0008](../adr/0008-work-at-a-set-time.md)) | `organisation_id`; `time_zone`; `last_day_started date?`; no row once it is closed |
+| `membership` | organisation, and each user reads their own rows | `user_id`; `role` (`administrator`, `journal_keeper`, `viewer`); `support_access_id uuid?`; `ends_at timestamptz?`, only for support; `work_mail boolean`; `ended_at timestamptz?`; `ended_by?` |
 | `invitation` | organisation | `email`; `role`; `token_hash`; `expires_at`; `accepted_at?`; `withdrawn_at?` |
 | `building` | organisation | `address text`; `name text?`, what the staff call it; `archived_at?` |
-| `subscription` | open: covers several organisations, holds none of their data | `user_id`, unique: the payer; `counts` (`building`, `meter`); `paid_units integer`; `term` (`month`, `year`)`?`; `term_starts date`; `paid_until date`; `unit_price numeric(12,2)?`; `trial boolean`; `renews boolean`; `next_units integer?`; `next_term?`; `cancelled_at?`; `choice_until date?` |
+| `subscription` | open: covers several organisations, holds none of their data | `user_id`, unique: the payer; `time_zone text`; `counts` (`building`, `meter`); `paid_units integer`; `term` (`month`, `year`)`?`; `term_starts date`; `paid_until date`; `anchor_day smallint?`; `unit_price numeric(12,2)?`; `next_unit_price numeric(12,2)?`; `trial boolean`; `renews boolean`; `next_units integer?`; `next_term?`; `cancelled_at?`; `choice_until date?` |
 | `unit` | organisation | `unit_id`: the id of the building or metering point it stands for; `kind` (`building`, `meter`); `subscription_id?`; `claimed_at`; `released_at?`; `locked_at?`; `kept boolean`, named by the payer |
 | `price` | open: the same for everybody; fixed | `counts`; `term`; `amount numeric(12,2)` in roubles; `valid_from timestamptz` |
-| `payment` | open: belongs to a user, like the subscription | `subscription_id`; `provider` (`tbank`, `invoice`); `reason` (`first`, `renewal`, `more_units`); `amount numeric(12,2)`; `units integer`; `term`; `unit_price`; `covers_from date`, `covers_until date`; `state`; `provider_payment_id text?`; `error_code text?`; `paid_at?`; `receipt_url text?`; `refunded numeric(12,2)`, noted by hand; `note text?` |
+| `payment` | open: belongs to a user, like the subscription | `subscription_id`; `provider` (`tbank`, `invoice`); `reason` (`first`, `renewal`, `more_units`); `amount numeric(12,2)`; `units integer`; `term`; `unit_price`; `covers_from date`, `covers_until date`; `state`; `provider_payment_id text?`; `error_code text?`; `paid_at?`; `receipt_url text?`; `refunded numeric(12,2)`, noted by hand; `invoice_number text?`; `note text?` |
 | `payment_card` | open, as `payment` | `subscription_id`, unique; `provider`; `token text`, the provider's name for the card; `masked text`, such as `*1234`; `expires text` |
 | `support_access` | open: read by a platform administrator before they are let in | `organisation_id`; `organisation_name text`; `opened_by`; `ends_at`; `ended_at?`; `ended_by?`; `note text` |
 | `support_use` | organisation, fixed | `support_access_id`; `user_id`; `at`; `method`; `path`; `object_id uuid?` |
 | `notification` | organisation | `user_id`; `kind text`; `subject_id uuid`; `day date`; `data jsonb`; `read_at?` |
 | `mail` | open: addressed to a person, often before they belong anywhere | `address`; `kind text`; `data jsonb`, never a reading or a file; `key text`, unique; `state`; `attempts integer`; `next_attempt_at`; `sent_at?` |
+| `export`, `export_file` | organisation | [the full download](accounts.md#the-full-download) |
 | `accounts_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
 A user has at most one subscription, and it covers every organisation whose `subscription_id` names it ([rules](accounts.md)).
@@ -215,11 +217,11 @@ Who or what moves a thing, and what can't be undone. "Lapsed", "open" and simila
 
 | Thing | States and moves | Can't be undone |
 | --- | --- | --- |
-| user | unconfirmed → confirmed, by the link in the mail → removed, by the person | removed: name and email are erased |
+| user | unconfirmed → confirmed, by the link in the mail → removed, by the person | removed: email and password are erased, the name stays in the records of organisations |
 | invitation | open → accepted, by the invited; → withdrawn, by an administrator; → *expired* after 7 days | all but open |
 | membership | active → ended, by an administrator or the person | ended; a new invitation makes a new one |
 | organisation | active → closed, by an administrator → its data removed after 3 years, by the platform | both |
-| subscription | *trial*, *paid*, *overdue* (14 days after `paid_until`), *lapsed*; each follows from dates and payments ([table](accounts.md#what-a-lapsed-subscription-stops)) | |
+| subscription | *trial*, *paid*, *overdue* (14 days after `paid_until`), *lapsed*; each follows from dates and payments ([table](accounts-subscription.md#what-a-lapsed-subscription-stops)) | |
 | unit | active ↔ locked, by a renewal for fewer or by the payer; → released, by archiving | |
 | building, metering point | active ↔ archived, by an administrator; a keeper may archive a point | |
 | meter | in use → ended with a last day, by a replacement or reset | the last day, once a period that ends there is closed |
