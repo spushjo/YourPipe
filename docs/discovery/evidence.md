@@ -78,6 +78,13 @@ The methodology is order 99/пр of the Ministry of Construction, 17 March 2014,
 - Point 62: above 15 days of certain failures in a period, consumption is calculated by section 8 instead of measured.
 - Points 69 and 71: what replaces readings when a meter is out of order or readings are late.
 
+## What the owner told us
+
+On 26 December 2026, from experience and not measured:
+
+- One monthly journal takes a person up to 10 minutes today, about 4 on average.
+- The first three customers together have 30 to 300 buildings.
+
 ## What we do not know
 
 One building, one meter, one supplier. Nothing here shows another meter model's export, an hourly archive, a journal the supplier returned, water or electricity, or how the numbers turn into a bill.
