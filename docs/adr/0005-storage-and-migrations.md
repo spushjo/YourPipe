@@ -16,7 +16,7 @@ D-10 proposes PostgreSQL. Readings must hold water and electricity later (D-13),
 
 **Numbers.** Values are exact decimals everywhere: `numeric` or numbers in `jsonb` in the database, `decimal.Decimal` in Go, strings in the API. Binary fractions add up differently depending on the order: the heat of the sample's 34 days is 100.80000000000003 from top to bottom, 100.80000000000001 from bottom to top, and 100.80 in truth. `01-domain-model` settles precision and rounding.
 
-**Files.** Uploaded archives and sent journals are stored in the database, in the module that owns them. They are in the same backup, the same transaction and under the same row security as the rows that refer to them. The largest upload is 20 MB; a larger one is refused as `invalid`, never cut.
+**Files.** Uploaded archives and sent journals are stored in the database, in the module that owns them. They are in the same backup, the same transaction and under the same row security as the rows that refer to them. The largest upload is 20 MB (20 × 1024 × 1024 bytes of the file itself); a larger one is refused as `invalid`, never cut.
 
 **Migrations.** Files `migrations/0001_<what>.sql` in the module, numbered within the module, applied in order and recorded as module and name. They only go forward.
 

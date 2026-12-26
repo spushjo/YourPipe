@@ -80,7 +80,7 @@ The two real days of 22 and 23 October 2026, whose readings came after the journ
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 
-- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1` and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed.
+- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1` and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed. A replacement that brings a new device publishes this event too, beside `metering.meter_replaced.v1`.
 - **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile belongs to the studio, and background work never crosses from one customer to the next.
 
 If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt marks it `waiting` with the code `ingestion.failed`, and the cause is in the log.
@@ -141,7 +141,7 @@ Nothing under `backend/` changes. What still works while one of the two is down:
 | Down | Works | Doesn't |
 | --- | --- | --- |
 | `ingestion` | everything in the other modules | uploading and looking at imports. The `Caddyfile` answers 503 with the usual body, kind `unavailable` and code `platform.unavailable`, whose text is in `common.json` |
-| `server` | drivers go on fetching, and what they fetch is stored | every page: `ingestion` can't recognise a user without `accounts` and answers `unavailable`. Sessions are not cached, so that a revoked one ends at once |
+| `server` | drivers go on fetching, and what they fetch is stored | every page. The `Caddyfile` gives the same 503 for every address under `/api/` whose process is down, and `ingestion` can't recognise a user without `accounts` and answers `unavailable`. Sessions are not cached, so that a revoked one ends at once |
 
 Events wait as long as it takes. An unreachable process is not a failed attempt ([ADR-0002](../adr/0002-contracts-and-events.md#decision)), so an outage parks nothing. All of `backend/tests` runs in this layout in every `make verify`, so it can't rot.
 
