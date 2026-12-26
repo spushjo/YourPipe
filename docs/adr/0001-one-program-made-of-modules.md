@@ -63,7 +63,7 @@ This differs from the design we set out to test in two places:
 How far to trust them:
 
 - The six features are small and were chosen by the author of the design, from the spec's list. Of the 27 points above, 4 need two modules (changed values of a known day, the origin of a value, a meter replaced inside a period, estimates on the form). `/backlog` cuts such a step into a feature for the contract and one that uses it, so the honest expectation is a median of 1 and a most of 2.
-- S-09 holds only because imports run one at a time. While five customers had 500 to 650 files of three years each waiting, another customer's page took 10.6 to 11.2 ms at p95 in three runs, against 7.4 to 7.9 on an idle and quiet machine: about 1.4 times, where twice is allowed. With three workers it was 2.0 to 3.2 times in four runs, three of them above the mark. The upload of the other customer was accepted within 0.3 s in every run; 5 s are allowed. All this ran on one laptop that also held the database, and `make load-test` has to repeat it on the real server.
+- S-09 holds only because imports run one at a time. While five customers had 500 to 650 files of three years each waiting, another customer's page took 10.6 to 11.2 ms at p95 in three runs, against 7.4 to 7.9 on an idle and quiet machine: about 1.4 times, where twice is allowed. With `ingestion` apart it was 14 ms in the one run made. With three workers it was 2.0 to 3.0 times in four runs, three of them above the mark. The upload of the other customer was accepted within 0.3 s in every run; 5 s are allowed. All this ran on one laptop that also held the database, and `make load-test` has to repeat it on the real server.
 
 ## Consequences
 
