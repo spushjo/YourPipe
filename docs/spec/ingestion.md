@@ -11,6 +11,7 @@ Fields are in [data-model.md](data-model.md#entities-of-ingestion). What happens
 - Any file is taken, also one that nobody can read yet, because it may be the sample for a new profile. Only an empty file (`ingestion.empty`) and one above 20 MB (`ingestion.too_large`) are refused. The name is kept as it was, at most 255 characters.
 - **The same bytes again** in the same organisation answer with the import that exists, whatever its state, and change nothing. If that import was dropped, it is `received` once more and read.
 - So the order "file A, then B, then A again" leaves B's values: A was uploaded before B and is not uploaded a second time. Whoever wants A's value back types it, with a reason.
+- An organisation can upload 1 000 different files on one calendar day: `ingestion.too_many_files`.
 - The request answers at once with the import in the state `received`. The page follows it and may be left.
 
 ## Formats
@@ -147,7 +148,7 @@ The Эльф-03's file has `10/20/2026`, the archive in the journal `20.10.2026`
 
 1. A pattern is a **candidate** if no other pattern fits more lines. A cell that is a real date fits every pattern and is taken as it is.
 2. With one candidate, it is taken. With several, the one in which more lines are exactly one day after the line before wins. In the sample the month-first pattern fits all 34 lines, and 33 of them follow the one before; a day-first one fits only 12 lines and is no candidate.
-3. If two are equal and would give different days, as with a file of one line, the import waits: `ingestion.date_order`. The page shows the first and last day in both readings, and the keeper chooses. The choice is stored with the import (`date_pattern`) and used whenever it is read again.
+3. If two are equal and would give different days, as with a file of one line, the import waits: `ingestion.date_order`. The page shows the first and last day in both readings, and the keeper chooses. The choice is stored with the import (`date_pattern`) and used whenever it is read again. It can be changed: the page of such an import offers the other reading.
 4. Lines that don't fit the pattern taken are refused as `bad_day`, such as a remark under the table.
 5. The lines need not be in order. Whether days are missing in between is not judged here.
 
@@ -160,7 +161,7 @@ The Эльф-03's file has `10/20/2026`, the archive in the journal `20.10.2026`
 | `waiting` | nothing was ever taken from it; `reason_code` says why and `reason_data` with what | by itself, by "read again", or it is dropped |
 | `dropped` | a keeper said it is not needed, or the organisation was closed | uploading it again takes it up |
 
-The **result** counts days that are new, changed, the same, stored without counting (an earlier upload), offered against a typed value, outside the meter, and refused lines, and has the first and last day and every status code that the profile doesn't know, with its days. The page also shows how many days of the file have a check to answer.
+The **result** counts days that are new, changed, the same, older than what counts (an earlier upload), offered against a typed value, outside the meter and to be checked, and refused lines, and has the first and last day and every status code that the profile doesn't know, with its days. 
 
 `ingestion.failed` is a fault of ours after eight attempts; the text says so and asks to try later. Every other reason names what the person can do ([texts](screens-texts.md#why-a-file-waits)).
 
@@ -168,7 +169,7 @@ The **result** counts days that are new, changed, the same, stored without count
 
 A keeper can do it with any import that is waiting or accepted. Use it after a new profile, or after correcting an opening day. The moment of upload stays the first one, so old values never win over newer files.
 
-- If the profile now reads the file differently, its new values take the place of those it brought before ([rule](metering.md#which-value-counts)); going back to the values of the first version works the same way.
+- The new reading replaces everything the import said before ([rule](metering.md#which-value-counts)): other values take the place of the old ones, and a day that the file no longer has, because the profile or the order of the date was corrected, is taken away again. Going back to an earlier profile's values works the same way.
 - **If an accepted import can't be read any more,** because its profile was withdrawn or its building archived, it stays `accepted` with the result it had, and the page adds why the last attempt failed (`reason_code`). What it brought stays.
 
 ## Making a device profile
@@ -202,4 +203,4 @@ Not built in the first version (D-11). What is fixed now, so that it can be adde
 
 ## Errors
 
-`ingestion.import`, `ingestion.profile`, `ingestion.model`, `ingestion.sample` (not found); `ingestion.empty`, `ingestion.too_large`, `ingestion.date_pattern`, `ingestion.profile_incomplete`, `ingestion.profile_field` with the field (invalid); `ingestion.not_tried`, `ingestion.published`, `ingestion.name_taken`, `ingestion.not_waiting` (conflict). The reasons of a waiting import are named above.
+`ingestion.import`, `ingestion.profile`, `ingestion.model`, `ingestion.sample` (not found); `ingestion.too_many_files` (limit); `ingestion.empty`, `ingestion.too_large`, `ingestion.date_pattern`, `ingestion.profile_incomplete`, `ingestion.profile_field` with the field (invalid); `ingestion.not_tried`, `ingestion.published`, `ingestion.name_taken`, `ingestion.not_waiting` (conflict). The reasons of a waiting import are named above.

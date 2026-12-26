@@ -18,14 +18,14 @@ Production is one machine with Docker and `deploy/compose.yaml`: Caddy, the prog
 
 ## Releasing a version
 
-1. A merge to `main` builds both images in CI and names them after the commit. They hold no customer data.
+1. A merge to `main` builds both images in CI, names them after the commit and puts them into GitHub's registry. They hold no customer data. The server reads them there with a token that can do nothing else.
 2. A person starts `deploy/release.sh <commit>` on the server. Nothing is released by itself, and sessions have no access to the server.
 3. The script fetches the images, checks that the last backup is younger than 26 hours, runs `server -migrate` while the old version goes on serving, and replaces the program. Caddy holds requests for up to 30 seconds while the program starts, so people see a slow answer and no error.
-4. It then asks `/healthz` and runs `server -check`. If either fails within 2 minutes, the script puts the old image back and says so.
+4. It then asks `/healthz` and runs `server -check -release`, which looks only at what a new version can have broken: all its migrations have run, every published profile and template can be read, the PDF converter answers, and no event was parked since the start. If either fails within 2 minutes, the script puts the old image back and says so. Other findings, such as a full disk, don't take a release back.
 
 **Taking a version back** is the same script with the older commit. That works because every migration fits the version before it (S-11, [rule](../adr/0005-storage-and-migrations.md#decision)). Going back over two releases is not promised.
 
-`/healthz` answers 200 if the program reaches the database and its migrations are the ones it knows. It names no version to the outside.
+`/healthz` answers 200 if the program reaches the database and all migrations that it knows have run. Newer ones don't matter, because an old version has to run beside them. It names no version to the outside.
 
 ## Where data lives
 
@@ -44,7 +44,7 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 
 ### Removing a closed organisation
 
-`server -remove-closed` runs every night with the database owner's rights, because the program itself may not delete such rows. For each organisation whose `remove_after` has passed it deletes, module by module, every row with its `organisation_id`, then the organisation. The tables are found by their column, so a new table is not forgotten; a test compares the list with `data-model.md`. If it is interrupted, the next night goes on. It logs the id and the number of rows. Backups forget the data 30 days later.
+`server -remove-closed` runs every night with the database owner's rights, because the program itself may not delete such rows. For each organisation, from its day `remove_after` on, it deletes, module by module, every row with its `organisation_id`, then the organisation. The tables are found by their column, so a new table is not forgotten; a test compares the list with `data-model.md`. If it is interrupted, the next night goes on. Then the names of removed users whom no organisation has in its records any more are erased. It logs the id and the number of rows. Backups forget the data 30 days later.
 
 ### The first platform administrator
 
@@ -54,18 +54,23 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 
 - **pgBackRest** makes a full copy every Sunday, a differential one every other night at 3:00 Moscow time, and sends the write-ahead log at least every 5 minutes. The copies are encrypted and go to storage of another company in another city, in Russia. Its version is pinned by the feature that builds it.
 - Promise to ourselves: at most 5 minutes of work are lost, and the platform is back within 4 hours after the machine is gone.
-- **Rehearsal, on the first Monday of each month:** `deploy/rehearse.sh` restores last night's backup on the rehearsal server, starts the current version on it, and runs `server -check -deep`: it counts rows, recomputes the sums of 100 random statements (I-04), compares the hashes of 100 random files, and signs in as a made-up user. It writes how long it took. Then the data is deleted. If there was no good rehearsal for 35 days, `server -check` says so.
+- **Rehearsal, on the first Monday of each month:** `deploy/rehearse.sh` works on the rehearsal server:
+  1. it restores last night's backup, with the log up to the last piece;
+  2. it starts the current version with `-quiet`: no timers, no consumers, no mail, no payment provider. So the copy writes to nobody and charges no card;
+  3. `server -check -deep` finds that the newest row is at most 10 minutes older than the moment of the copy, recomputes the sums of 100 random statements (I-04), and compares the hashes of 100 random files;
+  4. the script makes a user in the copy by a command, signs in as them, and opens a page;
+  5. it deletes the data, writes how long it took, and tells production with `server -rehearsed <day>`, which keeps it in the table `operation`. If that is older than 35 days, `server -check` says so.
 - A backup nobody has restored doesn't count as one: the first customer is not let in before the first rehearsal has passed.
 
 ## Mail
 
-Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [screens.md](screens-texts.md#messages-and-mail). Each mail is plain text with one link at most and never carries a reading, a file or a password.
+Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [screens-messages.md](screens-messages.md#messages-and-mail). Each mail is plain text with one link at most and never carries a reading, a file or a password.
 
 While mail can't be sent, everything goes on except what needs a link: signing up, a forgotten password, a new address and accepting an invitation. Messages on the page appear anyway. Mails wait and are [tried again](accounts.md#what-people-are-told).
 
 ## What is logged
 
-One JSON object per line on standard output, kept by Docker: time, level, request id, module, method, the route's pattern (`/periods/periods/{id}`), status, duration, `user_id`, `organisation_id`, error code; for events the consumer, event id and attempt.
+One JSON object per line on standard output, kept by the machine's journal, which deletes by age: time, level, request id, module, method, the route's pattern (`/periods/periods/{id}`), status, duration, `user_id`, `organisation_id`, error code; for events the consumer, event id and attempt.
 
 **Never:** names, emails, addresses, serial numbers, names or contents of files, readings, the query string, tokens, cookies, card tokens, bodies of requests, texts typed by people. An error from the database is logged with its code and the constraint's name, not with its detail, which quotes values. A test sends each request with a marked value in every field and searches the log for it.
 
@@ -75,15 +80,17 @@ Caddy logs the address of the caller, time, path without the query, and status, 
 
 The [measures](product.md#measures-of-success) span organisations, and row security shows a module one at a time. So each organisation is counted by itself: on `accounts.day_started.v1` the consumers `periods.measure` and `journals.measure` write rows of month, name and number into `periods_measure` and `journals_measure`. These tables hold counts and no content, so they are on the list of tables without protection. `server -measures` prints the sums by month.
 
-| Measure | Counted from |
-| --- | --- |
-| Estimated days without a mark | `journals`: estimated days of each statement against the marks in the stored Excel file |
-| Estimated days not settled at the next sending | `periods` and `journals`: open corrections of a period on the day the next journal is sent |
-| Working time | see below |
-| Wrong averages | the reference figures, in `make verify` |
-| Returned journals | marks `returned` against `sent`, by quarter |
+| Measure | Rows, for the month of the period | Counted from |
+| --- | --- | --- |
+| Estimated days without a mark | `estimated_days`, `estimated_days_unmarked` | `journals`: estimated days of each statement against the marks in the stored Excel file |
+| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment the journal after it is marked as sent, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then, which is what makes a [correction](periods.md#changes-after-closing) |
+| Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
+| Wrong averages | none | the reference figures, in `make verify` |
+| Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
 
-**Working time.** While a page about a period or its journal is open, the interface sends `POST /api/v1/periods/activity` with the period: on opening, on every action, and once a minute if there was a key or pointer in the last 5 minutes. `periods.measure` adds the pauses of up to 5 minutes between two signals of one person to the period of the first, and shares the time spent on the upload page equally among the periods whose files came with it. The signals name the person only by a random number that changes every day, are deleted after counting, and no figure about a person exists: the measure is for us, not for watching staff.
+The months of the last 3 are counted anew every day, because journals are sent and returned late; older ones stand.
+
+**Working time.** While a keeper or administrator has a page of an organisation open, the interface sends `POST /api/v1/periods/activity` with the organisation, the period if the page is about one, and a random number that the browser makes for one day: on opening, on every action, and once a minute if there was a key or pointer in the last 5 minutes. The next morning `periods.measure` takes the pauses of up to 5 minutes between two signals with the same number. A pause counts for the period of its first signal. If that one had none, as on the page of the month or of files, it is shared equally among the periods that this number worked on and that were closed on that day; if there are none, it is dropped. The signals name no person, are deleted after counting, and no figure about a person exists: the measure is for us, not for watching staff.
 
 ## Settings
 
@@ -91,36 +98,40 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 
 | Name | Meaning |
 | --- | --- |
-| `DATABASE_URL`, `DATABASE_OWNER_URL`, `CALL_SECRET`, `PDF_URL` | as in [architecture.md](architecture.md#configuration) |
+| `DATABASE_URL`, `CALL_SECRET`, `PDF_URL` | as in [architecture.md](architecture.md#configuration) |
+| `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-remove-closed`, `-platform-administrator`, `-rehearsed`. The program that serves people never gets it |
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |
 | `TBANK_TERMINAL`, `TBANK_PASSWORD`, `TBANK_URL` | card payment; without them the page offers payment by invoice only |
 | `RECEIPT_TAXATION`, `RECEIPT_VAT` | tax system and VAT rate on receipts, in the bank's words; needed with the three above |
 | `SUPPORT_EMAIL` | shown where people are asked to write to us |
+| `ALERT_EMAIL`, `ALERT_URL` | where `server -check` sends [findings](#what-wakes-a-person-up): a mail, and a `POST` with one line of text, for a service that rings a phone |
 
 `CALL_SECRET` and the passwords are changed once a year and at once when somebody with access leaves. A changed `CALL_SECRET` needs a restart of all processes and nothing else.
 
 ## Limits
 
-They protect the others from one heavy organisation (S-09) and are far above ordinary use. Above one the answer is of the kind `limit`, with the code `platform.too_many` or the module's own.
+They protect the others from one heavy organisation (S-09) and are far above ordinary use.
 
-| What | Limit |
-| --- | --- |
-| Requests of one user | 600 a minute |
-| Requests without a session, from one address | 60 a minute |
-| Size of an upload | 20 MB |
-| Uploads of one organisation | 1 000 files a day |
-| Time for one request; one database statement | 30 s; 10 s |
-| Members of an organisation | 200 |
-| Metering points of a building | 50 |
-| Old journals of an organisation | 5 GB |
-| Full downloads being made for one organisation | 1 |
+| What | Limit | Above it |
+| --- | --- | --- |
+| Requests of one user | 600 a minute | `platform.too_many` |
+| Requests without a session, from one address; a provider's notifications of payments don't count | 60 a minute | `platform.too_many` |
+| Size of an uploaded file | 20 MB | `too_large` of the module, of the kind `invalid` |
+| Different files uploaded by one organisation on a calendar day; the same file again doesn't count | 1 000 | `ingestion.too_many_files` |
+| Time for one request with JSON; for an upload | 30 s; 5 min | the connection ends |
+| Time for a download | none, as long as something flows; 1 min without it | the connection ends |
+| Time for one database statement | 10 s | `platform.internal` |
+| Members and open invitations of an organisation | 200 | `accounts.too_many_members` |
+| Metering points of a building that are not archived | 50 | `metering.too_many_points` |
+| Old journals of an organisation | 5 GB | `journals.old_journals_full` |
+| Full downloads being made for one member | 1 | the [one being made](accounts.md#the-full-download) is the answer |
 
 Background work is shared fairly without a limit: organisations take turns, and each consumer works on one event at a time ([ADR-0002](../adr/0002-contracts-and-events.md#decision)). The queue of `journals.make` runs beside the others, so 300 journals of one organisation don't delay another one's import.
 
 ## What wakes a person up
 
-`server -check` looks at everything below and prints what is wrong. A systemd timer runs it every 5 minutes and sends new findings to the operator's phone and mail, once when they begin and once when they end. A service outside asks `/healthz` every minute, because a dead machine can't report itself.
+`server -check` looks at everything below and prints what is wrong. A systemd timer runs it every 5 minutes; it sends new findings to `ALERT_EMAIL` and `ALERT_URL`, once when they begin and once when they end. A service outside asks `/healthz` every minute, because a dead machine can't report itself.
 
 | Finding | When | First step |
 | --- | --- | --- |
@@ -128,14 +139,15 @@ Background work is shared fairly without a limit: organisations take turns, and 
 | An event is parked | at once | `server -parked` names it and the log its error; repair, then `server -retry` |
 | The oldest waiting event is old | 10 minutes | is a consumer hanging, or `pdf` down? restart that service |
 | A journal is being made | 15 minutes | as above |
+| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request answered `platform.internal` | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
-| A payment has no result | 24 hours | the bank's interface; enter the result as a payment by invoice if the bank confirms it |
+| A payment got no answer from the provider | 24 hours | a platform administrator has it [asked again](accounts-subscription.md#by-card); if the bank confirms it only in its own interface, enter it as a payment by invoice |
 | The last backup, the last piece of the log | 26 hours, 15 minutes | before anything else: space, network, keys of the storage |
 | The last good rehearsal | 35 days | run it |
 | Disk | 80 % full | exports, logs; a larger disk |
 | The certificate ends | in 10 days | Caddy's log |
 
-By day all of it comes at once. At night only the first and the backup ring; the rest waits until 8:00.
+By day all of it comes at once. At night, from 22:00 to 8:00 Moscow time, only the first and the backup are sent; the rest waits until 8:00.
 
 **If data of one organisation was shown to another,** or somebody unknown was inside: stop the program, keep logs and a copy of the database, tell the owner. The law gives 24 hours to report it to Roskomnadzor and 72 for the result; the owner decides with the lawyer what is said to whom.
 

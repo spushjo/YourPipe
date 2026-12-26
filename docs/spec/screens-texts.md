@@ -1,7 +1,7 @@
 # Screen texts
 
-Summary: how the interface speaks, and its Russian texts: every error code, blocker, check and reason of a waiting file, what follows from an action that can't be undone, messages and mail, and the names inside the full download.
-Read this when: you add an error code, a message, a mail or a dialog, or need the exact words of one. The labels on a page stand beside it in [screens.md](screens.md), the texts of the printed form in [journals.md](journals.md#the-second-sheet).
+Summary: how the interface speaks, and its Russian texts on the page: every error code, blocker, check and reason of a waiting file, states, strips, empty pages, and what follows from an action that can't be undone.
+Read this when: you add an error code, a state or a dialog, or need the exact words of one. The labels on a page stand beside it in [screens.md](screens.md), messages, mail and the record of changes in [screens-messages.md](screens-messages.md), the texts of the printed form in [journals.md](journals.md#the-second-sheet).
 
 The texts live in `frontend/src/shared/i18n/ru/<module>.json`, a code under its own name; `make gen-check` fails if a code has none. Mails are texts of `accounts`, in `backend/internal/modules/accounts/mail/`. All wording is my own choice.
 
@@ -35,7 +35,7 @@ The fields of `format`: a number is "Введите число, например
 | Code | Text |
 | --- | --- |
 | `accounts.credentials` | Неверный адрес или пароль. |
-| `accounts.too_many_attempts` | Слишком много попыток. Вход с этим адресом откроется в {time}. Можно задать новый пароль по ссылке из письма. |
+| `accounts.too_many_attempts` | Слишком много попыток. Вход с этим адресом откроется в {time}. Или задайте новый пароль: «Забыли пароль?» |
 | `accounts.password` | Нужен пароль от 10 знаков, не совпадающий с адресом почты. |
 | `accounts.origin` | Запрос пришёл не с нашего сайта. Обновите страницу. |
 | `accounts.link_expired` | Ссылка уже не действует. Запросите новую. |
@@ -51,21 +51,21 @@ The fields of `format`: a number is "Введите число, например
 | `accounts.support_days` | Доступ можно открыть на срок от 1 до 7 дней. |
 | `accounts.export_not_ready` | Выгрузка ещё готовится. Мы напишем, когда её можно будет скачать. |
 | `accounts.user`, `session`, `organisation`, `member`, `invitation`, `building`, `support_access`, `notification`, `export` | Этого здесь нет или у вас нет доступа. |
-| `accounts.unit_limit` | Оплачено: {paid}, занято: {used}. Чтобы добавить ещё, увеличьте подписку{, not the payer: . Её оплачивает {payer}}. |
+| `accounts.unit_limit` | {numbers: Оплачено: {paid}, занято: {used}.}{no numbers: В подписке нет места.} {payer: Чтобы добавить ещё, увеличьте подписку.}{not the payer: Подписку оплачивает {payer}.} |
 | `accounts.unit_locked` | Сверх оплаченного числа, только просмотр. Плательщик может выбрать, что оставить, или докупить. |
 | `accounts.subscription_lapsed` | Подписка закончилась {date}. Всё можно смотреть и скачивать. Чтобы работать дальше, нужно оплатить. |
 | `accounts.no_subscription` | У организации нет подписки. До {date} можно работать, но не добавлять новое. Переведите её на свою подписку. |
 | `accounts.no_price` | Цена ещё не назначена. Напишите нам: {support_email}. |
-| `accounts.pay_term_first` | Сначала оплатите новый срок, потом можно добавить. |
+| `accounts.pay_term_first`; `accounts.too_early` | Сначала оплатите новый срок, потом можно добавить; Новый срок можно оплатить с {date}. Сейчас можно только добавить {units}. |
 | `accounts.payment_open` | Предыдущая оплата не завершена. Продолжите её или начните заново. |
 | `accounts.quote_changed` | Сумма изменилась. Проверьте её и подтвердите ещё раз. |
-| `accounts.payment_provider` | Банк не отвечает или отклонил оплату: {reason}. Деньги не списаны. |
+| `accounts.payment_provider` | {refused: Банк отклонил оплату: {reason}.}{unreachable: Банк сейчас не отвечает. Попробуйте через несколько минут.} Деньги не списаны. |
 | `accounts.choice_over` | Выбор можно было менять до {date}. Следующий раз — при продлении. |
 | `accounts.units` | Укажите число от 1{, keep: . Отмечено больше, чем оплачено}. |
 | `accounts.amount`, `accounts.dates` | Проверьте сумму; Проверьте даты: срок пересекается с оплаченным. |
 | `accounts.payment`, `accounts.payer` | Такого платежа нет; Пользователя с таким адресом нет. |
 
-A part in braces with a condition, such as `{, archived: …}`, appears only then.
+A part in braces with a condition, such as `{, archived: …}` or `{payer: …}`, appears only then.
 
 ## Metering
 
@@ -79,6 +79,8 @@ A part in braces with a condition, such as `{, archived: …}`, appears only the
 | `metering.day_outside` | {day} этот прибор здесь не работал. |
 | `metering.day_in_future` | Этот день ещё не наступил. |
 | `metering.values` | the sentence of the check, below |
+| `metering.day_changed` | Пока вы смотрели, у этого дня появились другие значения. Проверьте их. |
+| `metering.too_many_points` | В доме уже 50 вводов, больше добавить нельзя. |
 | `metering.no_offer` | По этому дню выбор уже сделан. |
 | `metering.not_typed` | За этот день ничего не введено вручную. |
 | `metering.no_check` | Этот вопрос уже снят: значения изменились. |
@@ -102,7 +104,7 @@ A part in braces with a condition, such as `{, archived: …}`, appears only the
 
 ## Why a file waits
 
-The sentence on the page of the file. The button in quotes solves it.
+The sentence on the page of the file. The button in quotes solves it; every such page also has "Прочитать снова" and "Файл не нужен". The texts have keys of their own, `waiting.<code>`, because `accounts.building_archived` says something else when it answers a request.
 
 | Code | Text | Button |
 | --- | --- | --- |
@@ -126,6 +128,7 @@ A refused line: `bad_day` "Дата не читается: {text}"; `bad_number`
 | Code | Text |
 | --- | --- |
 | `ingestion.empty`, `ingestion.too_large` | Файл пустой; Файл больше 20 МБ. |
+| `ingestion.too_many_files` | Сегодня загружено уже 1000 файлов. Остальные можно загрузить завтра. |
 | `ingestion.not_waiting` | Этот файл уже прочитан, убрать его нельзя. |
 | `ingestion.date_pattern` | Выберите один из двух вариантов. |
 | `ingestion.import`, `profile`, `model`, `sample` | Этого здесь нет или у вас нет доступа. |
@@ -144,10 +147,14 @@ What keeps a period from being closed, in the list on its page:
 | `periods.not_over` | Период закончится {last_day}. | |
 | `periods.earlier_open` | Сначала закройте период {period}. | "Открыть" |
 | `periods.earlier_correction` | В прошлом периоде показания изменились после закрытия. | "Открыть" |
+| `periods.earlier_choice` | В прошлом периоде нужно выбрать между введённым и файлом. | "Открыть" |
 | `periods.causes` | Назовите причину потери часов: {n} день \| {n} дня \| {n} дней. | "Назвать причину" |
 | `periods.choices` | Введённое вручную отличается от файла: {n} день \| {n} дня \| {n} дней. | "Выбрать" |
 | `periods.unanswered_checks` | Проверьте значения: {n} день \| {n} дня \| {n} дней. | "Проверить" |
-| `periods.supplier_heat` | Больше 15 дней без показаний. Введите тепло, которое рассчитал поставщик. / Прибор не работал больше 15 дней. … / Перед перерывом нет дня, который можно повторить. … / Прибор не работал весь период. … | "Ввести" |
+| `periods.supplier_heat`, `missing` | Больше 15 дней без показаний. Загрузите архив прибора или введите тепло, которое рассчитал поставщик. | "Загрузить", "Ввести" |
+| … `failed` | Прибор отказывал больше 15 дней. Введите тепло, которое рассчитал поставщик. | "Ввести" |
+| … `nothing_to_repeat` | Показаний нет, и перед ними нет дня, который можно повторить. Загрузите архив, введите эти дни или тепло, которое рассчитал поставщик. | "Загрузить", "Ввести" |
+| … `no_hours` | Прибор не работал весь период, рассчитать потери не из чего. Введите тепло, которое рассчитал поставщик. | "Ввести" |
 | `journals.earlier_unsent` | Исправленный журнал за {period} ещё не отправлен. | "Открыть" |
 | `journals.earlier_returned` | Поставщик вернул журнал за {period}. | "Открыть" |
 
@@ -182,74 +189,75 @@ What keeps a period from being closed, in the list on its page:
 | `journals.template_published` | Опубликованная версия не меняется. Создайте новую. |
 | `journals.journal`, `supplier`, `template`, `old_journal` | Этого здесь нет или у вас нет доступа. |
 
-States of a journal: "готовится", "не получился", "готов, не отправлен", "отправлен {day}", "принят {day}", "возвращён {day}: {reason}", "заменён".
+## States
+
+| Of | Texts |
+| --- | --- |
+| a journal | "готовится", "не получился", "готов, не отправлен", "отправлен {day}", "принят {day}", "возвращён {day}: {reason}", "заменён" |
+| a period | "открыт", "закрыт", "закрыт, показания изменились" |
+| a file | "читается", "принят", "ждёт решения", "не нужен" |
+| the result of a file | "{n} новых", "{n} изменены", "{n} без изменений", "{n} не учтены: есть файл новее", "{n} ждут выбора", "{n} проверить", "{n} вне работы прибора", "{n} строк не прочитаны"; parts with 0 are left out |
+| a subscription | "пробный период до {date}", "оплачена до {date}", "не оплачена, работает до {date}", "закончилась {date}", "нет подписки, работает до {date}" |
+| a payment | "проверяем", "оплачен", "не прошёл: {reason}", "отменён", "отозван" |
+| a building, point, meter | "в архиве", "только просмотр: сверх оплаченного", "работает с {day}", "работал {from} – {to}", "перерыв {from} – {to}, {n} дней" |
+
+Under the headings of the [table of days](screens.md#the-table-of-days): Тш "работал, ч", Тн "потеряно, ч", V1 "подача, м³", V2 "обратка, м³", М1 "подача, т", М2 "обратка, т", V1−V2 "разность, м³", t1 "подача, °C", t2 "обратка, °C", dt "разность, °C", Q "тепло, Гкал".
+
+## Strips and notices
+
+| Strip | Text | Button |
+| --- | --- | --- |
+| you look as support | Вы смотрите «{organisation}» как поддержка, до {date}, {time}. Каждый шаг записывается. | "Выйти" |
+| lapsed | Подписка закончилась {date}. Всё можно смотреть и скачивать, но не менять. {others: Напишите администратору: {names}.} | payer "Оплатить"; administrator "Перевести на мою подписку" |
+| overdue | Подписка не оплачена. Всё работает до {date}, потом останется только просмотр. | the same |
+| without a subscription | the text of `accounts.no_subscription` | administrator "Перевести на мою подписку" |
+| access is open | Поддержка видит эту организацию до {date}, {time}. | "Закрыть доступ" |
+| new version | Вышла новая версия. | "Обновить страницу" |
+
+Notices after success, for 5 seconds: "Файл принят", "Период закрыт, журнал готовится", "Журнал готов", "Отметка поставлена", "Отметка снята", "Приглашение отправлено", and "Сохранено" for everything else. After signing up and after "Забыли пароль?" the page says, whoever asked: "Мы отправили письмо на {email}. Откройте ссылку из него."
+
+## Empty pages
+
+| Page | Text | Button |
+| --- | --- | --- |
+| month without buildings | the [first steps](screens.md#the-first-day) | |
+| a group of the month | В этой группе пусто. | |
+| a month before the first period | Учёт начинается с {month}. | "Открыть {month}" |
+| files | Сюда попадают архивы приборов. Перетащите файлы или выберите их. | "Загрузить файлы" |
+| buildings | Добавьте первый дом, чтобы начать. | "Добавить дом" |
+| a building without a closing day | Чтобы появились периоды, укажите их последний день, например 23. | "Указать день" |
+| suppliers | Поставщик определяет форму журнала. Без него берётся стандартная. | "Добавить поставщика" |
+| old journals | Здесь можно хранить журналы, сделанные до платформы. | "Загрузить" |
+| access for support | Поддержка видит данные, только пока вы открыли доступ. | "Открыть доступ" |
+| record of changes, messages, payments | Записей пока нет; Новых сообщений нет; Платежей ещё не было | |
+| search | По запросу «{text}» ничего нет. | |
+
+## Hints beside fields
+
+| Field | Hint |
+| --- | --- |
+| closing day of a building | Обычно с 23 по 25. Смотрите договор: в этот день заканчивается каждый период. |
+| opening day | Последний день старого журнала. Новый период начнётся на следующий день. |
+| opening readings | Из старого журнала в Excel, строка «на конец»: тепло — P10, подача — F10, обратка — G10, часы — S10. Подача и обратка там стоят под заголовком «тонны», но это кубометры: так и вводите. |
+| where they were read | Например: журнал за сентябрь, табло прибора. Попадёт на первый журнал. |
+| last day of the old meter | Последний день, который старый прибор отработал целиком. |
+| due day | День месяца, к которому поставщик ждёт журнал. За два дня мы напомним. |
+| supplier's heat | Цифра и название документа, в котором она стоит. |
 
 ## Before something that can't be undone
 
 | Action | Text of the dialog | Button |
 | --- | --- | --- |
 | Close a period | После закрытия цифры не меняются. Если показания изменятся, понадобится исправленный журнал. | "Закрыть и сделать журнал" |
-| Mark as sent | Период: {period}. Журнал передан поставщику {day}. После этого он останется таким навсегда. | "Отметить" |
+| Mark as sent | Период: {period}. Журнал передан поставщику {day}. Снять отметку можно только сегодня, потом журнал останется таким навсегда. | "Отметить" |
+| Make a journal again | {not sent: Новый журнал заменит прежний, который ещё не передан.}{sent: Журнал, переданный {day}, остаётся. Новый будет исправленным, № {n}.} | "Сделать заново", or "Закрыть заново" |
 | Archive a building or point | Он уйдёт из обзора и перестанет считаться в подписке. Показания и журналы останутся. Вернуть можно, если в подписке есть место. | "В архив" |
 | Remove a member | {name} сразу потеряет доступ. Сделанное останется в истории под этим именем. | "Удалить из организации" |
 | New closing day | Текущий период закончится {day}, как раньше. Дальше: {period_1}, {period_2}. / Все периоды дома будут построены заново. Перенесённые концы и разделения пропадут. | "Изменить день" |
-| Replace or reset a meter | Период {period} закончится {last_day}. Перерыв {gap}: {n} дней без журнала. Новый период начнётся {first_day}. | "Записать замену" |
-| Take a replacement back | Прибор № {serial} снова станет работающим, периоды будут построены заново. Введено вручную для нового прибора: {n} дней, они перестанут учитываться. | "Отменить замену" |
+| Replace or reset a meter | Период {period} закончится {last_day}. {gap: Перерыв {gap}: {n} дней без журнала. }Новый период начнётся {first_day}.{closed: Журнал за {period} придётся исправить.} | "Записать замену" |
+| Correct the opening day | Все периоды прибора будут построены заново, первый начнётся {first_day}. Перенесённые концы и разделения пропадут. | "Изменить день" |
+| Take a replacement back | Прибор № {serial} снова станет работающим, периоды после {day} будут построены заново.{lost: Пропадут: {moves and splits}.}{typed: Введено вручную для нового прибора: {n} дней, они перестанут учитываться.} | "Отменить замену" |
 | Close the organisation | Вернуть её будет нельзя. Все, кроме администраторов, сегодня потеряют доступ. Данные можно смотреть и скачивать до {date}, потом они удаляются навсегда. Введите название и пароль. | "Закрыть навсегда" |
 | Remove the account | Почта, пароль и карта будут стёрты. Ваше имя останется в истории организаций. {payer: Оплаченное действует до {date}, продления не будет.} | "Удалить аккаунт" |
 | Stop covering an organisation | Через 14 дней в «{organisation}» останется только просмотр, если её не переведут на другую подписку. | "Больше не оплачивать" |
 | Withdraw a profile or form | Новые файлы этого вида будут ждать. / Форму больше нельзя выбрать, у кого она есть, тому она служит дальше. | "Отозвать" |
-
-## Messages and mail
-
-The bell shows the subject as one line. A mail has the subject, the text, one link, and at the end: "Это письмо отправил {product}. Письма о работе отключаются на странице «Участники»." The second sentence is only in mails about work. Links lead to the page named in the last column.
-
-| Kind | Subject | Text | Link |
-| --- | --- | --- | --- |
-| `journals_due` | Послезавтра срок журналов: {n} дом \| {n} дома \| {n} домов | {address}, срок {date}: {state}. (one line for each) | the month |
-| `readings_missing` | Нет показаний за {month}: {n} дом \| {n} дома \| {n} домов | За период не пришло ни одного показания: {addresses}. Загрузите архив прибора. | the month |
-| `correction_found` | Показания изменились после закрытия: {n} дом \| {n} дома \| {n} домов | {address}, {period}: пришли другие показания. Закройте период заново и передайте исправленный журнал. | the period, or the month |
-| `journal_returned` | Поставщик вернул журнал: {address} | {period}. Причина: {reason}. | the period |
-| `support_opened` | Открыт доступ для поддержки | {name} открывает доступ до {date}. Причина: {note}. Каждое действие видно в разделе «Поддержка». | the list of uses |
-| `export_ready` | Выгрузка «{organisation}» готова | Её можно скачать до {date}. | the organisation |
-| `organisation_removed_soon` | Данные «{organisation}» удаляются {date} | Организация закрыта {closed}. Через 30 дней все данные будут удалены навсегда. Скачайте то, что нужно сохранить. | the organisation |
-| `subscription`, trial 7 days and 1 day before | Пробный период заканчивается {date} | Чтобы работать дальше, оплатите подписку. После {date} ещё 14 дней всё работает, потом останется только просмотр. | the subscription |
-| … 14 days before, doesn't renew | Подписка заканчивается {date} | Автоматического продления нет. Оплатите новый срок, чтобы не прерываться. | the subscription |
-| … 3 days before | {date} подписка продлится: {amount} ₽ | {units}, {length}. Спишем с карты {card}. Изменить число или отключить продление можно до {date}, 10:00. | the subscription |
-| … a charge failed | Не удалось продлить подписку | Банк отклонил оплату {amount} ₽ картой {card}. Попробуем ещё раз {next}. Можно оплатить другой картой. | the subscription |
-| … overdue | Подписка не оплачена | Всё работает до {date}, потом останется только просмотр. {payer: Оплатите.}{administrator: Оплачивает {payer}. Организацию можно перевести на свою подписку.} | the subscription, or the organisation |
-| … lapsed | Подписка закончилась | В «{organisations}» остался только просмотр. Данные не удаляются. | as above |
-| … paid | Оплата получена: {amount} ₽ | {units}, оплачено до {date}. Чек: {receipt}. | the subscription |
-| … given up or taken over | «{organisation}» больше не в подписке {payer} | {given_up: До {date} всё работает. Переведите организацию на свою подписку.}{taken_over: Её оплачивает {name}.} | the organisation |
-
-Mails that no message goes with:
-
-| Mail | Subject | Text |
-| --- | --- | --- |
-| sign up | Завершите регистрацию | {name}, откройте ссылку и придумайте пароль. Ссылка действует 24 часа. Если вы не регистрировались, ничего не делайте. |
-| sign up with a known address | У вас уже есть аккаунт | Кто-то ввёл этот адрес при регистрации. Аккаунт уже есть. Если вы забыли пароль, задайте новый по ссылке. |
-| forgotten password | Новый пароль | Откройте ссылку, чтобы задать новый пароль. Она действует 1 час. Если вы этого не просили, ничего не делайте. |
-| password changed | Пароль изменён | Пароль изменён {date} в {time}, на других устройствах вы вышли. Если это были не вы, задайте новый пароль по ссылке. |
-| new address, to the new one | Подтвердите адрес | Откройте ссылку, чтобы входить с этим адресом. Она действует 24 часа. |
-| new address, to the old one | Адрес для входа меняется | Новый адрес: {masked}. Если это были не вы, задайте новый пароль по ссылке. |
-| new address that has an account | Этот адрес уже занят | Кто-то хотел указать этот адрес для своего аккаунта, но у него уже есть аккаунт. Ничего не изменилось. |
-| invitation | {name} приглашает вас в «{organisation}» | Роль: {role}. Откройте ссылку, чтобы присоединиться. Она действует 7 дней. |
-
-Roles are "администратор", "ведёт журналы", "только просмотр".
-
-## The full download
-
-One ZIP, `<organisation> <day>.zip`. Names with characters that file systems refuse get `_` for each. Lists are CSV with `;`, a decimal comma and a mark for UTF-8 at the beginning, so that Excel opens them; days are `22.10.2026`.
-
-| Path | Content |
-| --- | --- |
-| `Прочтите.txt` | what is in it, the day and hour, and that numbers are in Gcal, m³, °C and hours |
-| `Дома.csv`, `Участники.csv` | buildings with closing day, supplier, due day; members with role, without email unless an administrator asked |
-| `<address>/Договорные данные.csv` | contract data and device settings |
-| `<address>/<point>/Приборы.csv` | meters with opening readings, last days, gaps |
-| `<address>/<point>/Показания.csv` | every revision of every day: values, source, file and line or person and reason, which one counts |
-| `<address>/<point>/Журналы/` | every journal in both formats, and `Журналы.csv` with the marks |
-| `<address>/<point>/Расчёты/` | the statements as JSON |
-| `<address>/Старые журналы/` | the files as they came |
-| `Файлы/<year>-<month>/` | uploaded files as they came, and `Файлы.csv` with state, meter and result |
-| `История/<module>.csv` | the records of changes, and the uses by support |

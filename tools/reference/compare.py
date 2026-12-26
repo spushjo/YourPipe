@@ -19,9 +19,15 @@ WRONG_COPY = dt.date(2026, 2, 23)  # the only day for which the old journal repe
 NEAR = D("0.006")  # a printed number against one that was not rounded
 
 
-def is_mass(m: Decimal, v: Decimal) -> bool:
-    """Water between 0 and 150 degrees weighs 916.83 to 999.84 kg/m3."""
-    return v * D("0.9168") - NEAR <= m <= v * D("0.99985") + NEAR
+# Density of water in kg/m3 every 10 degrees from 0 to 110, from the usual handbook tables: a second source beside the formula of rules.py.
+TABLE = [D(x) for x in ("999.8", "999.7", "998.2", "995.7", "992.2", "988.0", "983.2", "977.8", "971.8", "965.3", "958.4", "951.0")]
+
+
+def is_mass(m: Decimal, v: Decimal, t: Decimal) -> bool:
+    """The mass of a day against the table, read between its lines: 0.15 kg/m3 is what the reading and the table's last digit can make, 0.005 t the rounding."""
+    i = int(t // 10)
+    dense = TABLE[i] + (TABLE[i + 1] - TABLE[i]) * (t - 10 * i) / 10
+    return abs(m - v * dense / 1000) <= v * D("0.15") / 1000 + D("0.00501")
 
 
 def compare() -> dict[str, dict]:
@@ -67,7 +73,7 @@ def compare() -> dict[str, dict]:
                     running(q, row)
                     return {"E-06"} if not theirs else set()
                 if col in "FG":
-                    weighed = is_mass(ours[f"{col}11"], ours[f"{'D' if col == 'F' else 'E'}11"])
+                    weighed = ours[f"{col}11"] == sum((ours[f"{'K' if col == 'F' else 'L'}{FIRST_ROW + i}"] for i in range(len(p.days))), D(0))  # and each day is weighed below
                     return {"E-06"} if weighed and ours[f"{col}10"] == ours[f"{col}9"] + ours[f"{col}11"] else set()
                 return running(q, row)
             if row == 49:
@@ -97,8 +103,8 @@ def compare() -> dict[str, dict]:
             day, row_there = p.days[row - FIRST_ROW], rows[row - FIRST_ROW]
             source = read_on[day.copied_from or day.day]
             if col in "KL":
-                q = "v1" if col == "K" else "v2"
-                return {"E-06"} if rounded(theirs) == rounded(getattr(row_there, q)) and is_mass(value, getattr(source, q)) else set()
+                q, t = ("v1", source.t1) if col == "K" else ("v2", source.t2)
+                return {"E-06"} if rounded(theirs) == rounded(getattr(row_there, q)) and is_mass(value, getattr(source, q), t) else set()
             if col == "F":
                 return {"E-05"} if not theirs and value == 24 - source.hours else set()
             expected = MEANS[col](source) if col in MEANS else getattr(source, DAY_COLUMNS[col])
@@ -135,12 +141,18 @@ def prove() -> list[str]:
     def lost_too_much(day, name, value=rules.Day.value):
         return value(day, name) + 5 if name == "lost" else value(day, name)
 
+    def colder_supply(day, name, value=rules.Day.value):
+        return rules.mass(day.reading.v1, day.reading.t2) if name == "m1" and day.reading else value(day, name)
+
     def repeats_the_first_day(*args, right=rules.period):
         p = right(*args)
         p.days = [rules.Day(d.day, "estimate", p.days[0].reading, p.days[0].day) if d.source == "estimate" else d for d in p.days]
         return p
     broken = {
-        "masses 1.5 times too large": (rules, "mass", lambda v, t, mass=rules.mass: mass(v, t) * D("1.5")),
+        "masses 1 % too large": (rules, "mass", lambda v, t, mass=rules.mass: mass(v, t) * D("1.01")),
+        "the misprinted coefficient of journal_check.py": (rules, "density", lambda t, f=rules.density: f(t) * (1 + D("16.879850e-3") * t) / (1 + D("16.89785e-3") * t)),
+        "supply weighed at the return's temperature": (rules.Day, "value", colder_supply),
+        "masses rounded to 0.1 t": (rules, "mass", lambda v, t, mass=rules.mass: rounded(mass(v, t), D("0.1"))),
         "five lost hours more on each day": (rules.Day, "value", lost_too_much),
         "every mean 1.23": (rules.Period, "mean", lambda p, f: D("1.23")),
         "every date a day late": (forms, "printed", lambda p, f=printed: {c: v + dt.timedelta(days=1) if isinstance(v, dt.date) else v for c, v in f(p).items()}),

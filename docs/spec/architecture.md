@@ -33,7 +33,7 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 | `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `term`, `unit`, `payment`, `support_access`, `notification`, `mail`, `export` | who is asking; an organisation the user belongs to; buildings by ids; whether something may be changed; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)); messages to members; files for the full download | building archived, restored; units locked or unlocked; organisation closed; a day started; full download requested |
 | `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading`, `check_answer` | the meters with a serial number; accept readings; the days of a point; replace a meter; check days that are not stored; the list of quantities | meter added, changed, replaced; metering point archived, restored; readings accepted |
 | `ingestion` | `device_model`, `device_profile`, `import`, `import_file`; later `meter_connection` | nothing | its own background work |
-| `periods` | `period`, `closing_day`, `lost_hours_cause`, `supplier_heat`, `statement`, `correction` | close a period and get its statement; the periods of a month | period closed; correction found |
+| `periods` | `period`, `closing_day`, `lost_hours_cause`, `supplier_heat`, `statement`, `correction` | close a period and get its statement; the periods of a month; the points of a building, as `metering` names them | period closed; correction found |
 | `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_mark`, `journal_file`, `old_journal` | nothing | journal sent, returned, accepted; its own background work |
 
 A table is called what the [glossary](../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../adr/0007-users-and-organisations.md#decision)).
@@ -77,7 +77,7 @@ A path begins with the module, so its name in the address is how the proxy finds
 The two real days of 22 and 23 October 2026, whose readings came after the journal (E-02):
 
 1. A file is uploaded for an organisation. `ingestion` asks `accounts.organisation` whether the user belongs to it; if not, the answer is "not found". In one transaction it then stores the import, the file and the event `ingestion.import_received.v1`. The same bytes sent again for the same organisation return the import that exists.
-2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: it tries the profiles one after another. The first that can read the file, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number, is the one. Nobody chooses a model when uploading.
+2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: the one that can read it, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number ([all cases](ingestion.md#how-a-file-finds-its-profile-and-its-meter)). Nobody chooses a model when uploading.
 3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: new revisions for days that are new or differ, and the event `metering.readings_accepted.v1` with the point and the first and last day.
 4. `Finish` marks the import `accepted`. If something only a person can settle is missing, it marks it `waiting`, with a reason code and the serial number if one was found.
 5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day whose value differs from the one in the statement, whether that was an estimate or a reading (D-25; [all kinds](periods.md#changes-after-closing)). A day corrected by hand arrives the same way. The statement and the sent file stay as they are.
@@ -169,7 +169,7 @@ Two later steps are possible, and neither is prepared further than this:
 | `frontend/src/` | the interface, in the layers of Feature-Sliced Design |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
-| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `Caddyfile`, `server.Dockerfile`, `web.Dockerfile` |
+| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` |
 | `tests/e2e/` | journeys through the whole product in a browser |
 | `tools/reference/` | the answer key for numbers |
 
@@ -200,13 +200,14 @@ The kit's targets exist. The first features add these; those marked * become par
 | Name | Meaning |
 | --- | --- |
 | `DATABASE_URL` | the database, as `yp_app` |
-| `DATABASE_OWNER_URL` | the same as its owner; only for `server -migrate` |
+| `DATABASE_OWNER_URL` | the same as its owner; only for the [commands](operations.md#settings) that a person or a timer starts, never for the program that serves people |
 | `CALL_SECRET` | signs calls between processes; at least 32 random bytes, the same in all of them |
 | `PDF_URL` | the converter from Excel to PDF, needed where `journals` runs |
 | `SITE_URL`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address for links; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
+| `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-quiet` | commands and a mode of [operations.md](operations.md) |
 | `-pool`, `-workers` | connections, and workers for each consumer; 20 and 1 if left out, as [measured](../adr/0001-one-program-made-of-modules.md#measured) |
 
 A process with a missing or empty setting it needs does not start, and says which. This includes a module it calls that neither runs here nor has an address.

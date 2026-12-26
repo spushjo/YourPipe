@@ -1,7 +1,7 @@
 # Screens
 
 Summary: the map of the interface, the monthly round with 50 or 300 buildings, each screen with purpose, content and states, the DTF parts it is made of, what works on a phone, and the rules for keyboard and accessibility.
-Read this when: you design or build a page, add a state to one, or decide where something is shown. All Russian texts are in [screens-texts.md](screens-texts.md).
+Read this when: you design or build a page, add a state to one, or decide where something is shown. The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md).
 
 What an action does is in the module's document, who may do it in [Roles](accounts.md#roles). The look follows DTF (D-08, D-09); the approved pictures will be in `docs/design/`. A choice without a source is mine. In quotes are the labels as the user reads them; longer texts have a key.
 
@@ -9,39 +9,43 @@ What an action does is in the module's document, who may do it in [Roles](accoun
 
 | Part | Content |
 | --- | --- |
-| Top bar | name of the product, the organisation (a menu if there are several), search for a building or serial number, the bell with messages, the account menu |
-| Left column, 220 px | "Месяц", "Дома", "Файлы", "Организация", "Подписка" (to the payer and administrators). For a platform administrator a second group: "Приборы", "Формы", "Оплаты", "Доступы" |
+| Top bar | name of the product, the organisation (a menu if there are several, with "Создать организацию" at its end), search, the bell with messages, the account menu. The search knows address, name, serial number of every building and metering point; it filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building |
+| Left column, 220 px | "Месяц", "Дома", "Файлы" with the number of those that wait, "Организация", and "Подписка" for whoever has one. For a platform administrator a second group: "Приборы", "Формы", "Оплаты", "Доступы" |
 | Middle | the page. Tables and forms use the whole width that is left, up to 1 600 px. DTF's reading column of 640 px is kept for forms, sign-in and settings |
-| Strips under the top bar | one at a time, the most serious: lapsed or overdue subscription, support access is open, "you look as support", a new version |
+| Strips under the top bar | one at a time, the most serious, in this order: "you look as support"; lapsed; overdue or without a subscription, for every member, with the day it lapses; access for support is open, for administrators; a new version ([texts](screens-texts.md#strips-and-notices)) |
 
 - The organisation is part of the address (`/o/<id>/…`), so that a link opens the right one and two windows can show two.
 - What a role may not do is not shown. What it may do and can't now is shown inactive with the reason beside it, not only in a tooltip.
+- Moments are shown in the organisation's time zone, on the pages of the account in the browser's.
+- What only changes the view is kept in the browser: the theme, a closed list of first steps, the folded chart.
 - A viewer sees the same pages without the actions. Support sees them with a yellow frame and the end of the access.
 
 ## The month
 
 `/o/<id>/month/2026-11`. The start page after signing in. Journeys 1 and 2; C-13 to C-17. For somebody with 50 or 300 buildings who has an evening to finish them.
 
-Each period of the month is in the **first group that fits**:
+Each period of the month is in the **first group that fits**. "Has ended" means that its last day is today or past, because from then on it can be closed (D-32).
 
 | Group | Label | A period belongs here when |
 | --- | --- | --- |
-| `decide` | "Нужно решение" | it has one of the blockers `causes`, `choices`, `unanswered_checks`, `supplier_heat`; or an open correction; or its newest journal is `returned` or `failed`; or an import for its meter waits |
-| `wait` | "Ждут показаний" | it has ended or ends within 3 days, and none of its last 5 days up to today has a reading |
-| `close` | "Можно закрыть" | it has ended and nothing else stands in the way |
-| `earlier` | "Ждут прошлый месяц" | its only blockers are about the period before |
-| `send` | "Не отправлены" | it is closed and its journal is made and not sent |
-| `running` | "Период идёт" | it hasn't ended |
+| `decide` | "Нужно решение" | it is open, has one of the blockers `causes`, `choices`, `unanswered_checks`, `supplier_heat`, and `wait` doesn't fit; or it is closed and has an open correction or an open offer, or its newest journal is `returned` or `failed` |
+| `wait` | "Ждут показаний" | it is open, has ended or ends within 3 days, none of its last 5 days up to today has a reading, and no supplier's heat is entered |
+| `close` | "Можно закрыть" | it is open, has ended and has no blocker |
+| `earlier` | "Ждут прошлый месяц" | it is open, has ended, and all its blockers are about the period before |
+| `send` | "Не отправлены" | it is closed and its journal is ready, being made, or missing |
+| `running` | "Период идёт" | it is open and hasn't ended |
 | `done` | "Готово" | its newest journal is sent or accepted |
 
 "5 days": in the sample the last 1 to 4 days were missing when the journal was made (E-01). With those the keeper can go on and let them be estimated. More missing at the end means that the file has not come yet.
 
+- **The month to start with** is the earliest one, at most 3 before the running one, in which a period has ended and is not `done`; otherwise the running one: the earliest month that a period with today in it belongs to.
 - A building is **finished** when all its periods of the month are `done`: two parts of a split month are two rows, and so are two meters.
-- A split period and one with a moved end stay in the month whose name they carry ([rule](periods.md#first-and-last-day)). A gap between two meters is a grey row with its days and no action.
-- **A row:** address and name; point, if there are several; days of the period; missing, estimated, typed and suspicious days as numbers with a mark; the first thing to do, as a link that opens the right place; due day, with "просрочено" once it has passed and no journal was sent; state of the journal.
-- **Above the table:** month with arrows, the groups as tabs with their numbers, search, supplier. The numbers are of the whole month, not of the page. The table is sorted by due day, then address.
-- **Uploading** works from here: files can be dropped anywhere on the page. A strip counts them: "Принято 12, ждут 2", each a link.
-- Several rows can be ticked in `close` to close them one after another. Each is closed for itself, with the figures the row showed; what fails stays with its reason. Before that a dialog lists every building with heat and estimated days, so that nobody closes 40 periods without having seen them.
+- A split period and one with a moved end stay in the month whose name they carry ([rule](periods.md#first-and-last-day)). A gap between two meters has no row here; it is on the building's page.
+- **A row:** address and name; point, if there are several; days of the period; heat; missing, estimated, typed and suspicious days as numbers with a mark; the first thing to do, as a link that opens the right place; due day, with "просрочено" once it has passed and no journal was sent; state of the journal.
+- **The first thing to do** is "Загрузить архив" in the group `wait`, and otherwise the first blocker in the order of [Closing](periods.md#closing), those of `journals` last. For a closed period: "Закрыть заново", "Выбрать" for an offer, "Сделать журнал", "Отметить отправку".
+- **Above the table:** month with arrows, the groups as tabs with their numbers, search, supplier. The numbers are those of the whole month for this search and supplier, not of what is loaded. The table is sorted by due date, those without one last, then by address, and loads 50 more at its end.
+- **Uploading** works from here: files can be dropped anywhere on the page. A strip counts them: "Принято 12, ждут 2", each a link. Files that wait are not in a group, because most of them belong to no known meter; above the tabs stands "Файлы ждут решения: 2" as a link to them.
+- Several rows can be ticked in `close` to close them one after another. Before that a dialog lists every building with heat, estimated and typed days, so that nobody closes 40 periods without having seen them. Each is closed by a request of its own with the figures the dialog showed (`fingerprint`); what fails stays, with its reason, and the others go on.
 
 States: loading; no building yet ([first day](#the-first-day)); nothing in this group; the month lies before the first period; error.
 
@@ -53,8 +57,8 @@ States: loading; no building yet ([first day](#the-first-day)); nothing in this 
 2. **"Что мешает закрыть"**: every blocker with its days and a button that leads to its solution: name the cause, choose between two values, answer the check, enter the supplier's heat, go to the period before. Then what is only missing (contract data), as one line that can be opened. If nothing is left: "Всё готово. Можно закрыть." The main button "Закрыть период" is inactive until then.
 3. **The days,** the table below.
 4. **Totals:** opening and closing readings, the period, means "по 30 дням с показаниями", correction, supplier's heat, heat of the period. The same order as on the form.
-5. **The journal,** once closed: state, "Скачать PDF", "Скачать Excel", "Отметить отправку", "Принят", "Возвращён", earlier journals and what changed between them.
-6. **More:** move the end, split, history of this period.
+5. **The journal,** once closed: state, "Скачать PDF", "Скачать Excel", "Отметить отправку", "Принят", "Возвращён", earlier journals and what changed between them. "Сделать журнал" if there is none, "Сделать журнал заново" if the newest is ready, failed or returned; the text beside it says whether the new one takes the place of the old or stands beside it.
+6. **"Ещё":** move the end, split, undo either, history of this period ([labels](#where-smaller-actions-are)).
 
 ### The table of days
 
@@ -89,18 +93,18 @@ Each mark is a word and a shape beside the date; colour only adds to it. A day c
 
 A panel at the side; the table stays usable.
 
-- The values with their origin in one sentence: "Из файла «archive.csv», строка 26. Загрузил(а) И. Петрова 23.11.2026 в 14:05", "Введено вручную …, причина …", or "Показаний нет. Повторены показания за 22.11.2026". The file name is a link to the import.
+- The values with their origin in one sentence: "Из файла «archive.csv», строка 26. Загружен 23.11.2026 в 14:05, И. Петрова", "Введено вручную …, причина …", or "Показаний нет. Повторены показания за 22.11.2026". The file name is a link to the import.
 - All earlier values, newest first, each with origin.
 - Lost hours: the status codes as the meter wrote them and in Russian, the temperatures, and the choice of the cause.
 - Checks: what is wrong, in numbers ("Тепло 11,77 Гкал, по объёму и температурам выходит 2,80"), "Значение верное" with a note, "Исправить".
-- Two values: both side by side with the difference; "Оставить введённое", "Взять из файла".
+- Two values: both side by side with the difference, also in a closed period, whose page then says so at its top; "Оставить введённое", "Взять из файла".
 - "Исправить вручную": six fields filled with what counts, and the reason.
 
 Arrow up and down go to the next day while the panel is open.
 
 ### Naming a cause
 
-From the blocker or the day. A list of all days that need one, with hours lost, status codes and temperatures. Days are ticked, all at first; then "Тепло было отключено" or "Прибор не работал", with what follows from it under each: "Корректировки не будет", "Добавится 8,82 Гкал по формуле п. 61". The platform doesn't propose one of them.
+From the blocker or the day. A list of all days that need one, with hours lost, status codes and temperatures. Days are ticked, all at first; then "Тепло было отключено" or "Прибор не работал", with what follows from it under each: "Корректировки не будет", "Добавится 8,82 Гкал по формуле п. 61". The sum is asked from the server for the ticked days. The platform doesn't propose one of them.
 
 ### Closing
 
@@ -108,22 +112,22 @@ A dialog: period, heat, closing readings, number of estimated and typed days, em
 
 ### Correcting a closed period
 
-If a period has open corrections, its page opens with them: "Показания изменились после закрытия". A table shows, for each changed day and each changed total, "Было", "Стало" and the difference, and where the new value came from. Below: which later periods will need a corrected journal too. The button is "Закрыть заново"; the text beside it says whether the new journal takes the place of the old one or stands beside it.
+If a period has open corrections, its page opens with them: "Показания изменились после закрытия". A table shows, for each changed day and each changed total, "Было", "Стало" and the difference, and where the new value came from. Below: which later periods will need a further journal too. The button is "Закрыть заново"; the text beside it says whether the new journal takes the place of the old one or stands beside it.
 
 ## Files
 
 `/o/<id>/files`, and one import at `/o/<id>/files/<id>`. Journeys 1 and 4; C-05, C-06.
 
 - **List:** file, when and by whom, building and meter if found, days, state, result in one line: "34 дня: 30 новых, 2 изменены, 2 без изменений". Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
-- **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it.
-- **One import, waiting:** the reason in one sentence, and the button that solves it ([texts](screens-texts.md#why-a-file-waits)): "Добавить прибор" with number and model filled in, "Исправить модель", choose between two readings of the dates, "Прочитать снова", "Написать нам", "Файл не нужен". The first rows of the file are shown, so that one sees what it is.
+- **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it. "Прочитать снова"; if a person chose the order of the dates, the other reading.
+- **One import, waiting:** the reason in one sentence, and the button that solves it ([texts](screens-texts.md#why-a-file-waits)): "Добавить прибор" with number and model filled in, "Исправить модель", choose between two readings of the dates, "Написать нам". Every waiting file also has "Прочитать снова" and "Файл не нужен". The first 20 rows of the file are shown, so that one sees what it is.
 - While it is read, the page says so and follows it. It can be left.
 
 ## Buildings and meters
 
 `/o/<id>/buildings`, one at `/o/<id>/buildings/<id>`. Journeys 3 and 5; C-03, C-04, C-18.
 
-- **List:** address, name, meters, supplier, due day, what is missing, locked or archived. Search; "Добавить дом".
+- **List:** address, name, meters, supplier, due day, what is missing, locked or archived. Search; "Добавить дом". Missing can be: closing day, meter, supplier, due day, contract data that the form needs.
 - **One building:**
   - address, name, closing day ("Последний день периода"), due day, supplier. A new closing day shows the next three periods before it is saved;
   - each metering point with its meter, earlier meters and gaps on a line of time; "Заменить или сбросить прибор", "Исправить данные прибора", "В архив";
@@ -140,10 +144,11 @@ If a period has open corrections, its page opens with them: "Показания 
 
 | Tab | Content |
 | --- | --- |
-| "Общее" | name, time zone, full download, closing the organisation |
-| "Участники" | members with role, invitations, switch for mails about work |
-| "Поддержка" | open an access (days, note), end it, the list of its uses |
-| "История" | record of changes: who, when, what, before and after; filter by building, person and kind. Each module's part is loaded for itself and sorted into one list by time |
+| "Общее" | name, time zone, the full download, closing the organisation. For administrators who don't pay for it: paid number, used units and date, who pays, and "Перевести на мою подписку" |
+| "Участники" | members with role, invitations, the own switch for mails about work, "Выйти из организации" |
+| "Поставщики" | the list with form and number of buildings; add, rename, another form, archive |
+| "Поддержка" | open an access (days, note), end it, the list of its uses: when, who, and what was opened or downloaded, in words ([labels](screens-messages.md#where-support-has-been)) |
+| "История" | record of changes: who, when, what, before and after; filter by building and person. Each module's part is loaded for itself and sorted into one list by time |
 
 ## Subscription
 
@@ -153,7 +158,7 @@ If a period has open corrections, its page opens with them: "Показания 
 - **Paying:** buildings or meters, number, month or year. Beside it the amount, the days it covers, the used number of both kinds, and which units would be locked. The amount comes from the server. A ticked box "Продлевать автоматически". Then "Оплатить картой", and in small type "Нет карты? Напишите нам, выставим счёт".
 - After the provider's page: "Проверяем оплату", then the result. While a payment is open: "Продолжить оплату", "Начать заново".
 - "Добавить", "Уменьшить при продлении" with the choice of what stays, "Отключить продление", "Удалить карту".
-- Administrators who don't pay see in the organisation only number and date, and "Перевести на мою подписку".
+- Whoever has none, and is an administrator, finds the way to one in their organisation under "Общее".
 
 ## Account and signing in
 
@@ -162,9 +167,26 @@ Sign in, sign up (name and email, then the password after the letter), forgotten
 ## For platform administrators
 
 - **"Приборы"** (`/admin/devices`): models with their other names; for each the versions of its profile with state and use. The **profile page** has the sample at the left, as rows of cells, and the fields at the right: clicking a column's title in the sample puts it into the field. "Проверить на образце" shows what an import would give: number, days, values, codes, refused lines, checks. "Опубликовать" is active after a trial of exactly this version. C-23.
-- **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the made-up period, "Опубликовать". C-24.
-- **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email; enter an invoice; note a refund. C-25.
+- **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the three made-up journals, "Опубликовать". C-24.
+- **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked again about a payment without a result. C-25.
 - **"Доступы"** (`/admin/support`): organisations that opened access, with note and end; "Войти".
+
+## Where smaller actions are
+
+| Action | Where | Label |
+| --- | --- | --- |
+| Move the end of a period, undo it; split, undo it | period, "Ещё" | "Перенести конец", "Вернуть конец"; "Разделить", "Соединить части" |
+| Take a typed value back | the day | "Убрать введённое" |
+| Change or take back the supplier's heat | period, totals, beside the figure | "Изменить", "Убрать" |
+| Take a mark back | period, beside the newest mark | "Снять отметку" |
+| Add a second metering point; rename or archive one | building, below and beside the points | "Добавить ввод"; "Переименовать", "В архив" |
+| Restore a building or point | its page, in the strip that says it is archived | "Вернуть из архива" |
+| Take a replacement back | building, line of time, beside the newest replacement | "Отменить замену" |
+| Hide an old journal | building, in the list | "Скрыть" |
+| Leave an organisation | organisation, "Участники" | "Выйти из организации" |
+| Stop covering an organisation | subscription, beside its name | "Больше не оплачивать" |
+| Swap kept and locked units | subscription, while it is [possible](accounts-subscription.md#renewing-for-fewer-units) | "Выбрать, что оставить" |
+| Withdraw an invoice; ask the bank again | "Оплаты", beside the payment | "Отозвать счёт"; "Спросить банк ещё раз" |
 
 ## The first day
 
@@ -180,7 +202,7 @@ Beside it: "Пригласить коллег" and "30 дней бесплатн
 
 ## What the product tells unasked
 
-The kinds of messages, when they go out and to whom are in [accounts.md](accounts.md#what-people-are-told), the texts in [screens-texts.md](screens-texts.md#messages-and-mail). The bell shows a number and a list; each message leads to the page where something can be done. It disappears when the cause is gone, read or not.
+The kinds of messages, when they go out and to whom are in [accounts.md](accounts.md#what-people-are-told), the texts in [screens-messages.md](screens-messages.md#messages-and-mail). The bell shows a number and a list; each message leads to the page where something can be done. It disappears when the cause is gone, read or not.
 
 ## States of a page
 
@@ -220,7 +242,7 @@ There is a **light and a dark theme**, because DTF has both. It follows the syst
 
 ## On a phone
 
-From 360 px on these work completely: signing in; the month with its groups; the state of a period with blockers and totals; marking a journal as sent, accepted or returned; downloading; the messages; uploading a file; members and invitations; ending an access for support. The table of days scrolls sideways inside its frame, with the date in view. Everything else is laid out for 1 280 px and wider and stays usable below by scrolling. In between DTF's widths hold: the left column disappears below 925 px and the bar at the bottom takes its place.
+From 360 px every page can be used: nothing overlaps, every action can be reached, and a table that is too wide scrolls inside its frame with its first column in view. Laid out for the phone are the things done away from the desk: signing in; the month with its groups; the state of a period with blockers and totals; marking a journal as sent, accepted or returned; downloading; the messages; uploading a file; members and invitations; ending an access for support. The rest is laid out for 1 280 px and wider. In between DTF's widths hold: the left column disappears below 925 px and the bar at the bottom takes its place.
 
 ## Keyboard and accessibility
 

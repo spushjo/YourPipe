@@ -12,7 +12,7 @@ Fields are in [data-model.md](data-model.md#entities-of-accounts). A rule withou
 - **Email** is kept in lower case, without spaces around it, at most 254 characters. **Name** has 1 to 100 characters and is what the record of changes shows. **Password** has 10 to 200 characters and is not the email; there are no other demands, because length is what helps. It is stored with Argon2id (19 MiB, 2 passes, 1 thread) and a salt of its own.
 - **A new email** counts after the link sent to it is opened (24 hours); until then the old one does. The password is needed for it, and the old address is told. If the new address has an account already, the answer is the same, and that address gets a notice without a link.
 - **A forgotten password:** a link valid for 1 hour, once. The answer is the same whether or not the address is known. A new password ends every session of the user, and the user is told by mail. Changing it while signed in takes the old one.
-- **Attempts:** after 10 wrong passwords for one email within 15 minutes, further ones answer `accounts.too_many_attempts` until 15 minutes have passed since the first, also with the right password. A wrong email and a wrong password both answer `accounts.credentials`.
+- **Attempts:** after 10 wrong passwords for one email within 15 minutes, further ones answer `accounts.too_many_attempts` until 15 minutes have passed since the first, also with the right password. A new password set through the link ends this at once. A wrong email and a wrong password both answer `accounts.credentials`.
 - **Letters** that a stranger can cause (signing up, forgotten password, new address): 5 in an hour to one address. A further request is answered as usual and sends nothing. Other mail has no such limit.
 - A link that is used, too old or replaced answers `accounts.link_expired`, whatever it was for.
 
@@ -27,13 +27,13 @@ Memberships are read with every request and never cached. So whoever is removed 
 A person removes their own account with their password. It is refused with `accounts.last_administrator` while they are the only administrator of an active organisation: they name another one or close it first. Then:
 
 - the email, password, sessions and links are erased, memberships end, a stored card is deleted at the provider and here, and renewal stops. What was paid goes on covering its organisations until the paid date, and then the usual 14 days run for them;
-- the name stays, but only in the records of organisations they belonged to, so that a number typed by hand still leads to a person (principle 4 of the [product](product.md#the-promise)). It goes with that organisation's data. The organisation answers for its journals, and we keep them on its behalf. **To be checked by the lawyer of D-24.**
+- the name stays, but only in the records of organisations they belonged to, so that a number typed by hand still leads to a person (principle 4 of the [product](product.md#the-promise)). It goes with the data of the last such organisation; if there was none, it goes at once. The organisation answers for its journals, and we keep them on its behalf. **To be checked by the lawyer of D-24.**
 
 The email can be used for a new account afterwards. It is a new user, without the old memberships. A trial is given once per user (D-26), so a person can get a second one this way. That is accepted: the platform keeps no list of erased addresses.
 
 ## Organisations
 
-- Any user creates one: name (1 to 200 characters, printed at the top of the journal) and time zone, proposed from the browser. They become its first administrator. It joins the subscription of its creator; if they have none, their trial starts ([rule](accounts-subscription.md#the-trial)). If their subscription has lapsed, or the trial is used and nothing was ever paid, the answer is `accounts.subscription_lapsed`.
+- Any user creates one: name (1 to 200 characters, printed at the top of the journal) and time zone, proposed from the browser. They become its first administrator. It joins the subscription of its creator; if they have none, their trial starts ([rule](accounts-subscription.md#the-trial)). If their subscription has [lapsed](accounts-subscription.md#what-a-lapsed-subscription-stops), which after a trial is 14 days after its last day, the answer is `accounts.subscription_lapsed`.
 - An administrator changes the name and the time zone. Journals that exist keep the old name.
 - **Closing it** (D-24) is for an administrator, who types its name and their password. It can't be undone. On that day:
   - whoever is an administrator then can go on signing in, reading and downloading. All other memberships end, and with them every invitation and access for support;
@@ -69,6 +69,7 @@ D-22. The three roles of an organisation, and support while access is open. "Pay
 | Open and end access for support; see its use | yes | no | no | no |
 | Close the organisation | yes | no | no | no |
 | Put the organisation under their own subscription | yes | no | no | no |
+| See that the subscription is overdue or lapsed, and the day on which it lapses | yes | yes | yes | yes |
 | See the paid number and date, and how many units this organisation uses | yes | no | no | no |
 | Pay, add units, renew for fewer, cancel | payer | payer | payer | no |
 
@@ -104,8 +105,8 @@ Support gets no full download: it is the one request that copies everything at o
 | --- | --- |
 | `accounts.authenticate` | the scope for a session, method and path |
 | `accounts.organisation` | an organisation in scope: name, time zone, closed or not |
-| `accounts.buildings` | buildings by ids or all of an organisation: address, name, archived, locked |
-| `accounts.check_write` | nothing, or the fault that forbids changes: `accounts.organisation_closed`, `accounts.subscription_lapsed`, `accounts.building_archived`, `accounts.unit_locked`. Takes the organisation and, where it is about one, the building **and** the metering point |
+| `accounts.buildings` | buildings by ids or all of an organisation: address, name, archived, locked, and the ids of their locked metering points |
+| `accounts.check_write` | nothing, or the fault that forbids changes, the first that holds: `accounts.organisation_closed`, `accounts.building_archived`, `accounts.unit_locked`, `accounts.subscription_lapsed`. Takes the organisation and, where it is about one, the building **and** the metering point |
 | `accounts.claim_unit`, `accounts.release_unit` | counts a building or metering point ([ADR-0007](../adr/0007-users-and-organisations.md#decision)); takes the building's id for a point too |
 | `accounts.names` | names of users by ids, for "who did it"; only of those who are or were members of an organisation in scope, or of support that used an access to it |
 | `accounts.notify`, `accounts.clear_notice` | stores a message for the members with given roles, once for each key; removes the messages about a subject whose cause is gone |
@@ -113,7 +114,7 @@ Support gets no full download: it is the one request that copies everything at o
 
 Every request in the four other modules that changes something calls `accounts.check_write` first. The exceptions are those of D-38 ([list](accounts-subscription.md#what-a-lapsed-subscription-stops)). Background work doesn't stop because a subscription lapsed meanwhile: what was accepted while it was allowed is finished. `ingestion` alone asks before it takes a file, because the unit of the meter may be locked while the organisation as a whole may work.
 
-`accounts` publishes `accounts.building_archived.v1`, `accounts.building_restored.v1`, `accounts.units_changed.v1` (units of the organisation were locked or unlocked), `accounts.organisation_closed.v1`, `accounts.export_requested.v1` and `accounts.day_started.v1`. The last one appears once a day for each organisation, at 9:00 in its time zone, and says whether it is closed ([ADR-0008](../adr/0008-work-at-a-set-time.md)). Reminders and new periods hang on it.
+`accounts` publishes `accounts.building_archived.v1`, `accounts.building_restored.v1`, `accounts.units_changed.v1` (units of the organisation were locked or unlocked), `accounts.organisation_closed.v1`, `accounts.export_requested.v1` and `accounts.day_started.v1`. The last one appears once a day for each organisation, at 9:00 in its time zone, and says whether it is closed ([ADR-0008](../adr/0008-work-at-a-set-time.md)). Reminders and new periods hang on it. For a closed organisation only `accounts` acts on it.
 
 ## Record of changes
 
@@ -122,16 +123,16 @@ Every change by a person is recorded by the module that makes it, in the same tr
 | Module | Actions |
 | --- | --- |
 | `accounts` | `organisation_created`, `organisation_changed`, `organisation_closed`, `member_invited`, `invitation_withdrawn`, `member_joined`, `role_changed`, `member_removed`, `building_added`, `building_changed`, `building_archived`, `building_restored`, `support_opened`, `support_ended`, `subscription_changed` (which subscription covers it), `unit_locked`, `unit_unlocked`, `export_requested` |
-| `metering` | `meter_added`, `meter_changed`, `meter_replaced`, `meter_reset`, `point_archived`, `point_restored`, `day_entered`, `day_taken_back`, `day_chosen`, `check_answered` |
-| `ingestion` | `file_uploaded`, `import_retried`, `import_dropped` |
+| `metering` | `meter_added`, `meter_changed`, `meter_replaced`, `meter_reset`, `point_renamed`, `point_archived`, `point_restored`, `day_entered`, `day_taken_back`, `day_chosen`, `check_answered` |
+| `ingestion` | `file_uploaded`, `import_retried` (also with another order of the date), `import_dropped` |
 | `periods` | `closing_day_set`, `replacement_taken_back`, `opening_day_changed`, `end_moved`, `end_moved_back`, `period_split`, `split_removed`, `cause_named`, `supplier_heat_entered`, `supplier_heat_removed`, `period_closed`, `correction_found` (by the platform) |
-| `journals` | `supplier_changed`, `requisite_changed`, `journal_made`, `journal_sent`, `journal_accepted`, `journal_returned`, `mark_taken_back`, `old_journal_added`, `old_journal_hidden` |
+| `journals` | `supplier_changed` (added, renamed, archived, another template), `building_supplier_set` (supplier and due day), `requisite_changed`, `journal_made`, `journal_sent`, `journal_accepted`, `journal_returned`, `mark_taken_back`, `old_journal_added`, `old_journal_hidden` |
 
-The `action` in the table is the module's name, a full stop and this word: `periods.end_moved`. Reading and downloading by members is not recorded; by support it is. Payments are their own record. What a platform administrator changes in profiles, templates and prices is visible in their versions, each with person and time.
+The `action` in the table is the module's name, a full stop and this word: `periods.end_moved`. `member_invited` keeps the role and no address, because an [address is erased](#personal-data) and a record is not. Reading and downloading by members is not recorded; by support it is. Payments are their own record. What a platform administrator changes in profiles, templates and prices is visible in their versions, each with person and time.
 
 ## What people are told
 
-`accounts` stores a message for each person and sends the mail. A message appears in the bell on every page until its cause is gone; the module that sent it says so with `accounts.clear_notice`. Texts are in [screens.md](screens-texts.md#messages-and-mail).
+`accounts` stores a message for each person and sends the mail. A message appears in the bell on every page until its cause is gone; the module that sent it says so with `accounts.clear_notice`. Texts are in [screens-messages.md](screens-messages.md#messages-and-mail).
 
 | Kind | When | To |
 | --- | --- | --- |
@@ -148,7 +149,7 @@ The `action` in the table is the module's name, a full stop and this word: `peri
 
 - Each member can switch off mails about work (`journals_due`, `readings_missing`, `correction_found`, `journal_returned`) for an organisation. The messages on the page stay.
 - A message has a key (kind, subject, day), so news delivered twice makes one message.
-- Mail to an address that no longer belongs to a member is not sent. Mail that can't be sent is tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and is then `failed`. Nothing else waits for a mail.
+- The four mails about work go only to people who are members at the moment of sending. Mail that can't be sent is tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and is then `failed`. Nothing else waits for a mail.
 
 ### The reminder before the due day
 
@@ -164,11 +165,11 @@ A building without a due day has no reminder; its page says so.
 
 C-21: one ZIP file with everything of an organisation, for any member, also after the subscription lapsed or the organisation was closed. Email addresses of members and invitations are in it only if an administrator asked.
 
-1. The member asks. `accounts` stores the `export` in the state `received` and publishes `accounts.export_requested.v1`. While one is being made, asking again returns that one.
-2. Each of the other four modules hands over its files with `accounts.add_export_files`, at most 20 MB a call, and says which call is its last: `metering` a CSV of all readings with all revisions for each metering point, and its record; `ingestion` the uploaded files, a list of imports and its record; `periods` the statements as JSON and its record; `journals` every journal in both formats, the old journals, contract data and its record. `accounts` adds buildings, members and its own record.
+1. The member asks. `accounts` stores the `export` in the state `received` and publishes `accounts.export_requested.v1`. An export belongs to the one who asked: nobody else sees or fetches it, because it may hold addresses. While theirs is being made, asking again returns it.
+2. Each of the other four modules hands over its files with `accounts.add_export_files`, at most 20 MB a call, and says which call is its last: `metering` a CSV of all readings with all revisions for each metering point, and its record; `ingestion` the uploaded files, a list of imports and its record; `periods` the statements as JSON, the closing days and its record; `journals` every journal in both formats, the old journals, suppliers with due days, contract data and its record. `accounts` adds buildings, members and its own record.
 3. When all have finished it is `ready`. The download reads the files one after another from the database, so its size does not matter to memory. It can be fetched for 7 days, then the copy is deleted. If a module fails eight times, the export is `failed` and may be asked for again.
 
-The tables are `export` (`state`, `ready_at?`, `delete_after`) and `export_file` (`export_id`, `module`, `path text`, `bytes`), both of the kind `organisation`. They are deleted by the consumer `accounts.daily`, which listens to `accounts.day_started.v1` like every work inside one organisation. Names and folders inside the ZIP are in [screens.md](screens-texts.md#the-full-download).
+The tables are `export` (`with_addresses boolean`, `state`, `ready_at?`, `delete_after`; `created_by` is who asked) and `export_file` (`export_id`, `module`, `path text`, `bytes`), both of the kind `organisation`. They are deleted by the consumer `accounts.daily`, which listens to `accounts.day_started.v1` like every work inside one organisation. Names and folders inside the ZIP are in [screens-messages.md](screens-messages.md#the-full-download).
 
 ## Personal data
 

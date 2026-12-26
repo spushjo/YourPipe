@@ -11,17 +11,18 @@ Part of the module `accounts`; people and roles are in [accounts.md](accounts.md
 - **A unit is an active building or an active metering point.** A "meter" on the price list is a metering point, so replacing or resetting the device needs no second unit.
 - `accounts` keeps a row of `unit` for every active building and every active metering point, whichever the subscription counts. Only the counted kind is held against the paid number. So the number of the other kind is known when somebody chooses between the two prices, without asking another module.
 - A unit is claimed before the building or point is stored and released when it is archived ([ADR-0007](../adr/0007-users-and-organisations.md#decision)). Both lock the row of the subscription and change its counter. At the limit the answer is `accounts.unit_limit` with the paid number, and nothing else is stopped: files, closing and sending go on.
+- A locked unit is not held against the number: it is read-only until there is room for it.
 - What is counted (`counts`) is chosen when a term is bought by hand. Renewals and added units keep it.
 
 ## Which organisations a subscription covers
 
 - An organisation joins the subscription of the user who creates it. One subscription covers any number of organisations; only units are limited.
 - **Taking over** (D-36): an administrator puts an organisation under their own subscription, also while the old one is paid. The former payer is told. Nothing is refunded.
-  - Their subscription needs room for its units: otherwise `accounts.unit_limit`, and they buy enough first.
+  - Their subscription needs room for all its units, the locked ones too, which are unlocked by it: otherwise `accounts.unit_limit`, and they buy enough first.
   - Somebody who has no subscription and never had a trial starts one by this, if the organisation has at most one building. Otherwise they pay for a term and name the organisation in the same request; it moves when the payment is `paid`.
 - **Giving up:** a payer may stop covering an organisation. The administrators are told at once.
 - **An organisation without a subscription** (`uncovered_since`) works for 14 days, the time of D-23, but nothing can be added: `accounts.no_subscription`. Then it is lapsed.
-- A payer who is not a member of a covered organisation sees its name and the number of its units, and nothing else of it (D-01).
+- A payer who is not a member of a covered organisation sees its name and the number of its units, and nothing else of it (D-01). `accounts` reads the name for them in the scope of that organisation, one after another, as background work does.
 
 ## The trial
 
@@ -29,7 +30,7 @@ D-26. It is a term of 30 days, counts buildings, and has one unit. It starts whe
 
 ## Terms and dates
 
-All dates of a subscription are days in one time zone, stored with it as `time_zone`: that of the first organisation it covered.
+All dates of a subscription are days in one time zone, stored with it as `time_zone`: that of the first organisation it covered, and Europe/Moscow until there is one, for a term entered from an invoice.
 
 | Bought | The term starts | Its units work |
 | --- | --- | --- |
@@ -40,7 +41,7 @@ All dates of a subscription are days in one time zone, stored with it as `time_z
 
 - "At once" means from the moment the payment is `paid`. A term bought ahead waits for its first day; otherwise a hundred units bought for next month would work for free in this one.
 - A term of a month ends the day before the same day of the next month; a year likewise. If that day does not exist, the month's last day takes its place, and later terms return to the original one (`anchor_day`). A term from 31 January ends on 27 February, the next one runs from 28 February to 30 March.
-- A term may be bought ahead once 14 days or fewer are left or the current one doesn't renew, and only one. Before that there is nothing to buy but units.
+- A term may be bought ahead once 14 days or fewer are left or the current one doesn't renew, and only one. Before that there is nothing to buy but units: `accounts.too_early`.
 - The number that holds today is that of the newest term whose units work already.
 
 ## Prices
@@ -51,7 +52,7 @@ A term keeps its price (`unit_price`), also for units added in it. A term bought
 
 ## Adding units
 
-The payer adds units at any time in a paid term. They are charged at once: price of the term × added units × days left ÷ days of the term, both counted with today, rounded to the kopeck. If a term has been bought ahead, its added units are charged in the same payment, in full. The units work once the payment is `paid`. In the trial there is nothing to add to; the payer buys a term. In the 14 days after the paid date the term comes first: `accounts.pay_term_first`.
+The payer adds units at any time in a paid term. They are charged at once: price of the term × added units × days left ÷ days of the term, both counted with today, rounded to the kopeck. If a term has been bought ahead that counts the same, its added units are charged in the same payment, in full. If it counts the other kind, only the current term gets them, and the page says that the next one stays as it is. The units work once the payment is `paid`. In the trial there is nothing to add to; the payer buys a term. In the 14 days after the paid date the term comes first: `accounts.pay_term_first`.
 
 <!-- BEGIN GENERATED: money -->
 | Case, with made-up prices of 5 000 ₽ a year and 500 ₽ a month for a building | Charged |
@@ -71,7 +72,7 @@ D-37. Before the renewal the payer sets a smaller number (`next_units`, at least
 1. On the first day of the new term the timer `accounts.payments` locks the units that are not kept. If fewer were named than fit, those added first fill the rest; if none were named, those added last are locked.
 2. A locked building is read-only with all its points; where meters are counted, the metering point is. A change answers `accounts.unit_locked`; a file for it waits with the same code. Open corrections in it stay open.
 3. For 14 days from that day (`choice_until`) the payer may swap kept and locked units. Then the choice stands until the next term: `accounts.choice_over`.
-4. Units unlock when more are bought, those added first before others, unless the payer names them. Archiving a kept unit makes room: the payer may unlock one in its place at any time, and nothing unlocks by itself. This follows from D-23, by which an archived unit stops counting at once.
+4. Units unlock when more are bought, those added first before others, unless the payer names them. Archiving a kept unit makes room for a new one or for a locked one, which the payer may unlock at any time; nothing unlocks by itself. This follows from D-23, by which an archived unit stops counting at once.
 5. The same happens when a term is bought by hand for fewer units than are in use.
 6. Whenever units of an organisation are locked or unlocked, `accounts.units_changed.v1` says so.
 
@@ -85,15 +86,15 @@ One part of `accounts` knows payments; a provider is a folder `accounts/pay/<nam
 
 1. The payer chooses. The server computes the amount from its own data and stores a `payment` in the state `created`; the browser never sends an amount. It gets the provider's address and goes there. Card data never touches our server.
 2. The provider notifies us. A genuine notification moves the payment to `paid` or `failed`. In one transaction the payment, the terms, the organisation that is taken over and locked units change. A second notification finds the payment settled and changes nothing.
-3. A payment still `created` after 15 minutes is asked about every 15 minutes, for 24 hours; then it is `failed`.
-4. **One payment for a term at a time.** While one is `created`, another one, by hand or by renewal, answers `accounts.payment_open`, and the page offers to go on with it or to start again. Starting again asks the provider first; if the old one isn't paid, it is `abandoned`.
+3. A payment still `created` after 15 minutes is asked about every 15 minutes, for 24 hours; then it is `failed`. If the provider never answered in that time, [somebody of us is told](operations.md#what-wakes-a-person-up), and a platform administrator can have the provider asked again. This holds for a charge of a stored card too: as long as nobody knows how it ended, the payment stays `created`, and no second charge is tried. `accounts.payment_provider` is the answer only when the provider refused to start, or couldn't be reached before anything was charged.
+4. **One payment for a term at a time.** While one is `created`, another one, by hand or by renewal, answers `accounts.payment_open`, and the page offers to go on with it (`provider_url`) or to start again. Starting again asks the provider first; if the old one isn't paid, it is `abandoned`.
 5. **A "paid" that comes late,** for a payment that was `failed` or `abandoned`, still buys what it was for. If its days are covered by then, its term starts after the last one, and it is logged as an error for us to look at. Money never disappears.
 6. When the payer returns before the notification, the page shows that the payment is being checked and follows its state.
 7. The first payment asks the provider to remember the card and stores its token. Added units charge it without the provider's page; the payer sees the amount and confirms with one click. Without a stored card they go to the provider's page.
 8. **Renewal** is a box beside the amount, "Продлевать автоматически", ticked at first (D-28). It can be changed at any time until the charge, together with the next number of units and the next length. Switching it off is the cancellation of D-23 (`cancelled_at`): it changes nothing else.
 9. The payer may remove the card. Then nothing renews; the reminder asks to pay by hand. A payment on the provider's page stores the new card in its place.
 
-Only the payer starts any of this (D-36). Others get `not_found`, because the subscription is not theirs to see beyond its number and date.
+Only the payer starts any of this (D-36). Others get `not_found`; what they see of the subscription stands under [Roles](accounts.md#roles). `accounts.unit_limit` names the paid number only to the payer and to administrators.
 
 **T-Bank**, as its [documentation](https://developer.tbank.ru/eacq/api/init) and libraries describe it on 26 December 2026; the exact fields are taken from there when the provider is built:
 
@@ -134,7 +135,7 @@ All at 10:00 in the subscription's time zone. The trial has reminders 7 days and
 | Removing members, leaving; own name, password, email, account; access for support; archiving, also what is locked; closing the organisation (D-38) | yes | yes | yes |
 | Inviting members, accepting an invitation, changing roles, restoring, name and time zone, buildings, contract data | yes | yes | no |
 
-- An organisation is lapsed when its subscription is, or when it has been without one for 14 days. A user whose trial is used and who never paid counts as lapsed when they want to create an organisation.
+- An organisation is lapsed when its subscription is, or when it has been without one for 14 days. A user who only had a trial is lapsed 14 days after it, also if they gave up every organisation meanwhile.
 - A file that was uploaded before the end is read to its end. A correction that it causes is found, shown and stays open.
 - Marking a journal as sent or accepted is not in D-38, so it waits until somebody has paid. What was delivered on paper is not affected.
 - The first payment after a lapse makes everything work again at once. Periods for the time between exist, and the keeper fills them from the archive of the meters.
@@ -142,4 +143,4 @@ All at 10:00 in the subscription's time zone. The trial has reminders 7 days and
 
 ## Errors
 
-`accounts.payment`, `accounts.payer` (not found); `accounts.unit_locked`, `accounts.subscription_lapsed`, `accounts.no_subscription`, `accounts.no_price`, `accounts.pay_term_first`, `accounts.payment_open`, `accounts.quote_changed`, `accounts.choice_over` (conflict); `accounts.unit_limit` (limit); `accounts.payment_provider` when the bank refuses or can't be reached (unavailable); `accounts.units`, `accounts.amount`, `accounts.dates` (invalid).
+`accounts.payment`, `accounts.payer` (not found); `accounts.unit_locked`, `accounts.subscription_lapsed`, `accounts.no_subscription`, `accounts.no_price`, `accounts.pay_term_first`, `accounts.too_early`, `accounts.payment_open`, `accounts.quote_changed`, `accounts.choice_over` (conflict); `accounts.unit_limit` (limit); `accounts.payment_provider` (unavailable); `accounts.units`, `accounts.amount`, `accounts.dates` (invalid).

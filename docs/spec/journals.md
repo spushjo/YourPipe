@@ -9,7 +9,7 @@ Fields are in [data-model.md](data-model.md#entities-of-journals). `journals` co
 
 - A keeper or administrator adds a **supplier** with a name and one of the published templates. One supplier serves any number of buildings of the organisation. The first version has one template (D-12), and it is chosen already.
 - A building gets a supplier and a **due day**, the day of the month on which the supplier wants the journal. Both may be missing. Without a supplier, the template marked as standard is used; without a due day there is no [reminder](accounts.md#what-people-are-told).
-- **Contract data and device settings** are the fields that the template asks for: some for the building, some for the metering point. Values are texts of up to 200 characters. When a meter is replaced, the settings of its point stay and the page asks to check them. Serial number and model come from the meter.
+- **Contract data and device settings** are the fields that the template asks for: some for the building, some for the metering point. Values are texts of up to 200 characters. When a meter is replaced, the settings of its point stay, and the page asks to check them until they are saved again. Serial number and model come from the meter.
 - What is empty is listed on the page of the period before closing, and stops nothing (D-20): on all 13 sheets of the sample they are empty.
 - A change counts for journals made afterwards. It never leads to a corrected journal by itself, because no figure changed; the same holds for the serial number and model. A keeper can [make the journal again](#making-a-journal-again).
 
@@ -22,7 +22,7 @@ Fields are in [data-model.md](data-model.md#entities-of-journals). `journals` co
 
 ## What a journal template describes
 
-A template is an Excel workbook plus a short definition. Whoever knows the supplier's form prepares it in Excel and writes placeholders into the cells; no code is needed (C-24, ADR-0004).
+A template is an Excel workbook plus a short definition. Whoever knows the supplier's form prepares it in Excel and writes placeholders into the cells; no code is needed (C-24, ADR-0004). The sample's form ships with the program: the first migration of `journals` inserts it as version 1, published and standard, from a workbook in the module's folder.
 
 | Part of the definition | Meaning | The sample's form |
 | --- | --- | --- |
@@ -50,7 +50,13 @@ A cell that holds nothing but one placeholder for a number or a date gets a numb
 
 ### Making a new template
 
-A platform administrator uploads the workbook, fills the definition, and **tries it** on a made-up period that ships with the platform: 34 days with every source, both causes, a correction, a supplier's heat and a corrected journal. All its values are invented; nobody's data is opened (C-24). The trial runs inside the request and its two files are kept until the next trial. Publishing needs a trial of exactly this workbook and definition: `journals.not_tried`. A published version never changes; the next one of the same name replaces it for journals made from then on. A withdrawn template goes on serving the suppliers that have it until they are given another; it can't be chosen any more.
+A platform administrator uploads the workbook, fills the definition, and **tries it** on three made-up journals that ship with the platform:
+
+1. a first period of 34 days with readings, typed and estimated days, both causes, a correction for lost hours, a moved end and a split;
+2. the corrected journal of the same period, with other values for two days;
+3. a period with 16 missing days and the supplier's heat.
+
+All values are invented; nobody's data is opened (C-24). The trial runs inside the request, and its six files, an Excel file and a PDF of each, are kept until the next trial. Publishing needs a trial of exactly this workbook and definition: `journals.not_tried`. A published version never changes; the next one of the same name replaces it for journals made from then on. A withdrawn template goes on serving the suppliers that have it until they are given another; it can't be chosen any more.
 
 **An old journal is never made again.** Its files are stored, so neither a new template nor a new program touches them (S-05).
 
@@ -97,6 +103,7 @@ The sample's form is sheet `10.26 2` of the workbook, cells B1 to U56, without t
 | Expected file in `tools/reference/expected/` | The journal |
 | --- | --- |
 | `form_october.json`, `form_october_corrected.json`, `form_november.json` | October 2026 as first sent on 24 October, corrected on 24 November, and the November after it |
+| `form_october_shortened.json` | October corrected because the meter ended on 20 October |
 | `form_june.json` | June 2026 with `meter_failed`, a moved end, and the opening readings: the first journal of the meter |
 | `form_supplier_heat.json`, `form_failed_16_days.json` | October with 16 days missing, and with 16 days of a failed meter |
 
@@ -131,13 +138,14 @@ The sample's column is always 0, although the archive has status codes on 34 day
 | a correction | `Корректировка по п. 61: 23,30 Гкал ÷ 487,52 ч × 184,48 ч = 8,82 Гкал.` |
 | the supplier's heat | `Тепло за период рассчитано поставщиком: 31,50 Гкал. Документ: <document>.` |
 | estimated, missing or idle days, if at least one day counts | `Средние температуры — по 16 дням с показаниями, в которые прибор работал.` (`21 дню`) |
-| a moved end; a split | `Конец периода перенесён с 23.06.2026 на 22.06.2026. Причина: <reason>.` on the period that was moved; `Месяц разделён с 06.10.2026. Причина: <reason>.` on both parts |
+| a moved end; a split | `Конец периода перенесён с 23.06.2026 на 22.06.2026. Причина: <reason>.` on the period that was moved; `Месяц разделён с 06.10.2026. Причина: <reason>.` on both parts. A part in the middle has two such lines |
 | the first period of a meter, also after a replacement or reset | `Показания на начало 25.05.2026: <where they were read>. Масса считается с 0 от этой даты.` |
 
 #### What changed
 
-Compared with the last journal of the period that was sent, one line for each day and each sum that differs in a printed number:
+Compared with the last journal of the period that was sent, one line for each day and each sum that differs in a printed number, in this order:
 
+- `Последний день периода: 23.10.2026 → 20.10.2026.` if the meter ended earlier. The days that left the period have no line of their own;
 - `22.10.2026 (расчёт → показания): Q 2,88 → 2,78 Гкал; V1 296,00 → 271,90 м³; …` with the form's own names Q, V1, V2, М1, М2, t1, t2, Тш, Тн. The words in brackets stand there if the day was something else before (`показания`, `вручную`, `расчёт`, `нет данных`); if only that changed, `значения те же` follows. A missing number is `–`;
 - `26.05.2026: причина потери часов: тепло было отключено → отказ прибора.`, with `нет` for none;
 - `На начало: …`, `На конец: …`, `За период: …` in the same form, then `Корректировка по п. 61: 0,00 → 8,82 Гкал.`, `Рассчитано поставщиком: – → 31,50 Гкал.` and `Тепло за период всего: 48,19 → 48,09 Гкал.`;
@@ -156,7 +164,7 @@ One request closes the period and orders the journal. It carries the journal's i
 | Code | Until |
 | --- | --- |
 | `journals.earlier_returned` | the newest journal of the period before is not `returned` |
-| `journals.earlier_unsent` | if any journal of the period before was ever sent, its newest journal is `sent` or `accepted` and was made from the newest statement (D-25) |
+| `journals.earlier_unsent` | if any journal of the period before was ever sent, and that mark was not taken back, its newest journal is `sent` or `accepted` and was made from the newest statement (D-25) |
 
    A period before whose journal was never sent stops nothing: some suppliers take several months at once.
 
@@ -181,13 +189,13 @@ The same request serves a closed period. It goes through these steps in order:
 | `returned` | the same: often only the contract number was missing |
 | `sent`, `accepted` | refused: `journals.nothing_new` |
 
-An older journal of the period that was never sent is marked `replaced` in the same transaction. One that was sent stays as it is, and the new one stands beside it as a **corrected journal**. `correction_number` is the number of journals of this period that were sent before. So a journal that was replaced before it was sent uses up no number, and the supplier never misses one.
+An older journal of the period that was never sent is marked `replaced` in the same transaction. One that was sent stays as it is, and the new one stands beside it as a **corrected journal**. `correction_number` is the number of journals of this period that were sent before, without those whose mark `sent` was taken back. So a journal that was replaced before it was sent uses up no number, and the supplier never misses one.
 
 ## Sending, accepting, returning
 
 People deliver the paper outside the platform and record it here (D-20).
 
-- **Sent**, with the day: not before the period's last day and not after today. Only a journal that is `ready`. If the period has [open corrections](periods.md#changes-after-closing), the answer is `journals.outdated`, unless the day given is before the day since when it has them (`outdated_since`): then the paper was out already, and a corrected journal follows.
+- **Sent**, with the day: not before the period's last day and not after today. Only a journal that is `ready`. It must hold what is true now: if the period has [open corrections](periods.md#changes-after-closing), or the journal was not made from the newest statement, the answer is `journals.outdated`. One case is allowed: the day given is before the day on which the first of these corrections was found. Then the paper was out already, and a corrected journal follows.
 - **Accepted**, with the day. **Returned**, with day and reason (1 to 500 characters); also after it was accepted. Nothing requires a journal to be accepted: the next period waits only for a corrected or returned one.
 - A mark set by mistake can be taken back as [data-model.md](data-model.md#states) says.
 - Each mark publishes its event. A returned journal is a message to the others who work on it.

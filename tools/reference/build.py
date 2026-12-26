@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import datetime as dt
@@ -22,9 +23,12 @@ def main(check: bool) -> int:
     cases = all_cases() | {"comparison": {"sheets": compare(), "codes": codes_without_mark()}}
     first, corrected, november = october()
     document = "расчёт № 7 от 30.10.2026"  # made up, like every text a person types in these forms
-    cases |= {"form_october": form(first), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24))), "form_november": form(november),
+    split = ((dt.date(2026, 10, 6), "начало отопления"),)
+    shorter = replace(first, last=dt.date(2026, 10, 20), days=first.days[:15])  # the meter turned out to have ended on the 20th
+    cases |= {"form_october": form(first, splits=split), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), splits=split), "form_november": form(november),
+              "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), splits=split),
               "form_june": form(june("meter_failed"), moved=(dt.date(2026, 6, 23), "по просьбе поставщика"), opening="табло прибора"),
-              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document), "form_failed_16_days": form(failing(16), document=document)}
+              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document, splits=split), "form_failed_16_days": form(failing(16), document=document, splits=split)}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     files[EXPECTED / "history.csv"] = history()
     problems = [f"compare.py does not notice a broken rule: {what}" for what in prove()]

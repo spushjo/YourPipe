@@ -61,7 +61,7 @@ def changes(old: Period, new: Period) -> list[str]:
     """One line for each day, reading and total that a corrected journal prints otherwise than the last one that was sent."""
     def differ(a, b) -> str:
         return "; ".join(f"{label} {ru(a(q))} → {ru(b(q))} {unit}" for q, label, unit in LABELS if (a(q) is None) != (b(q) is None) or a(q) is not None and rounded(a(q)) != rounded(b(q)))
-    out = []
+    out = [] if old.last == new.last else [f"Последний день периода: {date(old.last)} → {date(new.last)}."]  # days that left the period have no line of their own
     for a, b in zip(old.days, new.days):
         words = lambda d: SOURCES[d.source] or "показания"  # noqa: E731
         why = f" ({words(a)} → {words(b)})" if a.source != b.source else ""
@@ -78,7 +78,7 @@ def changes(old: Period, new: Period) -> list[str]:
     return out or ["Показания за период не изменились."]
 
 
-def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, document: str | None = None, moved: tuple[dt.date, str] | None = None, opening: str | None = None) -> list[str]:
+def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, document: str | None = None, moved: tuple[dt.date, str] | None = None, splits: tuple[tuple[dt.date, str], ...] = (), opening: str | None = None) -> list[str]:
     """The second sheet, line by line. `replaces`: the last sent journal, the number of this one, and the day the other was sent."""
     out = []
     if replaces:
@@ -97,6 +97,7 @@ def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, doc
         out.append(f"Средние температуры — по {count} {'дню' if count % 10 == 1 and count % 100 != 11 else 'дням'} с показаниями, в которые прибор работал.")
     if moved:
         out.append(f"Конец периода перенесён с {date(moved[0])} на {date(p.last)}. Причина: {moved[1]}.")
+    out += [f"Месяц разделён с {date(day)}. Причина: {why}." for day, why in splits]
     if opening:
         out.append(f"Показания на начало {date(p.first - dt.timedelta(days=1))}: {opening}. Масса считается с 0 от этой даты.")
     return out

@@ -21,11 +21,15 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Load | one organisation that slows down the others (S-09) | `make load-test`, not part of `verify` | 10 min |
 
 - `make verify` runs independent targets at the same time (`make -j5 verify`) and should stay under 10 minutes on a machine with 4 cores. A test that needs more than 5 seconds has to say why.
-- **Tests set the clock.** `world` moves "now"; no test waits for time to pass, and none depends on today's date.
+- **Tests set the clock.** `world` moves "now"; no test waits for time to pass, and none depends on today's date. For journeys, see [below](#the-clock-of-the-journeys).
 - **Outside services are stand-ins** written after their documentation: T-Bank, the mail server. They can answer late, twice, wrongly and not at all, and record what they got. The PDF converter is the real one.
-- A test makes what it needs through requests, never by writing into tables. Only the isolation and crash tests look into the database.
+- A test makes what it needs through requests, never by writing into tables. Only the isolation and crash tests and that of I-02 look into the database.
 - A test is worth keeping if somebody would be harmed by its loss. Each is seen failing once, by breaking the code it guards; a feature names in its pull request what no test guards.
 - A test that fails now and then is repaired or deleted the same day. Nothing is run a second time to make it pass.
+
+### The clock of the journeys
+
+A journey runs against finished images, so nothing inside the program can be moved from the test. Therefore `server.Dockerfile` has a second target `test`: the same program built with the Go tag `testclock`. It adds one request, `PUT /api/v1/test/clock` with a moment, and nothing else. `make e2e` uses this image. Two tests keep it out of production: the image that is released answers 404 to this address, and one short journey (sign in, upload the sample CSV, open the day) runs on that image with the real clock.
 
 ## Where expected numbers come from
 
@@ -34,7 +38,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 - A test about a figure of a journal reads the expected value from there and never contains a number of its own. If the number isn't there, a case is added to `cases.py` first.
 - Everything is compared exactly, as decimal numbers, not within a tolerance.
 - If the product and the reference differ, one of the two misreads the spec. Find out which; the reference is changed only together with the sentence of the spec that was read wrongly, and the pull request says so.
-- Money is computed there too (`money.json`), and so are the density (`density.json`) and the limits of the checks (`heat_check.json`).
+- Money is computed there too (`money.json`), and so are the density (`density.json`) and the limits of the checks (`heat_check.json`, which holds on how many days each check asks).
 
 | File | Holds |
 | --- | --- |
@@ -48,7 +52,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 
 ### The sample as a customer
 
-`world.Sample` brings the sample in the way a customer would, over HTTP, with made-up names: organisation "ООО Пример", building "ул. Примерная, 1", time zone Asia/Vladivostok, closing day 23, and on the clock 24 October 2026.
+`world.Sample` brings the sample in the way a customer would, over HTTP, with made-up names: organisation "ООО Пример", building "ул. Примерная, 1", time zone Asia/Vladivostok, closing day 23, and on the clock 24 October 2026, 10:00. Reasons and texts that are printed are those of the reference (`build.py`): the split "начало отопления", the moved ends "по просьбе поставщика", the opening readings "табло прибора", the supplier's document "расчёт № 7 от 30.10.2026".
 
 1. Add the meter Эльф-03, 19503113, with opening day 23 September 2025 and the `opening` of `10.25` in `journals.json`.
 2. Record the reset: last day 23 March 2026, opening day 25 May 2026, `opening` of `06.26`.
@@ -56,13 +60,13 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 4. Upload `history.csv`. All its days are taken and no check asks.
 5. Name `heat_off` for every day that needs a cause, and close the 13 periods in their order. The statements equal `journals.json`.
 
-`world.October` stops before the last period, so that a test can close it itself. Then come `docs/discovery/sources/one_input_example1.csv` on 23 November, the correction, and November.
+`world.October` stops before the last period, so that a test can close it itself. Then come `docs/discovery/sources/one_input_example1.csv` on 23 November, the correction of October, sent on 24 November, and November.
 
 ## The isolation suite
 
-The one mistake that can't be taken back (S-03). It has two worlds with the same content, organisations A and B with one user each, a keeper who belongs to A only as a viewer, and a platform administrator.
+The one mistake that can't be taken back (S-03). It has two worlds with the same content, organisations A and B with one user each, a viewer of A who belongs to nothing else, a person who is viewer in A and keeper in B, and a platform administrator.
 
-- **Every route.** The suite reads the list of routes that the program declares. For each it has one line that says how to call it with ids of A. The user of B calls it: the answer is `not_found`, byte for byte that for an id that never existed, and in lists nothing of A appears. A route without a line fails the suite, so a new one can't be forgotten. For routes with roles, the viewer asks as well and gets `platform.forbidden`.
+- **Every route.** The suite reads the list of routes that the program declares. For each it has one line that says how to call it with ids of A. The user of B calls it: the answer is `not_found`, byte for byte that for an id that never existed, and in lists nothing of A appears. A route without a line fails the suite, so a new one can't be forgotten. For routes with roles, the viewer of A asks as well and gets `platform.forbidden`; the person who has the role only in B gets `not_found`. Routes for platform administrators answer `platform.forbidden` to all others.
 - **Every id in a body,** not only in the address: a point of A in a request for a building of B.
 - **Every event.** An event that names organisation B and an id of A changes nothing in A.
 - **Every file:** uploads, journals in both formats, old journals, exports. The ZIP of B is searched for a word that stands in each text field of A.
@@ -70,7 +74,12 @@ The one mistake that can't be taken back (S-03). It has two worlds with the same
 - **Support:** without an open access, with one, after its end, and from a second session of the same person.
 - **Counts.** What a payer sees of organisations they don't belong to is their name and the number of units.
 
-The suite proves itself: a build with every filter taken out of the queries must still pass, and one with row security switched off as well must fail ([ADR-0003](../adr/0003-customer-isolation.md)).
+**The suite proves itself.** Each of the two protections must hold alone, and the suite must notice when both are gone ([ADR-0007](../adr/0007-users-and-organisations.md#decision)):
+
+1. as the program is: everything passes;
+2. with a database role that row security doesn't bind: everything still passes, so the filters in the queries are complete;
+3. as the program's role and without any filter, table by table: `select`, `insert`, `update` and `delete` with the scope of B reach no row of A. The test finds the tables in the database, so it needs no line for a new one;
+4. with that free role and a route that exists only in the test and has no filter: the suite must fail.
 
 ## Cases from the real files
 
@@ -90,7 +99,7 @@ Every release passes them. Files are those of the table above.
 | 23 February 2026 | repeats the 22nd, not the 21st as the old sheet did (E-01) |
 | All 13 periods | `journals.json`, every value of every day |
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
-| Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the days on which a check asks, from `heat_check.json` |
+| Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
 | A water meter with running totals | `water.json` |
 
 ## How a session proves that a screen works
@@ -101,7 +110,7 @@ Nobody looks at the screen while it is built, so the proof has to be in the pull
 2. **A journey** in `tests/e2e/` that does what the capability says, as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
 3. **By keyboard alone,** once for each page.
 4. **Pictures:** `make screens` runs the journeys at 1280 and, for the pages of [On a phone](screens.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one and looks at it before `design-reviewer` compares it with the approved picture.
-5. **The month with 300 buildings:** the page is usable within 2 seconds on the CI machine, and each group's number equals the count of its rows.
+5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.
 
 ## Which test holds each invariant
 
@@ -128,7 +137,7 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 
 | Capability | Journey ends when |
 | --- | --- |
-| C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, and has signed in again with a new password |
+| C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, has replaced the meter, and has archived the building and brought it back |
 | C-02 | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
 | C-05, C-06 | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
 | C-07, C-08, C-16 | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
