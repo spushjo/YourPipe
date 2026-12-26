@@ -76,7 +76,7 @@ The two real days of 22 and 23 October 2026, whose readings came after the journ
 2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: it tries the profiles one after another. The first that can read the file, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number, is the one. Nobody chooses a model when uploading.
 3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: new revisions for days that are new or differ, and the event `metering.readings_accepted.v1` with the point and the first and last day.
 4. `Finish` marks the import `accepted`. If something only a person can settle is missing, it marks it `waiting`, with a reason code and the serial number if one was found.
-5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day that was an estimate. The statement and the sent file stay as they are.
+5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day whose value differs from the one in the statement, whether that was an estimate or a reading (D-25). A day corrected by hand arrives the same way. The statement and the sent file stay as they are.
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 

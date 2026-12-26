@@ -23,7 +23,7 @@ One name for each thing, in documents, code and database. The Russian words are 
 | Профиль прибора | The description that lets the platform read a model's files | device profile |
 | Форма, шаблон журнала | The supplier's layout of a journal | journal template |
 | Расчётное значение | A value entered for a day without readings, marked as such | estimate |
-| Корректировка, перерасчёт | The later settlement between an estimate and the real reading | correction |
+| Корректировка, перерасчёт | The settlement of a change to a printed number after the period was closed, such as a real reading in place of an estimate | correction |
 
 ## The form and the meter archive
 
