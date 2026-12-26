@@ -24,6 +24,7 @@ D-10 proposes PostgreSQL. Readings must hold water and electricity later (D-13),
 - A migration fits the version that is still running. Add first, use it in the same release, remove what is unused in the next one. A new column has a default or may be null. Renaming is adding, copying and removing, over two releases.
 - `make upgrade-test` runs the tests of the version on `main` against the schema of the branch.
 - A released file is never edited.
+- A function or right that `platform` adds for all modules is given to the existing ones in the same migration. A fresh database hides it when that is forgotten, so `make upgrade-test` also runs the branch's tests on a database that `main` made and the branch upgraded.
 - Tables of customer data call `platform.protect` or `platform.append_only` ([ADR-0003](0003-customer-isolation.md)). There are no references to tables of other modules.
 
 ## Alternatives, with the measurement that decided

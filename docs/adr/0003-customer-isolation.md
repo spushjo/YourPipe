@@ -22,8 +22,9 @@ How it reaches the code:
 
 - `Store.Tx(ctx, …)` sets role, schema, customer and organisations for one transaction, from the scope in the context. Without a scope it fails.
 - `Store.Unscoped` is for the few tables without a customer. They are listed with their reason in the test that looks for unprotected tables: sessions (read before the customer is known), device profiles, journal templates and quantities (the studio's).
-- Background work acts for one customer at a time, with `scope.System(customer)`. The event brings the customer along.
-- "Not yours" and "does not exist" give the same answer, byte for byte. Unique keys of customer data contain `customer_id`: PostgreSQL checks uniqueness [past row security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), so a key without it would tell one customer that another has the same meter.
+- Background work acts for one organisation of one customer, with `scope.System(customer, organisation)`. The event brings both along. `scope.SystemCustomer(customer)` is for the few tasks that concern a customer as a whole, such as looking up a member at sign-in; none acts for several customers.
+- An organisation that a request names is checked with `accounts.organisation` before anything is stored under it. Row security alone would let a user of all organisations write under the id of an organisation that is another customer's.
+- "Not yours" and "does not exist" give the same answer, byte for byte. Unique keys of customer data contain `customer_id`, and `organisation_id` where the table has it: PostgreSQL checks uniqueness [past row security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), so a key without it would tell one customer that another has the same meter.
 
 ## Alternatives
 
@@ -41,8 +42,12 @@ One place of the spike was broken at a time, and the whole test suite run:
 | Filter gone from the query for one building | another customer still gets "not found" |
 | Filter gone from every read query of four modules | the same |
 | Filter gone and row security open | the isolation test fails, so it does look |
+| A worker sees the whole customer instead of one organisation | the test that sends one organisation's file for another's meter fails |
+| An upload does not ask whose organisation it names | the same test fails |
 | A new table without `protect` | the table test fails |
 | The right to change append-only tables given back | the test of what the database refuses fails |
+
+The fifth row was a real fault, found in review and not by us: workers acted for the whole customer, and a user of one organisation could add readings to a meter of another. Now the event carries the organisation.
 
 Row security costs little: a month of one point took 0.41 ms with it and 0.39 ms without, among 330 000 readings.
 

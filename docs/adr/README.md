@@ -11,4 +11,4 @@ One decision per file. To change an accepted one, write a new one that supersede
 | [0005](0005-storage-and-migrations.md) | PostgreSQL, the shape of readings, files, migrations |
 | [0006](0006-what-comes-from-wtrain.md) | what is taken from WTrain, what is not, and the proof |
 
-The measurements come from the branch `spike/modules`, commit `a07fd21`, which is never merged. Its tests are `backend/tests/`; the numbers were taken on 26 December 2026 on one Windows laptop with PostgreSQL 18.7 in Docker, so compare them with each other and not with a server.
+The measurements come from the branch `spike/modules`, commit `673bbdf`, which is never merged. Its tests are `backend/tests/`; the numbers were taken on 26 December 2026 on one Windows laptop with PostgreSQL 18.7 in Docker, so compare them with each other and not with a server.

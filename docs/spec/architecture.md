@@ -28,11 +28,13 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 | Module | Tables, at least | Offers to others | Publishes |
 | --- | --- | --- | --- |
-| `accounts` | customer, organisation, building, member, session, subscription, unit | who is asking; buildings by ids; claim and release a unit of the subscription | building moved or archived |
-| `metering` | metering point, meter, replacement, quantity, reading | the meter with a serial number; accept readings; the days of a point; the list of quantities | readings accepted; meter replaced |
-| `ingestion` | profile, import, file, connection | nothing | its own background work |
-| `periods` | period, closing day, statement, correction | close a period and get its statement | period closed; correction found |
-| `journals` | heat supplier, supplier's requisites of a building, template, journal, document | nothing | journal sent, returned, accepted |
+| `accounts` | `customer`, `organisation`, `building`, `member`, `user_session`, `subscription`, `subscription_unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription | building moved or archived |
+| `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `meter_reading` | the meter with a serial number; accept readings; the days of a point; the list of quantities | meter added; readings accepted; meter replaced |
+| `ingestion` | `device_profile`, `file_import`, `import_file`, `meter_connection` | nothing | its own background work |
+| `periods` | `period`, `closing_day`, `period_statement`, `period_correction` | close a period and get its statement | period closed; correction found |
+| `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_file` | nothing | journal sent, returned, accepted |
+
+A table's name must be a word that no other module uses for a column, a value or in an SQL comment, because `slice_check.py tables` compares words. Where one noun is an everyday word, the name has two: a table `unit` in `accounts` would forbid a column `unit` in `metering`.
 
 `01-domain-model` settles entities and fields and may add tables. It may not move one to another owner without a new ADR. Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
 
@@ -41,6 +43,7 @@ Points that are easy to put in the wrong place:
 - An **estimate** exists only in `periods`. `metering` holds what a meter said and nothing else, so an estimate can't be taken for a reading.
 - **Whether a value is plausible** is judged in `metering`, because it takes the days before. **Whether a line can be read** is judged in `ingestion`.
 - The **status codes** of a model are translated by its profile in `ingestion`. What downtime means for the figures is decided in `periods`.
+- A **file belongs to an organisation from the start.** Whoever uploads it names one, and it must be theirs. The meter is looked for in that organisation only. Two organisations of one customer may have the same serial number, or send the same file, and neither learns of the other.
 - A **statement** is the frozen result of a period: every day with source, values, revision, import and line, the totals, and the version of the rules. `periods` stores it once, when the period is closed. A **journal** is the document made from a statement.
 - **Closing and sending** are two steps in two modules. `journals` calls `periods.close`, then stores the rendered file and its own state. If the process dies in between, the period is closed, no journal is sent, and the same request finishes the work.
 
@@ -59,6 +62,9 @@ Points that are easy to put in the wrong place:
 | `sign_in` | 401 | `conflict` | 409 |
 | `forbidden` | 403 | `limit` | 409 |
 | `not_found` | 404 | `invalid` | 422 |
+| `unavailable` | 503 | `internal` | 500 |
+
+`unavailable` means that another process of the installation can't be reached. The interface says so and offers to try again.
 
 A path begins with the module, so its name in the address is how the proxy finds the process. Work that takes longer than a page may wait, such as reading a file or making an Excel sheet, is answered at once with a record in the state `received` and done by an event.
 
@@ -66,10 +72,18 @@ A path begins with the module, so its name in the address is how the proxy finds
 
 The two real days of 22 and 23 October 2026, whose readings came after the journal (E-02):
 
-1. A file is uploaded. In one transaction `ingestion` stores the import, the file and the event `ingestion.import_received.v1`. The same bytes again return the import that exists.
-2. A worker takes the event, reads the file with the profile of the meter's model and calls `metering.accept` with the import's id. This is one transaction in `metering`: new revisions for days that are new or differ, and the event `metering.readings_accepted.v1` with the point and the first and last day.
-3. `Finish` marks the import `accepted`. If something only a person can settle is missing, such as a meter with this number, the import is `waiting` with its reason. It is taken up again by publishing the same event, for example when the meter has been added.
-4. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day that was an estimate. The statement and the sent file stay as they are.
+1. A file is uploaded for an organisation. `ingestion` asks `accounts.organisation` whether the user belongs to it; if not, the answer is "not found". In one transaction it then stores the import, the file and the event `ingestion.import_received.v1`. The same bytes sent again for the same organisation return the import that exists.
+2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: it tries the profiles one after another. The first that can read the file, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number, is the one. Nobody chooses a model when uploading.
+3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: new revisions for days that are new or differ, and the event `metering.readings_accepted.v1` with the point and the first and last day.
+4. `Finish` marks the import `accepted`. If something only a person can settle is missing, it marks it `waiting`, with a reason code and the serial number if one was found.
+5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day that was an estimate. The statement and the sent file stay as they are.
+
+A waiting import is taken up again in two ways, both by publishing its event once more:
+
+- **By itself, when a meter is added.** `ingestion.retry` listens to `metering.meter_added.v1` and takes the imports of that organisation that wait for this serial number.
+- **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile belongs to the studio, and background work never crosses from one customer to the next.
+
+If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt marks it `waiting` with the code `ingestion.failed`, and the cause is in the log.
 
 If the process dies between two steps, the event is delivered again and the step repeats without a second effect. [ADR-0002](../adr/0002-contracts-and-events.md) has the rules.
 
@@ -96,7 +110,7 @@ First ask whether it is one. A module has tables and rules of its own that chang
 4. `frontend/src/shared/i18n/ru/<name>.json`, and `make gen` for the API description and types.
 5. Tests in `backend/tests/<name>/`, among them the module's routes asked by another customer.
 
-Nothing else in the repository changes. If something does, the module reaches into another one.
+Nothing else under `backend/` changes. If something does, the module reaches into another one. Once a module runs in a process of its own, `-run` in `deploy/compose.yaml` lists the modules by name, and the new one is added there.
 
 ### Example: water meters
 
@@ -104,11 +118,12 @@ Nothing else in the repository changes. If something does, the module reaches in
 
 | Step | Where | Kind |
 | --- | --- | --- |
-| Quantities `cold_water_volume` and `hot_water_volume`, unit m³, adding up over days | `metering.quantity` | data |
-| A profile for each model | `ingestion.profile` | data |
+| The quantities, such as `cold_water_volume` | they are there: the first migration of `metering` lists those for heat, water and electricity, and the texts are in `metering.json` | nothing |
+| A profile for each model, made from a real export. We have none, so none is shipped | `device_profile`, through the interface | data |
 | Totals and averages | `periods/calc` works by how a quantity adds up, so nothing changes | - |
 | How a missing day of water is estimated, if it differs from heat | a rule in `periods/calc`, chosen by quantity | a feature in `periods` |
-| The supplier's form | `journals.template` | data |
+| The water supplier and its form | `supplier`, which is not only for heat, and `journal_template` | data |
+| A test that sends a small made-up file of a water meter and reads its total | `backend/tests/periods/` | test |
 
 Rules for heat alone, such as the temperature difference or the correction for lost hours, name heat quantities and are skipped when a point has none. Water would become a module if it brought tables and rules that heat has no use for, for example norms per resident.
 
@@ -116,11 +131,19 @@ Rules for heat alone, such as the temperature difference or the correction for l
 
 Which modules a process runs is a start-up setting. For `ingestion`:
 
-1. In `deploy/compose.yaml`, give the existing service `-run accounts,metering,periods,journals` and add a second one from the same image with `-run ingestion -peers accounts=http://server:8080,metering=http://server:8080`. Both have the same `CALL_SECRET` and `DATABASE_URL`. `-peers` names the modules this process calls and does not run itself.
-2. In `deploy/Caddyfile`, send `/api/v1/ingestion/*` to the new service.
-3. Set its own number of workers, limits and network.
+1. In `deploy/compose.yaml`, give the existing service `server` the flag `-run accounts,metering,periods,journals`. Add a service `ingestion` from the same image with `-run ingestion -peers accounts=http://server:8080,metering=http://server:8080`. Both listen on `:8080` in the same internal network as Caddy and the database, and have the same `CALL_SECRET` and `DATABASE_URL`. `-peers` names the modules this process calls and does not run itself; `server` calls nothing in `ingestion` and needs none.
+2. In `deploy/Caddyfile`, send `/api/v1/ingestion/*` to `ingestion:8080`, above the rule for the rest.
+3. `server -migrate` still runs once, before both services start. It migrates every module, whatever `-run` says.
+4. Keep `-pool` and `-workers` as they are at first, and set limits when there is a measurement to set them by.
 
-Nothing under `backend/` changes. While one of the two is down, the other serves its own pages; events wait and are taken up afterwards. The tests run in this layout in every `make verify`, so it can't rot.
+Nothing under `backend/` changes. What still works while one of the two is down:
+
+| Down | Works | Doesn't |
+| --- | --- | --- |
+| `ingestion` | everything in the other modules | uploading and looking at imports; the proxy answers for it |
+| `server` | drivers go on fetching, and what they fetch is stored | every page: `ingestion` can't recognise a user without `accounts` and answers `unavailable`. Sessions are not cached, so that a revoked one ends at once |
+
+Events wait as long as it takes. An unreachable process is not a failed attempt ([ADR-0002](../adr/0002-contracts-and-events.md#decision)), so an outage parks nothing. All of `backend/tests` runs in this layout in every `make verify`, so it can't rot.
 
 Two later steps are possible, and neither is prepared further than this:
 
@@ -160,9 +183,9 @@ The kit's targets exist. The first features add these; those marked * become par
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
 | `typecheck` * | `vue-tsc` |
-| `test-go` * | Go tests; those of scenarios run in both layouts, one process and `ingestion` apart |
+| `test-go` * | all of `backend/tests` in both layouts, one process and `ingestion` apart |
 | `test-fe` * | every story in a browser, with accessibility checks |
-| `upgrade-test` * | the tests of `origin/main` on the schema of this branch |
+| `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
 | `build` *, `e2e` * | both images; the journeys against them |
 | `load-test` | S-09: one heavy customer against another; before a change to `platform/event`, not in `verify` |
@@ -174,7 +197,9 @@ The kit's targets exist. The first features add these; those marked * become par
 | `DATABASE_URL` | the database, as `yp_app` |
 | `DATABASE_OWNER_URL` | the same as its owner; only for `server -migrate` |
 | `CALL_SECRET` | signs calls between processes; at least 32 random bytes, the same in all of them |
-| `-run`, `-peers`, `-listen`, `-migrate` | modules of this process, where the others are, address, migrate and stop |
+| `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
+| `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
+| `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
 | `-pool`, `-workers` | connections, and workers for each consumer; start with 20 and 3, as measured |
 
 A process with a missing or empty setting it needs does not start, and says which. This includes a module it calls that neither runs here nor has an address.
@@ -206,7 +231,7 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 
 ## Left to later documents
 
-- Fields, precision, and what a day is: `01-domain-model`. The fields of a profile, the checks, and which import states exist beside `received`, `waiting` and `accepted`: `02-readings`.
+- Fields, precision, and what a day is: `01-domain-model`. The fields of a profile, the checks, what happens when two profiles of one model read a file, and which import states exist beside `received`, `waiting` and `accepted`: `02-readings`.
 - How a missing day is estimated and a difference settled: `03-periods`. The spike copied days as the old journal does, only to have a number.
 - How the PDF is made: `04-journals`. It happens in `journals`, in the background, and the result is stored as bytes.
 - What the subscription counts and what its limit stops: `05-accounts`. The architecture only makes the count exact.

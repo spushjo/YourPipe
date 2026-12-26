@@ -17,14 +17,16 @@ Modules need answers from each other (which readings does this point have?) and 
 - An operation that changes something is safe to repeat: it carries an id chosen by the caller, and the second time answers like the first.
 - An operation that reads takes a list of ids where a screen would need many.
 - No call happens inside a database transaction. `call` refuses it, because a waiting transaction holds a connection, and because it would only seem to be one transaction once the modules run apart.
-- A failure keeps its kind (`not_found`, `invalid`, `conflict`, `forbidden`, `sign_in`, `limit`) across the process border. Anything else is `internal`, and its text stays in the log.
+- A failure keeps its kind (`not_found`, `invalid`, `conflict`, `forbidden`, `sign_in`, `limit`) across the process border. A process that can't be reached is `unavailable`. Anything else is `internal`, and its text stays in the log.
 
 **Events.** An event is declared in the publisher's contract, `event.Define[ReadingsAcceptedV1]("metering.readings_accepted.v1")`. `Publish` writes it in the transaction that made it true. It carries ids and dates, not values: the consumer asks for the state of now, so late and repeated news do no harm.
 
+- An event names the organisation it is about, and its consumer sees that organisation and no other ([ADR-0003](0003-customer-isolation.md)). The rare event about a customer as a whole says so explicitly.
 - A consumer has a name, `periods.settle`. It does its slow work without a transaction, then calls `Finish`, which writes the effect and the mark "done" together.
 - The mark alone is not enough. The effect also has a natural key, for example period, day and revision for a correction: other news can lead to the same fact. The spike had this fault, and a redelivered event kept failing until the key was there.
 - One customer's events reach a consumer one at a time and in order. Between customers the one served longest ago is next.
-- A failed attempt is repeated after 2, 4, 8 … seconds. After the eighth the event is parked and shown to the studio, and the queue goes on.
+- A failed attempt is repeated after 2, 4, 8 … seconds. After the eighth the event is parked: an error in the log that names it, and the queue goes on. `server -parked` lists such events and `server -retry` starts one again. A consumer whose record a user watches uses `Delivery.Last` to write into it, on the last attempt, that it failed.
+- `unavailable` is not a failed attempt. The event is tried again every 10 seconds for as long as the outage lasts, and never parked for it. An answer that takes longer than 30 seconds does count, because the request itself may be the reason.
 - Background work inside a module is the same thing: an event the module publishes to itself, such as `ingestion.import_received.v1`.
 
 **Changing a contract.** New fields and operations may be added. A field is never renamed, removed or given another meaning; that is a new operation, or an event ending in `.v2` published beside the old one until nobody listens.
@@ -33,13 +35,14 @@ Modules need answers from each other (which readings does this point have?) and 
 
 - **Go interfaces, wired at start-up.** Familiar, and good inside one process. On the day a module leaves, somebody has to write a client and a server for every contract it uses or offers. Here that day changed 0 files.
 - **Only calls, no events.** `metering` would have to know that `periods` exists, and a crash between two calls would lose a correction.
-- **River**, a job queue on PostgreSQL. Mature, and it writes jobs in the same transaction. The limit per customer, which S-09 needs, is only in its [paid version](https://riverqueue.com/docs/pro/concurrency-limits). Our part is 214 lines (`event.go` and its SQL).
+- **River**, a job queue on PostgreSQL. Mature, and it writes jobs in the same transaction. The limit per customer, which S-09 needs, is only in its [paid version](https://riverqueue.com/docs/pro/concurrency-limits). Our part is 260 lines (`event.go` and its SQL).
 - **A message broker.** One more thing to run, back up and watch, and it needs the outbox anyway.
 
 ## Measured
 
 - Turns between customers: with 400 large files of others waiting, a small file was accepted after 53 ms at the median. First come, first served: 6.2 s, which is the whole backlog.
-- Every scenario test runs twice, with all modules in one process and with `ingestion` in a second one. This stays in `make verify` (`backend/tests`), so a contract that would not survive a move fails the day it is written.
+- The scenario tests ran twice, with all modules in one process and with `ingestion` in a second one. In the product all of `backend/tests` does, in every `make verify`, so a contract that would not survive a move fails the day it is written.
+- An outage longer than all eight attempts together parked the event until `unavailable` was told apart from failure. Since then the import finishes by itself when the other process is back.
 - Moving a call into a transaction was refused with the message "call first, then write".
 
 ## Consequences

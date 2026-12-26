@@ -28,7 +28,7 @@ Three designs were judged by the [scenarios](../spec/scenarios.md). "Measured" m
 What each costs a small team whose code is written by agents:
 
 - **Layers:** cheapest on the first day. Then every feature is spread over the program, and two sessions in one night collide.
-- **Modules:** 762 lines of shared code in the spike (`backend/internal/platform`), a schema and a role per module, and the discipline that a call to another module is not a join.
+- **Modules:** 823 lines of shared code in the spike (`backend/internal/platform`), a schema and a role per module, and the discipline that a call to another module is not a join.
 - **Services:** the same shared code, and five deployments, five pipelines and five processes to start before an agent can try one screen. No scenario needs more than one part to run apart.
 
 ## Decision
@@ -41,7 +41,7 @@ One Go program and one PostgreSQL database, made of five modules in `backend/int
 | `metering` | metering points, meters and their replacement, the list of quantities, every reading ever received, checks on readings | `accounts` |
 | `ingestion` | device profiles, uploaded files, imports, connections, drivers | `accounts`, `metering` |
 | `periods` | periods and the day they end, estimates, downtime, totals and averages, corrections, every rule that yields a reported number | `accounts`, `metering` |
-| `journals` | heat suppliers and what their form requires of a building, templates, journals and their states, the exact files sent | `accounts`, `periods` |
+| `journals` | suppliers and what their form requires of a building, templates, journals and their states, the exact files sent | `accounts`, `periods` |
 
 Calls go only in these directions. News in the other direction travels as an event. `journals` computes no figure and `periods` knows no form.
 
