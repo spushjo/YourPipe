@@ -81,11 +81,11 @@ A user has at most one subscription, and it covers every organisation whose `sub
 | Entity | Kind | Fields |
 | --- | --- | --- |
 | `closing_day` | organisation, fixed | `building_id`; `day smallint`, 1 to 28, or 31 for the last day of the month. The newest row counts |
-| `period` | organisation | `metering_point_id`; `building_id`; `meter_id`; `first_day date`; `last_day date`; `month date`: the first of the month it is named after; `end_moved boolean`; `end_reason text?`; `split_after boolean`: the next period was split off this one; `state` (`open`, `closed`) |
+| `period` | organisation | `metering_point_id`; `building_id`; `meter_id`; `first_day date`; `last_day date`; `month date`: the first of the month it is named after; `end_moved boolean`; `end_reason text?`; `split_after boolean`: the next period was split off this one; `state` (`open`, `closed`); `removed_at?`: an open one that a replaced meter made void |
 | `lost_hours_cause` | organisation, fixed | `metering_point_id`; `day date`; `cause` (`heat_off`, `meter_failed`); `note text?`. The newest row of a day counts |
 | `supplier_heat` | organisation, fixed | `period_id`; `heat numeric`, null to take it back; `document text`. The newest row counts |
 | `statement` | organisation, fixed | `period_id`; `version integer`, from 1; `rules_version integer`; `content jsonb` ([below](#the-statement)) |
-| `correction` | organisation, fixed | `period_id`; `statement_id`: the statement it contradicts; `kind` (`day`, `cause`, `supplier_heat`, `opening`); `day date?`; `was jsonb`; `is jsonb`; `key text`: names the new fact |
+| `correction` | organisation, fixed | `period_id`; `statement_id`: the statement it contradicts; `kind` (`day`, `cause`, `supplier_heat`, `opening`, `end`); `day date?`; `was jsonb`; `is jsonb`; `key text`: names the new fact |
 | `periods_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
 A correction is unique by statement, kind, day and `key`, where `key` is the id of the row that brought the new fact. It is **open** while its statement is the newest of the period, and **settled** once the period has a newer one. So nobody has to mark it.

@@ -137,6 +137,7 @@ A revision names its file and line, or the person, the moment and the reason. `G
 | `metering.points` | points and their meters, by ids or for an organisation |
 | `metering.days` | for a point and a range: each day with the value that counts, its source, an undecided offer and the results of the checks |
 | `metering.quantities` | the list |
+| `metering.check` | the results of the checks for a row of days that is not stored, for the trial of a profile |
 | `metering.replace_meter`, `metering.change_opening_day` | for `periods` only |
 
 A day of a file that lies in no meter with this serial number (before the opening day, or in a gap) is not stored. The import says how many there were. If the opening day is corrected later, the import can be [read again](ingestion.md#reading-an-import-again).

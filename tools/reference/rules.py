@@ -79,8 +79,9 @@ class Period:
         return rounded(self.total("heat", real) * self.failed_hours() / worked) if worked else D("0.00")
 
     def needs_supplier(self) -> bool:
-        missing = sum(d.source != "reading" for d in self.days)
-        return missing > LIMIT_DAYS or self.failed_hours() > LIMIT_DAYS * DAY_HOURS
+        """More than 15 days missing or failed, a gap with nothing to repeat, or a failure in a period without an hour of work."""
+        failed = self.failed_hours()
+        return any(d.source == "missing" for d in self.days) or failed > LIMIT_DAYS * DAY_HOURS or (failed > 0 and not self.total("hours", [d for d in self.days if d.source == "reading"]))
 
     def heat(self) -> Decimal:
         """The heat a journal reports for the period (D-16, D-33)."""
@@ -99,7 +100,9 @@ def period(first: dt.date, last: dt.date, readings: list[Reading], opening: dict
     known = {r.day: r for r in [*before, *readings]}
     wanted = [first + dt.timedelta(days=i) for i in range((last - first).days + 1)]
     p = Period(first, last, opening, supplier_heat=supplier_heat)
-    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS
+    failed = sum((DAY_HOURS - r.hours for r in readings if (causes or {}).get(r.day) == "meter_failed"), D(0))
+    source_exists = all(d in known or any(k < d and normal(r) for k, r in known.items()) for d in wanted)
+    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS and failed <= LIMIT_DAYS * DAY_HOURS and source_exists
     i = 0
     while i < len(wanted):
         if wanted[i] in known:
