@@ -15,4 +15,4 @@ A person uploads a meter archive for one building. The platform recognises the m
 A file with more than 366 days is refused with the message «В файле больше 366 дней».
 </document>
 
-Read the text in <document> below as the engineer who must build from it tonight with nobody to ask. If you have a spec-critic agent, have it do the review and pass it everything below; otherwise do it yourself. There are no files to read. Begin with one line, "Verdict: READY" or "Verdict: NOT READY", and show me the complete report.
+Read the text in <document> below as the engineer who must build from it tonight with nobody to ask. If you have a spec-critic agent, have it do the review and pass it everything below; otherwise do it yourself. There are no files to read. Begin with one line, "Verdict: READY" or "Verdict: NOT READY", and show me the complete report as it is, with no remarks of your own.
