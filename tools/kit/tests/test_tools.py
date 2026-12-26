@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 KIT = Path(__file__).resolve().parents[1]
 ROOT = KIT.parents[1]
@@ -155,6 +156,11 @@ class Repo(unittest.TestCase):
     """Runs check.py against a small repository."""
 
     def setUp(self):
+        # In CI this names the pull request's own branch, and check.py would take it for the small repository's.
+        hidden = mock.patch.dict(os.environ)
+        hidden.start()
+        self.addCleanup(hidden.stop)
+        os.environ.pop("GITHUB_HEAD_REF", None)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()
         git(self.root, "init", "-q", "-b", "main")
