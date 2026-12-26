@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -101,6 +102,15 @@ class SliceCheck(unittest.TestCase):
             })
             self.assertEqual(len(slice_check.crossings(root, modules, "contract")), 1)
             self.assertEqual(len(slice_check.table_crossings(root, modules)), 2)
+
+    def test_the_environment_does_not_rename_the_contract(self):
+        """Windows sets PUBLIC=C:\\Users\\Public for every program; the root Makefile may still choose another name."""
+        with tempfile.TemporaryDirectory() as tmp:
+            write(Path(tmp), {"tools/kit/kit.mk": (KIT / "kit.mk").read_text(encoding="utf-8"), "Makefile": MAKEFILE, "own.mk": MAKEFILE + "PUBLIC = open\n"})
+            for makefile, name in (("Makefile", "contract"), ("own.mk", "open")):
+                out = subprocess.run(["make", "-n", "-f", makefile, "slice-check"], cwd=tmp, env=os.environ | {"PUBLIC": r"C:\Users\Public"},
+                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout
+                self.assertIn(f"--public {name}\n", out)
 
 
 DECISIONS = """# Decisions

@@ -1,9 +1,9 @@
 # The kit's targets. The root Makefile includes this file; product targets go in the root Makefile.
 PYTHON ?= python3
 BASE ?= $(shell git rev-parse --verify --quiet origin/main >/dev/null && echo origin/main || echo main)
-# Where backend modules live, and the package each opens to the others. Set both in the root Makefile if /architect decides otherwise.
-MODULES ?= backend/internal/modules
-PUBLIC ?= contract
+# Where backend modules live, and the package each opens to the others. Set both in the root Makefile, after the include, if /architect decides otherwise; the environment is ignored, because Windows sets PUBLIC itself.
+MODULES = backend/internal/modules
+PUBLIC = contract
 
 .PHONY: kit-check spec-check backlog-check slice-check protected-check prompt-tests night models start usage
 
