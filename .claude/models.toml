@@ -30,13 +30,14 @@ retro     = { effort = "high" }
 normal = { effort = "medium" }
 high   = { effort = "high" }
 
-# The agents that check work they did not make. A weaker reviewer saves little and misses quietly,
-# so run `make prompt-tests` before and after a change to spec-critic or domain-auditor.
+# The agents that check work they did not make. The session thinks on opus, its reviewers read on sonnet at half
+# the price: on pull request 3 spec-critic found all seven gaps that way. `/code-review` is not listed here; it runs
+# on the session's own model. Run `make prompt-tests` before and after a change to spec-critic or domain-auditor.
 [reviewers]
-spec-critic        = { effort = "high" }
-domain-auditor     = { effort = "high" }
-acceptance-checker = { effort = "high" }
-design-reviewer    = { effort = "high" }
+spec-critic        = { model = "sonnet", effort = "high" }
+domain-auditor     = { model = "sonnet", effort = "high" }
+acceptance-checker = { model = "sonnet", effort = "high" }
+design-reviewer    = { model = "sonnet", effort = "high" }
 
 # Unattended runs. Options of night_run.py win over these for one night.
 [night]
