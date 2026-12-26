@@ -55,7 +55,28 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | import | One uploaded file and what became of it |
 | statement | The frozen figures of a closed period. A journal is made from it and never computed again |
 | supplier | Who accepts a journal, for heat or anything else; the heat supplier is one of them |
-| unit | What a subscription counts: a building or a meter (D-05) |
+| unit | What a subscription counts: a building or a metering point, which people call a meter (D-05) |
+
+## From the specification
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| День окончания периода | The day of the month on which a building's periods end | closing day |
+| Срок сдачи | The day of the month on which the supplier wants the journal | due day |
+| Причина потери часов | Why a meter lost more than an hour: the heat was off, or the meter failed | cause (`heat_off`, `meter_failed`) |
+| Расчёт поставщика | The heat the supplier calculated for a whole period, with its document | supplier's heat |
+| Проверка | A rule that finds suspicious readings; its severity is refuse, ask or note | check |
+| Значение из файла | A file's value for a day that a person typed: waits for a choice | offer |
+| Перерыв | Days between two meters that belong to no period | gap |
+| - | What still keeps a period from being closed | blocker |
+| Исправленный журнал | A further journal for a period whose journal was sent | corrected journal |
+| Отметка | What a person records about a journal: sent, accepted, returned | mark |
+| Старый журнал | A journal from before the platform, kept as a file | old journal |
+| Доступ для поддержки | The time in which our support may look into an organisation | support access |
+| Пояснения | The second sheet of a journal, which explains estimates, causes and changes | explanations |
+| Полная выгрузка | One file with everything of an organisation | full download |
+| Модель прибора | What a profile is made for | device model |
+| Образец | A file on which a profile is tried | sample |
 
 ## Status codes seen
 

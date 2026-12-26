@@ -113,7 +113,7 @@ A correction is unique by statement, kind, day and `key`, where `key` is the id 
 | `supplier` | organisation | `name text`; `resource`; `journal_template_id`; `archived_at?` |
 | `supplier_requisite` | organisation, fixed | what a form asks for and no meter knows: `building_id`; `metering_point_id?`, null if it holds for the whole building; `field text`, a name from the template; `value text`. The newest row counts |
 | `building_supplier` | organisation | `building_id`, unique; `supplier_id`; `due_day smallint?`, 1 to 31: the day the supplier wants the journal |
-| `journal_template` | open: the same for everybody | `name text`; `version integer`; `state` (`draft`, `published`, `withdrawn`); `definition jsonb` ([fields](journals.md#what-a-journal-template-describes)); `workbook bytea`; `published_at?` |
+| `journal_template` | open: the same for everybody | `name text`; `standard boolean`; `version integer`; `state` (`draft`, `published`, `withdrawn`); `definition jsonb` ([fields](journals.md#what-a-journal-template-describes)); `workbook bytea`; `published_at?` |
 | `journal` | organisation, fixed | `period_id`; `statement_id`; `correction_number integer`, 0 for the first; `journal_template_id`; `requisites jsonb`, as they were; `building_address text`; `organisation_name text`; `month date`, `first_day`, `last_day`, for lists |
 | `journal_mark` | organisation, fixed | `journal_id`; `state` (`ready`, `failed`, `sent`, `accepted`, `returned`, `replaced`); `on_day date?`; `reason text?` |
 | `journal_file` | organisation, fixed | `journal_id`; `format` (`pdf`, `xlsx`); `sha256`; `bytes`; unique by journal and format |

@@ -29,6 +29,15 @@ def printed(p: Period) -> dict[str, object]:
     return out
 
 
+def form(p: Period) -> dict[str, str | None]:
+    """The numbers and dates of the printed form, rounded as printed, and the mark of each day (journals.md)."""
+    out = {c: text(rounded(v)) if isinstance(v, Decimal) else v if v is None else v.isoformat() for c, v in printed(p).items()}
+    words = {"estimate": "расчёт", "missing": "нет данных", "reading": None}
+    causes = {"heat_off": "отключено", "meter_failed": "отказ", None: None}
+    out |= {f"G{row}": words[d.source] or causes[d.cause] for row, d in enumerate(p.days, FIRST_ROW)}
+    return out | {"T57": text(p.supplier_heat) if p.needs_supplier() else None, "T58": text(rounded(p.heat()))}
+
+
 def compare() -> dict[str, dict]:
     made, out = journals(), {}
     carried: dict[str, set[str]] = {q: set() for q in IN_SHEET}  # findings that a running total brings along from earlier sheets

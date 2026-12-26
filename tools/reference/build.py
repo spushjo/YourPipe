@@ -6,8 +6,8 @@ import re
 import sys
 from pathlib import Path
 
-from cases import all_cases
-from compare import codes_without_mark, compare
+from cases import all_cases, june, october
+from compare import codes_without_mark, compare, form
 from read import ROOT
 from render import BLOCKS
 
@@ -17,6 +17,8 @@ BLOCK = re.compile(r"(<!-- BEGIN GENERATED: ([a-z0-9-]+) -->\n).*?(<!-- END GENE
 
 def main(check: bool) -> int:
     cases = all_cases() | {"comparison": {"sheets": compare(), "codes": codes_without_mark()}}
+    first, corrected, november = october()
+    cases |= {"form_october": form(first), "form_october_corrected": form(corrected), "form_november": form(november), "form_june": form(june("meter_failed"))}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     problems = []
     for doc in sorted((ROOT / "docs").rglob("*.md")):

@@ -17,7 +17,7 @@ D-17, D-35. A building has a **closing day**, the day of the month on which its 
 
 ### Moving an end, and splitting
 
-- A keeper may **move the end** of an open period, with a reason (1 to 500 characters), up to 15 days earlier or later than the closing day. It can't come before the period's first day, after the meter's last day, or reach the last day of the next period. The next period starts the day after and keeps its own end. June 2026: moved from the 23rd to the 22nd.
+- A keeper may **move the end** of an open period, with a reason (1 to 500 characters), up to 15 days before the closing day, or after it as long as the period has at most 34 days: that is how many rows the form has. It can't come before the period's first day, after the meter's last day, or reach the last day of the next period. The next period starts the day after and keeps its own end. June 2026: moved from the 23rd to the 22nd.
 - A keeper may **split** an open period: they name the first day of the second part and the reason. Both Octobers of the sample are split where heating began. The parts are periods like any other: each has its own journal, estimates, means, and its own limit of 15 days. A part can be split again.
 - A move or split can be undone while the periods concerned are open.
 - **The end of a closed period can't be moved by a person.** Its journal may be in the supplier's hands; whoever wants other days asks the supplier first. The one exception is a [replaced meter](#a-meter-that-is-replaced-or-reset).
