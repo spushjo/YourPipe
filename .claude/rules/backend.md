@@ -33,7 +33,7 @@ One Go program made of modules. The map, the paths of a request and an event, an
 - Every table with data of an organisation has `organisation_id uuid not null`. Its migration calls `platform.protect`, or `platform.append_only` for what must never change.
 - Every query on such a table names `organisation_id` too, also when it looks for one id. Row security is the second hold, not an excuse.
 - A unique key on such a table, other than the id, contains `organisation_id`. Otherwise the error tells one organisation what another has. A foreign key between two such tables contains it as well: PostgreSQL checks both past row security.
-- An id from the client may be taken. Insert with `on conflict (id) do nothing`; if that made no row, change nothing and answer like a read. A collision on another key is a `conflict`.
+- An id from the client may be taken. Insert with `on conflict (id) do nothing`; if that made no row, change nothing and answer like a read. A collision on another key is a `conflict`, unless the spec calls it a repeat, like the same file twice.
 - An organisation named in a request is checked with `accounts.organisation` before anything is stored under it.
 - "Not yours" is answered exactly like "does not exist": `fault.NotFound`, same code.
 - `Store.Unscoped` only for tables on the list in the table test. Background work acts for one organisation, `scope.System(organisation)`.
