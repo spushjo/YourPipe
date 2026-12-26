@@ -10,9 +10,10 @@
 <!-- The two or three choices the reviewer should judge, each with what you rejected and why. -->
 
 ## Handover
-<!-- The next session starts from this section. Say only what the diff does not show. -->
+<!-- Only what is unfinished. What a later session has to know belongs in a file of this pull request:
+     nobody reads this section again once it is merged, except /retro and a feature that depends on this one. -->
 - Status: DONE | PARTIAL | BLOCKED
 - Remaining: <PARTIAL only>
 - Blocker: <BLOCKED only: Blocker / Evidence / Options, with the one you recommend / Needed from>
-- Rule proposals: <a correction the guide or a check should carry, or "none"; /retro collects these>
-- Notes: <or "none">
+- Rule proposals: <a correction the guide or a check should carry, a name a feature needs in the glossary, or "none"; /retro collects these>
+- Notes: <what still waits, and for whom, or "none">

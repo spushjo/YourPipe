@@ -288,6 +288,14 @@ class Protected(Repo):
         self.assertIn(".claude/settings.json", out)
         self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "retro/2027-02")[0], 0)
 
+    def test_a_name_is_settled_where_it_is_written_and_a_decision_is_not(self):
+        git(self.root, "switch", "-q", "-c", "spec/01-domain-model")
+        self.add({"docs/discovery/glossary.md": "| x | y | z |\n"})
+        self.assertEqual(self.run_check("protected", "--against", "main")[0], 0)
+        self.assertEqual(self.run_check("protected", "--against", "main", "--branch", "feat/F-001-x")[0], 1)
+        self.add({"docs/discovery/decisions.md": DECISIONS + "\n"})
+        self.assertIn("docs/discovery/decisions.md", self.run_check("protected", "--against", "main")[1])
+
     def test_the_root_takes_nothing_new(self):
         git(self.root, "switch", "-q", "-c", "feat/F-001-x")
         self.add({"deploy/compose.yml": "services: {}\n"})

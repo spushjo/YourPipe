@@ -19,10 +19,11 @@ The period or problem, empty for everything since the last merged `retro/` pull 
 
 ## Collect
 
-- Merged and closed pull requests: "Rule proposals" and "Blocker" in the Handover, the owner's review comments, and `fix` commits that followed within days. Read inline comments with `gh api repos/{owner}/{repo}/pulls/<n>/comments`.
+- Merged and closed pull requests: the whole Handover (`gh pr view <n> --json body`), the owner's review comments, and `fix` commits that followed within days. Read inline comments with `gh api repos/{owner}/{repo}/pulls/<n>/comments`.
 - `runs/*/report.md`, if this machine has them: refused actions, sessions that ran out of budget, features that needed several nights.
 - `make usage DAYS=<the period>`: what each kind of work cost per finished feature, and which models did it.
 - What the checks caught, and what they let through.
+- Knowledge without a home: a name, a fact or a promise that stands only in a Handover or in Claude's own memory folder. Move it into the file it belongs to; a private note that repeats a file can go.
 
 ## Decide
 
