@@ -52,14 +52,16 @@ When the spec leaves something open, settle it yourself if either answer is safe
 ## 3. Prove it
 
 1. Decide which tests stay: those whose loss would let real harm through unnoticed. One to three new ones are usual. Prove each by breaking the code and watching it fail. Name in the pull request any criterion no test guards.
-2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside the approved screens.
+2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside the approved screens. For a normal-risk feature nobody repeats this after you, so walk through every criterion.
 3. Commit, then have others check, all at the same time:
-   - `/code-review` on the branch, always;
-   - `acceptance-checker` for a high-risk or user-visible feature;
-   - `domain-auditor` when readings, periods, estimates, downtime or journal totals are involved;
-   - `design-reviewer` when a screen's look changed.
+   - always `/code-review medium`, or `/code-review high` for a high-risk feature. Name the level: without one it repeats whatever was last typed on this machine;
+   - `acceptance-checker` for a high-risk feature. It also compares the reported numbers;
+   - `design-reviewer` when a screen's look changed;
+   - `domain-auditor` only when you changed a metering rule in `docs/spec/` or a script in `tools/reference/`. The rest was audited with the spec.
 
-   Give them files and the feature's id, not your reasoning. Fix every FAIL and WRONG, and every finding of `/code-review` that is not marked as a nit or as pre-existing. Then ask again, at most twice. If a reviewer still objects, the feature is not done.
+   A fix counts as high-risk when it touches reported numbers, customer isolation, access, money, migrations or stored data.
+
+   Give them files and the feature's id, not your reasoning. Fix every FAIL and WRONG, and every finding of `/code-review` that is not marked as a nit or as pre-existing. Then go back only to a reviewer that objected, at most twice, with its findings and the commits since. Close a finding of `/code-review` with a test or a run that shows the failure gone; review again only if the fix rewrote much, and then only those commits (`/code-review medium <from>..HEAD`). If a reviewer still objects, the feature is not done.
 
 ## 4. Hand over
 
