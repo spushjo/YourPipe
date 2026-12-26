@@ -16,7 +16,7 @@ Rules about what the fields mean for people and money are in the module's own do
 
 A **metering point** is the place where heat enters a building. It has a name and stays. A **meter** is the device there, together with one unbroken chain of running totals. When the device is replaced, or the same device starts its totals again (D-35), the old meter gets a last day and a new row begins, with its own opening readings. So the Эльф-03 no. 19503113 of the sample is two rows: one until March 2026, one from May (E-07). Both have the same serial number.
 
-One journal covers one period of one meter, so it names one device. Readings belong to the point and name the meter. Each reading day of a point belongs to at most one meter.
+One journal covers one period of one meter, so it names one device. Readings belong to the point and name the device. Each day of a point belongs to at most one meter.
 
 Alternative considered: one row for each device and a table of its chains. It would need a third level in every query and would change nothing a person sees.
 
@@ -52,9 +52,9 @@ A user has at most one subscription, and it covers every organisation whose `sub
 | --- | --- | --- |
 | `quantity` | open: the same for everybody | `name text`, the key; `resource` (`heat`, `water`, `electricity`); `unit text`; `adds` (`sum`, `mean`, `total`); `total_of text?`: for a running total, the daily quantity it adds up |
 | `metering_point` | organisation | `building_id`; `name text`, "Ввод 1" if nobody names it; `resource`; `archived_at?` |
-| `meter` | organisation | `metering_point_id`; `serial_number text`; `model text`, as chosen or typed; `opening_day date`; `opening jsonb`: running totals by quantity; `opening_source text`: where they were read; `last_day date?`, null while in use |
+| `meter` | organisation | `metering_point_id`; `device_id uuid`: the same for all rows of one device; `serial_number text`; `model text`, as chosen or typed; `opening_day date`; `opening jsonb`: running totals by quantity; `opening_source text`: where they were read; `last_day date?`, null while in use |
 | `meter_replacement` | organisation, fixed | `metering_point_id`; `kind` (`replaced`, `reset`); `old_meter_id`; `new_meter_id`; `reason text` |
-| `reading` | organisation, fixed | `metering_point_id`; `meter_id`; `day date`; `hour smallint?`, null for a whole day; `revision integer`; `values jsonb`; `status_codes text[]`; `source` (`file`, `hand`); `counts_from timestamptz`; `offered boolean`; `chosen_from uuid?`; `import_id uuid?`; `line integer?`; `reason text?` |
+| `reading` | organisation, fixed | `metering_point_id`; `device_id`; `day date`; `hour smallint?`, null for a whole day; `revision integer`; `values jsonb`; `status_codes text[]`; `source` (`file`, `hand`); `counts_from timestamptz`; `offered boolean`; `chosen_from uuid?`; `import_id uuid?`; `line integer?`; `reason text?` |
 | `check_answer` | organisation, fixed | `reading_id`; `check text`: the code of the check; `note text` |
 | `metering_change` | organisation, fixed | see [Record of changes](#record-of-changes) |
 
@@ -227,7 +227,7 @@ Who or what moves a thing, and what can't be undone. "Lapsed", "open" and simila
 | meter | in use → ended with a last day, by a replacement or reset | the last day, once a period that ends there is closed |
 | payment | `created` → `paid`, `failed`, by the provider's message or an answer to our question | paid and failed |
 | support access | open → ended, by an administrator, or by time | ended |
-| import | `received` → `accepted`, `waiting`; `waiting` → `received` by a retry; `waiting` → `dropped`, by a keeper | accepted, dropped |
+| import | `received` → `accepted`, `waiting`; `waiting` or `accepted` → `received`, when a keeper has it read again; `waiting` → `dropped`, by a keeper | dropped; what an accepted one has brought stays |
 | device profile, journal template | `draft` → `published`, `withdrawn`, by a platform administrator | published: a version never changes again; withdrawn can't return, a new version can |
 | reading | *counts*, *offered* (waits for a person's choice), *superseded* | nothing is deleted |
 | period | `open` → `closed`, by a keeper. A closed one has *open corrections* or none | closed: it never opens again, it gets a further statement |
