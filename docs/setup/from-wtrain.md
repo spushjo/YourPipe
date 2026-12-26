@@ -12,7 +12,7 @@ WTrain's backend is cut by technical layer: `controller`, `service`, `model`, `a
 | Features that had to edit the central route file | 15 of 19 | 0 | the same command, last line |
 | Services that import the web layer | 7 of 8 | 0 | `slice_check.py imports` and the linter |
 | Services that use another area's tables | user in 5, exercise in 4, workout in 3 services | each table used by one module | `slice_check.py tables` |
-| Files outside a part that change when it becomes its own process | not possible without moving shared packages | 0, apart from start-up and deployment | the extraction drill in `/architect` |
+| Files outside a part that change when it becomes its own process | not possible without moving shared packages | 0, apart from start-up and deployment | the extraction drill in ADR-0001 |
 
 The first number comes from a full clone at the commit above:
 

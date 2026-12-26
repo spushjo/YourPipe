@@ -18,7 +18,7 @@ effort = "medium"
 # The stages you start.
 [stages]
 discover  = { effort = "high" }
-architect = { effort = "xhigh" }   # few runs, and every later one builds on them
+architect = { effort = "high" }
 spec      = { effort = "high" }
 screens   = { effort = "high" }
 backlog   = { effort = "high" }

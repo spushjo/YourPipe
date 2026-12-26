@@ -2,7 +2,7 @@
 
 A web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Claude Code and Claude Design specify, design and build it, mostly without anyone watching; you decide and merge.
 
-There is no product code yet. New here? [Set up once](docs/setup/first-steps.md), then type `/architect`.
+There is no product code yet. New here? [Set up once](docs/setup/first-steps.md). The architecture is settled; next come `/discover`, for the decisions that are still open, and `/spec`.
 
 ## How work moves
 
@@ -11,14 +11,14 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | Type | What happens | Needs you | What you judge |
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
-| `/architect` | Compares architectures, builds a throwaway trial, measures it against WTrain and writes the decisions. | to approve two files in `.claude/` | the table of measurements, and the list of modules |
+| `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
 | `/spec` | Writes the next of ten documents and has it reviewed. Numbers are computed from your real files first. | only for blockers | the two or three points each pull request names |
 | `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
 | `/backlog` | Cuts the specification into features that can be built in parallel. | no | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
-No open decision blocks `/architect`, and `/discover` can run beside it in a second window. `python3 tools/kit/check.py stage` shows where you are.
+`/discover` can run beside `/spec` in a second window; `docs/discovery/decisions.md` says which document waits for which decision. `python3 tools/kit/check.py stage` shows where you are.
 
 ## Which model does what
 
