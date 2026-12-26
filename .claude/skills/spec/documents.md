@@ -17,19 +17,19 @@ Each entry says what the document must settle, not what the answer is. "Needs" a
 
 ## 00-product
 
-- Who uses it and for what: the person who keeps the journals, the one who signs, the customer's administrator, the studio's own support.
+- Who uses it and for what: the person who keeps the journals, the one who signs, who runs an organisation, the platform's own support.
 - What the first version does, and what it deliberately does not. The owner wants a general solution, so say which generality is built now and which is only not prevented.
 - Three to six measures of success, each with today's value and how the product will measure it. The evidence gives some: 19 unmarked copies of days in 13 sheets, 7.0 % of the reported heat in them. Time per journal and the share the supplier returns must come from the owner.
-- What happens to a customer's existing journals.
+- What happens to an organisation's existing journals.
 
 ## 01-domain-model
 
-- Every entity, its fields with type and unit, its owner module, and its place under customer, organisation and building.
+- Every entity, its fields with type and unit, its owner module, and its place under organisation and building.
 - The difference between the place where heat is measured and the device that measures it. The device is replaced or reset, the place stays, and running totals restart.
 - What is stored as received, what is derived, and what is frozen when a journal is sent.
 - Units and precision for volume, mass, heat, temperature and hours, and where rounding is allowed.
 - What a "day" is: time zone, the meter's report hour, and which day a reading stamped 0:00 belongs to.
-- The invariants, numbered `I-01` onwards, each with the test that would break it. Customer isolation is the first.
+- The invariants, numbered `I-01` onwards, each with the test that would break it. Isolation between organisations is the first.
 
 ## 02-readings
 
@@ -65,16 +65,16 @@ Each entry says what the document must settle, not what the answer is. "Needs" a
 
 ## 05-accounts
 
-- Customer, organisation, building: who creates each, and what moving a building to another organisation does to its history.
+- User, organisation, membership, building: who creates each, and what moving a building to another organisation does to its history.
 - Roles, and one table of who may do what, down to each action the other documents name.
-- Invitations, sign-in, sessions, leaving staff, and access for the studio's support with a trace of its use.
-- Subscriptions by building or by meter: when units are counted, what the limit stops and what it never stops, what happens when payment lapses, and what the customer can always take out.
+- Invitations, sign-in, sessions, leaving staff, and access for the platform's support with a trace of its use.
+- Subscriptions by building or by meter: when units are counted, what the limit stops and what it never stops, what happens when payment lapses, and what an organisation can always take out.
 - Which facts are kept as an audit log, and for how long.
 
 ## 06-api
 
 - Conventions: addresses, errors, paging, time, units, versions, limits.
-- Every endpoint: method, path, module, role, request, response, and what another customer's id returns.
+- Every endpoint: method, path, module, role, request, response, and what an id of another organisation returns.
 - Which requests may be repeated safely, and how. Imports and exports as jobs: how a client follows one.
 - How the routes are declared once per module, and how the OpenAPI document and the frontend types are generated from that.
 
@@ -92,7 +92,7 @@ Each entry says what the document must settle, not what the answer is. "Needs" a
 
 - The kinds of tests, what each must catch, where it runs and how long it may take. WTrain's guard and scratch tests are the starting point.
 - The reference files as the only source of expected numbers.
-- The isolation suite: every endpoint, job and export, asked with another customer's id.
+- The isolation suite: every endpoint, job and export, asked with an id of another organisation.
 - The cases from the real files that every release must pass, in a table.
 - How an unattended session proves a screen works.
 - A map from each invariant to its test.
@@ -102,5 +102,5 @@ Each entry says what the document must settle, not what the answer is. "Needs" a
 - Environments, deployment, and migrations while the previous version is still serving.
 - Where data lives and any legal limits on that, backups, and how a restore is rehearsed.
 - What is logged and measured, and what must never be.
-- Secrets, limits per customer, and what one heavy customer can't do to the others.
+- Secrets, limits per organisation, and what one heavy organisation can't do to the others.
 - What wakes a person up, and what they do then.

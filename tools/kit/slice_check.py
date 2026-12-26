@@ -25,6 +25,12 @@ GO_IMPORT = re.compile(r'^\s*(?:import\s+)?(?:[\w.]+\s+)?"([^"]+)"', re.M)
 IMPORT_BLOCK = re.compile(r"^import\s*\((.*?)^\)|^import\s+[^\n(]+$", re.M | re.S)
 CREATE_TABLE = re.compile(r"create\s+table\s+(?:if\s+not\s+exists\s+)?[\"`]?(?:\w+\.)?(\w+)", re.I)
 STRINGS = re.compile(r'`[^`]*`|"(?:[^"\\\n]|\\.)*"')
+# A table stands after one of these words. Comments, quoted values and columns are not tables.
+NOT_CODE = re.compile(r"--[^\n]*|/\*.*?\*/|'(?:[^']|'')*'", re.S)
+NAME = r'"?(?:\w+"?\."?)?(\w+)"?'
+TABLE_AFTER = re.compile(rf"(?<!distinct )\b(?:from|join|into|update|references|table)\s+(?:only\s+)?{NAME}", re.I)
+NEXT_TABLE = re.compile(rf"(?:\s+(?:as\s+)?\w+)?\s*,\s*{NAME}", re.I)
+IS_SQL = re.compile(r"^\W*from\b|\b(select|insert|delete|join|set|references|table)\b", re.I)
 
 
 def sources(repo: Path, under: Path, *suffixes: str):
@@ -96,6 +102,16 @@ def crossings(repo: Path, modules: Path, public: str) -> list[str]:
     return bad
 
 
+def tables_in(sql: str) -> set[str]:
+    """The tables a statement names, also the later ones in `from a, b`."""
+    sql, found = NOT_CODE.sub(" ", sql), set()
+    for m in TABLE_AFTER.finditer(sql):
+        while m:
+            found.add(m[1].lower())
+            m = NEXT_TABLE.match(sql, m.end())
+    return found
+
+
 def table_crossings(repo: Path, modules: Path) -> list[str]:
     base = modules.relative_to(repo).as_posix()
     files = [(name, name[len(base) + 1:].split("/")[0], text) for _, name, text in sources(repo, modules, ".go", ".sql")]
@@ -106,9 +122,8 @@ def table_crossings(repo: Path, modules: Path) -> list[str]:
             if owner.setdefault(table.lower(), own) != own:
                 bad.append(f"{name} creates table {table}, which {owner[table.lower()]} also creates")
     for name, own, text in files:
-        spans = [text] if name.endswith(".sql") else [s for s in STRINGS.findall(text)]
-        words = {w.lower() for s in spans if re.search(r"\b(select|insert|update|delete|join|from|references)\b", s, re.I)
-                 for w in re.findall(r"\w+", s)}
+        spans = [text] if name.endswith(".sql") else [s[1:-1] for s in STRINGS.findall(text)]
+        words = {w for s in spans if IS_SQL.search(s) for w in tables_in(s)}
         words |= {s.strip('"`').lower() for s in re.findall(r"\.(?:Table|From|Join)\((\"[^\"]+\"|`[^`]+`)", text)}
         for table in sorted(words & owner.keys()):
             if owner[table] != own:

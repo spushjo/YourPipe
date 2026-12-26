@@ -104,6 +104,18 @@ class SliceCheck(unittest.TestCase):
             self.assertEqual(len(slice_check.crossings(root, modules, "contract")), 1)
             self.assertEqual(len(slice_check.table_crossings(root, modules)), 2)
 
+    def test_only_a_table_counts_as_a_table(self):
+        """A column, a value, a comment or a sentence may use the word that is another module's table."""
+        for sql in ("select unit from quantity -- the unit, from unit", "select 1 where kind = 'from unit'", "update quantity set unit = $1",
+                    "select 1 from quantity where a is distinct from unit", "can't read the unit from unit files"):
+            with self.subTest(sql):
+                self.assertNotIn("unit", slice_check.tables_in(sql) if slice_check.IS_SQL.search(sql) else set())
+        for sql in ("select * from quantity q, accounts.unit u", 'delete from "unit"', "insert into unit values (1)", "update only unit set a = 1",
+                    "select 1 from a left join unit on true", "id uuid references unit", "alter table unit add b int", " from unit where id = $1"):
+            with self.subTest(sql):
+                self.assertTrue(slice_check.IS_SQL.search(sql))
+                self.assertIn("unit", slice_check.tables_in(sql))
+
     def test_the_environment_does_not_rename_the_contract(self):
         """Windows sets PUBLIC=C:\\Users\\Public for every program; the root Makefile may still choose another name."""
         with tempfile.TemporaryDirectory() as tmp:

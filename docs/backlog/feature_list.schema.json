@@ -28,7 +28,7 @@
           "pattern": "^[a-z][a-z-]*$"
         },
         "risk": {
-          "description": "high for anything that touches reported numbers, tenant isolation, access, money, migrations or stored data. High-risk features run at higher effort and always get the acceptance-checker.",
+          "description": "high for anything that touches reported numbers, isolation between organisations, access, money, migrations or stored data. High-risk features run at higher effort and always get the acceptance-checker.",
           "enum": ["normal", "high"]
         },
         "depends_on": {

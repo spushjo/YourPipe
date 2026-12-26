@@ -59,7 +59,7 @@ When the spec leaves something open, settle it yourself if either answer is safe
    - `design-reviewer` when a screen's look changed;
    - `domain-auditor` only when you changed a metering rule in `docs/spec/` or a script in `tools/reference/`. The rest was audited with the spec.
 
-   A fix counts as high-risk when it touches reported numbers, customer isolation, access, money, migrations or stored data.
+   A fix counts as high-risk when it touches reported numbers, isolation between organisations, access, money, migrations or stored data.
 
    Give them files and the feature's id, not your reasoning. Fix every FAIL and WRONG, and every finding of `/code-review` that is not marked as a nit or as pre-existing. Then go back only to a reviewer that objected, at most twice, with its findings and the commits since. Close a finding of `/code-review` with a test or a run that shows the failure gone; review again only if the fix rewrote much, and then only those commits (`/code-review medium <from>..HEAD`). If a reviewer still objects, the feature is not done.
 

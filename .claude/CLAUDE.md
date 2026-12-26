@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-We are building a web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Today people do this by hand in Excel, and the numbers decide what residents pay. Customers have organisations, organisations have buildings, buildings have meters. A user sees only their own organisations. Customers subscribe by building or by meter. A new meter model is configuration, not code.
+We are building a web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Today people do this by hand in Excel, and the numbers decide what residents pay. Users belong to organisations, organisations have buildings, buildings have meters. A user sees only their own organisations. A subscription counts buildings or meters. A new meter model is configuration, not code.
 
 ## How work moves
 

@@ -1,6 +1,6 @@
 # ADR-0005: PostgreSQL, readings as revisions, and migrations per module
 
-Status: Accepted
+Status: Accepted, amended by [ADR-0007](0007-users-and-organisations.md): there is no customer any more, read "organisation"
 
 Date: 2026-12-26
 

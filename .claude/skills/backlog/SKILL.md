@@ -28,11 +28,11 @@ Read every document in `docs/spec/`, the ADRs and `docs/design/approved.md`. Bra
 - A feature is a slice someone can see working, from the database to the screen or the API, that fits one session and about 600 changed lines without generated files.
 - It changes one module. When a user's step needs two modules, the first feature adds the contract and the second uses it.
 - `depends_on` lists only what must exist first. Every needless entry removes work that could run in parallel. From the second milestone on, each milestone starts with at least three ready features in different modules.
-- `risk` is `high` for anything that touches reported numbers, customer isolation, access, money, migrations or stored data.
+- `risk` is `high` for anything that touches reported numbers, isolation between organisations, access, money, migrations or stored data.
 - Each criterion names an input, an action and a result one can watch fail. Expected numbers are named by their place in `tools/reference/expected/`, not copied.
-- Put what is most uncertain early. Here that is the numbers and customer isolation, not the screens.
+- Put what is most uncertain early. Here that is the numbers and isolation, not the screens.
 
-Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two customers, through CI and onto a test environment. Its first features carry over from WTrain what `docs/setup/from-wtrain.md` lists, adapted to the ADRs. After M0 the workflow itself is proven, before much is built on it.
+Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto a test environment. Its first features carry over from WTrain what `docs/setup/from-wtrain.md` lists, adapted to the ADRs. After M0 the workflow itself is proven, before much is built on it.
 
 ## Check
 

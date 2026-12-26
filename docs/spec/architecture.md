@@ -28,13 +28,13 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 | Module | Tables, at least | Offers to others | Publishes |
 | --- | --- | --- | --- |
-| `accounts` | `customer`, `organisation`, `building`, `member`, `user_session`, `subscription`, `subscription_unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription | building moved or archived |
-| `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `meter_reading` | the meter with a serial number; accept readings; the days of a point; the list of quantities | meter added; readings accepted; meter replaced |
-| `ingestion` | `device_profile`, `file_import`, `import_file`, `meter_connection` | nothing | its own background work |
-| `periods` | `period`, `closing_day`, `period_statement`, `period_correction` | close a period and get its statement | period closed; correction found |
+| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)) | building moved or archived |
+| `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading` | the meter with a serial number; accept readings; the days of a point; the list of quantities | meter added; readings accepted; meter replaced |
+| `ingestion` | `device_profile`, `import`, `import_file`, `meter_connection` | nothing | its own background work |
+| `periods` | `period`, `closing_day`, `statement`, `correction` | close a period and get its statement | period closed; correction found |
 | `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_file` | nothing | journal sent, returned, accepted |
 
-A table's name must be a word that no other module uses for a column, a value or in an SQL comment, because `slice_check.py tables` compares words. Where one noun is an everyday word, the name has two: a table `unit` in `accounts` would forbid a column `unit` in `metering`.
+A table is called what the [glossary](../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../adr/0007-users-and-organisations.md#decision)).
 
 `01-domain-model` settles entities and fields and may add tables. It may not move one to another owner without a new ADR. Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
 
@@ -43,7 +43,7 @@ Points that are easy to put in the wrong place:
 - An **estimate** exists only in `periods`. `metering` holds what a meter said and nothing else, so an estimate can't be taken for a reading.
 - **Whether a value is plausible** is judged in `metering`, because it takes the days before. **Whether a line can be read** is judged in `ingestion`.
 - The **status codes** of a model are translated by its profile in `ingestion`. What downtime means for the figures is decided in `periods`.
-- A **file belongs to an organisation from the start.** Whoever uploads it names one, and it must be theirs. The meter is looked for in that organisation only. Two organisations of one customer may have the same serial number, or send the same file, and neither learns of the other.
+- A **file belongs to an organisation from the start.** Whoever uploads it names one, and it must be theirs. The meter is looked for in that organisation only. Two organisations may have the same serial number, or send the same file, and neither learns of the other.
 - A **statement** is the frozen result of a period: every day with source, values, revision, import and line, the totals, and the version of the rules. `periods` stores it once, when the period is closed. A **journal** is the document made from a statement.
 - **Closing and sending** are two steps in two modules. `journals` calls `periods.close`, then stores the rendered file and its own state. If the process dies in between, the period is closed, no journal is sent, and the same request finishes the work.
 
@@ -52,7 +52,7 @@ Points that are easy to put in the wrong place:
 `GET /api/v1/periods/periods/{id}`:
 
 1. Caddy forwards `/api/v1/…` to the process that runs the module named next in the path. `/internal/` is never forwarded.
-2. `platform/web` finds the route, which `periods` declared itself, and asks `accounts.authenticate` who holds the session. The answer is the scope: customer, organisations, user, role. If the route names roles, others get `forbidden`.
+2. `platform/web` finds the route, which `periods` declared itself, and asks `accounts.authenticate` who holds the session. The answer is the scope: the user, and their role in each of their organisations. If the route names roles, the scope keeps only the organisations where the user has one of them; if none is left, the answer is `forbidden`.
 3. The request type is filled from path, query and body, and the handler runs with the scope in its context.
 4. The handler reads its own tables in `Store.Tx`, then calls `metering.days`, then computes in `periods/calc`. Calls to other modules stand before or between transactions, never inside.
 5. The result type becomes JSON. A `fault` becomes a status and a body `{"error": {"kind", "code", "message"}}`; the interface translates `code`, for example `periods.period`. Any other error is logged and answered as `internal`.
@@ -80,8 +80,8 @@ The two real days of 22 and 23 October 2026, whose readings came after the journ
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 
-- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1` and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed. A replacement that brings a new device publishes this event too, beside `metering.meter_replaced.v1`.
-- **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile belongs to the studio, and background work never crosses from one customer to the next.
+- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1`, which carries the meter's id and serial number, and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed. A replacement that brings a new device publishes this event too, beside `metering.meter_replaced.v1`.
+- **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile serves everybody, and background work never crosses from one organisation to the next.
 
 If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt marks it `waiting` with the code `ingestion.failed`, and the cause is in the log.
 
@@ -108,7 +108,7 @@ First ask whether it is one. A module has tables and rules of its own that chang
 2. `backend/internal/modules/<name>/` as above. The first migration needs no schema or role; the migration run makes both from the name.
 3. One line in the list in `backend/internal/app/app.go`. Its place in the list is the order of migrations and nothing else.
 4. `frontend/src/shared/i18n/ru/<name>.json`, and `make gen` for the API description and types.
-5. Tests in `backend/tests/<name>/`, among them the module's routes asked by another customer.
+5. Tests in `backend/tests/<name>/`, among them the module's routes asked by a user of another organisation.
 
 Nothing else under `backend/` changes. If something does, the module reaches into another one. Once a module runs in a process of its own, `-run` in `deploy/compose.yaml` lists the modules by name, and the new one is added there.
 
@@ -188,7 +188,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
 | `build` *, `e2e` * | both images; the journeys against them |
-| `load-test` | S-09: heavy customers against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
+| `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
 ## Configuration
 
@@ -234,6 +234,7 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 - Fields, precision, and what a day is: `01-domain-model`. The fields of a profile, the checks, what happens when two profiles of one model read a file, and which import states exist beside `received`, `waiting` and `accepted`: `02-readings`.
 - How a missing day is estimated and a difference settled: `03-periods`. The spike copied days as the old journal does, only to have a number.
 - How the PDF is made: `04-journals`. It happens in `journals`, in the background, and the result is stored as bytes.
+- Whether public addresses keep the module's name, which gives `/api/v1/periods/periods/{id}`: `06-api`. Without it, taking `ingestion` out needs a list of its resources in the `Caddyfile`.
 - What the subscription counts and what its limit stops: `05-accounts`. The architecture only makes the count exact.
 - The audit log: `05-accounts` says which facts, and names the owner in the module table.
 - Deployment, backups, and how long done events are kept: `09-operations`.

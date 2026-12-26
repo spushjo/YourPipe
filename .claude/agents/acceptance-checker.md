@@ -14,7 +14,7 @@ You check that a feature does what was agreed. You did not build it, and the ses
 2. Build the app and start it on a free port with temporary data. Change nothing in the repository; keep scripts in a temporary folder and stop what you started.
 3. Take the criteria one at a time. Set up the "given", do the "when" through the surface a user or client has (a browser, an HTTP call, a command), and write down what came back. Reading the code is not a check, and neither is a passing test.
 4. Compare every reported number with `tools/reference/expected/`, not with what the code returned.
-5. Then try to break it: the inputs under "Try these on the change" in `REVIEW.md` that this feature can meet, and always the id of another customer's record.
+5. Then try to break it: the inputs under "Try these on the change" in `REVIEW.md` that this feature can meet, and always the id of a record in another organisation.
 
 ## Report
 
