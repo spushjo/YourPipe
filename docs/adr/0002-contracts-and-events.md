@@ -25,6 +25,9 @@ Modules need answers from each other (which readings does this point have?) and 
 - A consumer has a name, `periods.settle`. It does its slow work without a transaction, then calls `Finish`, which writes the effect and the mark "done" together.
 - The mark alone is not enough. The effect also has a natural key, for example period, day and revision for a correction: other news can lead to the same fact. The spike had this fault, and a redelivered event kept failing until the key was there.
 - One customer's events reach a consumer one at a time and in order. Between customers the one served longest ago is next.
+- So reactions that must not overtake each other belong to one consumer, even for different events. `ingestion.import` takes both a new file and a new meter. As two consumers, a meter added while its file was being read left the file waiting for ever; the spike showed it.
+- Each consumer has one worker (`-workers 1`). More of them import faster and slow every page: see [ADR-0001](0001-one-program-made-of-modules.md#measured).
+- An event of a kind that this version doesn't know, sent by a newer one beside it, is left for the newer one, like an outage.
 - A failed attempt is repeated after 2, 4, 8 … seconds. After the eighth the event is parked: an error in the log that names it, and the queue goes on. `server -parked` lists such events and `server -retry` starts one again. A consumer whose record a user watches uses `Delivery.Last` to write into it, on the last attempt, that it failed.
 - `unavailable` is not a failed attempt. The event is tried again every 10 seconds for as long as the outage lasts, and never parked for it. An answer that takes longer than 30 seconds does count, because the request itself may be the reason.
 - Background work inside a module is the same thing: an event the module publishes to itself, such as `ingestion.import_received.v1`.
@@ -35,12 +38,13 @@ Modules need answers from each other (which readings does this point have?) and 
 
 - **Go interfaces, wired at start-up.** Familiar, and good inside one process. On the day a module leaves, somebody has to write a client and a server for every contract it uses or offers. Here that day changed 0 files.
 - **Only calls, no events.** `metering` would have to know that `periods` exists, and a crash between two calls would lose a correction.
-- **River**, a job queue on PostgreSQL. Mature, and it writes jobs in the same transaction. The limit per customer, which S-09 needs, is only in its [paid version](https://riverqueue.com/docs/pro/concurrency-limits). Our part is 260 lines (`event.go` and its SQL).
+- **River**, a job queue on PostgreSQL. Mature, and it writes jobs in the same transaction. The limit per customer, which S-09 needs, is only in its [paid version](https://riverqueue.com/docs/pro/concurrency-limits). Our part is 261 lines (`event.go` and its SQL).
 - **A message broker.** One more thing to run, back up and watch, and it needs the outbox anyway.
 
 ## Measured
 
-- Turns between customers: with 400 large files of others waiting, a small file was accepted after 53 ms at the median. First come, first served: 6.2 s, which is the whole backlog.
+- Turns between customers: with 400 large files of others waiting and three workers, a small file was accepted after 53 ms at the median. First come, first served: 6.2 s, which is the whole backlog.
+- One file of 20 MB with 400 000 lines keeps the only worker for 3.1 s, and one of 26 280 lines, three years of hours, for 0.5 s.
 - The scenario tests ran twice, with all modules in one process and with `ingestion` in a second one. In the product all of `backend/tests` does, in every `make verify`, so a contract that would not survive a move fails the day it is written.
 - An outage longer than all eight attempts together parked the event until `unavailable` was told apart from failure. Since then the import finishes by itself when the other process is back.
 - Moving a call into a transaction was refused with the message "call first, then write".
@@ -55,3 +59,4 @@ Modules need answers from each other (which readings does this point have?) and 
 
 - More than one parked event a week that needed no change in code: the retries are wrong.
 - A consumer that has to serve one customer faster than one event at a time.
+- Polling: a driver waits for the network, not for the processor. When the first one is built, its consumer needs more workers than the one that reads files.

@@ -25,6 +25,7 @@ One Go program made of modules. The map, the paths of a request and an event, an
 - In a contract, add; never rename, remove or change the meaning of a field. A new meaning is a new operation or an event `.v2`.
 - An event carries ids and dates, and names its organisation. The consumer asks for the values of now.
 - `fault.Unavailable` goes back to the caller as it is: the event worker waits for the other process without counting an attempt.
+- Reactions that must not overtake each other share one consumer: only within a consumer are a customer's events handled one at a time.
 - A consumer does slow work first, then writes its effect inside `Finish`, on a natural key with `on conflict do nothing`. The mark "done" doesn't cover other news that leads to the same fact.
 
 ## Data

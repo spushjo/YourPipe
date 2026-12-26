@@ -22,7 +22,7 @@ How it reaches the code:
 
 - `Store.Tx(ctx, …)` sets role, schema, customer and organisations for one transaction, from the scope in the context. Without a scope it fails.
 - `Store.Unscoped` is for the few tables without a customer. They are listed with their reason in the test that looks for unprotected tables: sessions (read before the customer is known), device profiles, journal templates and quantities (the studio's).
-- Background work acts for one organisation of one customer, with `scope.System(customer, organisation)`. The event brings both along. `scope.SystemCustomer(customer)` is for the few tasks that concern a customer as a whole, such as looking up a member at sign-in; none acts for several customers.
+- Background work acts for one organisation of one customer, with `scope.System(customer, organisation)`. The event brings both along. `scope.SystemCustomer(customer)` is for the few tasks that concern a customer as a whole, such as looking up a member after the session has named the customer; none acts for several customers.
 - An organisation that a request names is checked with `accounts.organisation` before anything is stored under it. Row security alone would let a user of all organisations write under the id of an organisation that is another customer's.
 - "Not yours" and "does not exist" give the same answer, byte for byte. Unique keys of customer data contain `customer_id`, and `organisation_id` where the table has it: PostgreSQL checks uniqueness [past row security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), so a key without it would tell one customer that another has the same meter.
 

@@ -20,7 +20,7 @@ Three designs were judged by the [scenarios](../spec/scenarios.md). "Measured" m
 | S-06 polling apart | fails: shared packages have to move first | holds: 0 files, measured | holds: it is apart already |
 | S-07 two sessions, one night | fails: 505 of 946 pairs of WTrain's features change a common file | holds: 0 of 14 pairs conflict, measured | holds within a service; a changed contract needs two releases in order |
 | S-08 limit | holds in one transaction | holds with a lock in one module, measured | the same lock, and a call that can fail between claim and use |
-| S-09 heavy customer | fails: no queue, no turns | holds, just: see below | holds best: own processor and memory |
+| S-09 heavy customer | fails: no queue, no turns | holds with one worker, measured: see below | holds best: own processor and memory |
 | S-10 water | holds | holds, measured | holds |
 | S-11 release while serving | one schema for all, changed by every feature | holds, measured | every pair of service versions has to fit, at every release |
 | S-12 disputed value | one join | two requests, measured | two requests |
@@ -28,7 +28,7 @@ Three designs were judged by the [scenarios](../spec/scenarios.md). "Measured" m
 What each costs a small team whose code is written by agents:
 
 - **Layers:** cheapest on the first day. Then every feature is spread over the program, and two sessions in one night collide.
-- **Modules:** 823 lines of shared code in the spike (`backend/internal/platform`), a schema and a role per module, and the discipline that a call to another module is not a join.
+- **Modules:** 824 lines of shared code in the spike (`backend/internal/platform`), a schema and a role per module, and the discipline that a call to another module is not a join.
 - **Services:** the same shared code, and five deployments, five pipelines and five processes to start before an agent can try one screen. No scenario needs more than one part to run apart.
 
 ## Decision
@@ -63,7 +63,7 @@ This differs from the design we set out to test in two places:
 How far to trust them:
 
 - The six features are small and were chosen by the author of the design, from the spec's list. Of the 27 points above, 4 need two modules (changed values of a known day, the origin of a value, a meter replaced inside a period, estimates on the form). `/backlog` cuts such a step into a feature for the contract and one that uses it, so the honest expectation is a median of 1 and a most of 2.
-- S-09 passes at its limit. While five customers imported 650 files of three years each, another customer's page took 10 ms instead of 6.4 at the median and 14.7 instead of 7.4 at p95; the pass mark is twice as long. Their own upload was accepted within 73 ms at p95.
+- S-09 holds only because imports run one at a time. While five customers had 500 to 650 files of three years each waiting, another customer's page took 10.6 to 11.2 ms at p95 in three runs, against 7.4 to 7.9 on an idle and quiet machine: about 1.4 times, where twice is allowed. With three workers it was 2.0 to 3.2 times in four runs, three of them above the mark. The upload of the other customer was accepted within 0.3 s in every run; 5 s are allowed. All this ran on one laptop that also held the database, and `make load-test` has to repeat it on the real server.
 
 ## Consequences
 

@@ -21,7 +21,7 @@ The owner accepts a change to anything in WTrain only with proof that it is bett
 | GORM | `pgx` and SQL | `slice_check.py tables` reads table names in SQL, and GORM derives them from Go types. The spike's queries use `distinct on`, `on conflict` and `for update skip locked`, which GORM passes through as text anyway. 6 modules instead of 10 |
 | `google/uuid` and an own package for version 7 | `uuid` of the standard library, new in Go 1.27 | two packages less |
 | The interface is built into the Go program | the proxy serves it as files | 8 of WTrain's make targets first need a placeholder page (`dist-stub`) so that Go compiles; and the proxy is where `/api/v1/ingestion/` is sent to another process later |
-| Tests on SQLite files | tests on PostgreSQL, each with its own copy of a prepared database | isolation can only be tested where it is enforced; the spike's whole suite, every scenario in both layouts, takes 1.3 s |
+| Tests on SQLite files | tests on PostgreSQL, each with its own copy of a prepared database | isolation can only be tested where it is enforced; the spike's whole suite, every scenario in both layouts, takes about 3 s |
 
 With central files, 3 of the 14 pairs of spike features from different modules conflicted, all in the API description or the translations. With files per module, none did.
 

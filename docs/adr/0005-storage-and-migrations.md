@@ -16,7 +16,7 @@ D-10 proposes PostgreSQL. Readings must hold water and electricity later (D-13),
 
 **Numbers.** Values are exact decimals everywhere: `numeric` or numbers in `jsonb` in the database, `decimal.Decimal` in Go, strings in the API. Binary fractions add up differently depending on the order: the heat of the sample's 34 days is 100.80000000000003 from top to bottom, 100.80000000000001 from bottom to top, and 100.80 in truth. `01-domain-model` settles precision and rounding.
 
-**Files.** Uploaded archives and sent journals are stored in the database, in the module that owns them. They are in the same backup, the same transaction and under the same row security as the rows that refer to them. The largest upload is 32 MB.
+**Files.** Uploaded archives and sent journals are stored in the database, in the module that owns them. They are in the same backup, the same transaction and under the same row security as the rows that refer to them. The largest upload is 20 MB; a larger one is refused as `invalid`, never cut.
 
 **Migrations.** Files `migrations/0001_<what>.sql` in the module, numbered within the module, applied in order and recorded as module and name. They only go forward.
 
@@ -46,10 +46,10 @@ Columns are smaller, but water would need a migration and electricity another. R
 
 ## Also measured
 
-- 650 files of three years each, 712 000 readings, were taken in 8.7 s with three workers in one process and 11.2 s with `ingestion` apart.
+- 650 files of three years each, 712 000 readings, were taken in 19 s by one worker and in 9 to 17 s by three.
 - The tests of the spike's first version passed on the schema after six more migrations. As a control, one renamed column made six of them fail.
 
 ## What would make us think again
 
 - More than 100 million readings, which is some 11 000 meters with hourly archives for a year and about 35 GB: split the table by year. The number is an estimate from the size above.
-- Files above 50 GB, or one that is larger than 32 MB: an object store, behind the module that owns them.
+- Files above 50 GB, or a customer whose files are larger than 20 MB: an object store, behind the module that owns them.

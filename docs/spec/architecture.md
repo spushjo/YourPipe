@@ -80,7 +80,7 @@ The two real days of 22 and 23 October 2026, whose readings came after the journ
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 
-- **By itself, when a meter is added.** `ingestion.retry` listens to `metering.meter_added.v1` and takes the imports of that organisation that wait for this serial number.
+- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1` and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed.
 - **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile belongs to the studio, and background work never crosses from one customer to the next.
 
 If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt marks it `waiting` with the code `ingestion.failed`, and the cause is in the log.
@@ -123,7 +123,7 @@ Nothing else under `backend/` changes. If something does, the module reaches int
 | Totals and averages | `periods/calc` works by how a quantity adds up, so nothing changes | - |
 | How a missing day of water is estimated, if it differs from heat | a rule in `periods/calc`, chosen by quantity | a feature in `periods` |
 | The water supplier and its form | `supplier`, which is not only for heat, and `journal_template` | data |
-| A test that sends a small made-up file of a water meter and reads its total | `backend/tests/periods/` | test |
+| A test that sends a small made-up file of a water meter and reads its total. A script in `tools/reference/` holds the file and writes the total to `expected/` | `backend/tests/periods/` | test |
 
 Rules for heat alone, such as the temperature difference or the correction for lost hours, name heat quantities and are skipped when a point has none. Water would become a module if it brought tables and rules that heat has no use for, for example norms per resident.
 
@@ -140,7 +140,7 @@ Nothing under `backend/` changes. What still works while one of the two is down:
 
 | Down | Works | Doesn't |
 | --- | --- | --- |
-| `ingestion` | everything in the other modules | uploading and looking at imports; the proxy answers for it |
+| `ingestion` | everything in the other modules | uploading and looking at imports. The `Caddyfile` answers 503 with the usual body, kind `unavailable` and code `platform.unavailable`, whose text is in `common.json` |
 | `server` | drivers go on fetching, and what they fetch is stored | every page: `ingestion` can't recognise a user without `accounts` and answers `unavailable`. Sessions are not cached, so that a revoked one ends at once |
 
 Events wait as long as it takes. An unreachable process is not a failed attempt ([ADR-0002](../adr/0002-contracts-and-events.md#decision)), so an outage parks nothing. All of `backend/tests` runs in this layout in every `make verify`, so it can't rot.
@@ -188,7 +188,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
 | `build` *, `e2e` * | both images; the journeys against them |
-| `load-test` | S-09: one heavy customer against another; before a change to `platform/event`, not in `verify` |
+| `load-test` | S-09: heavy customers against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
 ## Configuration
 
@@ -200,7 +200,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
-| `-pool`, `-workers` | connections, and workers for each consumer; start with 20 and 3, as measured |
+| `-pool`, `-workers` | connections, and workers for each consumer; 20 and 1 if left out, as [measured](../adr/0001-one-program-made-of-modules.md#measured) |
 
 A process with a missing or empty setting it needs does not start, and says which. This includes a module it calls that neither runs here nor has an address.
 
