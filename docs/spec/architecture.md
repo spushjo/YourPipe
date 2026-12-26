@@ -28,7 +28,7 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 | Module | Tables, at least | Offers to others | Publishes |
 | --- | --- | --- | --- |
-| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)) | building moved or archived |
+| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)) | building archived |
 | `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading` | the meter with a serial number; accept readings; the days of a point; the list of quantities | meter added; readings accepted; meter replaced |
 | `ingestion` | `device_profile`, `import`, `import_file`, `meter_connection` | nothing | its own background work |
 | `periods` | `period`, `closing_day`, `statement`, `correction` | close a period and get its statement | period closed; correction found |
