@@ -30,7 +30,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 
 To try a model for one night without changing anything: `python3 tools/kit/night_run.py --model sonnet`.
 
-Start longer stages with `make start RUN="architect"`. That opens Claude Code with the right model for the whole session. If you type `/architect` in a session that is already open, Claude Code uses the stage's model for the first turn only, then goes back to the session's own.
+Start longer stages with `make start RUN="spec 02-readings"`. That opens Claude Code with the right model and effort for the whole session. If you type `/spec` in a session that is already open, Claude Code uses the stage's choice for the first turn only, then goes back to `[default]`, or to what you picked with `/model` and `/effort` in that session.
 
 ## Commands
 

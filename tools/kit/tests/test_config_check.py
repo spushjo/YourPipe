@@ -15,7 +15,7 @@ FILES = {
     ".claude/models.toml": MODELS,
     ".claude/CLAUDE.md": "# Guide\n\nThe facts are in `docs/discovery/evidence.md`.\n",
     "docs/discovery/evidence.md": "# Evidence\n",
-    SETTINGS: '{"model": "opus", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.mjs"]}]}]}}',
+    SETTINGS: '{"model": "opus", "effortLevel": "medium", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.mjs"]}]}]}}',
     ".claude/hooks/stop.mjs": "",
     SKILL: "---\nname: build\ndescription: Build the next feature of the backlog.\nmodel: opus\neffort: high\ndisable-model-invocation: true\n---\n\nBuild it.\n",
     AGENT: "---\nname: critic\ndescription: Reads a document as the person who builds from it.\nmodel: sonnet\neffort: medium\ntools: Read\n---\n\nRead it.\n",
@@ -57,6 +57,7 @@ class ConfigCheck(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn(words, out)
 
+            (SETTINGS, "medium", "xhigh", "settings.json: model or effort differs"),
 
 if __name__ == "__main__":
     unittest.main()
