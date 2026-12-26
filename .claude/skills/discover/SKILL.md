@@ -35,14 +35,14 @@ The request, empty for the next questions: $ARGUMENTS
 2. For each: one sentence on what the real files show, with the number; the choices and what each leads to; the one you recommend.
 3. Let the answers steer. Follow up a surprising one before you move on, and drop questions that no longer matter.
 4. For every rule about numbers, get one worked example: "What should the October 2026 journal have shown for the 22nd and 23rd?" Write the example down with the rule. An example can be tested; a description can't.
-5. When the person has to ask the customer, leave the decision open and write the question as a short message in Russian that they can send as it is, with the example from the customer's own journal.
+5. When the person has to ask the customer, leave the decision open, or make it a `default` if they take your recommendation until then; its question stays in `questions.md`. Write the question as a short message in Russian that they can send as it is, with the example from the customer's own journal.
 6. Ask for the files that would settle more than any answer: exports from other meter models, a journal the supplier accepted, one it returned, the supplier's own form.
 
 Stay with what the business does. Tables, screens and technology come later; note a wish about them in one line under "Wishes" in `questions.md` and go on.
 
 ## Record
 
-- `decisions.md`: one row per decision, in the format its first lines describe. `decided` means a person said so; name them. `default` means you chose and nobody objected. Never turn a default into decided yourself.
+- `decisions.md`: one row per decision, in the format its first lines describe. `decided` means a person said so; name them. `default` means a recommendation that stands until somebody answers; take one only with the person's word. Never turn a default into decided yourself.
 - `questions.md`: remove what is answered, add what came up.
 - `glossary.md`: every new term, with the Russian word people use.
 

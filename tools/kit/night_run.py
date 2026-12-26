@@ -5,7 +5,7 @@
     python3 tools/kit/night_run.py                           a night as .claude/models.toml sets it
     python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    other limits for one night
     python3 tools/kit/night_run.py F-012 F-015               these features, in this order
-    python3 tools/kit/night_run.py --stage "spec 02-readings"    one run of another stage instead of features
+    python3 tools/kit/night_run.py --stage backlog           one run of another stage instead of features
 
 It takes features that are ready and have no open pull request, runs `/feature` on each, and writes
 runs/<date and time>/report.md for the morning, and what each run cost to runs/usage.jsonl.
@@ -35,7 +35,7 @@ import models
 
 ROOT = Path(__file__).resolve().parents[2]
 OLDEST = (2, 1, 353)  # long commands, cut-off results and earlier answers were put right for `claude -p` up to here
-ALONE = ("spec", "backlog")  # the other stages ask questions, or write to .claude/, which Claude Code lets only a person approve
+ALONE = ("backlog",)  # the other stages ask questions, or write to .claude/, which Claude Code lets only a person approve
 STATUS = re.compile(r"^\W*Status:\W*(DONE|PARTIAL|BLOCKED|WAITING)\b", re.M)
 LOG = threading.Lock()
 ENV = {
@@ -190,7 +190,7 @@ def main() -> int:
         s.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("features", nargs="*", metavar="F-NNN")
-    p.add_argument("--stage", metavar="TEXT", help='run one stage once instead: "spec", "spec 02-readings" or "backlog"')
+    p.add_argument("--stage", metavar="TEXT", help='run one stage once instead: "backlog", or "backlog" with a request')
     p.add_argument("--max", type=int, help="how many features to start")
     p.add_argument("--parallel", type=int, help="how many at once, never two in one module")
     p.add_argument("--budget", type=float, help="most dollars for one feature")

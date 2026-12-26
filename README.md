@@ -2,7 +2,7 @@
 
 A web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Claude Code and Claude Design specify, design and build it, mostly without anyone watching; you decide and merge.
 
-There is no product code yet. New here? [Set up once](docs/setup/first-steps.md). The architecture is settled; next come `/discover`, for the decisions that are still open, and `/spec`.
+There is no product code yet. New here? [Set up once](docs/setup/first-steps.md). The architecture is settled; next comes `/spec`.
 
 ## How work moves
 
@@ -12,13 +12,13 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
-| `/spec` | Writes the next of ten documents and has it reviewed. Numbers are computed from your real files first. | only for blockers | the two or three points each pull request names |
+| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all eleven documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
 | `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
 | `/backlog` | Cuts the specification into features that can be built in parallel. | no | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
-`/discover` can run beside `/spec` in a second window; `docs/discovery/decisions.md` says which document waits for which decision. `python3 tools/kit/check.py stage` shows where you are.
+`/spec` asks what is open itself; use `/discover` when the customer has answered something or sent new files. `docs/discovery/decisions.md` says which document waits for which decision. `python3 tools/kit/check.py stage` shows where you are.
 
 ## Which model does what
 
@@ -30,7 +30,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 
 To try a model for one night without changing anything: `python3 tools/kit/night_run.py --model sonnet`.
 
-Start longer stages with `make start RUN="spec 02-readings"`. That opens Claude Code with the right model and effort for the whole session. If you type `/spec` in a session that is already open, Claude Code uses the stage's choice for the first turn only, then goes back to `[default]`, or to what you picked with `/model` and `/effort` in that session.
+Start longer stages with `make start RUN=spec`. That opens Claude Code with the right model and effort for the whole session. If you type `/spec` in a session that is already open, Claude Code uses the stage's choice for the first turn only, then goes back to `[default]`, or to what you picked with `/model` and `/effort` in that session.
 
 ## Commands
 
@@ -38,7 +38,7 @@ Start longer stages with `make start RUN="spec 02-readings"`. That opens Claude 
 | --- | --- |
 | `make verify` | the gate before every pull request; CI runs the same |
 | `make models`, `make usage` | apply the model settings; show what they cost |
-| `make start RUN="spec 02-readings"` | open a stage with its model |
+| `make start RUN=spec` | open a stage with its model |
 | `make night` | show what an unattended run would do now |
 | `make help` | list the rest |
 
