@@ -17,7 +17,7 @@ Someone exports the meter's archive, pastes it into columns V to AF of a copy of
 
 | No. | Finding | Where | Size |
 | --- | --- | --- | --- |
-| E-01 | The last 1 to 4 days repeat earlier days exactly, unmarked. The copies are the last real days, in order. The next sheet starts from the copied total, so the difference is never settled. | 10 of 13 sheets | 19 days; 66.56 of 949.85 Gcal, 7.0 % of all reported heat, 14.0 % in sheet `11.25` |
+| E-01 | The last 1 to 4 days repeat earlier days exactly, unmarked. The copies are the last real days, in order; only in `02.26` does 23 February repeat the 21st and not the 22nd. The next sheet starts from the copied total, so the difference is never settled. | 10 of 13 sheets | 19 days; 66.56 of 949.85 Gcal, 7.0 % of all reported heat, 14.0 % in sheet `11.25` |
 | E-02 | The meter file proves it for 22 and 23 October 2026. | `10.26 2`, rows 31 and 32 | Journal 588.3 m³ and 5.69 Gcal, meter 539.5 m³ and 5.59 Gcal |
 | E-03 | Period averages count empty rows as zero. | N49, O49, P49 of 12 sheets | October 2026: supply 42.70 °C shown, 75.91 °C over the 18 filled days |
 | E-04 | Typed dates are a month off. | `12.25` B9, `08.26` B9, `02.26` V45 and with it B10 | 23.10.2025 for 23.11.2025; 22.06.2026 for 22.07.2026; 23.03.2026 for 23.02.2026 |
@@ -77,6 +77,13 @@ The methodology is order 99/пр of the Ministry of Construction, 17 March 2014,
 - Point 61: the correction for abnormal hours. The form quotes it.
 - Point 62: above 15 days of certain failures in a period, consumption is calculated by section 8 instead of measured.
 - Points 69 and 71: what replaces readings when a meter is out of order or readings are late.
+
+## What the owner told us
+
+On 26 December 2026, from experience and not measured:
+
+- One monthly journal takes a person up to 10 minutes today, about 4 on average.
+- The first three customers together have 30 to 300 buildings.
 
 ## What we do not know
 
