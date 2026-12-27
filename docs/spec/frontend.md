@@ -19,7 +19,7 @@ The proxy answers every address of this table with the same file, `app.html`, an
 | `/o/:organisation/periods/:period` | [a period](screens.md#a-period); `?day=2026-10-22` opens a day | members |
 | `/o/:organisation/files`, `/o/:organisation/files/:import` | [files](screens.md#files); `?state=waiting` | members |
 | `/o/:organisation/buildings`, `/o/:organisation/buildings/new`, `/o/:organisation/buildings/:building` | [buildings](screens.md#buildings-and-meters) | members; `new` for administrators |
-| `/o/:organisation/organisation`, and below it `/members`, `/suppliers`, `/support`, `/history` | [organisation](screens.md#organisation), a tab for each | members |
+| `/o/:organisation/organisation`, `/o/:organisation/organisation/members`, `/o/:organisation/organisation/suppliers`, `/o/:organisation/organisation/support`, `/o/:organisation/organisation/history` | [organisation](screens.md#organisation), a tab for each | members |
 | `/subscription`, `/subscription/pay`, `/subscription/payments/:payment` | [subscription](screens.md#subscription); paying; one payment, to which the bank leads back | signed in |
 | `/account` | name, email, password, sessions, theme | signed in |
 | `/messages` | on a phone the messages as a page; from 925 px on it leads to `/start` | signed in |

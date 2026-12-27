@@ -25,6 +25,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import spec_lists
+
 # In writing order, as .claude/skills/spec/documents.md describes them.
 DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "contracts", "api", "screens", "frontend", "public-site",
         "testing", "operations", "git-and-ci"]
@@ -177,6 +179,14 @@ def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str
     return list(dict.fromkeys(out))
 
 
+def documents(repo: Repo) -> dict[str, str]:
+    """The text of each document of the specification by its name, and the ADR that names the timers."""
+    docs = {p.stem: p.read_text(encoding="utf-8") for p in sorted((repo.root / "docs/spec").glob("*.md"))}
+    for p in (repo.root / "docs/adr").glob("0008-*.md"):
+        docs["adr-0008"] = p.read_text(encoding="utf-8")
+    return docs
+
+
 def spec(repo: Repo) -> int:
     bad, defaults = [], {}
     found = decisions(repo.here(DECISIONS))
@@ -203,6 +213,7 @@ def spec(repo: Repo) -> int:
             err = broken_link(repo, p.parent, p.name + target if own else target)
             if err:
                 bad.append(f"{name}: link {err}")
+    bad += spec_lists.problems(documents(repo))
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
         print("Rests on a default, to be rewritten if the answer changes:")

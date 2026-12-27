@@ -80,7 +80,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name, password and `consent_version`, which makes it and signs in; joins | `link_expired`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
 | `GET /accounts/buildings?organisation_id=&archived=` | AKV | buildings, each with `locked` and `locked_points` | |
 | `POST /accounts/buildings`; `PATCH /accounts/buildings/{id}` | A | id, organisation, address, name | `unit_limit`, `no_subscription`, `address_taken`, `building` |
-| `POST /accounts/buildings/{id}/archiving`; `…/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
+| `POST /accounts/buildings/{id}/archiving`; `POST /accounts/buildings/{id}/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
 | `GET /accounts/support-accesses?organisation_id=`; `POST /accounts/support-accesses`; `DELETE /accounts/support-accesses/{id}` | A | open and past ones; id, organisation, days, note; ends | `support_access`, `support_days` |
 | `GET /accounts/support-accesses/{id}/uses` | A | list of uses | `support_access` |
 | `GET /accounts/open-support-accesses`; `POST /accounts/support-visits`; `DELETE /accounts/support-visits/current` | PA | what is open now; enters; leaves | `support_access` |
@@ -99,7 +99,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`, `offer_version`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `payment_open`, `payment_provider` |
 | `POST /accounts/payments/{id}/abandoning` | P | asks the provider, then gives up a payment on whose page nothing was charged yet; gives the payment as it is now | `payment`, `payment_open` |
 | `GET /accounts/payments`; `GET /accounts/payments/{id}` | P | own payments; one with its state and, while it is `created`, the provider's address | `payment` |
-| `POST /accounts/payments/{id}/checking`; `POST …/settling` | PA | has the provider asked now what became of it, and gives the payment as it is then; settles one that is still `created` by hand as `paid` or `failed`, with a reason | `payment` |
+| `POST /accounts/payments/{id}/checking`; `POST /accounts/payments/{id}/settling` | PA | has the provider asked now what became of it, and gives the payment as it is then; settles one that is still `created` by hand as `paid` or `failed`, with a reason | `payment` |
 | `PUT /accounts/subscription/renewal` | P | renews or not, next units, next length; shows the price that will be charged | `units`, `no_price` |
 | `PUT /accounts/subscription/kept-units` | P | the ids that stay active | `units`, `choice_over` |
 | `DELETE /accounts/subscription/card` | P | | |
@@ -119,8 +119,8 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /metering/quantities` | U | the list | |
 | `GET /metering/points?building_id=` or `?organisation_id=` | AKV | points with all their meters and gaps; a meter that began by a replacement has its `replacement_id` | |
 | `POST /metering/points` | AK | ids of point and meter, building, name, resource (heat if left out), serial number, model, opening day and readings, source | `serial_taken`, `name_taken`, `too_many_points`, `opening_day`, `values`, `accounts.unit_limit`, `accounts.no_subscription`, `accounts.building` |
-| `PATCH /metering/points/{id}`; `POST …/archiving`; `POST …/restoring` | AK | name | `point`, `name_taken`, `serial_taken`, `too_many_points`, `accounts.unit_limit`, `accounts.no_subscription` |
-| `PATCH /metering/meters/{id}`; `POST …/preview` | AK | serial number, model, opening readings, source; reason; how many days from files would go with a corrected number, and the first of them: every closed period from that day on is named in the dialog | `meter`, `serial_taken`, `values` |
+| `PATCH /metering/points/{id}`; `POST /metering/points/{id}/archiving`; `POST /metering/points/{id}/restoring` | AK | name | `point`, `name_taken`, `serial_taken`, `too_many_points`, `accounts.unit_limit`, `accounts.no_subscription` |
+| `PATCH /metering/meters/{id}`; `POST /metering/meters/{id}/preview` | AK | serial number, model, opening readings, source; reason; how many days from files would go with a corrected number, and the first of them: every closed period from that day on is named in the dialog | `meter`, `serial_taken`, `values` |
 | `GET /metering/points/{id}/days?from=&to=` | AKV | each day: the values that count, source, offer, checks; at most 100 days | `point` |
 | `GET /metering/points/{id}/days/{day}` | AKV | all revisions of a day, newest first, with their origin; which counts and why; the open offer; checks with their answers | `point` |
 | `GET /metering/readings/{id}` | AKV | one revision with its origin: import and line, or person, moment and reason. File name and uploader come with `GET /ingestion/imports/{id}` | `reading` |
@@ -138,16 +138,16 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | --- | --- | --- | --- |
 | `POST /ingestion/imports` | AK | a form with id, organisation and one file; 202 | `empty`, `too_large`, `too_many_files`, `accounts.organisation` |
 | `GET /ingestion/imports?organisation_id=&state=&building_id=` | AKV | imports, newest first, and `waiting`: how many of the organisation wait | |
-| `GET /ingestion/imports/{id}`; `GET …/rows`; `GET …/file` | AKV | state, reason, result with refused lines, name and version of the profile, name of the file, who uploaded it and when; its first 20 rows as a table, none if it can't be opened; the file as it came | `import` |
+| `GET /ingestion/imports/{id}`; `GET /ingestion/imports/{id}/rows`; `GET /ingestion/imports/{id}/file` | AKV | state, reason, result with refused lines, name and version of the profile, name of the file, who uploaded it and when; its first 20 rows as a table, none if it can't be opened; the file as it came | `import` |
 | `POST /ingestion/imports/{id}/retry` | AK | has it read again; with a pattern of dates if a keeper chose one; 202 | `import`, `date_pattern` |
 | `POST /ingestion/imports/{id}/dropping` | AK | | `import`, `not_waiting` |
 | `GET /ingestion/models` | U | names of models that a published profile reads, with the Russian texts of their status codes | |
 | `GET /ingestion/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
-| `GET /ingestion/device-models`; `POST`; `PATCH …/{id}` | PA | all models; name, other names, resource | `model`, `name_taken` |
-| `GET /ingestion/device-profiles`; `GET …/{id}`; `POST`; `PUT …/{id}` | PA | versions with their use; a draft for a model and a name, from the last version if there is one; its definition | `profile`, `model`, `profile_field`, `profile_incomplete`, `published` |
+| `GET /ingestion/device-models`; `POST /ingestion/device-models`; `PATCH /ingestion/device-models/{id}` | PA | all models; name, other names, resource | `model`, `name_taken` |
+| `GET /ingestion/device-profiles`; `GET /ingestion/device-profiles/{id}`; `POST /ingestion/device-profiles`; `PUT /ingestion/device-profiles/{id}` | PA | versions with their use; a draft for a model and a name, from the last version if there is one; its definition | `profile`, `model`, `profile_field`, `profile_incomplete`, `published` |
 | `POST /ingestion/device-profiles/{id}/samples`; `GET /ingestion/samples/{id}/rows`; `DELETE /ingestion/samples/{id}` | PA | a file; its first 50 rows as the reader gives them | `profile`, `sample`, `empty`, `too_large` |
 | `POST /ingestion/device-profiles/{id}/trials` | PA | sample; gives what an import would | `profile`, `sample` |
-| `POST /ingestion/device-profiles/{id}/publishing`; `…/withdrawing` | PA | | `profile`, `not_tried`, `profile_incomplete` |
+| `POST /ingestion/device-profiles/{id}/publishing`; `POST /ingestion/device-profiles/{id}/withdrawing` | PA | | `profile`, `not_tried`, `profile_incomplete` |
 
 ## periods
 
@@ -156,14 +156,14 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /periods/periods?point_id=` | AKV | periods and gaps of a point, newest first, each with state and month | `metering.point` |
 | `GET /periods/periods/{id}` | AKV | days, state, blockers, `supplier_heat` if one was entered, what differs since closing; `content` as a [statement](data-model.md#the-statement): a draft with its `fingerprint` while open, the newest statement once closed, and, with open corrections, also the draft of the next one with its `fingerprint` and `later_periods`: the closed periods after it that will then need a further journal | `period` |
 | `GET /periods/statements/{id}` | AKV | a statement as it was frozen | `statement` |
-| `PUT /periods/periods/{id}/end`; `DELETE …/end` | AK | last day, reason; back to the closing date | `period`, `closed`, `end` |
-| `POST /periods/periods/{id}/split`; `DELETE …/split` | AK | id of the second part, its first day, reason; joins it with the part before | `period`, `closed`, `split_day`, `end` |
+| `PUT /periods/periods/{id}/end`; `DELETE /periods/periods/{id}/end` | AK | last day, reason; back to the closing date | `period`, `closed`, `end` |
+| `POST /periods/periods/{id}/split`; `DELETE /periods/periods/{id}/split` | AK | id of the second part, its first day, reason; joins it with the part before | `period`, `closed`, `split_day`, `end` |
 | `POST /periods/causes`; `POST /periods/causes/preview` | AK | point, cause, note, and for each day an id; for the days and a cause: correction and heat of each period concerned as they would be | `metering.point`, `cause_not_needed` |
 | `POST /periods/supplier-heats`; `DELETE /periods/supplier-heats/{id}` | AK | id, period, heat, document; takes it back | `period`, `not_over`, `supplier_heat_not_needed` |
 | `GET /periods/closing-days?organisation_id=` | AKV | the closing day of each building | |
-| `GET /periods/closing-days/{building_id}`; `PUT`; `POST …/preview` | AKV; A | day; what the next periods would be, and whether moves and splits are lost | `accounts.building`, `closing_day`, `end` |
-| `POST /periods/meter-replacements`; `POST …/preview` | AK | ids, point, kind, last day, opening day and readings, source, serial number and model, reason; what would follow | `metering.point`, `closed_after`, `metering.last_day`, `metering.opening_day`, `metering.values`, `metering.serial_taken` |
-| `POST /periods/meter-replacements/{id}/taking-back`; `POST …/taking-back/preview` | AK | reason; the moves and splits that would be lost, and the number of typed days that would not count any more | `metering.meter`, `closed_after` |
+| `GET /periods/closing-days/{building_id}`; `PUT /periods/closing-days/{building_id}`; `POST /periods/closing-days/{building_id}/preview` | AKV; A | day; what the next periods would be, and whether moves and splits are lost | `accounts.building`, `closing_day`, `end` |
+| `POST /periods/meter-replacements`; `POST /periods/meter-replacements/preview` | AK | ids, point, kind, last day, opening day and readings, source, serial number and model, reason; what would follow | `metering.point`, `closed_after`, `metering.last_day`, `metering.opening_day`, `metering.values`, `metering.serial_taken` |
+| `POST /periods/meter-replacements/{id}/taking-back`; `POST /periods/meter-replacements/{id}/taking-back/preview` | AK | reason; the moves and splits that would be lost, and the number of typed days that would not count any more | `metering.meter`, `closed_after` |
 | `PUT /periods/meters/{id}/opening-day` | AK | day, reason | `metering.meter`, `closed`, `metering.opening_day` |
 | `POST /periods/activity` | AK | organisation, the period if the page is about one, and the browser's random number of today; for the [measure of working time](operations.md#measures-of-success) | |
 | `GET /periods/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
@@ -178,17 +178,17 @@ A blocker is `{"code", "days", "reason", "subject_id", "data"}` ([contents](api-
 | `GET /journals/periods/{period_id}` | AKV | what `journals` adds to the page of a period: its own blockers, contract data that is missing, supplier and due date, all journals of the period, and whether the next one takes the place of the newest or stands beside it | `periods.period` |
 | `GET /journals/journals?building_id=` or `?period_id=` | AKV | journals with their marks | |
 | `POST /journals/journals` | AK | id, period, `fingerprint`, which may be left out for a closed period without open corrections; closes the period and makes its journal, or [makes it again](journals.md#making-a-journal-again); 202 | `periods.period`, the blockers of `periods` and `journals`, `periods.changed`, `periods.nothing_to_correct`, `being_made`, `nothing_new` |
-| `GET /journals/journals/{id}`; `GET …/files/{format}` | AKV | state, marks, contract data, for a corrected journal [what changed](journals.md#what-changed) since the last one that was sent; the file | `journal`, `not_ready` |
+| `GET /journals/journals/{id}`; `GET /journals/journals/{id}/files/{format}` | AKV | state, marks, contract data, for a corrected journal [what changed](journals.md#what-changed) since the last one that was sent; the file | `journal`, `not_ready` |
 | `POST /journals/journals/{id}/marks` | AK | id, state (`sent`, `accepted`, `returned`), day, reason for `returned` | `journal`, `not_ready`, `outdated`, `mark`, `on_day` |
 | `POST /journals/journals/{id}/marks/taking-back` | AK | id, reason | `journal`, `mark` |
-| `GET /journals/suppliers?organisation_id=`; `POST`; `PATCH …/{id}`; `POST …/{id}/archiving` | AKV; AK | id, organisation, name, template | `supplier`, `template` |
+| `GET /journals/suppliers?organisation_id=`; `POST /journals/suppliers`; `PATCH /journals/suppliers/{id}`; `POST /journals/suppliers/{id}/archiving` | AKV; AK | id, organisation, name, template | `supplier`, `template` |
 | `GET /journals/building-suppliers?organisation_id=` | AKV | for each building supplier, due day, and which needed contract data are missing | |
-| `GET /journals/requisites?building_id=`; `PUT` | AKV; AK | supplier, due day, and the fields of the template with their values for the building and each point, each point with `to_check` after a new meter | `accounts.building`, `supplier`, `field` |
-| `GET /journals/old-journals?building_id=`; `POST`; `GET …/{id}/file`; `POST …/{id}/hiding` | AKV; AK | a form with id, building, note and file; the file; reason | `old_journal`, `too_large`, `old_journals_full` |
+| `GET /journals/requisites?building_id=`; `PUT /journals/requisites` | AKV; AK | supplier, due day, and the fields of the template with their values for the building and each point, each point with `to_check` after a new meter | `accounts.building`, `supplier`, `field` |
+| `GET /journals/old-journals?building_id=`; `POST /journals/old-journals`; `GET /journals/old-journals/{id}/file`; `POST /journals/old-journals/{id}/hiding` | AKV; AK | a form with id, building, note and file; the file; reason | `old_journal`, `too_large`, `old_journals_full` |
 | `GET /journals/templates` | U | published templates: name and id | |
-| `GET /journals/journal-templates`; `GET …/{id}`; `POST`; `PUT …/{id}` | PA | versions; a draft, as a form with the definition as JSON and the workbook as a file, which may be left out when only the definition changes | `template`, `template_field`, `template_workbook`, `template_published` |
-| `POST /journals/journal-templates/{id}/trials`; `GET …/trials/{number}/{format}` | PA | makes both files of the [three made-up journals](journals.md#making-a-new-template) and waits for them; gives one, `number` from 1 to 3 | `template` |
-| `POST /journals/journal-templates/{id}/publishing`; `…/withdrawing` | PA | | `template`, `not_tried` |
+| `GET /journals/journal-templates`; `GET /journals/journal-templates/{id}`; `POST /journals/journal-templates`; `PUT /journals/journal-templates/{id}` | PA | versions; a draft, as a form with the definition as JSON and the workbook as a file, which may be left out when only the definition changes | `template`, `template_field`, `template_workbook`, `template_published` |
+| `POST /journals/journal-templates/{id}/trials`; `GET /journals/journal-templates/{id}/trials/{number}/{format}` | PA | makes both files of the [three made-up journals](journals.md#making-a-new-template) and waits for them; gives one, `number` from 1 to 3 | `template` |
+| `POST /journals/journal-templates/{id}/publishing`; `POST /journals/journal-templates/{id}/withdrawing` | PA | | `template`, `not_tried` |
 | `GET /journals/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
 
 A code without a module's name in a table belongs to the module of the table: `period` is `periods.period`.
