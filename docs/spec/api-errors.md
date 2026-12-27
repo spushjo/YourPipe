@@ -42,6 +42,8 @@ The shape of an error is in [api.md](api.md#conventions), the kinds and their st
 | `accounts.quote_changed` | `quote`: the new one, as `POST /accounts/payment-quotes` answers | |
 | `accounts.payment_provider` | `reason?` | `refused`, `unreachable` |
 | `accounts.choice_over` | `date` | |
+| `accounts.text_changed` | `document` (`consent`, `offer`) | |
+| `accounts.not_open` | `support_email` | |
 | `accounts.units` | | `number`, `keep`: more was ticked than paid |
 
 ## metering
@@ -90,17 +92,18 @@ A [blocker](periods.md#closing) has `code`, `days[]`, `reason?`, `subject_id?` a
 | `periods.supplier_heat` | | its `reason` is `missing`, `failed`, `nothing_to_repeat` or `no_hours` |
 | `journals.earlier_unsent`, `journals.earlier_returned` | the journal concerned | `period`, as above, with its `period_id` |
 
-| Code | `data` |
-| --- | --- |
-| `periods.changed` | `fingerprint?`: the one of now |
-| `periods.end`, `periods.split_day` | `from`, `to`: the first and last day that would do; both missing if none does |
+| Code | `data` | Variants |
+| --- | --- | --- |
+| `periods.changed` | `fingerprint?`: the one of now | |
+| `periods.end` | `from`, `to`: the first and last day that would do, only for `range` | `range`; `none`: no day would do, or undoing breaks the limit; `meter`: the period ends with its meter; `closing_day`: a new closing day while an end is moved too far |
+| `periods.split_day` | `from`, `to`, only for `range` | `range`; `none`: the period has one day |
 
 ## journals
 
-| Code | `data` |
-| --- | --- |
-| `journals.outdated` | `date`: the day on which the first correction was found |
-| `journals.mark` | `state` |
-| `journals.on_day` | `from` |
-| `journals.template_field` | `cell`, `name` |
-| `journals.template_workbook` | `what[]`: some of `formulas`, `macros`, `links`, `sheets`, each with a word of its own in the texts |
+| Code | `data` | Variants |
+| --- | --- | --- |
+| `journals.outdated` | `date`: the day on which the first correction was found | |
+| `journals.mark` | `state` | |
+| `journals.on_day` | `from` | |
+| `journals.template_field` | `cell`, `name` | |
+| `journals.template_workbook` | `what[]`, only for `contents`: some of `formulas`, `macros`, `links`, `sheets`, each with a word of its own in the texts | `contents`; `size`: above a [limit](operations-environments.md#files-from-outside); `unreadable`: no workbook |

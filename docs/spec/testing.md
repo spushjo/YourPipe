@@ -119,6 +119,9 @@ Every release passes them. Files are those of the table above.
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
 | A water meter with running totals | `water.json` |
+| The closing day changes from 23 to 28 while nothing is closed and October is split | the [example](periods.md#making-periods-anew): the first part keeps its id, the second is void, its messages are gone, and no mail goes twice for the same day |
+| The page offers a consent or offer that was replaced meanwhile | `accounts.text_changed`, nothing stored, and the right version after the second try |
+| `SIGN_UP` holds addresses | another address gets `accounts.not_open` and no mail, an invited one gets in; with `open` and a draft in production the program doesn't start |
 
 ## Files made to do harm
 

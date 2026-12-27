@@ -61,6 +61,8 @@ The fields of `format`: a number is "Введите число, например
 | `accounts.payment_open` | {page: Предыдущая оплата не завершена. Продолжите её или начните заново.}{processed: Банк ещё проводит предыдущую оплату. Как только он ответит, можно будет платить снова.} |
 | `accounts.quote_changed` | Сумма изменилась. Проверьте её и подтвердите ещё раз. |
 | `accounts.payment_provider` | {refused: Банк отклонил оплату: {reason}.}{unreachable: Банк сейчас не отвечает. Попробуйте через несколько минут.} Деньги не списаны. |
+| `accounts.text_changed` | Текст документа обновился. Откройте его по ссылке и подтвердите ещё раз. |
+| `accounts.not_open` | Регистрация ещё не открыта. Напишите нам: {support_email}. |
 | `accounts.choice_over` | Выбор можно было менять до {date}. Следующий раз — при продлении. |
 | `accounts.units` | {number: Укажите число от 1.}{keep: Отмечено больше, чем оплачено.} |
 | `accounts.amount`, `accounts.dates` | Проверьте сумму; Проверьте даты: срок пересекается с оплаченным. |
@@ -121,7 +123,7 @@ The sentence on the page of the file. The button in quotes solves it; every such
 | `ingestion.date_order` | Непонятно, где день, а где месяц. Это {first_a} – {last_a} или {first_b} – {last_b}? | the two readings |
 | `ingestion.not_daily` | На один день приходится много строк: похоже на почасовой архив. Выгрузите посуточный. | "Файл не нужен" |
 | `ingestion.mostly_bad` | Больше половины строк не читается ({bad} из {all}). Проверьте, тот ли это файл, или напишите нам. | "Написать нам" |
-| `ingestion.days_outside` | Все дни файла ({first} – {last}) раньше начала учёта или позже конца работы прибора ({from} – {to}). | "Исправить дату начала" |
+| `ingestion.days_outside` | Все дни файла ({first} – {last}) раньше начала учёта или позже конца работы прибора {ended: ({from} – {to})}{in_use: (с {from})}. | "Исправить дату начала" |
 | `ingestion.failed` | Не получилось прочитать файл из-за ошибки на нашей стороне. Мы её видим. | "Прочитать снова" |
 
 A refused line: `bad_day` "Дата не читается: {text}"; `bad_number` "{column}: не число: {text}"; `no_value` "{column}: пусто"; `same_day_twice` "{day} есть в нескольких строках с разными значениями"; the others are the checks above.
@@ -166,8 +168,12 @@ What keeps a period from being closed, in the list on its page:
 | `periods.nothing_to_correct` | Исправлять нечего: показания те же. |
 | `periods.closed_after` | После этой даты уже есть закрытые периоды. |
 | `periods.supplier_heat_not_needed` | Показаний хватает, расчёт поставщика не нужен. |
-| `periods.end` | Период и следующий за ним могут длиться от 1 до 34 дней. Подходит дата с {from} по {to}. |
-| `periods.split_day` | Вторая часть должна начинаться не раньше {from} и не позже {to}. |
+| `periods.end`, `range` | Период и следующий за ним могут длиться от 1 до 34 дней. Подходит дата с {from} по {to}. |
+| `periods.end`, `none` | Так сделать нельзя: период и следующий за ним должны длиться от 1 до 34 дней. |
+| `periods.end`, `meter` | Период заканчивается вместе с прибором, перенести его конец нельзя. |
+| `periods.end`, `closing_day` | Сначала верните на место перенесённый конец текущего периода: иначе следующий будет длиннее 34 дней. |
+| `periods.split_day`, `none` | В периоде один день, разделить его нельзя. |
+| `periods.split_day`, `range` | Вторая часть должна начинаться не раньше {from} и не позже {to}. |
 | `periods.cause_not_needed` | В этот день потеряно не больше часа, причина не нужна. |
 | `periods.closing_day` | Выберите день от 1 до 28 или последний день месяца. |
 | `periods.period`, `periods.statement` | Этого здесь нет или у вас нет доступа. |
@@ -185,7 +191,8 @@ What keeps a period from being closed, in the list on its page:
 | `journals.field` | Такого поля в форме нет. |
 | `journals.too_large`, `journals.old_journals_full` | Файл больше 20 МБ; Место для старых журналов закончилось (5 ГБ). |
 | `journals.template_field` | Ячейка {cell}: неизвестное поле {name}. |
-| `journals.template_workbook` | В файле формы не должно быть: {what}. |
+| `journals.template_workbook`, `contents` | В файле формы не должно быть: {what: формул \| макросов \| ссылок на другие файлы \| лишних листов}. |
+| `journals.template_workbook`, `size`; `unreadable` | Файл формы слишком большой. Удалите лишние строки и рисунки; Файл формы не читается. Сохраните его в Excel как XLSX и загрузите снова. |
 | `journals.not_tried` | Сначала проверьте эту версию. |
 | `journals.template_published` | Опубликованная версия не меняется. Создайте новую. |
 | `journals.journal`, `supplier`, `template`, `old_journal` | Этого здесь нет или у вас нет доступа. |
@@ -197,7 +204,7 @@ What keeps a period from being closed, in the list on its page:
 | a journal | "готовится", "не получился", "готов, не отправлен", "отправлен {day}", "принят {day}", "возвращён {day}: {reason}", "заменён" |
 | a period | "открыт", "закрыт", "закрыт, показания изменились" |
 | a file | "читается", "принят", "ждёт решения", "не нужен" |
-| the result of a file | "{n} период изменён" for closed ones, "{n} строк не прочитаны", "{n} проверить", each with a sign; then "{n} новых", "{n} изменены", "{n} без изменений", "{n} не учтены: есть файл новее", "{n} ждут выбора", "{n} вне работы прибора"; parts with 0 are left out |
+| the result of a file | "{n} период изменён \| {n} периода изменены \| {n} периодов изменены" for closed ones ([which](screens.md#files)), "{n} строк не прочитаны", "{n} проверить", each with a sign; then "{n} новых", "{n} изменены", "{n} без изменений", "{n} не учтены: есть файл новее", "{n} ждут выбора", "{n} вне работы прибора"; parts with 0 are left out |
 | a subscription | "пробный период до {date}", "оплачена до {date}", "не оплачена, работает до {date}", "закончилась {date}", "нет подписки, работает до {date}" |
 | a payment | "проверяем", "оплачен", "не прошёл: {reason}", "отменён", "отозван" |
 | a building, point, meter | "в архиве", "только просмотр: сверх оплаченного", "работает с {day}", "работал {from} – {to}", "перерыв {from} – {to}, {n} дней" |
@@ -230,6 +237,7 @@ After signing up and after "Забыли пароль?" the page says, whoever a
 | signing up, invitation without an account: the box, empty at first | Даю согласие на обработку персональных данных (the last four words lead to `/soglasie/`) |
 | below it, small | Как мы храним данные, написано в политике. (`/politika/`) |
 | under the button to pay | Оплачивая, вы принимаете оферту. (`/oferta/`) |
+| above the form, while sign-up isn't open | the text of `accounts.not_open` |
 | the box left empty, after pressing the button | Без согласия мы не можем создать аккаунт. |
 
 The three links open in a new window, so that nothing typed is lost.
@@ -309,6 +317,7 @@ The first sentence is the title and stands without its full stop, as in DTF; the
 | files | Сюда попадают архивы приборов. Перетащите файлы или выберите их. | "Загрузить файлы" |
 | buildings | Добавьте первый дом, чтобы начать. | "Добавить дом" |
 | a building without a closing day | Чтобы появились периоды, укажите их последний день, например 23. | "Указать день" |
+| a point whose periods are not made yet, although the building has a closing day | Периоды строятся, это займёт несколько секунд. | |
 | suppliers | Поставщик определяет форму журнала. Без него берётся стандартная. | "Добавить поставщика" |
 | old journals | Здесь можно хранить журналы, сделанные до платформы. | "Загрузить" |
 | access for support | Поддержка видит данные, только пока вы открыли доступ. | "Открыть доступ" |

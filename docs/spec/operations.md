@@ -21,9 +21,9 @@ Production is one machine with Docker and `deploy/compose.yaml`: Caddy, the prog
 
 ## Releasing a version
 
-1. A merge to `main` builds both images in CI, names them after the commit and puts them into GitHub's registry. They hold no customer data. The server reads them there with a token that can do nothing else.
+1. A merge to `main` builds the images in CI: `web`, `server`, and `standins` for the test server, names them after the commit and puts them into GitHub's registry. They hold no customer data. The server reads them there with a token that can do nothing else.
 2. A person starts `deploy/release.sh <commit>` on the test server, looks at what changed, and then on the production server. Nothing is released by itself, and sessions have no access to the server.
-3. The script fetches the images, checks that the last backup is younger than 26 hours, runs `server -migrate` while the old version goes on serving, and replaces the program. Caddy holds requests for up to 30 seconds while the program starts, so people see a slow answer and no error.
+3. The script fetches the images, checks in production that the last backup is younger than 26 hours, runs `server -migrate` while the old version goes on serving, and replaces the program. Caddy holds requests for up to 30 seconds while the program starts, so people see a slow answer and no error.
 4. It then asks `/healthz` and runs `server -check -release`, which looks only at what a new version can have broken: all its migrations have run, every published profile and template can be read, the PDF converter answers, and no event was parked since the start. If either fails within 2 minutes, the script puts the old image back and says so. Other findings, such as a full disk, don't take a release back.
 5. Where `SITE_INDEXED` is `yes`, it tells IndexNow the addresses of the sitemap whose day of change is newer than the release before. If that fails, it says so and the release stands.
 
@@ -87,7 +87,7 @@ The [measures](product.md#measures-of-success) span organisations, and row secur
 | Measure | Rows, for the month of the period | Counted from |
 | --- | --- | --- |
 | Estimated days without a mark | `estimated_days`, `estimated_days_unmarked` | `journals`: estimated days of each statement against the marks in the stored Excel file |
-| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment a journal of the period after it is marked as sent for the first time, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then, which is what makes a [correction](periods.md#changes-after-closing) |
+| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment a journal of the period after it is marked as sent for the first time, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then: the days that [`periods.statements`](contracts.md#operations-of-periods) answers as `arrived` for that statement. The question is asked when the event is handled, seconds after the sending |
 | Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
@@ -106,10 +106,11 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 | `DATABASE_URL`, `CALL_SECRET`, `PDF_URL` | as in [architecture.md](architecture.md#configuration) |
 | `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-backed-up`. The program that serves people never gets it |
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
-| `SITE_NAME` | the product's name in the head of each page and in mails; "YourPipe" if it is not set, until the owner has chosen one |
-| `SITE_INDEXED` | `yes` only in production: search engines may list the public pages |
+| `SITE_NAME` | the product's name in the head of each page and in mails, at most 15 characters, so that [titles](public-site-texts.md#title-and-description) keep their length; "YourPipe" if it is not set, in the program and in the web container, until the owner has chosen one |
+| `SITE_INDEXED` | `yes` only in production: search engines may list the public pages. It is also how scripts and `server -check` know production: elsewhere nothing asks for backups or a rehearsal. `ready.sh` finds a production server that has it wrong |
+| `SIGN_UP` | `open`, or the addresses that may sign up before the [site is open](accounts.md#before-the-site-is-open), with commas between them; `open` in development, in the tests and on the test server |
 | `SITE_PROOFS` | name and content of the files by which Yandex Webmaster, Search Console and IndexNow know the site; may be empty |
-| `SELLER_NAME`, `SELLER_INN`, `SELLER_OGRN`, `SELLER_ADDRESS`, `SELLER_PHONE` | who sells the product, on the public pages. These, `SITE_…` and `SUPPORT_EMAIL` are also given to the web container, which [fills them in](../adr/0011-public-pages-as-finished-html.md#decision) and doesn't start without them, `SITE_PROOFS` aside |
+| `SELLER_NAME`, `SELLER_INN`, `SELLER_OGRN`, `SELLER_ADDRESS`, `SELLER_PHONE` | who sells the product, on the public pages. These, `SITE_…` and `SUPPORT_EMAIL` are also given to the web container, which [fills them in](../adr/0011-public-pages-as-finished-html.md#decision) and doesn't start without them, `SITE_NAME` and `SITE_PROOFS` aside |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |
 | `TBANK_TERMINAL`, `TBANK_PASSWORD`, `TBANK_URL` | card payment; without them the page offers payment by invoice only |
 | `RECEIPT_TAXATION`, `RECEIPT_VAT` | tax system and VAT rate on receipts, in the bank's words; needed with the three above |
@@ -153,8 +154,8 @@ Background work is shared fairly without a limit: organisations take turns, and 
 | An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, or the interface reported [a failure of its own](frontend.md#when-the-interface-itself-fails), which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
 | A payment has no final answer | 24 hours | look it up at the bank; a platform administrator [settles it](accounts-subscription.md#by-card) as paid or failed. Until then nothing else is charged for this customer |
-| The last backup, the last piece of the log | older than 26 hours, than 15 minutes, or never made. `server -check` writes something itself every 5 minutes, so there is always a new piece | before anything else: space, network, keys of the storage |
-| The last good rehearsal | 35 days | run it |
+| In production the last backup, the last piece of the log | older than 26 hours, than 15 minutes, or never made. `server -check` writes something itself every 5 minutes, so there is always a new piece | before anything else: space, network, keys of the storage |
+| The last good rehearsal, in production | 35 days | run it |
 | Disk | 80 % full | exports, logs; a larger disk |
 | The certificate ends | in 10 days | Caddy's log |
 

@@ -19,7 +19,7 @@ What the pages are for and how they look is in [public-site.md](public-site.md).
 | `/spravka/net-pokazaniy/` | Нет показаний теплосчётчика за последние дни | Архив сняли раньше конца периода. Как посчитать эти дни, как отметить их в журнале и что делать, когда показания придут. |
 | `/spravka/punkt-61/` | Пункт 61 методики: корректировка тепла | Когда потерянные часы добавляют тепло, а когда нет. Формула из журнала учёта и расчёт на примере. |
 | `/spravka/kuby-i-tonny/` | Кубометры и тонны в журнале учёта тепла | Прибор считает объём, а в форме стоит масса. Почему это не одно и то же и как перевести м³ в тонны. |
-| `/spravka/srednyaya-temperatura/` | Средняя температура за месяц в журнале | Почему пустые строки и дни простоя портят среднюю и по каким дням её считать. |
+| `/spravka/srednyaya-temperatura/` | Средняя температура за месяц в журнале | Почему пустые строки и дни простоя портят среднюю, какие дни берём мы и о чём спросить поставщика. |
 | `/spravka/zamena-pribora/` | Замена или сброс теплосчётчика среди месяца | Что записать, чтобы журнал сошёлся: последний день старого прибора, показания на начало, дни без учёта. |
 | `/kontakty/` | Контакты — {product} | Кто оказывает услугу, реквизиты, почта и телефон поддержки. |
 | `/oferta/` | Публичная оферта — {product} | Условия, на которых оказывается услуга, оплата и возврат. |
@@ -27,7 +27,7 @@ What the pages are for and how they look is in [public-site.md](public-site.md).
 | `/soglasie/` | Согласие на обработку персональных данных — {product} | Текст согласия, которое даётся при регистрации. |
 | `/404.html` | Страница не найдена — {product} | |
 
-A `title` that is longer than 60 characters with the product's name loses the name, never its beginning.
+A `title` has at most 60 characters. The name of the product has at most 15 ([setting](operations.md#settings)), so the words before it have at most 42. The titles without a name in the table stay without one.
 
 ## The first page
 
@@ -62,7 +62,7 @@ The questions, which open on the page and are in the HTML in full:
 | Question | Answer |
 | --- | --- |
 | Мой теплосчётчик подойдёт? | Сейчас читаются посуточные архивы Эльф-03 в CSV, XLS и XLSX. Другую модель мы настроим по образцу вашего файла: загрузите его, он подождёт. |
-| Примет ли журнал поставщик? | Журнал печатается по форме, к которой привык поставщик: те же строки, графы и подписи. Рассчитанные дни в нём отмечены. Как поставщик относится к расчётным дням, спросите у него. |
+| Примет ли журнал поставщик? | Сейчас есть одна форма: журнал учёта тепловой энергии с суточными строками, итогами, показаниями на начало и конец и подписями. Посмотрите её на странице «Журнал учёта» и сравните со своей. Если поставщик ждёт другую, пришлите образец, мы её настроим. Рассчитанные дни отмечены; как поставщик к ним относится, спросите у него. |
 | Что будет со старыми журналами? | Их можно загрузить к дому и хранить как файлы. Учёт продолжится с последних показаний. |
 | Нужно ли что-то устанавливать? | Нет. Всё работает в браузере, на телефоне можно посмотреть месяц и отметить отправку. |
 | Что останется, если перестать платить? | После оплаченного срока ещё 14 дней работает всё. Потом данные можно смотреть и скачивать, но не менять. |
@@ -77,11 +77,12 @@ The first answer follows the list of models: when a profile is published with th
 | switches | За дом, За прибор; На месяц, На год |
 | in the table | {amount} ₽ за дом в месяц (and the same for the other three) |
 | a price that isn't set | Напишите нам, и мы назовём цену |
+| no prices came, or no script | Сейчас цены не видны. Обновите страницу или напишите нам: {support_email} |
 | trial | Первые 30 дней бесплатно: один дом, без карты |
 | what counts | Считаются дома или вводы, которые сейчас в работе. То, что в архиве, не считается. Замена прибора на том же вводе ничего не стоит. |
 | included | В каждую подписку входит всё: любое число сотрудников до 200, загрузка архивов, журналы, исправления, полная выгрузка. |
 | adding | Добавить дом можно в любой день: заплатите только за оставшиеся дни срока. |
-| renewing | Подписка продлевается сама, если вы это включили. За три дня мы пришлём сумму и дату. Отключить можно в любой момент до списания. |
+| renewing | Подписка на карту продлевается сама: галочка стоит с самого начала. Её можно снять при оплате или позже, в любой момент до списания. За три дня мы пришлём сумму и дату. |
 | paying | Картой на сайте или по счёту от организации. Чек придёт на почту. |
 | refund | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
 
@@ -101,7 +102,7 @@ Each row is a part of its page. The builder writes it out in the words of its so
 | Проверьте то, что требует решения | what is checked, with two examples; a change of mode raises no alarm; a day can be typed with a reason | C-07, C-08 |
 | Пропущенные дни рассчитаны и отмечены | the last days are repeated, never without a mark | C-10 |
 | Назовите причину потерянных часов | the heat was off, or the meter failed; what each does | C-11 |
-| Закройте период и скачайте журнал | PDF and Excel in the supplier's form | C-13, C-14 |
+| Закройте период и скачайте журнал | PDF and Excel in the form of the heat journal. That it is the only form so far is said here too | C-13, C-14 |
 | Показания изменились: исправленный журнал | the sent one stays | C-15 |
 | Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | C-02, C-16, C-19, C-22 |
 
@@ -135,9 +136,9 @@ Each article: the answer in its first paragraph, then an example in figures, the
 | Article | First paragraph | Then | From |
 | --- | --- | --- | --- |
 | Нет показаний за последние дни | Если архив сняли до конца периода, за последние дни показаний нет. Их можно рассчитать, но в журнале должно быть видно, что это расчёт. Когда показания появятся, разницу нужно исправить. | why it happens; the example; what happens if one just copies the rows | [periods.md](periods.md#a-day-without-readings), E-01, E-02. That the estimate repeats the last days is our rule until a supplier confirms it (D-16), and the article says so |
-| Пункт 61 | Корректировка добавляет тепло за часы, когда прибор не работал, а тепло шло. Если тепло было отключено, добавлять нечего. | the formula of the form; the example with both causes; the limit of 15 days | [periods.md](periods.md#lost-hours-and-their-cause), D-18 |
+| Пункт 61 | Корректировка добавляет тепло за часы, когда прибор не работал, а тепло шло. Если тепло было отключено, добавлять нечего. | the formula of the form; the example with both causes; the limit of 15 days | [periods.md](periods.md#lost-hours-and-their-cause), D-18. Which hours count as which is our reading until a supplier confirms it (Q-05), and the article says so |
 | Кубометры и тонны | Теплосчётчик измеряет объём, а в форме стоит масса. Кубометр горячей воды весит меньше тонны: при 76 °C около 974 кг. | the density table; the example for one day; how to go on after an old journal with m³ | [periods.md](periods.md#mass), D-19. The figure in the first paragraph comes from `expected/density.json` |
-| Средняя температура | Среднюю считают по дням, в которые прибор работал и есть показания. Пустая строка, посчитанная как ноль, занижает её. | the example with and without empty rows; how to write the formula in Excel (`СРЗНАЧЕСЛИ`) | [periods.md](periods.md#totals-means-and-the-carry-over), D-34, E-03 |
+| Средняя температура | Среднюю температуру считают по-разному. Мы берём простую среднюю за дни, в которые прибор работал и есть показания. Пустая строка, посчитанная как ноль, занижает среднюю при любом способе. | the example with and without empty rows; how to write the formula in Excel (`СРЗНАЧЕСЛИ`) | [periods.md](periods.md#totals-means-and-the-carry-over), D-34, E-03. The article says that this is our rule until a supplier confirms it, that point 20 of the methodology weights by mass, and that one should ask the supplier which mean they expect (Q-21) |
 | Замена или сброс прибора | Запишите последний полный день старого прибора и показания нового на начало. Дни между ними не считаются. | the example; two journals in one month; the tonnes begin at 0 | [periods.md](periods.md#a-meter-that-is-replaced-or-reset), D-35 |
 
 At the end of every article: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."

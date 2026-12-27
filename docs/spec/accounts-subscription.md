@@ -123,7 +123,7 @@ The platform refunds nothing (D-28). If the law demands it, somebody does it at 
 | days 3, 7 and 14 after | the card is charged again; each failure is mailed to the payer |
 | day 15 after | lapsed; mail to the payer and the administrators |
 
-All at 10:00 in the subscription's time zone. The trial has reminders 7 days and 1 day before its last day instead, and no charge. After an outage, what is due and still makes sense is done once: one charge, and the last reminder only. The payer's messages and mails are written by the timer itself; what administrators get, and the records in each organisation, by `accounts.notices` after the event [`accounts.coverage_changed.v1`](contracts.md#events), because the timer sees no organisation.
+All at 10:00 in the subscription's time zone. The trial has reminders 7 days and 1 day before its last day instead, and no charge. After an outage, what is due and still makes sense is done once: one charge, and the last reminder only. The payer's messages and mails are written by the timer itself; what administrators get, and the records in each organisation, by `accounts.notices` after the event [`accounts.coverage_changed.v1`](contracts.md#events), because the timer sees no organisation. A payment that ends an overdue or lapsed time publishes the same event with the news `covered` for each organisation, in the transaction that makes it `paid`.
 
 ## What a lapsed subscription stops
 

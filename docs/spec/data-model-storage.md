@@ -110,7 +110,7 @@ Another index needs a query of the real program that is slow without it.
 | `ingestion.date_order` | `pattern_a`, `first_a`, `last_a`, `pattern_b`, `first_b`, `last_b` |
 | `ingestion.not_daily` | `days`, `lines` |
 | `ingestion.mostly_bad` | `bad`, `all`, `refused[]`: the first 20 |
-| `ingestion.days_outside` | `first`, `last`, `from`, `to?`, `meter_id`, `building_id` |
+| `ingestion.days_outside` | `variant` (`in_use`, `ended`), `first`, `last`, `from`, `to?` for `ended`, `meter_id`, `building_id` |
 
 ### A correction
 
@@ -165,7 +165,7 @@ Replacing, resetting, taking back and a new opening day change two modules. So t
 
 1. Under `periods.point` it checks its own [conditions](periods.md#a-meter-that-is-replaced-or-reset) and stores the row. If there is a row of another change that is younger than 2 minutes, the answer is `periods.changed`.
 2. It calls `metering`. If that refuses, the row is deleted and the refusal is the answer.
-3. Under the lock again, it makes the periods anew and deletes the row.
+3. Under the lock again, it makes the periods [anew](periods.md#making-periods-anew) and deletes the row.
 
 While the row is there and younger than 2 minutes, closing, moving, splitting and a new closing day answer `periods.changed` for this point. If the process dies after step 1, the same request goes on; if nobody repeats it, `periods.begin` makes the periods anew when the event of `metering` arrives and deletes the row, and without an event nothing had changed and the row stops counting by its age.
 

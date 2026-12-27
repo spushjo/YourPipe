@@ -186,7 +186,8 @@ The kit's targets exist. The first features add these; those marked * become par
 | `deps` | downloads Go modules and frontend packages |
 | `db` | starts PostgreSQL and `pdf` from `deploy/compose.dev.yaml` and waits until they answer; `test-go` and `e2e` need them |
 | `dev` | migrates, then runs the program, the stand-ins and Vite, which forwards `/api` to the program and draws the public pages on request |
-| `sample` | fills the running `dev` with the [sample](operations-environments.md#a-filled-product-on-ones-own-machine) |
+| `sample` | fills the running `dev` with the [sample](operations-environments.md#a-filled-product-on-ones-own-machine), or with `URL=` the [test server](operations-environments.md#the-test-server) |
+| `site-pictures` | makes the [pictures for links](../adr/0011-public-pages-as-finished-html.md#decision) of the public pages |
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
 | `typecheck` * | `vue-tsc` |
@@ -206,7 +207,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `DATABASE_OWNER_URL` | the same as its owner; only for the [commands](operations.md#settings) that a person or a timer starts, never for the program that serves people |
 | `CALL_SECRET` | signs calls between processes; at least 32 random bytes, the same in all of them |
 | `PDF_URL` | the converter from Excel to PDF, needed where `journals` runs |
-| `SITE_…`, `SELLER_…`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address and name, and who sells the product; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
+| `SITE_…`, `SIGN_UP`, `SELLER_…`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address and name, and who sells the product; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
@@ -241,6 +242,7 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 | `eslint`, `eslint-plugin-vue`, `eslint-plugin-vuejs-accessibility`, `stylelint` | 10.17.0, 10.14.0, 2.6.3, 18.3.0 |
 | `husky`, `lint-staged`, `@commitlint/cli` | 9.1.7, 17.7.1, 21.3.0 |
 | `@types/node`, `@fontsource/roboto` | 26.6.12, 6.0.0 |
+| `markdown-it`, for the legal texts, only while building; looked up on 27 December 2026 | 15.2.2 |
 
 ## Where the rest is settled
 

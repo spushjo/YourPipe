@@ -15,9 +15,21 @@ Each period belongs to one **closing date**, such as 23 October 2026, and ends o
 - **Each further one** starts the day after the one before ended. Its closing date is the first closing day **after the closing date of the one before** that is not earlier than its own first day. So a moved end changes one period and the start of the next, and the row of dates goes on: June 2026 belongs to 23 June and ends on the 22nd, July starts on 23 June and belongs to 23 July.
 - **The last** can be shorter: it ends with the meter.
 - **Month.** A period is named after the month of its closing date: 24 October to 23 November is November. All parts of a split period share the closing date, as in the sample: `10.25` ends on 29 September and says October. Two periods can have the same month in other ways too: a meter replaced in mid-month, or a new closing day.
-- **When they exist.** The consumer `periods.begin` makes the periods of every heat meter that was not taken back and whose point and building are not archived: up to the one that contains today, or, for a meter that ended, up to its last day. It runs whenever a meter is added, changed or replaced, a point or building restored, a closing day set, or a new day starts (`accounts.day_started.v1`). Making them twice makes them once.
+- **When they exist.** The consumer `periods.begin` makes the periods of every heat meter that was not taken back and whose point and building are not archived: up to the one that contains today, or, for a meter that ended, up to its last day. It runs whenever a meter is added, changed or replaced, a point or building restored, or a new day starts (`accounts.day_started.v1`). A request of `periods` itself, such as a new closing day or a replaced meter, makes them with the same code before it answers. Making them twice makes them once.
 - **Without a closing day** a building has no periods. The form for a new building asks for it, with 23 to 25 as examples and nothing filled in, and the building's page says what is missing. Readings are stored meanwhile.
-- **A new closing day** counts from the period after the running one: that one keeps its closing date, also in all its parts if it was split, and the next takes the first new closing day after it. From 23 to 28 on 10 November 2026: the running period ends on 23 November, the next one on 28 November and is five days long, the one after on 28 December. The dialog shows these three before it is confirmed. If an end was moved so far that the next period would have more than 34 days, the change is refused (`periods.end`) until the move is undone. As long as no period of the building is closed, all its periods are made anew with the new day; ends that were moved and splits are lost, and the dialog says so.
+- **A new closing day** counts from the period after the running one: that one keeps its closing date, also in all its parts if it was split, and the next takes the first new closing day after it. From 23 to 28 on 10 November 2026: the running period ends on 23 November, the next one on 28 November and is five days long, the one after on 28 December. The dialog shows these three before it is confirmed. If an end was moved so far that the next period would have more than 34 days, the change is refused (`periods.end`, variant `closing_day`) until the move is undone. As long as no period of the building is closed, all its periods are [made anew](#making-periods-anew) with the new day.
+
+### Making periods anew
+
+A new closing day, a corrected opening day, a replacement and its undoing change periods that exist. Only open ones; a closed one is touched by a person's [correction](#changes-after-closing) alone.
+
+1. From the first day concerned on, the periods are computed as if none were there, without moved ends and splits.
+2. A computed period that begins on the same day as an existing one of the same meter **is that one**: the row keeps its id and gets the new last day, closing date and month. So its page, its messages and a mail that went out stay its own.
+3. An existing one whose first day begins none any more is void (`removed_at`); its page answers `periods.period`. A computed one without a row gets a new row.
+4. Causes and typed days belong to days and stay. A supplier's heat counts only for the [days it was entered for](#when-a-person-must-enter-the-suppliers-heat), so it has to be entered again if they changed.
+5. In the same transaction `periods.periods_changed.v1` names what became void and what got another last day; messages about them [follow](contracts.md#consumers).
+
+Moved ends and splits are lost, and the dialog says so. Example: closing day 23, opening day 23 September 2026, October split on 6 October, nothing closed yet. With the closing day 28 the first part, from 24 September, stays and ends on 28 September; the second, from 6 October, is void; new are 29 September to 28 October and the next.
 
 ### Moving an end, and splitting
 
@@ -26,7 +38,7 @@ A period has **1 to 34 days**, as many as the form has rows. Every change below 
 - A keeper may **move the end** of an open period, with a reason (1 to 500 characters). It may be any day up to the meter's last one that keeps the limit. The next period starts the day after and keeps its own end. With a closing day of the 23rd, January can end on 20 January at the earliest, because February would otherwise have more than 34 days, and on 26 January at the latest.
 - A keeper may **split** an open period: they name the first day of the second part and the reason. Both Octobers of the sample are split where heating began. The parts are periods like any other: each has its own journal, estimates, means, and its own limit of 15 days. A part can be split again.
 - **Between two parts of a split period the border is the split.** Moving the end of the first part changes the day on which the second begins, with a new reason, and is not recorded as a moved end. Undoing the split joins the two parts.
-- **The last period of a meter that ended** ends with the meter. Its end can't be moved (`periods.end`); it can be split.
+- **The last period of a meter that ended** ends with the meter. Its end can't be moved (`periods.end`, variant `meter`); it can be split.
 - A move or split can be undone while both periods concerned are open, under the same limit.
 - **The end of a closed period can't be moved by a person.** Its journal may be in the supplier's hands; whoever wants other days asks the supplier first. The one exception is a [replaced meter](#a-meter-that-is-replaced-or-reset).
 
@@ -223,11 +235,11 @@ The request comes to `periods`, which checks what `metering` can't know, calls `
 - If the last day lies before the newest closed period, the answer is `periods.closed_after`: a whole journal would have to vanish. In practice it can't arise, because a period without readings of its meter isn't closed without somebody entering the supplier's figure.
 - The period of the old meter before the change need not be closed before the new one's periods can be.
 - **Taking it back:** a keeper can undo a replacement or reset that was entered by mistake, with a reason, as long as no period of the new meter is closed and the old one's shortened period has not been closed since: otherwise `periods.closed_after`.
-  - The old meter has no last day again. The new row and its periods are void. The old meter's periods after its last closed one are made anew, without the ends that were moved and the splits that were entered in them. A correction of the kind `end` is gone.
+  - The old meter has no last day again. The new row and its periods are void. The old meter's periods after its last closed one are [made anew](#making-periods-anew), without the ends that were moved and the splits that were entered in them. A correction of the kind `end` is gone.
   - Days that were typed for the new row count for the old one after a reset, because the device is the same. After a replacement they are outside.
   - Before it is confirmed, the dialog names the moves and splits that are lost and the number of typed days that will not count.
 
-**The opening day** of a meter can be corrected here as well, while its first period is open. All its periods are made anew; ends that were moved and splits are lost, and the dialog says so. Like taking back, it publishes `metering.meter_changed.v1`, so files that wait are looked at again.
+**The opening day** of a meter can be corrected here as well, while its first period is open. All its periods are [made anew](#making-periods-anew). Like taking back, it publishes `metering.meter_changed.v1`, so files that wait are looked at again.
 
 **Spring 2026** (E-07): last day 23 March, opening day 25 May. March ends as it was, 63 days are a gap, and the first period of the new chain runs from 26 May. Its end is moved to 22 June.
 

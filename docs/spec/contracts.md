@@ -22,7 +22,7 @@ How calls and events work is in [ADR-0002](../adr/0002-contracts-and-events.md) 
 | `accounts.building_archived.v1` | `building_id` | a building was archived | `periods.remind`, `journals.notices` |
 | `accounts.building_restored.v1` | `building_id` | a building was restored | `ingestion.import`, `periods.begin` |
 | `accounts.units_changed.v1` | `locked`, `unlocked`: ids | units of the organisation were locked or unlocked | `accounts.notices`, `ingestion.import` |
-| `accounts.coverage_changed.v1` | `news` (`overdue`, `lapsed`, `taken_over`, `given_up`), `day`, `payer_id?` | the subscription of the organisation is not paid, has lapsed, or is another one or none | `accounts.notices` |
+| `accounts.coverage_changed.v1` | `news`, `day`, `until?`, `payer_id?`, `new_payer_id?` ([below](#news-about-the-subscription)) | the subscription of the organisation is not paid, has lapsed, is another one or none, or is paid again | `accounts.notices` |
 | `accounts.organisation_closed.v1` | none | the organisation was closed | `ingestion.import` |
 | `accounts.export_requested.v1` | `export_id` | somebody asked for the full download | `accounts.export`, `metering.export`, `ingestion.export`, `periods.export`, `journals.export` |
 | `metering.meter_added.v1` | `metering_point_id`, `meter_id`, `serial_number` | a point got its first meter, or a replacement brought another device | `ingestion.import`, `periods.begin` |
@@ -33,6 +33,7 @@ How calls and events work is in [ADR-0002](../adr/0002-contracts-and-events.md) 
 | `metering.readings_accepted.v1` | `metering_point_id`, `first_day`, `last_day` | the value that counts changed on a day between these two, or an offer appeared or is gone | `periods.settle`, `periods.remind` |
 | `ingestion.import_received.v1` | `import_id` | a file was uploaded, taken up again, or is to be read again | `ingestion.import` |
 | `periods.period_closed.v1` | `period_id`, `statement_id`, `version` | a period was closed, for the first time or again | `periods.settle`, `periods.remind` |
+| `periods.periods_changed.v1` | `removed`, `moved`: ids of periods | open periods were made void, or got another last day: by a new closing day, a changed meter or opening day, a moved end or a split | `periods.remind`, `journals.notices` |
 | `periods.correction_found.v1` | `period_id` | a closed period differs from what holds now, and didn't before | `journals.notices` |
 | `periods.correction_settled.v1` | `period_id` | such a period differs no more: it was closed again, or the change was undone | `journals.notices` |
 | `journals.journal_requested.v1` | `journal_id`, `period_id` | a journal was ordered | `journals.make`, `journals.notices` |
@@ -49,19 +50,33 @@ Within one consumer, the events of an organisation are handled one after another
 | Consumer | Does | Effect and its key |
 | --- | --- | --- |
 | `accounts.daily` | deletes exports whose time is over, invitations 30 days after they ended, and [cleared messages](accounts.md#what-people-are-told); clears `support_opened` once the access has ended and `export_ready` once the file is gone; sends the mails of the morning about corrections; for a closed organisation, 30 days before `remove_after`, the last reminder | deleted rows; mails by their `key` |
-| `accounts.notices` | on `coverage_changed`: the message and mail to the administrators, and for `taken_over` and `given_up` the record `subscription_changed`. On `units_changed`: the records `unit_locked` and `unit_unlocked`. The timer `accounts.payments` can do neither itself, because it sees [no organisation](../adr/0008-work-at-a-set-time.md#decision) | messages by kind and day; records under an id made from the event's id and the unit's |
+| `accounts.notices` | on `coverage_changed`: the message and mail to the administrators, or for `covered` the clearing of the last one, and the record `subscription_changed` if the payer is another one or none. On `units_changed`: the records `unit_locked` and `unit_unlocked`, one for each building concerned. The timer `accounts.payments` can do neither itself, because it sees [no organisation](../adr/0008-work-at-a-set-time.md#decision) | messages by kind and day; records under an id made from the event's id, and for units the building's |
 | `accounts.export`, `metering.export`, `ingestion.export`, `periods.export`, `journals.export` | hands over the files of its module for the [full download](accounts.md#the-full-download) | files by export and path |
 | `ingestion.import` | on `import_received`: [reads the file](ingestion.md#how-a-file-finds-its-profile-and-its-meter). On `meter_added`, `meter_changed`, `meter_replaced`, `point_restored`, `building_restored`, `units_changed`: publishes `import_received` for each waiting import that this may help, found by [reason and serial number](#which-waiting-files-an-event-takes-up). On `meter_changed` with `files_removed`: also for each accepted import of this device. On `organisation_closed`: drops what waits | the import's new state, only while it is still the one that was read |
 | `periods.begin` | makes the [periods that should exist](periods.md#first-and-last-day): on `day_started` for all points of the organisation, otherwise for the points concerned. Does nothing for a closed organisation | periods by meter and first day |
 | `periods.settle` | compares closed periods with what holds now ([rule](periods.md#changes-after-closing)): on `period_closed` this one and the next of the same meter; otherwise those from the first day concerned on | corrections by statement, kind, day and `key`; `outdated_since` |
-| `periods.remind` | on `day_started`: a message `readings_missing` for each period of an active point that ended before this day, at most 31 days ago, is open and has no reading at all. On `readings_accepted`, `period_closed`, `building_archived`, `point_archived`: clears those whose cause is gone | messages by kind, period and last day |
+| `periods.remind` | on `day_started`: a message `readings_missing` for each period of an active point that ended before this day, at most 31 days ago, is open and has no reading at all. On `periods_changed`: clears those of all periods named, because their day is the last day; one that is due again comes the next morning. On `readings_accepted`, `period_closed`, `building_archived`, `point_archived`: clears those whose cause is gone | messages by kind, period and last day |
 | `periods.measure`, `journals.measure` | the [measures of success](operations.md#measures-of-success) | rows by organisation, month, name and period |
 | `journals.make` | [makes both files](journals.md#closing-a-period-and-making-its-journal) | files by journal and format, and the mark `ready` or `failed`, only while the journal has no mark |
-| `journals.notices` | on `day_started`: the [reminder before the due day](accounts.md#the-reminder-before-the-due-day). On `correction_found`: a message, with a mail the next morning if a journal of the period was sent and that mark was not taken back. On `journal_marked`: a message for `returned`, except to whoever marked it; clears `journals_due` once the newest journal is sent, and `journal_returned` once it is not returned any more. On `journal_requested`: clears `journal_returned`. On `correction_settled`: clears `correction_found`. On `building_archived`, `point_archived`: clears `journals_due` of these places | messages by kind, period and day |
+| `journals.notices` | on `day_started`: the [reminder before the due day](accounts.md#the-reminder-before-the-due-day). On `correction_found`: a message, with a mail the next morning if a journal of the period was sent and that mark was not taken back. On `journal_marked`: a message for `returned`, except to whoever marked it; clears `journals_due` once the newest journal is sent, and `journal_returned` once it is not returned any more. On `journal_requested`: clears `journal_returned`. On `correction_settled`: clears `correction_found`. On `building_archived`, `point_archived`: clears `journals_due` of these places; on `periods_changed`: of the periods that were removed | messages by kind, period and day |
 
 - A consumer that is told of its last attempt (`Delivery.Last`) writes the failure where a person looks for it: `ingestion.import` and `journals.make` into their record, the five for the full download into the export. For the others the event is [parked](operations.md#what-wakes-a-person-up), and nothing else waits for it.
 - A consumer that needs today's date takes `day` from the event. After an outage it so works with the day the event was made for, and the next one follows.
 - `accounts.day`, `accounts.mail`, `accounts.payments` and `accounts.clean` are [timers](../adr/0008-work-at-a-set-time.md), not consumers.
+
+### News about the subscription
+
+`day` is the day of the news in the subscription's time zone, or in the organisation's once it has none. `payer_id` is who paid until now, `new_payer_id` who pays from now on; the texts name them.
+
+| `news` | When | `until` | Payers |
+| --- | --- | --- | --- |
+| `overdue` | the day after the paid date, if nothing was paid | the last day on which everything works | `payer_id` |
+| `lapsed` | day 15 | | `payer_id`, missing if there is no subscription |
+| `taken_over` | an administrator put it under their own subscription while another one covered it | | both |
+| `given_up` | the payer stopped covering it | as for `overdue` | `payer_id` |
+| `covered` | a payment for its subscription became `paid` while it was overdue or lapsed, or an organisation without a subscription got one | | `new_payer_id`, only if it had none before |
+
+`covered` brings no message and no mail. It clears the one that said something was wrong.
 
 ### Which waiting files an event takes up
 
@@ -89,7 +104,8 @@ An import that still can't be read goes back to waiting with the reason of now. 
 | `accounts.clear_notice` | `kind`, `subject_ids` | nothing | | `periods`, `journals` |
 | `accounts.add_export_files` | `export_id`, `module`, `files[]` with `path` and `bytes`; `last`, `failed` | nothing. With `last` from all five it is `ready`, with `failed` from one it is `failed`, and later files are ignored | `accounts.export` | all |
 
-- **`notify`** knows the roles that get a [kind](accounts.md#what-people-are-told). It stores a row for each member with one of them and for each item, unless this organisation has a message with the same kind, subject and day already, whoever has it: so a keeper who joined yesterday isn't told of everything old. `now` also stores one mail for each member that names all new items; `next_morning` leaves that to `accounts.daily`.
+- **When the mail goes:** `now` for `journals_due`, `readings_missing` and `journal_returned`; for `correction_found` `next_morning` if a journal of the period was sent, otherwise `none`.
+- **`notify`** knows the roles that get a [kind](accounts.md#what-people-are-told). It stores a row for each member with one of them and for each item, unless this organisation has a message with the same kind, subject and day already, whoever has it: so a keeper who joined yesterday isn't told of everything old. An older message with the same kind and subject and another day is cleared in the same step. `now` also stores one mail for each member that names all new items; `next_morning` leaves that to `accounts.daily`.
 - **`clear_notice`** marks the messages about these subjects as cleared, for everybody. A mail that waits for the morning isn't sent then. A cleared message stays stored for 90 days, so that the same news doesn't come twice.
 - **Sizes:** one call of `add_export_files` carries at most 20 MB. A table that would be larger is handed over in parts, `<name> 2.csv` and so on, each with its head.
 
@@ -103,12 +119,13 @@ An import that still can't be read goes back to waiting with the reason of now. 
 | `metering.points` | one of `building_ids`, `metering_point_ids`, or neither for all | for each: `metering_point_id`, `building_id`, `name`, `resource`, `archived_at?`, and `meters[]`, oldest first, with `meter_id`, `device_id`, `serial_number`, `model`, `opening_day`, `opening`, `opening_source`, `last_day?`, `in_use`, `replacement_id?`, `added_at` | | `periods`, `ingestion` |
 | `metering.days` | `ranges[]` with `metering_point_id`, `first_day`, `last_day`: at most 500 points and 100 days for each | for each point its days that have anything: `day`, `meter_id`, `reading_id?`, `values?`, `source?` (`file`, `hand`), `reason?`, `status_codes`, `offer?` with `reading_id` and `values`, and `checks[]` with `code`, `severity`, `data`, `answered` | | `periods` |
 | `metering.quantities` | nothing | the [list](data-model.md#quantities) | | `ingestion`, `periods` |
-| `metering.replace_meter` | `replacement_id`, `new_meter_id`, `metering_point_id`, `kind`, `last_day`, `opening_day`, `opening`, `opening_source`, `serial_number?`, `model?`, `reason` | both meters, as in `metering.points` | `metering.point`, `metering.last_day`, `metering.opening_day`, `metering.values`, `metering.serial_taken` | `periods` |
-| `metering.take_back_replacement` | `replacement_id`, `reason` | the meter that is in use again, and the number of typed days that count no more | `metering.meter`, `metering.serial_taken` | `periods` |
+| `metering.replace_meter` | `preview?`, `replacement_id`, `new_meter_id`, `metering_point_id`, `kind`, `last_day`, `opening_day`, `opening`, `opening_source`, `serial_number?`, `model?`, `reason` | both meters, as in `metering.points` | `metering.point`, `metering.last_day`, `metering.opening_day`, `metering.values`, `metering.serial_taken` | `periods` |
+| `metering.take_back_replacement` | `preview?`, `replacement_id`, `reason` | the meter that is in use again, and the number of typed days that count no more | `metering.meter`, `metering.serial_taken` | `periods` |
 | `metering.change_opening_day` | `meter_id`, `opening_day`, `reason` | the meter | `metering.meter`, `metering.opening_day` | `periods` |
 
 - **An import asks twice.** `ingestion` first calls `metering.check` for all lines and judges the file as a whole with the refused and outside days of the answer ([order](ingestion.md#lines)); only then it calls `metering.accept`. If the meter was changed in between and `accept` takes no day at all, the import waits with `ingestion.days_outside`.
 - **`accept` is the whole of what the file says.** A day for which this import had values and that is no longer among `days` gets a revision without values.
+- **With `preview`** an operation checks everything, answers what it would answer, and stores nothing. The two requests of `periods` that end in `/preview` use it, so the rules for dates, readings and numbers stay in one place. `periods` adds which periods would end, begin or be lost.
 - **`metering.days` gives daily values**, also where the file has running totals ([how](data-model.md#quantities)). A day that has nothing is not in the answer.
 
 ## Operations of periods
@@ -116,12 +133,13 @@ An import that still can't be read goes back to waiting with the reason of now. 
 | Operation | Asked with | Answers | Faults | Called by |
 | --- | --- | --- | --- | --- |
 | `periods.close` | `period_id`, `request_id`, `fingerprint?` | the statement as below, with `serial_number` and `model` | `periods.period`, every [blocker](periods.md#closing) with its `data`, `periods.changed`, `periods.nothing_to_correct` | `journals` |
-| `periods.statements` | `statement_ids`, or `period_ids` for the newest of each | for each: `statement_id`, `period_id`, `version`, `rules_version`, `closed_at`, `content`, `outdated_since?`, `serial_number`, `model` | | `journals` |
+| `periods.statements` | `statement_ids`, or `period_ids` for the newest of each; `with_arrived?` | for each: `statement_id`, `period_id`, `version`, `rules_version`, `closed_at`, `content`, `outdated_since?`, `serial_number`, `model`; if asked, `arrived[]`: the days that this statement estimates and that have a file's or a typed value now | | `journals` |
 | `periods.overview` | one of `first_month` and `last_month`, `period_ids`, `metering_point_ids` | `earliest_month?`, `running_month`, and for each period: `period_id`, `previous_period_id?` of the same meter, `building_id`, `metering_point_id`, `meter_id`, `first_day`, `last_day`, `month`, `state`, `statement_id?`, `outdated_since?`, `heat`, `estimated_heat`, `fingerprint?`, `blockers[]`, `needs_readings`, the numbers `missing`, `estimated`, `typed`, `suspicious`, `offers` | | `journals` |
 | `periods.points` | `building_ids?` | for each point: `metering_point_id`, `building_id`, `name`, `resource`, `archived_at?`, and of its newest meter `serial_number`, `model`, `added_at` | | `journals` |
 
 - **`request_id`** is the journal's id. The statement keeps it, so the same request finds the statement it made and answers with it.
 - **`needs_readings`** is the second half of the group ["wait"](screens.md#the-month): none of the last 5 days up to today has a reading, and no supplier's heat is entered. `periods` answers it, because it knows the days.
+- **`arrived`** is what the measure of [unsettled days](operations.md#measures-of-success) counts. It looks at the statement that is named, not at the newest one, because the newest may not have been sent.
 - `fingerprint` is left out for a closed period without open corrections, since there is nothing to close.
 
 `ingestion` and `journals` offer nothing to others.

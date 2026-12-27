@@ -22,14 +22,25 @@ Fields are in [data-model.md](data-model.md#entities-of-accounts). A rule withou
 Law 152-FZ asks for a consent to the processing of personal data that stands apart from every other text (since 1 September 2025, article 9); a sale over the internet needs a public offer. What the texts say is for the owner's lawyer; what the platform does with them is my own choice:
 
 - **When.** Whoever gives us their name and email for the first time ticks a box of its own, which is empty at first: on the page for signing up, and on the page of an invitation if the address has no account. Without it the button stays inactive, and the server answers `platform.invalid` with the field `consent_version`. The box links to the text of the [consent](public-site.md#pages) and, in a sentence of its own, to the policy.
-- **What is stored:** which text, its version and the moment, in `accepted_document`. A version is the date from which a text holds; the interface sends the one it showed. Until the account exists it waits in `user_link` and disappears with it.
-- **The offer** is accepted by paying: beside the button stands "Оплачивая, вы принимаете оферту" with the link. The payment keeps the version (`offer_version`), and `accepted_document` gets a row the first time.
+- **What is stored:** which text, its version and the moment, in `accepted_document`. A [version](#versions-of-the-legal-texts) is a date; the interface sends the one it showed. Until the account exists it waits in `user_link` and disappears with it.
+- **The offer** is accepted by paying: beside the button stands "Оплачивая, вы принимаете оферту" with the link. The payment keeps the version (`offer_version`), and `accepted_document` gets a row the first time. A renewal by the timer keeps the version of the payment before it.
 - **A new version** of a text asks nobody by itself. The offer that counts is the one of the last payment. If the lawyer says that everybody has to consent anew, that is a feature.
 - **Withdrawing the consent** is removing the account, or a letter to us; the policy says so.
 
+### Versions of the legal texts
+
+- Each text is a file `frontend/src/site/legal/<consent, offer or policy>/<date>.md`, and its version is that date. `make gen` writes the list of them, with the mark `draft`, into the module `accounts`. So the pages and the program always know the same versions.
+- **The latest date holds,** from the release that brings it. `make verify` refuses a date after today: a text that is to hold later is merged on its day.
+- `GET /accounts/site` names the versions of consent and offer that hold. The interface takes them from there when it draws a box or the button to pay.
+- The server accepts only these. If a text changed while the page was open, the answer is `accounts.text_changed`: the interface asks for `site` again past its cache, empties the box, and the person agrees to the new text or doesn't.
+
+### Before the site is open
+
+The public pages have to be up before anybody may be let in: the bank looks at them, and the lawyer's texts may still be drafts. So the setting `SIGN_UP` is either `open` or the addresses that may sign up already, ours and the bank's. For any other address signing up answers `accounts.not_open`, and the page says so above the form. Invitations and signing in work as always. In production the program doesn't start with `SIGN_UP=open` while one of the three texts that hold is a draft. This is for the time before the launch only; afterwards anyone may sign up (D-26).
+
 ### Sessions
 
-A session is 32 random bytes in the cookie `yp_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, path `/`). The database holds only their SHA-256. It ends after 30 days without use, on signing out, or when the user ends it in their settings, where all are listed with their last use. Changing the password ends all others. A request that changes something must also carry an `Origin` header equal to the site's own address; otherwise the answer is `accounts.origin`. The one exception is the notification of a payment provider, which proves itself by its signature. Beside it the browser gets a cookie `yp_in=1` that scripts may read and that proves nothing: with it the proxy leads from the [public first page](public-site.md#who-is-signed-in-already) into the product. It is set and deleted together with the session, and deleted with every answer `platform.sign_in`.
+A session is 32 random bytes in the cookie `yp_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, path `/`). The database holds only their SHA-256. It ends after 30 days without use, on signing out, or when the user ends it in their settings, where all are listed with their last use. Both cookies below have `Max-Age` of 30 days and are set again with the first request of a day, so closing the browser signs nobody out. Changing the password ends all others. A request that changes something must also carry an `Origin` header equal to the site's own address; otherwise the answer is `accounts.origin`. The one exception is the notification of a payment provider, which proves itself by its signature. Beside it the browser gets a cookie `yp_in=1` that scripts may read and that proves nothing: with it the proxy leads from the [public first page](public-site.md#who-is-signed-in-already) into the product. It is set and deleted together with the session, and deleted with every answer `platform.sign_in`.
 
 Memberships are read with every request and never cached. So whoever is removed is out with their next click (C-02).
 
@@ -163,10 +174,11 @@ The `action` in the table is the module's name, a full stop and this word: `peri
 | `correction_found` | period | the day it was found | it was closed again, or the change was undone |
 | `journal_returned` | period | the day it was recorded | a new journal is made, or it is marked otherwise |
 | `support_opened` | access | its first day | the access ended |
-| `subscription` | subscription, for the payer; organisation, for administrators | the day of the news | the next news of the same subject, or a payment |
+| `subscription` | subscription, for the payer; organisation, for administrators | the day of the news | the next news of the same subject, or it is paid: for the payer with the payment, for administrators by the news `covered` |
 | `export_ready` | export | the day it was ready | the file is deleted |
 | `organisation_removed_soon` | organisation | `remove_after` | never |
 
+- **A newer message takes the place of an older one** with the same kind and subject: the older is cleared in the same step. So a period whose due date moved is in the bell once.
 - **In the bell,** messages of the same kind, organisation and day are one line with their number, such as "Показания изменились после закрытия: 3 дома". `journals_due` and `readings_missing` are grouped by the day on which they were stored.
 - A message is for whoever was a member when it was stored. Whoever joins later sees the month, not old messages.
 - The payer's messages about their subscription belong to no organisation and lie in `payer_notification`; the bell shows both.
@@ -210,4 +222,4 @@ Who signs a journal signs on paper; the platform does not store who. No IP addre
 
 ## Errors
 
-`accounts.user`, `accounts.session`, `accounts.organisation`, `accounts.member`, `accounts.invitation`, `accounts.building`, `accounts.support_access`, `accounts.notification`, `accounts.export`, `accounts.payment`, `accounts.payer` (not found); `accounts.credentials`, `accounts.origin` (forbidden); `accounts.link_expired`, `accounts.last_administrator`, `accounts.already_member`, `accounts.invitation_other_email`, `accounts.address_taken`, `accounts.export_not_ready`, `accounts.organisation_closed`, `accounts.building_archived` (conflict); `accounts.too_many_attempts`, `accounts.too_many_members` (limit); `accounts.password`, `accounts.name_differs`, `accounts.time_zone`, `accounts.support_days` (invalid). Those of paying are in [accounts-subscription.md](accounts-subscription.md#errors).
+`accounts.user`, `accounts.session`, `accounts.organisation`, `accounts.member`, `accounts.invitation`, `accounts.building`, `accounts.support_access`, `accounts.notification`, `accounts.export`, `accounts.payment`, `accounts.payer` (not found); `accounts.credentials`, `accounts.origin` (forbidden); `accounts.link_expired`, `accounts.last_administrator`, `accounts.already_member`, `accounts.invitation_other_email`, `accounts.address_taken`, `accounts.export_not_ready`, `accounts.text_changed`, `accounts.not_open`, `accounts.organisation_closed`, `accounts.building_archived` (conflict); `accounts.too_many_attempts`, `accounts.too_many_members` (limit); `accounts.password`, `accounts.name_differs`, `accounts.time_zone`, `accounts.support_days` (invalid). Those of paying are in [accounts-subscription.md](accounts-subscription.md#errors).

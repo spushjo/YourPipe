@@ -54,7 +54,7 @@ One line for each [action](accounts.md#record-of-changes): when, who ("плат�
 | `accounts.building_added`; `building_changed`; `building_archived`; `building_restored` | Добавлен дом: {address}; Дом: {was} → {is}; Дом в архиве: {address}; Дом возвращён из архива: {address} |
 | `accounts.support_opened`; `support_ended` | Доступ для поддержки открыт до {date}: {note}; Доступ для поддержки закрыт |
 | `accounts.subscription_changed` | {payer: Подписку оплачивает {payer}}{none: Организация осталась без подписки} |
-| `accounts.unit_locked`; `unit_unlocked` | Сверх оплаченного числа, только просмотр: {what}; Снова доступно: {what} |
+| `accounts.unit_locked`; `unit_unlocked` | Сверх оплаченного числа, только просмотр: {address}{points: , {n} ввод \| , {n} ввода \| , {n} вводов}; Снова доступно: {address} with the same end. `accounts` doesn't know the names of points; the building's page shows which ones |
 | `accounts.export_requested` | Запрошена полная выгрузка |
 | `metering.meter_added`; `meter_changed` | Добавлен прибор {model} № {serial}, ввод «{point}», показания на {day}; Прибор № {serial}, {field}: {was} → {is} |
 | `metering.meter_replaced`; `meter_reset` | Прибор заменён: № {old} до {last_day}, № {new} с {first_day}; Прибор № {serial} начал счёт заново: до {last_day}, затем с {first_day} |

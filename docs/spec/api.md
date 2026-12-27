@@ -58,8 +58,8 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with, the length of the trial, and the prices of now (`counts`, `length`, `amount`), those that are set; may be cached for 5 minutes | |
-| `POST /accounts/sign-ups` | – | name, email, `consent_version`, `came_from` ([what it holds](public-site.md#what-we-measure)); sends a letter; always 200 | |
+| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with, the length of the trial, whether [sign-up is open](accounts.md#before-the-site-is-open), `consent_version` and `offer_version` that [hold](accounts.md#versions-of-the-legal-texts), and the prices of now (`counts`, `length`, `amount`), those that are set; may be cached for 5 minutes | |
+| `POST /accounts/sign-ups` | – | name, email, `consent_version`, `came_from` ([what it holds](public-site.md#what-we-measure)); sends a letter; whether the address has an account makes no difference to the answer | `text_changed`, `not_open` |
 | `POST /accounts/link-views` | – | token of any mailed link; says what it is for, and for an invitation the organisation's name, the role and whether the address has an account | `link_expired` |
 | `POST /accounts/sign-up-answers` | – | token, password; makes the account and signs in | `link_expired`, `password` |
 | `POST /accounts/email-answers` | – | token; the new address counts from now on | `link_expired` |
@@ -77,7 +77,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `PATCH /accounts/members/{id}`; `DELETE /accounts/members/{id}` | A; for their own membership `DELETE` by AKV | role; removes | `member`, `last_administrator` |
 | `PUT /accounts/members/{id}/work-mail` | AKV, own | on or off | `member` |
 | `POST /accounts/invitations`; `POST /accounts/invitations/{id}/again`; `DELETE /accounts/invitations/{id}` | A | id, organisation, email, role; sends again; withdraws | `already_member`, `invitation`, `too_many_members` |
-| `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name, password and `consent_version`, which makes it and signs in; joins | `link_expired`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
+| `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name, password and `consent_version`, which makes it and signs in; joins | `link_expired`, `text_changed`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
 | `GET /accounts/buildings?organisation_id=&archived=` | AKV | buildings, each with `locked` and `locked_points` | |
 | `POST /accounts/buildings`; `PATCH /accounts/buildings/{id}` | A | id, organisation, address, name | `unit_limit`, `no_subscription`, `address_taken`, `building` |
 | `POST /accounts/buildings/{id}/archiving`; `POST /accounts/buildings/{id}/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
@@ -96,7 +96,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /accounts/prices` | U | the prices of now | |
 | `GET /accounts/prices/history` | PA | all prices ever set, with moment and person | |
 | `POST /accounts/payment-quotes` | P or U | reason (`term`, `more_units`), counts, units, length, and an organisation to take over; gives the amount, the days, which units would be locked, and whether a term bought ahead gets the added units too | `no_price`, `pay_term_first`, `too_early`, `units`, `organisation` |
-| `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`, `offer_version`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `payment_open`, `payment_provider` |
+| `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`, `offer_version`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `text_changed`, `payment_open`, `payment_provider` |
 | `POST /accounts/payments/{id}/abandoning` | P | asks the provider, then gives up a payment on whose page nothing was charged yet; gives the payment as it is now | `payment`, `payment_open` |
 | `GET /accounts/payments`; `GET /accounts/payments/{id}` | P | own payments; one with its state and, while it is `created`, the provider's address | `payment` |
 | `POST /accounts/payments/{id}/checking`; `POST /accounts/payments/{id}/settling` | PA | has the provider asked now what became of it, and gives the payment as it is then; settles one that is still `created` by hand as `paid` or `failed`, with a reason | `payment` |
@@ -155,6 +155,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | --- | --- | --- | --- |
 | `GET /periods/periods?point_id=` | AKV | periods and gaps of a point, newest first, each with state and month | `metering.point` |
 | `GET /periods/periods/{id}` | AKV | days, state, blockers, `supplier_heat` if one was entered, what differs since closing; `content` as a [statement](data-model.md#the-statement): a draft with its `fingerprint` while open, the newest statement once closed, and, with open corrections, also the draft of the next one with its `fingerprint` and `later_periods`: the closed periods after it that will then need a further journal | `period` |
+| `GET /periods/corrections?organisation_id=` | AKV | every closed period of the organisation that has open corrections: its id, point, first and last day, month, and `days[]`, those that differ; for the [list of files](screens.md#files) | |
 | `GET /periods/statements/{id}` | AKV | a statement as it was frozen | `statement` |
 | `PUT /periods/periods/{id}/end`; `DELETE /periods/periods/{id}/end` | AK | last day, reason; back to the closing date | `period`, `closed`, `end` |
 | `POST /periods/periods/{id}/split`; `DELETE /periods/periods/{id}/split` | AK | id of the second part, its first day, reason; joins it with the part before | `period`, `closed`, `split_day`, `end` |
