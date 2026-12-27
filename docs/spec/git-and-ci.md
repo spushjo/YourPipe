@@ -1,7 +1,7 @@
 # Git and CI
 
-Summary: how a change travels from a branch to `main`: names of branches and commits, what a pull request holds, what happens when `main` moves on, what GitHub enforces, which checks CI runs and when, what a red check asks of a session, and what CI may cost.
-Read this when: you open or repair a pull request, a check is red or never ran, you add a Make target or a CI job, or something that is merged has to be taken back.
+Summary: how a change travels from a branch to `main`, and how git shows what is finished, under way or stuck: names of branches and commits, what a pull request holds, what happens when `main` moves on, what GitHub enforces, which checks CI runs and when, what a red check asks of a session, and what CI may cost.
+Read this when: you want to know how far the work is, you open or repair a pull request, a check is red or never ran, you add a Make target or a CI job, or something that is merged has to be taken back.
 
 The steps of a session are in its skill, the Make targets in [architecture.md](architecture.md#make-targets), what each test must catch in [testing.md](testing.md#kinds-of-tests), and everything after the merge in [operations.md](operations.md#releasing-a-version). A rule without a source is my own choice.
 
@@ -14,6 +14,25 @@ Most of it answers one finding. In [WTrain](../setup/from-wtrain.md), 15 of 59 m
 3. The session pushes, opens the pull request and waits for CI. It reports DONE only when CI has passed on exactly this commit: CI runs on Linux from a clean copy, and finds what a session's own machine hides. A hook looks this up (`check.py ci`).
 4. A person reads and merges (D-06).
 5. The merge builds the images. A person [releases](operations.md#releasing-a-version) them.
+
+## Where progress stands
+
+There is no progress file, on purpose. Git and GitHub know the answer already. A file that every session has to keep is wrong after the first one that forgets, and two sessions of the same night would both change it.
+
+| Question | Where the answer is |
+| --- | --- |
+| Which stage is next | `python3 tools/kit/check.py stage`. It counts what is on `main` |
+| Which features are finished, and which can start | `make backlog-check`, from `passes` in `docs/backlog/feature_list.json`. The pull request that builds a feature also sets its `passes`, so it becomes true with the merge that brings the code |
+| What is waiting for the owner | `gh pr list`. A draft waits for an answer, any other for a review |
+| What became of one feature | `gh pr list --state all --search "head:feat/F-NNN"`, also after its branch is gone |
+| How far a session came that broke off | the commits on its branch |
+| What was done, and why | `git log origin/main`: one commit for each pull request, with its description |
+
+This holds as long as sessions do three things:
+
+- **Commit after each step that works, and push.** Until then the work exists on one machine only, and whoever goes on after a session that ran out of budget sees nothing of it. A push without a pull request starts no CI.
+- **Say in the Handover what remains.** A large feature may take several pull requests; WTrain's largest took seven. After such a part is merged, `passes` is still false and no pull request is open, so the feature looks new. The next session finds the earlier parts with the fourth line above, reads what remains, and goes on in a new branch.
+- **Put what lasts into a file.** Only what is unfinished belongs into the Handover.
 
 ## Branches
 
@@ -60,7 +79,7 @@ If customers are affected, first [release the older commit](operations.md#releas
 
 ## What GitHub enforces
 
-A rule in a prompt holds until a session overlooks it. These hold always. The first five are in `.github/main-ruleset.json`, which the owner imports once ([how](../setup/first-steps.md)).
+A rule in a prompt holds until a session overlooks it. These hold always. The first five are in `.github/main-ruleset.json`, which the owner imports once.
 
 | Setting | Value | Without it |
 | --- | --- | --- |
@@ -73,9 +92,16 @@ A rule in a prompt holds until a session overlooks it. These hold always. The fi
 | Delete merged branches | yes | |
 | Visibility | private (D-15) | a customer's files are public |
 
+**How to set it,** as the owner, in the settings of the repository on GitHub:
+
+1. General, Danger Zone: make the repository private.
+2. Rules, Rulesets, New ruleset, Import a ruleset: take `.github/main-ruleset.json`.
+3. General, Pull Requests: allow squash merging only, with "Pull request title and description" as the text, and switch on "Automatically delete head branches".
+4. Run `make github-check`. It has to find nothing.
+
 `make github-check` asks GitHub whether `main` is locked, whether `verify` is required and whether the repository is private. The night runner asks the same and does not start otherwise.
 
-**Approvals are set to 0 for now.** Agents work with the owner's account, and GitHub lets nobody approve their own pull request: with 1, nothing could be merged. Merging is the approval. Once the agents have an account of their own, set it to 1.
+**Approvals are set to 0 for now.** Agents work with the owner's account, and GitHub lets nobody approve their own pull request: with 1, nothing could be merged. Merging is the approval. Once the agents have an account of their own, with write access and not as administrator, set it to 1.
 
 A private repository can have such rules only on a paid plan, GitHub Pro or higher ([source](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
 

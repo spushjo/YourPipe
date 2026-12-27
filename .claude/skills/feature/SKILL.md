@@ -32,7 +32,10 @@ The request, empty for the next feature: $ARGUMENTS
 ## 1. Start
 
 1. `git fetch origin`, and work from `origin/main`. You may be in a worktree, where `main` itself can't be checked out.
-2. Choose the feature: the one named, or the first in `docs/backlog/feature_list.json` whose `passes` is false, whose dependencies pass, and which has no open pull request. If the named feature has an open pull request, continue on its branch and start from its comments, its red checks or its conflict with `main`. A session that ran out of budget leaves no pull request: `git status` and the local `feat/` branches show whether one stopped halfway in this copy. Go on from its work if it is sound.
+2. Choose the feature: the one named, or the first in `docs/backlog/feature_list.json` whose `passes` is false, whose dependencies pass, and which has no open pull request. Then see what exists of it, with `gh pr list --state all --search "head:feat/F-NNN"`, `git branch --all --list '*F-NNN*'` and `git status`:
+   - an open pull request: continue on its branch, from its comments, its red checks or its conflict with `main`;
+   - a merged one, while `passes` is false: a part is done, and its Handover says what remains. Build that on a new branch;
+   - a branch without a pull request: a session ran out of budget. Go on from its work if it is sound.
 3. `git switch -c feat/F-NNN-<short-title> origin/main`, or `fix/<topic>` for a fix.
 4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, `main` is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
 5. Read the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
@@ -46,6 +49,7 @@ Two kinds of tests. A guard test stays: it drives the product from outside, as a
 3. Expected numbers come from `tools/reference/expected/` or a worked example in the spec, never from running your own code.
 4. Stay in the feature's module. If you need something from another module, extend that module's contract in its own commit. If the feature turns out to change two modules throughout, it was cut wrong: deliver the coherent part and say so.
 5. Build what the feature asks for. An option or layer for later is a finding in review.
+6. Commit after each step that works, and push the branch. If you run out of budget, that is all the next session can go on from.
 
 When the spec leaves something open, settle it yourself if either answer is safe, and list it in the pull request. If it changes a reported number, stored data, who can see what, the API contract, a price or a promise to the customer, it is a blocker: finish what does not depend on it, then stop as section 5 says.
 

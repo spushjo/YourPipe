@@ -11,7 +11,7 @@
 
 ## Handover
 <!-- Only what is unfinished. What a later session has to know belongs in a file of this pull request:
-     nobody reads this section again once it is merged, except /retro and a feature that depends on this one. -->
+     nobody reads this section again once it is merged, except /retro, the session that builds the rest of this feature, and one whose feature depends on it. -->
 - Status: DONE | PARTIAL | BLOCKED
 - Remaining: <PARTIAL only>
 - Blocker: <BLOCKED only: Blocker / Evidence / Options, with the one you recommend / Needed from>
