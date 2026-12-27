@@ -20,9 +20,11 @@ One Go program made of modules. The map, the paths of a request and an event, an
 
 - Import only their `contract`, and only along the arrows in ADR-0001. A new arrow needs an ADR.
 - Never name another module's table, not in a join and not in a foreign key. Its role in the database would refuse it anyway.
+- Read-then-write takes a lock first, `tx.Lock(name, id)`; `docs/spec/data-model-storage.md` has the names and their order.
 - Call other modules before or between transactions, never inside `Store.Tx`. It is refused at run time: a waiting transaction holds a connection.
 - A contract operation that changes something takes an id from its caller and may be repeated. One that serves lists takes many ids.
 - In a contract, add; never rename, remove or change the meaning of a field. A new meaning is a new operation or an event `.v2`.
+- Every event, consumer and operation stands in `docs/spec/contracts.md` with its fields; a new one gets its row in the same pull request.
 - An event carries ids, dates and serial numbers, never readings, and names its organisation. The consumer asks for the values of now.
 - `fault.Unavailable` goes back to the caller as it is: the event worker waits for the other process without counting an attempt.
 - Reactions that must not overtake each other share one consumer: only within a consumer are an organisation's events handled one at a time.

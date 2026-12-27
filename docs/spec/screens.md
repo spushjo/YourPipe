@@ -1,7 +1,7 @@
 # Screens
 
 Summary: the map of the interface, the monthly round with 50 or 300 buildings, each screen with purpose, content and states, the DTF parts it is made of, what works on a phone, and the rules for keyboard and accessibility.
-Read this when: you design or build a page, add a state to one, or decide where something is shown. The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md), what moves and how in [screens-motion.md](screens-motion.md).
+Read this when: you design or build a page, add a state to one, or decide where something is shown. Addresses, fetching, forms and failures are in [frontend.md](frontend.md), the pages for whoever isn't signed in in [public-site.md](public-site.md). The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md), what moves and how in [screens-motion.md](screens-motion.md).
 
 What an action does is in the module's document, who may do it in [Roles](accounts.md#roles). The look follows DTF (D-08, D-09); the approved pictures and every new component are in [approved.md](../design/approved.md). A choice without a source is mine. In quotes are the labels as the user reads them; longer texts have a key. A short label that stands in no document is taken from the picture.
 
@@ -24,7 +24,7 @@ What an action does is in the module's document, who may do it in [Roles](accoun
 
 ## The month
 
-`/o/<id>/month/2026-11`. The start page after signing in. Journeys 1 and 2; C-13 to C-17. For somebody with 50 or 300 buildings who has an evening to finish them.
+`/o/<id>/month/2026-11`. The start page after signing in ([where one lands](frontend.md#where-one-lands)). Journeys 1 and 2; C-13 to C-17. For somebody with 50 or 300 buildings who has an evening to finish them.
 
 Each period of the month is in the **first group that fits**. "Has ended" means that its last day is today or past, because from then on it can be closed (D-32).
 
@@ -159,14 +159,14 @@ If a period has open corrections, its page opens with them: "Показания 
 `/subscription`. Journey 3; C-20. Belongs to the user, not to an organisation.
 
 - What is paid: "10 домов, оплачено до 31.12.2027", used units, the organisations it covers, renewal with date and amount, the card's last digits, payments with receipts.
-- **Paying:** buildings or meters, number, month or year. Beside it the amount, the days it covers, the used number of both kinds, and which units would be locked. The amount comes from the server. A ticked box "Продлевать автоматически". Then "Оплатить картой", and in small type "Нет карты? Напишите нам, выставим счёт".
+- **Paying** (`/subscription/pay`): buildings or meters, number, month or year. Beside it the amount, the days it covers, the used number of both kinds, and which units would be locked. The amount comes from the server. A ticked box "Продлевать автоматически". Then "Оплатить картой", under it the sentence on the [offer](screens-texts.md#consent-and-offer) with its link, and in small type "Нет карты? Напишите нам, выставим счёт".
 - After the provider's page: "Проверяем оплату", then the result. While a payment is open: "Продолжить оплату", "Начать заново".
 - "Добавить", "Уменьшить при продлении" with the choice of what stays, "Отключить продление", "Удалить карту".
 - Whoever has none, and is an administrator, finds the way to one in their organisation under "Общее".
 
 ## Account and signing in
 
-Sign in, sign up (name and email, then the password after the letter), forgotten password, new password, accept an invitation: each one form of 400 px in the middle of the page. `/account`: name, email, password, open sessions, theme, removing the account. C-01.
+Sign in, sign up (name, email and the box for the [consent](screens-texts.md#consent-and-offer), then the password after the letter), forgotten password, new password, accept an invitation (for a new account with the same box): each one form of 400 px in the middle of the page. The name of the product leads to the public first page. `/account`: name, email, password, open sessions, theme, removing the account. C-01.
 
 ## For platform administrators
 
@@ -194,7 +194,7 @@ Sign in, sign up (name and email, then the password after the letter), forgotten
 
 ## The first day
 
-Everything is empty after signing up. No page shows an empty table; each says what it is for and has one button. The month page shows the way as a list that ticks itself off:
+Everything is empty after signing up. No page shows an empty table; each says what it is for and has one button. The way is a list that ticks itself off. Until there is an organisation it stands at `/start`, without the left column; then on the month page:
 
 1. "Создайте организацию"
 2. "Добавьте дом"

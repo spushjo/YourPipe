@@ -5,7 +5,7 @@ paths:
 
 # Frontend rules
 
-Screens, texts and components are specified in `docs/spec/screens.md`, the approved look in `docs/design/`, versions and folders in `docs/spec/architecture.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
+Screens, texts and components are specified in `docs/spec/screens.md`, addresses, fetching, forms and failures in `docs/spec/frontend.md`, the public pages in `docs/spec/public-site.md`, the approved look in `docs/design/`, versions and folders in `docs/spec/architecture.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
 
 ## What this is
 
@@ -32,11 +32,11 @@ No file is edited by every feature: routes, query keys and texts live with their
 - No `:deep()`, `:global()` or unscoped styles. A parent only places a child: margin, grid or flex placement, width, alignment. Anything else goes through the child's props.
 - Colours, sizes and motion come from `tokens.css`. No arbitrary values. A departure from DTF is recorded in `docs/design/` first. DTF's name, logo, illustrations, fonts and icon paths stay out.
 - Icons come from the sprite through `AppIcon`, never as paths in a template.
-- Server data only through TanStack Query; invalidate its keys after a write. Never copy it into Pinia.
+- Server data only through TanStack Query; after a write, invalidate every key of the organisation (`docs/spec/frontend.md` says why). Never copy it into Pinia.
 - Every response is parsed with its generated Zod schema in `client.ts`; a mismatch is a bug. Forms validate with the same schemas and show the server's field errors at the fields.
 - Quantities arrive as strings and stay strings until they are formatted. The interface never adds, averages or rounds a reported number: if a screen needs a total, the API returns it.
 - Every text is a key in the Russian file of its module, `{name}` for values, `|` for plurals with all three Russian forms. An error is shown by the text for its `code`.
-- Numbers and dates go through `shared/lib/format.ts`: decimal comma, narrow no-break space between thousands, `20.10.2026`, and the unit always beside the number.
+- Numbers and dates go through `shared/lib/format.ts`: decimal comma, no-break space (U+00A0) between thousands, `20.10.2026`, and the unit always beside the number.
 - An estimated, corrected or problem day is marked by text or shape as well as colour, on every screen that shows it.
 - A long task (import, export) shows the state of its record and goes on when the page is left. Requests that change something send an id made here, so that a repeat does no harm.
 - "Not found" and "no access" look the same.

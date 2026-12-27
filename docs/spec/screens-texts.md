@@ -223,6 +223,17 @@ Notices after success, for 5 seconds: "Файл принят", "Период з�
 
 After signing up and after "Забыли пароль?" the page says, whoever asked: "Мы отправили письмо на {email}. Откройте ссылку из него."
 
+## Consent and offer
+
+| Where | Text |
+| --- | --- |
+| signing up, invitation without an account: the box, empty at first | Даю согласие на обработку персональных данных (the last four words lead to `/soglasie/`) |
+| below it, small | Как мы храним данные, написано в политике. (`/politika/`) |
+| under the button to pay | Оплачивая, вы принимаете оферту. (`/oferta/`) |
+| the box left empty, after pressing the button | Без согласия мы не можем создать аккаунт. |
+
+The three links open in a new window, so that nothing typed is lost.
+
 ## Sentences on the pages
 
 What the design added. Labels of one or two words are in the pictures of [approved.md](../design/approved.md).

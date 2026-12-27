@@ -12,10 +12,13 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Reference | a rule that no longer gives the numbers of the customer's files | `tools/reference/`, `make reference-check` | 5 s |
 | Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min, in both layouts |
 | Isolation | anything of an organisation that reaches somebody else | `backend/tests/isolation/`, the same target | within these 2 min |
+| Contract | an event or operation that has other fields than [contracts.md](contracts.md), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
+| Concurrent | two requests that undo each other ([list](data-model-storage.md#two-people-at-once)) | the module's folder: twenty at once, a hundred rounds | the same |
 | Crash | half a step after the process died, a second effect of news that came twice | the module's folder; `world` stops the program between two steps | the same |
 | Form | a cell, line or format of the printed journal that is not the expected one | `backend/tests/journals/`, with the real `pdf` | the same |
 | Generated files | description, types, texts and code that disagree | `make gen-check` | 10 s |
 | Story | a component that is broken, unreadable or unreachable in one of its states | `*.stories.ts`, in a browser, `make test-fe` | 2 min |
+| Public page | a page that is empty without a script, too heavy, or not found by a search engine ([list](public-site.md#tests)) | `tests/e2e/site/`, against the web image, `make e2e` | 1 min |
 | Journey | parts that work alone and not together | `tests/e2e/`, a browser against both images, `make e2e` | 3 min |
 | Upgrade | a migration that breaks the version still serving (S-11) | `make upgrade-test` | 3 min |
 | Load | one organisation that slows down the others (S-09) | `make load-test`, not part of `verify` | 10 min |
@@ -50,6 +53,19 @@ A journey runs against finished images, so nothing inside the program can be mov
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `water.json` | the made-up water meter of S-10 |
 
+### A reference file against the program
+
+The files were written before the [statement](data-model.md#the-statement) had its names, and a hook keeps them as they are. A test compares through one function, `world.SameStatement`, which knows these differences and no others:
+
+| In the file | In the statement |
+| --- | --- |
+| `status` of a day | `status_codes`; a code marked `normal` is in neither |
+| `correction`, one number | `correction.heat`. `measured_heat`, `hours_worked` and `failed_hours` are checked by the line on the [second sheet](journals.md#the-second-sheet) |
+| `supplier_heat`, a number or nothing | `supplier_heat.heat` |
+| no `month`, `meter_id`, `reading_id`, `opening_source`, `moved_end`, `splits`, `means.days`, `reason` | the test checks them against what it did itself |
+
+Every other key has the same name, and a key that only one of the two has is a failure. Numbers are compared by their value: `121.950` in a file equals `121.95`.
+
 ### The sample as a customer
 
 `world.Sample` brings the sample in the way a customer would, over HTTP, with made-up names: organisation "ООО Пример", building "ул. Примерная, 1", time zone Asia/Vladivostok, closing day 23, and on the clock 24 October 2026, 10:00. Reasons and texts that are printed are those of the reference (`build.py`): the split "начало отопления", the moved ends "по просьбе поставщика", the opening readings "табло прибора", the supplier's document "расчёт № 7 от 30.10.2026".
@@ -69,6 +85,7 @@ The one mistake that can't be taken back (S-03). It has two worlds with the same
 - **Every route.** The suite reads the list of routes that the program declares. For each it has one line that says how to call it with ids of A. The user of B calls it: the answer is `not_found`, byte for byte that for an id that never existed, and in lists nothing of A appears. A route without a line fails the suite, so a new one can't be forgotten. For routes with roles, the viewer of A asks as well and gets `platform.forbidden`; the person who has the role only in B gets `not_found`. Routes for platform administrators answer `platform.forbidden` to all others.
 - **Every id in a body,** not only in the address: a point of A in a request for a building of B.
 - **Every event.** An event that names organisation B and an id of A changes nothing in A.
+- **Every link sent by mail:** the token of an invitation to A opens nothing of B, and a used one opens nothing.
 - **Every file:** uploads, journals in both formats, old journals, exports. The ZIP of B is searched for a word that stands in each text field of A.
 - **Every table** has row security, or stands on the list of open tables with the reason of [data-model.md](data-model.md#how-to-read-the-tables). A table with `organisation_id` that is on neither fails.
 - **Support:** without an open access, with one, after its end, and from a second session of the same person.
@@ -102,6 +119,10 @@ Every release passes them. Files are those of the table above.
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
 | A water meter with running totals | `water.json` |
+
+## Files made to do harm
+
+Beside the real files, `backend/tests/ingestion/` makes these and expects a reason and never a crash, a full memory or a wrong number: a workbook of 1 MB that unpacks to 2 GB, one with 100 000 parts, one with external entities, a CSV of one line of 20 MB, a file that ends in the middle, a wrong ending, zero bytes in a text. And a reason that begins with `=`, which has to come out of the full download as a text ([limits](operations-environments.md#files-from-outside)).
 
 ## How a session proves that a screen works
 
@@ -143,6 +164,7 @@ The tests are named after the invariant (`TestI04_ClosingCarriesOver`), so that 
 | I-12 | `ingestion`: the process dies in a file of 1 000 days |
 | I-13 | `accounts`: `server -remove-closed` a day early, on the day, and with a stop in between |
 | I-14 | `accounts`: notification twice, late, for an abandoned payment; the timer twice; another administrator |
+| I-17 | `accounts`: a sign-up and an accepted invitation without the consent, a payment without the offer; the stored versions |
 
 ## Which test holds each capability
 
@@ -166,3 +188,4 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | C-23 | a made-up second format gets a profile in the interface, and a waiting file is read with it |
 | C-24 | a second form is uploaded, tried, published, and a journal comes out in it |
 | C-25 | prices are set, an invoice is entered for a customer, a refund is noted |
+| C-26 | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |

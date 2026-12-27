@@ -65,7 +65,7 @@ The October journal went out with estimates for 22 and 23 October: 5.69 Gcal and
 
 ### An organisation, from sign-up to its first journal
 
-1. Someone signs up with their email address and starts a trial: 30 days, one building, no card (D-26).
+1. Someone comes from a search engine to one of our [public pages](public-site.md), sees prices and conditions, signs up with their email address, agrees to the processing of their data, and starts a trial: 30 days, one building, no card (D-26).
 2. They create the organisation and invite colleagues, each with a role.
 3. As its administrator, they add the building: address, heat supplier, contract number, the day its periods end, and the day the supplier wants the journal. What they don't have at hand can wait; the journal warns about it and is not stopped (D-20).
 4. They add the meter with its serial number and its model, chosen from the list or, if it is not there, typed, and type the opening readings with their date, from the last journal made by hand (D-30) or, without one, from the meter's display. The first period starts the day after (D-35). What the old journal totals as tonnes are cubic metres (E-06): that figure goes on as volume, and the tonnes start at 0 (D-19). Old journals can be uploaded and are kept as files.
@@ -118,6 +118,7 @@ June 2026 follows 63 days without any journal, and the running totals began agai
 | C-23 | A platform administrator makes a device profile and tries it on a file | a second model is read without a release |
 | C-24 | A platform administrator makes a journal template and tries it on a made-up period that comes with the platform | a second form is printed without a release, and nobody's data was opened for it |
 | C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |
+| C-26 | Anyone finds us with a search engine, sees what the product does, what it costs and who sells it, and signs up ([public site](public-site.md)) | a stranger who asked about point 61 has read the answer, seen the prices and started a trial |
 
 ## What it leaves out
 
@@ -133,6 +134,7 @@ June 2026 follows 63 days without any journal, and the running totals began agai
 | Reading numbers out of old journals, or correcting them | on purpose: their errors would come along (D-30) |
 | Moving a building with its history to another organisation | on purpose (D-29) |
 | Dividing the heat among residents, or their bills | on purpose: the product ends with the accepted journal |
+| Reading a file on the public page without an account | yes: it is the next step for the first page ([why not now](public-site.md#later)) |
 | Other payment providers than T-Bank | yes: they share one payment part (D-27) |
 
 So the general parts built now are meter models with table-like files, forms, organisations and payment. Everything else is built for heat.

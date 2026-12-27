@@ -18,7 +18,7 @@ Releases, backups, settings and alarms are in [operations.md](operations.md). A 
 
 ### Stand-ins
 
-`backend/cmd/standins` is one small program with the stand-ins that the [tests](testing.md#kinds-of-tests) use, so there is one of each and no further product to run. It speaks SMTP and T-Bank's requests, and has a page: all mails with their links, and all payments with the buttons "paid", "refused" and "no answer". It listens on `:8090`, is in the image with the tag `test` only, and the image that is released doesn't contain it.
+`backend/cmd/standins` is one small program with the stand-ins that the [tests](testing.md#kinds-of-tests) use, so there is one of each and no further product to run. It speaks SMTP and T-Bank's requests, and has a page: all mails with their links, and all payments with the buttons "paid", "refused" and "no answer". It listens on `:8090`. It is in an image of its own, `standins`, which CI builds beside the two others; the image of the program doesn't contain it.
 
 ### A filled product on one's own machine
 

@@ -251,6 +251,7 @@ Who or what moves a thing, and what can't be undone. "Lapsed", "open" and simila
 | period | `open` → `closed`, by a keeper. A closed one has *open corrections* or none | closed: it never opens again, it gets a further statement |
 | journal | (making) → `ready` or `failed`, by the platform; `ready` → `sent`, by a keeper; `sent` → `accepted` or `returned`; `accepted` → `returned`; `ready`, `failed` → `replaced`, by a newer one | sent, and the file |
 | mail | `waiting` → `sent`, or `failed` after the last attempt | sent, failed |
+| full download | `received` → `ready`, or `failed` if a module failed eight times; then its files are deleted after 7 days, and the row after 30 | both |
 
 A mark set by mistake: a keeper may take back `sent`, `accepted` or `returned` by setting the mark before it again, with a reason, as long as no newer journal of the period exists. `sent` can be taken back only on the calendar day on which it was recorded, in the organisation's time zone, because the paper is out. Both marks stay in the record.
 
@@ -276,3 +277,4 @@ Hold always, after any sequence of requests, events and crashes. The test breaks
 | I-14 | A card is charged only by a request of the payer, or by the renewal they agreed to, at most once for each | send the request and the provider's message twice; ask as another administrator |
 | I-15 | A platform administrator without open access sees nothing of an organisation, and every use of an access is listed | I-01 with a platform administrator; end the access while they read |
 | I-16 | The same files, uploaded at the same moments, and the same decisions give the same statement, in whatever order the files are read between two decisions | read the files in every order and compare |
+| I-17 | No account exists without the stored consent of its person, and no card is charged for a payer who has not accepted an offer | sign up, accept an invitation and pay with the field left out |
