@@ -35,7 +35,7 @@ The email can be used for a new account afterwards. It is a new user, without th
 
 - Any user creates one: name (1 to 200 characters, printed at the top of the journal) and time zone, proposed from the browser. They become its first administrator. It joins the subscription of its creator; if they have none, their trial starts ([rule](accounts-subscription.md#the-trial)). If their subscription has [lapsed](accounts-subscription.md#what-a-lapsed-subscription-stops), which after a trial is 14 days after its last day, the answer is `accounts.subscription_lapsed`.
 - An administrator changes the name and the time zone. Journals that exist keep the old name.
-- **Closing it** (D-24) is for an administrator, who types its name and their password. It can't be undone. On that day:
+- **Closing it** (D-24) is for an administrator, who types its name and their password. Quotation marks of any shape count as the same there (my own choice: «» are on no ordinary keyboard, and most names have them). It can't be undone. On that day:
   - whoever is an administrator then can go on signing in, reading and downloading. All other memberships end, and with them every invitation and access for support;
   - its units are released and no subscription covers it any more. The event `accounts.organisation_closed.v1` makes `ingestion` drop its waiting imports;
   - `remove_after` is the same calendar day three years later (28 February for 29 February). 30 days before, the remaining administrators get a mail. Then everything is deleted ([how](operations.md#removing-a-closed-organisation)).
