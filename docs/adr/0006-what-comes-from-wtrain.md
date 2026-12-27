@@ -6,7 +6,7 @@ Date: 2026-12-26
 
 ## Context
 
-The owner accepts a change to anything in WTrain only with proof that it is better. `docs/setup/from-wtrain.md` lists what the setup already decided. This ADR adds what the architecture work found. WTrain's own ADRs are cited as `WTrain 0015`.
+The owner accepts a change to anything in WTrain only with proof that it is better. The way of working was changed when this repository was set up, and is what `.claude/` and `tools/kit/` hold. This ADR has what the architecture work found. WTrain's own ADRs are cited as `WTrain 0015`.
 
 ## Decision: changed, with the proof
 
@@ -41,7 +41,7 @@ SQLite, the single owner, the private base path and the installer (`WTrain 0003`
 
 ## Consequences
 
-The first features copy WTrain's files at commit `7c264c8` and adapt them. Whoever finds that another part of WTrain hinders brings a number, and a new ADR.
+The first features copy WTrain's files at commit `7c264c8` and adapt them; [Repository](../spec/development/repository.md#what-the-first-features-take-from-wtrain) lists which. Whoever finds that another part of WTrain hinders brings a number, and a new ADR.
 
 ## What would make us think again
 

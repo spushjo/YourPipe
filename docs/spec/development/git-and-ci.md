@@ -5,7 +5,7 @@ Read this when: you want to know how far the work is, you open or repair a pull 
 
 The steps of a session are in its skill, the Make targets in [Make targets](repository.md#make-targets), what each test must catch in [Kinds of tests](testing.md#kinds-of-tests), and everything after the merge in [Releasing a version](../operations/releasing.md#releasing-a-version). A rule without a source is my own choice.
 
-Most of it answers one finding. In [WTrain](../../setup/from-wtrain.md), 15 of 59 merged pull requests went in while CI was red. For 14 of them the cause was the same. On 18 December 2026 its jobs had used about 2 000 billed minutes, which is what GitHub's free plan includes. From then on no job started, every check was red within seconds, and in the next 20 hours 14 pull requests were merged without any check, the preparation of its first release among them. One broke `main`, and a later feature had to begin on the branch that repaired it. The fifteenth, F-046, had a test job that really failed. It happened here too, with pull request 3.
+Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red. For 14 of them the cause was the same. On 18 December 2026 its jobs had used about 2 000 billed minutes, which is what GitHub's free plan includes. From then on no job started, every check was red within seconds, and in the next 20 hours 14 pull requests were merged without any check, the preparation of its first release among them. One broke `main`, and a later feature had to begin on the branch that repaired it. The fifteenth, F-046, had a test job that really failed. It happened here too, with pull request 3.
 
 ## The path of a change
 

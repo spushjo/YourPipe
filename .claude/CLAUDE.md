@@ -35,4 +35,4 @@ We are building a web platform that turns meter archives into the monthly heat j
 - The root folder is full. New files go into `backend/`, `frontend/`, `deploy/`, `tests/`, `docs/` or `tools/`; a hook refuses anything else.
 - Pinned versions, no `^` or `~`. Generated files are changed through their source.
 - The look follows the DTF design system: https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon. Its name, logo, illustrations, fonts and bundle stay out of this repository.
-- WTrain (https://github.com/spushjo/WTrain, commit `7c264c8`) is where proven parts come from. `docs/setup/from-wtrain.md` says which, and what to change on the way.
+- WTrain (https://github.com/spushjo/WTrain, commit `7c264c8`) is where proven parts come from. `docs/adr/0006-what-comes-from-wtrain.md` says which and why, `docs/spec/development/repository.md` what the first features copy and what they change on the way.

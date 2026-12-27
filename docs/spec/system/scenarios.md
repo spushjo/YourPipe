@@ -24,4 +24,4 @@ They were written before the design. "Files changed" counts files under `backend
 
 - Hundreds of thousands of meters. The first three customers together have 30 to 300 buildings, by the owner's estimate ([evidence](../../discovery/evidence.md)); S-09 is measured with more than that, and [ADR-0005](../../adr/0005-storage-and-migrations.md) names the size at which to think again.
 - Several regions, or a database per organisation. No decision asks for it.
-- Work without a connection. Nobody keeps a journal offline (`docs/setup/from-wtrain.md`).
+- Work without a connection. Nobody keeps a journal offline, so WTrain's offline queue was [left behind](../../adr/0006-what-comes-from-wtrain.md#decision-left-behind).

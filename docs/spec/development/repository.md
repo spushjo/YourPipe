@@ -1,6 +1,6 @@
 # Repository
 
-Summary: the layout of the repository, the Make targets, and the pinned versions.
+Summary: the layout of the repository, the Make targets, what the first features copy from WTrain, and the pinned versions.
 Read this when: you create a file, add a target, or change how the platform is built.
 
 ## Repository layout
@@ -47,6 +47,17 @@ The kit's targets exist. The first features add these; those marked * become par
 | `build` *, `e2e` * | both images, and fails when a page is [too heavy](../interface/frontend.md#browsers-and-weight); the journeys against them |
 | `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
+
+## What the first features take from WTrain
+
+WTrain is the studio's earlier product, https://github.com/spushjo/WTrain. Everything is taken from commit `7c264c8b29730dfbf0558f67934ac9550f19ae42` of 25 December 2026. What was changed or left behind, and why, is in [ADR-0006](../../adr/0006-what-comes-from-wtrain.md). `/backlog` plans this as part of milestone M0:
+
+| From WTrain | Take | Change on the way |
+| --- | --- | --- |
+| `Makefile`, `.github/workflows/`, `.golangci.yml`, `frontend/.husky/` | targets, jobs, linters, commit hooks | what belongs to the Go program goes into `backend/`, Docker and installation into `deploy/`. The new targets join `verify` beside the kit's own, which `check.py stamp` insists on. The jobs are those of [Git and CI](git-and-ci.md). Claude Code protects `.husky` like `.claude/`, so this feature is built with a person present |
+| `tools/openapigen/`, `internal/web/routes.go` | the generator and the idea of declared routes | routes are declared in each module and joined at start-up |
+| `frontend/` configuration, `src/shared/`, `src/widgets/app-shell/`, `src/features/switch-theme/` | the 24 components of the kit, the API client, formatting, the frame | texts in Russian; no outbox; the table needs fixed headers, wide layouts and marks for days |
+| `docs/design/`, `tools/dtfmeasure/` | the map of DTF's parts and the measuring script | measured on DTF's version `1798130632-5d3d`; ours is the newer one in [Approved design](../../design/README.md), and where the two differ [its sizes](../../design/sizes.md) count |
 
 ## Pinned versions
 
