@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 # In writing order, as .claude/skills/spec/documents.md describes them.
-DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations"]
+DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations", "git-and-ci"]
 # decisions.md still uses the first names, and only a discover/ branch may change it. Delete this once it has the new ones.
 RENAMED = {"02-readings": "ingestion", "03-periods": "periods", "04-journals": "journals", "05-accounts": "accounts", "09-operations": "operations"}
 STAGES = ["architecture", "spec", "design", "backlog", "build"]

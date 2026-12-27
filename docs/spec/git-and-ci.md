@@ -1,0 +1,140 @@
+# Git and CI
+
+Summary: how a change travels from a branch to `main`: names of branches and commits, what a pull request holds, what happens when `main` moves on, what GitHub enforces, which checks CI runs and when, what a red check asks of a session, and what CI may cost.
+Read this when: you open or repair a pull request, a check is red or never ran, you add a Make target or a CI job, or something that is merged has to be taken back.
+
+The steps of a session are in its skill, the Make targets in [architecture.md](architecture.md#make-targets), what each test must catch in [testing.md](testing.md#kinds-of-tests), and everything after the merge in [operations.md](operations.md#releasing-a-version). A rule without a source is my own choice.
+
+Most of it answers one finding. In [WTrain](../setup/from-wtrain.md), 15 of 59 merged pull requests went in while CI was red. For 14 of them the cause was the same. On 18 December 2026 its jobs had used about 2 000 billed minutes, which is what GitHub's free plan includes. From then on no job started, every check was red within seconds, and in the next 20 hours 14 pull requests were merged without any check, the preparation of its first release among them. One broke `main`, and a later feature had to begin on the branch that repaired it. The fifteenth, F-046, had a test job that really failed. It happened here too, with pull request 3.
+
+## The path of a change
+
+1. A session branches from `origin/main` and commits there. Nobody pushes to `main`.
+2. `make verify` passes on the last commit, and leaves a record of it.
+3. The session pushes, opens the pull request and waits for CI. It reports DONE only when CI has passed on exactly this commit: CI runs on Linux from a clean copy, and finds what a session's own machine hides. A hook looks this up (`check.py ci`).
+4. A person reads and merges (D-06).
+5. The merge builds the images. A person [releases](operations.md#releasing-a-version) them.
+
+## Branches
+
+- One branch for one session's work, from `origin/main`, never from another open branch. A feature that needs an unmerged one is not ready, and the backlog doesn't offer it.
+- The name is `<stage or type>/<topic>`, for a feature `feat/F-NNN-<topic>`. The part before the slash decides which files may change (`tools/kit/protected.json`).
+- `spike/` branches are for measuring and are never merged. An ADR that quotes one names its commit.
+- GitHub deletes a branch when it is merged.
+
+## Commits
+
+Conventional Commits: `type(scope): what is different now`, at most 72 characters, no full stop. The body says why, if the title doesn't.
+
+- **Types:** `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `revert`.
+- **Scopes:** a module's name, or `platform`, `frontend`, `deploy`, `reference`, `spec`, `adr`, `discovery`, `design`, `backlog`, `kit`, `deps`.
+- A feature's commit ends with `Refs: F-NNN`.
+
+On the branch commits are a session's own notes. They may be many, and one in the middle may be red. What stays is one commit for each pull request, so **the pull request's title has to be a good commit title**, and that is what CI checks.
+
+Hooks on the session's machine: `pre-commit` formats and lints the staged files, `commit-msg` checks the title. There is no `pre-push` hook. WTrain ran its tests there; here the record of `make verify` already does that job, and a push of unfinished work, to keep it safe, should cost nothing.
+
+## Pull requests
+
+- One feature, one fix or one stage. About 600 changed lines without generated files; a larger feature was cut wrong, and its coherent part comes first.
+- The template asks for the evidence, the choices to judge and the Handover. A draft means that a person has to settle something first.
+- **Squash merge only.** `main` gets one commit for each pull request, each of which passed `make verify`. So `git bisect` works, and one `git revert` takes a feature back. The description becomes the commit's text, and `git log` shows the evidence without GitHub.
+- Agents don't merge, approve or change GitHub's settings. `.claude/settings.json` denies the commands.
+
+## When main has moved
+
+`main` accepts only a branch that contains its newest commit. Two features can each be right and wrong together, for example when one tightens a rule the other relies on, and here such a mistake would end up in what people pay.
+
+- **Merge `origin/main` into the branch; never rebase one that is pushed.** A rebase needs a forced push, which is denied, because it can destroy work that exists nowhere else. The extra merge commit disappears in the squash.
+- **No conflict:** whoever merges presses "Update branch" on GitHub and waits for CI. No session is needed.
+- **A conflict:** GitHub runs no CI at all while there is one. Start the same stage again with its name, for example `/feature F-012`. The session merges `origin/main`, settles the conflict so that both changes keep their meaning, and runs `make verify`. A generated file is never merged by hand: take either side, then run `make gen`.
+- After a night with several pull requests, merge them one after the other, the one that others wait for first. Each update costs one run of CI. Different modules rarely conflict ([S-07](scenarios.md): none of 14 pairs).
+
+A merge queue would do this by itself. GitHub offers it to organisations only, and this repository belongs to a person.
+
+## Taking a merged change back
+
+GitHub's button "Revert" makes a branch that may not change the backlog, so a feature is taken back on a branch `backlog/revert-F-NNN`: `git revert <commit>`, which also sets `passes` to false again. **A migration stays**, even if its code goes. `main` may already have been released, and [migrations only go forward](../adr/0005-storage-and-migrations.md#decision). A later one removes what nobody uses.
+
+If customers are affected, first [release the older commit](operations.md#releasing-a-version), then repair `main`.
+
+## What GitHub enforces
+
+A rule in a prompt holds until a session overlooks it. These hold always. The first five are in `.github/main-ruleset.json`, which the owner imports once ([how](../setup/first-steps.md)).
+
+| Setting | Value | Without it |
+| --- | --- | --- |
+| Changes to `main` | through a pull request only, administrators included | agents use an account that could push |
+| Required check | `verify`, and only if it comes from GitHub Actions | a red pull request can be merged, as 15 were |
+| Branch up to date before merging | yes | two good changes break `main` together |
+| Merge methods | squash only | red commits from the middle of the work reach `main` |
+| Forced push, deleting `main` | refused | history can be lost |
+| Text of a squash commit | title and description of the pull request | a list of notes instead of the evidence |
+| Delete merged branches | yes | |
+| Visibility | private (D-15) | a customer's files are public |
+
+`make github-check` asks GitHub whether `main` is locked, whether `verify` is required and whether the repository is private. The night runner asks the same and does not start otherwise.
+
+**Approvals are set to 0 for now.** Agents work with the owner's account, and GitHub lets nobody approve their own pull request: with 1, nothing could be merged. Merging is the approval. Once the agents have an account of their own, set it to 1.
+
+A private repository can have such rules only on a paid plan, GitHub Pro or higher ([source](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
+
+## What CI runs
+
+One workflow, `.github/workflows/ci.yml`, for every pull request. A job runs Make targets and nothing else, so that whatever is red there can be repeated here.
+
+| Job | Targets | Runs when the pull request changes |
+| --- | --- | --- |
+| `kit`, first | `protected-check`, `kit-check`, `spec-check`, `backlog-check`, `slice-check`, `reference-check`, and the title of the pull request | anything |
+| `static` | `gen-check`, `lint`, `typecheck` | anything but `docs/` and `.claude/` |
+| `backend` | `test-go`, `upgrade-test` | `backend/`, `deploy/`, `tools/reference/` |
+| `frontend` | `test-fe` | `frontend/`, `backend/api/`, `tools/reference/` |
+| `e2e` | `build`, `e2e` | `backend/`, `frontend/`, `deploy/`, `tests/`, `tools/reference/` |
+| `verify` | none; it fails if any job above failed or was cancelled | always |
+
+- **Few jobs, not one for each target.** GitHub rounds every job up to a full minute and each one prepares its machine again. WTrain's 19 jobs were billed 32 minutes for 21 minutes of work.
+- **`verify` needs `if: always()` and all other jobs in `needs`.** Otherwise GitHub skips it when another job fails, and [a skipped job counts as passed](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions).
+- **`kit` runs first, in about half a minute, and decides which of the others follow,** from the files that differ from `main`. A job of its own for that would cost a minute each time. If it can't tell, everything runs. A change to `Makefile`, `tools/kit/kit.mk` or `.github/` runs everything.
+- The title is asked from GitHub when the check runs, so that a corrected title needs only a second run and no commit.
+- **CI may not do less than `make verify`.** The feature that splits the job adds a test to `make kit-check`: every target that `verify` depends on is run by a job, and every job is among those `verify` waits for.
+- Nothing runs again after the merge except the images: the branch was up to date, so the same files have just passed.
+- A new push cancels the run before it. Every job has `timeout-minutes`, 20 at most: a test that hangs would otherwise use up to 6 hours.
+- `e2e` keeps pictures and traces of a failed journey for 7 days, so that a session can look at them.
+- Jobs of a pull request may only read, the repository and the pull request, and have no secrets. Actions of others are pinned by commit.
+
+Until there is product code there is one job, `verify`, which runs `make verify`.
+
+Two workflows stand beside it. `images.yml` runs after a merge that changed `backend/`, `frontend/` or `deploy/`, and is the only one that may write packages. `weekly.yml` does [what operations.md asks](operations.md#keeping-it-current) and keeps its result in one issue, which it opens or updates.
+
+## When a check is red
+
+| What happened | What a session does |
+| --- | --- |
+| A test or check fails | read it with `gh run view <run> --log-failed`, repeat the target here, repair the cause, `make verify`, push |
+| It fails only in CI | take CI's word. The usual causes are Linux, a clean copy, the name of the branch, or a test that depends on time or order. A test that is skipped on this system is run in a Linux container |
+| It fails now and then | repair or delete the test the same day ([rule](testing.md#kinds-of-tests)), never run it until it passes |
+| GitHub itself failed: the runner was lost, a download broke | `gh run rerun <run> --failed`, once, and say so in the pull request |
+| The same check is red on `main` | nothing else is built until a `fix/` pull request has repaired it |
+| GitHub did not start the job: "The job was not started because…" | stop with `Status: BLOCKED`, needed from the owner. A second run won't help |
+
+**Nothing is merged without CI,** also when it is only the account that stands in the way. That is how WTrain's 14 were merged. The night runner stops after two such sessions, so unchecked work doesn't pile up.
+
+Never a way to green: skipping or loosening a test, removing a job or a target, a wider tolerance, `--no-verify`. `REVIEW.md` treats each as an important finding.
+
+## What CI may cost
+
+GitHub charges nothing for a public repository. A private one has [an allowance for each month](https://docs.github.com/en/billing/concepts/product-billing/github-actions), about 2 000 minutes on Linux with the free plan and 3 000 with Pro, looked up on 27 December 2026.
+
+- **Limit: 15 billed minutes for a run of everything, 2 for one that changes only documents.** With three runs for each pull request, 3 000 minutes are enough for about 65 features a month. A private repository's machine has 2 cores instead of 4, so measure this when the jobs are split.
+- When a run needs more, make it faster before splitting it: cached packages, tests side by side in one job.
+- GitHub mails the owner at 90 % of the allowance, if that is switched on, so that the end of the minutes is a decision and not a surprise.
+
+## What the first features build
+
+`/backlog` takes these into M0, in this order. The first needs a person present, because Claude Code asks before it writes to `.husky/`.
+
+1. The hooks and the check of titles, with the types and scopes from [above](#commits).
+2. The jobs of `ci.yml`, each with the first target it runs, the choice by changed files, and the test that CI does no less than `make verify`. Proof: a pull request with one planted fault for each job is red, and one that changes only documents is billed 2 minutes at most.
+3. `images.yml`, with the first image that can be released.
+4. `weekly.yml`.
+5. With the second migration: a check that refuses a change to a migration that is on `main`.

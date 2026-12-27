@@ -248,3 +248,4 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 - What the subscription counts and what its limit stops: [accounts-subscription.md](accounts-subscription.md). Which facts are recorded: [accounts.md](accounts.md#record-of-changes).
 - Deployment, backups, and how long done events are kept: [operations.md](operations.md).
 - Which test proves what, and where expected numbers come from: [testing.md](testing.md).
+- Branches, pull requests, which CI job runs which target, and what GitHub enforces: [git-and-ci.md](git-and-ci.md).

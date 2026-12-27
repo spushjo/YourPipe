@@ -12,7 +12,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
-| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all eleven documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
+| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all twelve documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
 | `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
 | `/backlog` | Cuts the specification into features that can be built in parallel. | no | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
@@ -40,6 +40,7 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 | `make models`, `make usage` | apply the model settings; show what they cost |
 | `make start RUN=spec` | open a stage with its model |
 | `make night` | show what an unattended run would do now |
+| `make github-check` | show whether GitHub protects `main` and keeps the repository private |
 | `make help` | list the rest |
 
 ## Where things are
@@ -64,6 +65,8 @@ Nothing else belongs in the root. `make verify` and a hook refuse new entries; t
 | `GATE CLOSED` | It names what is missing. Merge that pull request, or answer the open decision with `/discover`. |
 | `Status: BLOCKED` | Answer the line "Needed from" in the pull request, then start the same stage again with its name. |
 | A session goes the wrong way | Press Esc and correct it. After the second time, type `/clear` and start again with a better sentence. |
+| A check is red, or never ran | [Git and CI](docs/spec/git-and-ci.md#when-a-check-is-red) says what to do. Don't merge without it. |
+| A pull request conflicts with `main` | Start its stage again with its name, such as `/feature F-012`. |
 | The same mistake twice | Leave a comment on the pull request. `/retro` turns it into a check. |
 | "can't change on branch" | The kit protects that file (`tools/kit/protected.json`). To change the kit by hand, use a branch named `kit/<topic>`. |
 | "differs from .claude/models.toml" | Run `make models` on a `kit/` branch and commit. |
