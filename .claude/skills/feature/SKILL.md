@@ -73,7 +73,7 @@ When the spec leaves something open, settle it yourself if either answer is safe
 2. If every criterion holds, set this feature's `passes` to true. Nothing else in that file may change.
 3. Commit as `feat(<module>): <what a user can do now> (F-NNN)`, which is the pull request's title too, then run `make verify` on the committed state. It records the pass, and the record is what counts.
 4. Push the branch and open the pull request with the template. Show the red and green runs, the reviewers' verdicts, and the choices you made. If you learned something later sessions need, write it under "Rule proposals". A person merges.
-5. Wait for CI with `gh pr checks <link> --watch`. If it is red or did not start, `docs/spec/git-and-ci.md`, "When a check is red", says what to do.
+5. Wait for CI with `gh pr checks <link> --watch`. If it is red or did not start, `docs/spec/development/git-and-ci.md`, "When a check is red", says what to do.
 
 ## 5. Stop
 

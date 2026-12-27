@@ -1,4 +1,4 @@
-"""The rules of docs/spec/periods.md, written a second time and independently, so that the product can be checked against them."""
+"""The rules of docs/spec/modules/periods/calculation.md, written a second time and independently, so that the product can be checked against them."""
 from __future__ import annotations
 
 import datetime as dt
@@ -39,7 +39,7 @@ class Day:
     reading: Reading | None = None
     copied_from: dt.date | None = None
     cause: str | None = None  # heat_off, meter_failed
-    typed: str | None = None  # the reason, if a person typed the values; the day counts like a reading (metering.md)
+    typed: str | None = None  # the reason, if a person typed the values; the day counts like a reading (readings.md)
 
     def value(self, name: str) -> Decimal | None:
         r = self.reading

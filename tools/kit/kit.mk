@@ -12,7 +12,7 @@ kit-check: ## The kit itself: settings, skills, agents, prompt-test files, and t
 	$(PYTHON) -m unittest discover -s tools/kit/tests
 	node --test tools/kit/tests/hooks.test.mjs
 
-spec-check: ## Spec and ADRs: headers, links, no open decision under a finished text
+spec-check: ## Spec, ADRs and design: headers, links, maps, no open decision under a finished text
 	$(PYTHON) tools/kit/check.py spec
 
 backlog-check: ## The feature list, and that this branch changed only what it may
@@ -44,7 +44,7 @@ ARMS ?= none
 CASE ?= *
 # The runs get a shell only where Claude Code can confine it. On Windows it can't and refuses to start, so domain-auditor calculates by hand there.
 EVAL_SHELL = $(if $(filter Windows_NT,$(OS)),,--allow-tools 'Bash(python3:*)')
-prompt-tests: ## The reviewers against six cases with known answers (uses your plan; RUNS=2 at most, CASE='critic-*' for some, ARMS=with-without doubles it)
+prompt-tests: ## The reviewers against seven cases with known answers (uses your plan; RUNS=2 at most, CASE='critic-*' for some, ARMS=with-without doubles it)
 	$(if $(filter 1 2,$(RUNS)),,$(error RUNS is 1 or 2))
 	claude plugin eval .claude --no-publish $(EVAL_SHELL) --case '$(CASE)' --runs $(RUNS) --ablation $(ARMS) --judge-model sonnet -j 6
 

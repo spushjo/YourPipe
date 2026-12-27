@@ -9,7 +9,7 @@
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
     python3 tools/kit/check.py ci PULL_REQUEST_LINK        whether CI passed on this commit, and what to do if it didn't
-    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/git-and-ci.md says
+    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/development/git-and-ci.md says
 
 Approved means merged: a stage counts only when its output is on main, and only a person merges.
 Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
@@ -25,16 +25,35 @@ import subprocess
 import sys
 from pathlib import Path
 
+import spec_lists
+
 # In writing order, as .claude/skills/spec/documents.md describes them.
-DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations", "git-and-ci"]
-# decisions.md still uses the first names, and only a discover/ branch may change it. Delete this once it has the new ones.
-RENAMED = {"02-readings": "ingestion", "03-periods": "periods", "04-journals": "journals", "05-accounts": "accounts", "09-operations": "operations"}
+# A topic is a folder of docs/spec, and what a decision can block; docs/spec/README.md is the map of all documents.
+DOCS = {
+    "product": ["product/overview", "product/journeys", "product/capabilities"],
+    "system": [f"system/{d}" for d in ("architecture", "scenarios", "data", "states-and-invariants", "storage", "api", "events")],
+    "accounts": [f"modules/accounts/{d}" for d in ("users", "organisations", "subscription", "payment", "messages", "record-of-changes", "full-download", "data", "api")],
+    "metering": [f"modules/metering/{d}" for d in ("meters", "readings", "data", "api")],
+    "ingestion": [f"modules/ingestion/{d}" for d in ("files", "device-profiles", "data", "api")],
+    "periods": [f"modules/periods/{d}" for d in ("dates", "calculation", "closing", "comparison", "data", "api")],
+    "journals": [f"modules/journals/{d}" for d in ("making-and-sending", "form", "templates", "data", "api")],
+    "interface": [f"interface/{d}" for d in ("frame", "month", "period", "other-pages", "texts", "frontend", "motion", "motion-of-actions")],
+    "public-site": [f"public-site/{d}" for d in ("pages", "look", "search", "texts")],
+    "development": [f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci")],
+    "operations": [f"operations/{d}" for d in ("environments", "releasing", "proxy-and-limits", "data-and-backups", "monitoring", "settings")],
+}
+SPEC = "docs/spec"
+MAP = f"{SPEC}/README.md"
+DESIGN = "docs/design"
+DESIGN_MAP = f"{DESIGN}/README.md"
+PUBLIC_PICTURES = f"{DESIGN}/screens/public-site/README.md"  # specified after the other pictures had been approved
+WORDS = 3000  # a longer document is two topics, or is read by nobody
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
-    "spec": ["docs/spec/architecture.md"],
-    "design": ["docs/spec/screens.md"],
-    "backlog": ["docs/spec/architecture.md", *[f"docs/spec/{d}.md" for d in DOCS], "docs/design/approved.md"],
+    "spec": [f"{SPEC}/system/architecture.md"],
+    "design": [f"{SPEC}/{d}.md" for d in DOCS["interface"]],
+    "backlog": [MAP, *[f"{SPEC}/{d}.md" for files in DOCS.values() for d in files], DESIGN_MAP],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
@@ -87,7 +106,7 @@ def decisions(text: str | None) -> dict[str, dict]:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if len(cells) != 5 or not re.fullmatch(r"D-\d{2}", cells[0]) or cells[2] not in STATUSES or cells[0] in rows:
             raise Broken(f"{DECISIONS}: can't read this row (ID | Decision | {', '.join(sorted(STATUSES))} | Blocks | Source): {line[:100]}")
-        blocks = [] if cells[3] in ("-", "") else [RENAMED.get(b.strip(), b.strip()) for b in cells[3].split(",")]
+        blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
         for b in blocks:
             if b not in STAGES and b not in DOCS:
                 raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a spec document")
@@ -112,6 +131,8 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
     if stage != "architecture" and not any("Status: Accepted" in (repo.on(ref, p) or "") for p in
                                            (repo.git("ls-tree", "-r", "--name-only", ref, "docs/adr/") or "").split()):
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
+    if stage == "backlog" and repo.on(ref, PUBLIC_PICTURES) is None:
+        missing.append(f"{PUBLIC_PICTURES} is not on {ref}, so the public pages have no pictures; run /screens public pages")
     return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
 
 
@@ -133,8 +154,8 @@ def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     for s in STAGES:
         shut = gate(repo, ref, s)
         print(f"{'open  ' if not shut else 'closed'} {s}" + (f": {shut[0]}" + (f" (and {len(shut) - 1} more)" if len(shut) > 1 else "") if shut else ""))
-    written = [d for d in ["architecture", *DOCS] if repo.on(ref, f"docs/spec/{d}.md") is not None]
-    print(f"spec documents on {ref}: {', '.join(written) or 'none'}")
+    written = [topic for topic, files in DOCS.items() if all(repo.on(ref, f"{SPEC}/{d}.md") is not None for d in files)]
+    print(f"complete on {ref}, of the specification: {', '.join(written) or 'nothing'}")
     return 0
 
 
@@ -175,17 +196,54 @@ def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str
     return list(dict.fromkeys(out))
 
 
+def spec_files(repo: Repo) -> dict[str, Path]:
+    """Each document of the specification by its name, such as `modules/periods/closing`. The map is none of them."""
+    base = repo.root / SPEC
+    return {p.relative_to(base).with_suffix("").as_posix(): p for p in sorted(base.rglob("*.md")) if p != repo.root / MAP}
+
+
+def documents(repo: Repo) -> dict[str, str]:
+    """The text of each document of the specification by its name, and the ADR that names the timers."""
+    docs = {name: p.read_text(encoding="utf-8") for name, p in spec_files(repo).items()}
+    for p in (repo.root / "docs/adr").glob("0008-*.md"):
+        docs["adr-0008"] = p.read_text(encoding="utf-8")
+    return docs
+
+
+def design(repo: Repo) -> list[str]:
+    """The approved design: a map of its documents, and pictures in folders that each have a list."""
+    base, bad = repo.root / DESIGN, []
+    if not (repo.root / DESIGN_MAP).is_file():
+        return bad
+    leads = {}
+    for p in sorted(base.rglob("*.md")):
+        name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
+        targets = re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", without_code(text))
+        leads[p] = {(p.parent / t.partition("#")[0]).resolve() for t in targets if not t.startswith("#")}
+        bad += [f"{name}: link {e}" for t in targets if (e := broken_link(repo, p.parent, p.name + t if t.startswith("#") else t))]
+        if (n := len(text.split())) > WORDS:
+            bad.append(f"{name}: {n} words, at most {WORDS}: split it by topic")
+    on_map = leads[repo.root / DESIGN_MAP]
+    bad += [f"{DESIGN_MAP}: {p.relative_to(base).as_posix()} is not on the map" for p in leads if p != repo.root / DESIGN_MAP and p.resolve() not in on_map]
+    bad += [f"{p.relative_to(repo.root).as_posix()}: not in the README.md of its folder"
+            for p in sorted(base.rglob("*.png")) if p.resolve() not in leads.get(p.parent / "README.md", set())]
+    return bad
+
+
 def spec(repo: Repo) -> int:
     bad, defaults = [], {}
     found = decisions(repo.here(DECISIONS))
-    files = [p for d in ("docs/spec", "docs/adr") for p in sorted((repo.root / d).glob("*.md")) if p.name != "README.md"]
+    of_spec = {p: name for name, p in spec_files(repo).items()}
+    files = [*of_spec, *(p for p in sorted((repo.root / "docs/adr").glob("*.md")) if p.name != "README.md")]
     adrs = {m[1] for p in files if (m := re.match(r"(\d{4})-", p.name))}
     for p in files:
         name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
         plain = without_code(text)
-        if name.startswith("docs/spec/"):
-            for i, where in resting(p.stem, text, found):
+        if p in of_spec:
+            for i, where in resting(of_spec[p], text, found):
                 defaults.setdefault(i, []).append(where)
+            if (n := len(text.split())) > WORDS:
+                bad.append(f"{name}: {n} words, at most {WORDS}: split it by topic")
             bad += [f"{name}: no line starts with '{w}'" for w in ("Summary:", "Read this when:") if not re.search(f"^{w} \\S", text, re.M)]
         elif not re.search(r"^Status: (Proposed|Accepted|Superseded by ADR-\d{4})\b", text, re.M):
             bad.append(f"{name}: needs a line 'Status: Proposed', 'Accepted' or 'Superseded by ADR-NNNN'")
@@ -201,6 +259,12 @@ def spec(repo: Repo) -> int:
             err = broken_link(repo, p.parent, p.name + target if own else target)
             if err:
                 bad.append(f"{name}: link {err}")
+    if (text := repo.here(MAP)) is not None:
+        linked = {t.partition("#")[0] for t in re.findall(r"\]\(([^)\s]+)\)", without_code(text))}
+        bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
+        bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
+                if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
+    bad += spec_lists.problems(documents(repo)) + design(repo)
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
         print("Rests on a default, to be rewritten if the answer changes:")
@@ -258,6 +322,29 @@ def ready(features: list[dict]) -> list[dict]:
     return [f for f in features if not f["passes"] and done.issuperset(f["depends_on"])]
 
 
+def uncovered(repo: Repo, data: dict) -> list[str]:
+    """What the specification demands and no feature delivers, and what a feature delivers and no document demands.
+
+    A thing on a list (a request, an event, a table, an address ...) needs a feature that names it in `covers`. A heading needs one that
+    names it as the source of a criterion or in `spec_refs`. Either may stand in `left_out` instead, with the reason."""
+    docs = documents(repo)
+    docs.pop("adr-0008", None)
+    demanded, features = spec_lists.required(docs), data["features"]
+    out = {x["what"]: x["why"] for x in data.get("left_out", [])}
+    covered = {c for f in features for c in f["covers"]}
+    bad = [f"{f['id']} covers {c!r}, which no document lists: it is invented, or misspelt" for f in features for c in f["covers"] if c not in demanded]
+    bad += [f"{n} ({d}) is covered by no feature and not in left_out" for n, d in demanded.items() if n not in covered and n not in out]
+    read = {r for f in features for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])]}
+    known = set(demanded)
+    for name, heading in spec_lists.headings(docs):
+        path = f"{SPEC}/{name}.md"
+        place = f"{path}#{next(iter(anchors('# ' + heading)))}"
+        known |= {path, place}
+        if place not in read and place not in out and path not in out:
+            bad.append(f"{place} is read by no feature and not in left_out")
+    return bad + [f"left_out names {w!r}, which the specification doesn't have" for w in out if w not in known]
+
+
 def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
     text = repo.here(FEATURES)
     if text is None:
@@ -272,8 +359,10 @@ def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
             if f["id"] in seen:
                 bad.append(f"{f['id']} appears twice")
             bad += [f"{f['id']} depends on {d}, which does not come before it" for d in f["depends_on"] if d not in seen]
-            bad += [f"{f['id']}: {e}" for r in f["spec_refs"] if (e := broken_link(repo, repo.root, r))]
+            bad += [f"{f['id']}: {e}" for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])] if (e := broken_link(repo, repo.root, r))]
             seen.add(f["id"])
+        if not bad:
+            bad = uncovered(repo, json.loads(text))
     branch = branch or repo.branch()
     before = repo.on(against, FEATURES) if against else None
     if before is not None and not branch.startswith("backlog/"):
@@ -466,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
             return ci(repo, a.link)
         if a.what == "github":
             bad = github(repo)
-            print("\n".join([*bad, "How to set it: docs/spec/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
+            print("\n".join([*bad, "How to set it: docs/spec/development/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/development/git-and-ci.md says")
             return 1 if bad else 0
         return stamp(repo, a.verify)
     except Broken as e:

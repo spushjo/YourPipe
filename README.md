@@ -2,7 +2,7 @@
 
 A web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Claude Code and Claude Design specify, design and build it, mostly without anyone watching; you decide and merge.
 
-`python3 tools/kit/check.py stage` shows which stage is next, and [Where progress stands](docs/spec/git-and-ci.md#where-progress-stands) how to see the rest.
+`python3 tools/kit/check.py stage` shows which stage is next, and [Where progress stands](docs/spec/development/git-and-ci.md#where-progress-stands) how to see the rest.
 
 ## How work moves
 
@@ -12,7 +12,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
-| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all twelve documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
+| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
 | `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
 | `/backlog` | Cuts the specification into features that can be built in parallel. | no | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
@@ -45,7 +45,7 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 
 ## A night without you
 
-Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/git-and-ci.md#what-github-enforces).
+Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/development/git-and-ci.md#what-github-enforces).
 
 ```sh
 make night                                        # what would run, and whether it is safe
@@ -68,9 +68,10 @@ Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the Gi
 | --- | --- |
 | `.claude/` | what Claude works by: `CLAUDE.md` (told to every session), `models.toml`, `skills/` (the stages), `agents/` (the reviewers), `rules/`, `hooks/`, `evals/` (prompt tests) |
 | `docs/discovery/` | evidence from the customer's files, decisions, open questions, names |
-| `docs/spec/`, `docs/adr/`, `docs/design/` | specification, architecture decisions, approved screens; written by the stages |
+| `docs/spec/` | the specification; [its map](docs/spec/README.md) says where to look |
+| `docs/adr/` | architecture decisions |
+| `docs/design/` | the approved pictures, sizes and components; [its map](docs/design/README.md) says where to look |
 | `docs/backlog/` | the list of features and its format |
-| `docs/setup/` | what comes from WTrain, until the first milestone is built |
 | `tools/kit/` | the checks, the night runner, the model settings tool |
 | `backend/`, `frontend/`, `deploy/`, `tests/` | the product, once it is being built |
 | `REVIEW.md` | what a code review must catch. Claude's review looks for it in the root only. |
@@ -84,7 +85,7 @@ Nothing else belongs in the root. `make verify` and a hook refuse new entries; t
 | `GATE CLOSED` | It names what is missing. Merge that pull request, or answer the open decision with `/discover`. |
 | `Status: BLOCKED` | Answer the line "Needed from" in the pull request, then start the same stage again with its name. |
 | A session goes the wrong way | Press Esc and correct it. After the second time, type `/clear` and start again with a better sentence. |
-| A check is red, or never ran | [Git and CI](docs/spec/git-and-ci.md#when-a-check-is-red) says what to do. Don't merge without it. |
+| A check is red, or never ran | [Git and CI](docs/spec/development/git-and-ci.md#when-a-check-is-red) says what to do. Don't merge without it. |
 | A pull request conflicts with `main` | Start its stage again with its name, such as `/feature F-012`. |
 | The same mistake twice | Leave a comment on the pull request. `/retro` turns it into a check. |
 | "can't change on branch" | The kit protects that file (`tools/kit/protected.json`). To change the kit by hand, use a branch named `kit/<topic>`. |

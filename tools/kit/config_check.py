@@ -82,7 +82,7 @@ def main() -> int:
                *sorted((claude / "skills").glob("*/*.md")), *sorted((ROOT / "docs").glob("*/*.md"))]
     for p in dict.fromkeys(prompts):
         text = p.read_text(encoding="utf-8")
-        named = re.findall(r"(?<![\w/.-])((?:\.claude|tools/kit|docs/setup|docs/discovery)/[\w./-]+\.(?:md|mjs|py|json|csv|xlsx))\b", text)
+        named = re.findall(r"(?<![\w/.-])((?:\.claude|tools/kit|docs/spec|docs/adr|docs/design|docs/discovery)/[\w./-]+\.(?:md|mjs|py|json|csv|xlsx))\b", text)
         bad.extend(f"{p.relative_to(ROOT).as_posix()}: names {n}, which does not exist" for n in sorted(set(named)) if n not in LATER and not (ROOT / n).exists())
     if (n := guide.read_text(encoding="utf-8").count("\n")) > 120:
         bad.append(f"CLAUDE.md has {n} lines; every session pays for each one, so keep it under 120")

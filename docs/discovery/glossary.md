@@ -1,6 +1,6 @@
 # Glossary
 
-One name for each thing, in documents, code and database. The Russian words are what users read; the names on the right are proposals until `data-model.md` settles them. "Confirm" marks a meaning taken from context that the customer has not confirmed.
+One name for each thing, in documents, code and database. The Russian words are what users read; the names on the right are proposals until the specification settles them. "Confirm" marks a meaning taken from context that the customer has not confirmed.
 
 ## The business
 
@@ -80,6 +80,12 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | Оплачено до | The last day of the last term | paid date |
 | Модель прибора | What a profile is made for | device model |
 | Образец | A file on which a profile is tried | sample |
+| - | Which figures somebody saw before they closed a period, as one short text | fingerprint |
+| Согласие | What a person agrees to before we store their name and email | consent |
+| Оферта | The conditions a payer accepts by paying | offer (`offer_version`); in the tables "offer" alone is the file's value above |
+| Политика | What we store about people, why and how long | policy |
+| - | The pages for whoever isn't signed in | public site |
+| - | Programs that play the mail server and the bank for tests and the test server | stand-ins |
 
 ## Status codes seen
 

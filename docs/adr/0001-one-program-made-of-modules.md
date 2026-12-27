@@ -8,7 +8,7 @@ Date: 2026-12-26
 
 WTrain's backend is cut by technical layer. One feature touches a median of 5 packages, 15 of 19 features edited one route file, and no part can run on its own. Here several customers share an installation (D-01), sessions work unattended and in parallel (D-06), and parts must be able to become services later (D-07).
 
-Three designs were judged by the [scenarios](../spec/scenarios.md). "Measured" means on the spike or on WTrain's history; the rest is reasoning.
+Three designs were judged by the [scenarios](../spec/system/scenarios.md). "Measured" means on the spike or on WTrain's history; the rest is reasoning.
 
 | Scenario | WTrain's layers | One program of modules | Services from the first day |
 | --- | --- | --- | --- |
@@ -75,4 +75,4 @@ How far to trust them:
 
 - `slice_check.py spread` shows more than one feature in four touching two modules: the cut is wrong.
 - One module holds more than half of the open features for two milestones: cut it.
-- `ingestion` needs its own scaling: take it out ([how](../spec/architecture.md#taking-a-module-out)). That is planned for, not a change of mind.
+- `ingestion` needs its own scaling: take it out ([how](../spec/system/architecture.md#taking-a-module-out)). That is planned for, not a change of mind.

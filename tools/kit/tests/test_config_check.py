@@ -52,6 +52,7 @@ class ConfigCheck(unittest.TestCase):
 
     def test_silent_mistakes_are_named(self):
         for name, old, new, words in (
+            (".claude/CLAUDE.md", "docs/discovery/evidence.md", "docs/spec/gone.md", "CLAUDE.md: names docs/spec/gone.md, which does not exist"),
             (SKILL, "disable-model-invocation:", "disable-model-invocations:", "'disable-model-invocations' is not a field"),
             (SKILL, "---\nname", "\n---\nname", "must start on line 1"),
             (SKILL, "effort: high", "effort: low", "SKILL.md: model or effort differs"),
