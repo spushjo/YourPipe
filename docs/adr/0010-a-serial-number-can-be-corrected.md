@@ -12,7 +12,7 @@ Date: 2026-12-26
 
 This replaces that half-sentence of ADR-0007; the rest of it stands.
 
-- A meter's **id** never changes. Its **serial number** and model can be corrected, with a reason ([rule](../spec/metering.md#correcting-what-was-typed)).
+- A meter's **id** never changes. Its **serial number** and model can be corrected, with a reason ([rule](../spec/modules/metering/meters.md#correcting-what-was-typed)).
 - `metering.meter_added.v1` keeps the number the meter was added with. A correction publishes `metering.meter_changed.v1` with the meter's id and the number it has now.
 - A consumer uses the number of an event only to find what waits for it, and then asks `metering` for the meters with this number. So an old event can't bring an old number back.
 
@@ -25,4 +25,4 @@ This replaces that half-sentence of ADR-0007; the rest of it stands.
 
 - `ingestion.import` listens to both events.
 - Files that were accepted under the wrong number belong to another device. `metering` takes their days away with the correction, and `ingestion` reads them again. Closed periods get corrections by this, which is right: their journals showed another building's heat.
-- A journal keeps the number that was printed on it ([what a journal freezes](../spec/journals.md#closing-a-period-and-making-its-journal)).
+- A journal keeps the number that was printed on it ([what a journal freezes](../spec/modules/journals/making-and-sending.md#closing-a-period-and-making-its-journal)).

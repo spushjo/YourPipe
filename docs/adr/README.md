@@ -1,6 +1,6 @@
 # Architecture decisions
 
-One decision per file. To change an accepted one, write a new one that supersedes it. The scenarios that judged them are in [scenarios.md](../spec/scenarios.md), the result in [architecture.md](../spec/architecture.md).
+One decision per file. To change an accepted one, write a new one that supersedes it. The scenarios that judged them are in [Architecture scenarios](../spec/system/scenarios.md), the result in [Architecture](../spec/system/architecture.md).
 
 | No. | Decides |
 | --- | --- |

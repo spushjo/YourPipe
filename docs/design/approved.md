@@ -11,7 +11,7 @@ It is approved once the pull request that brought it is merged.
 | Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798372697-90d1`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
-What a page contains and says is in [screens.md](../spec/screens.md) and [screens-texts.md](../spec/screens-texts.md). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
+What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
 
 ## What is made up in the pictures
 
@@ -93,7 +93,7 @@ Measured in a browser on dtf.ru and in DTF's own render, then at 58 points on ou
 | Links in tables are at least 24 px high | target size |
 | Numbers in badges instead of a dot | a dot says by its colour alone that something waits, and not how much |
 
-The arrangement of the pages is decided in [screens.md](../spec/screens.md), not by DTF:
+The arrangement of the pages is decided in [the same documents](../spec/README.md#interface), not by DTF:
 
 | What | Why |
 | --- | --- |
@@ -107,7 +107,7 @@ Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; 
 
 ## Motion
 
-What moves, how fast and in which order is decided in [screens-motion.md](../spec/screens-motion.md). On the page [Motion](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-motion) of the design it can be played on the approved screens. Press the small triangle above a board, and the board reacts to clicks; then "Play" inside it runs the whole scene, "5× slower" shows how it is made, and most of what one would click there can be clicked. Nothing starts by itself. There are no pictures of these boards here, because a still picture shows nothing of them.
+What moves, how fast and in which order is decided in [Motion](../spec/interface/motion.md). On the page [Motion](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-motion) of the design it can be played on the approved screens. Press the small triangle above a board, and the board reacts to clicks; then "Play" inside it runs the whole scene, "5× slower" shows how it is made, and most of what one would click there can be clicked. Nothing starts by itself. There are no pictures of these boards here, because a still picture shows nothing of them.
 
 | Board | Plays |
 | --- | --- |
@@ -148,7 +148,7 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Messages](screens/messages.png), [dark](screens/messages-dark.png) | the open bell looked closed | it is lit and turned as in DTF |
 | [Adding a building](screens/building-add.png) | the example of an error had a letter that looks like a digit | "около 30 070" |
 | [Checking a payment](screens/pay-checking.png) | grey bars that looked like missing text | the form the result will have |
-| [Closing the organisation](screens/close-org.png) | one had to type « » | any quotation marks count ([accounts.md](../spec/accounts.md)) |
+| [Closing the organisation](screens/close-org.png) | one had to type « » | any quotation marks count ([Organisations, members, buildings](../spec/modules/accounts/organisations.md)) |
 | [A building on a phone](screens/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
 Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.

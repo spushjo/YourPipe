@@ -65,9 +65,9 @@ This matters twice. A part that shares its types, errors and tables with the res
 
 | From WTrain | Take | Change on the way |
 | --- | --- | --- |
-| `Makefile`, `.github/workflows/`, `.golangci.yml`, `frontend/.husky/` | targets, jobs, linters, commit hooks | what belongs to the Go program goes into `backend/`, Docker and installation into `deploy/`. Add the targets to `verify` beside the kit's five, which `check.py stamp` insists on. The CI jobs are those of `docs/spec/git-and-ci.md`. `.husky` is protected like `.claude/`, so do this feature with a person present |
+| `Makefile`, `.github/workflows/`, `.golangci.yml`, `frontend/.husky/` | targets, jobs, linters, commit hooks | what belongs to the Go program goes into `backend/`, Docker and installation into `deploy/`. Add the targets to `verify` beside the kit's five, which `check.py stamp` insists on. The CI jobs are those of `docs/spec/development/git-and-ci.md`. `.husky` is protected like `.claude/`, so do this feature with a person present |
 | `tools/openapigen/`, `internal/web/routes.go` | the generator and the idea of declared routes | routes are declared in each module and joined at start-up |
 | `frontend/` configuration, `src/shared/`, `src/widgets/app-shell/`, `src/features/switch-theme/` | the 24 components of the kit, the API client, formatting, the frame | text in Russian; remove the outbox; the table needs fixed headers, wide layouts and marks for days |
 | `.claude/rules/frontend.md` | the layers, styles and accessibility rules | remove the outbox and unit rules; numbers are formatted for Russian; the phone is not the main screen |
 | `docs/design/`, `tools/dtfmeasure/` | the map and the measuring script | measured on DTF version `1798130632-5d3d`; on 26 December 2026 the design system was at `1798264816-71c6`, so measure again |
-| `tools/speccheck/` | nothing now; `tools/kit/check.py` covers what is needed | its check that every endpoint appears in a feature is worth adding once `docs/spec/api.md` exists |
+| `tools/speccheck/` | nothing now; `tools/kit/check.py` covers what is needed | its check that every endpoint appears in a feature is worth adding once the requests are specified; done in `make backlog-check` |
