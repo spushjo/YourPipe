@@ -235,12 +235,12 @@ class Stage(Repo):
                 self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
 
     def test_the_backlog_waits_for_the_pictures_of_the_public_pages(self):
-        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/system/architecture.md": DOC, "docs/design/approved.md": "# Approved\n",
+        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/system/architecture.md": DOC, "docs/design/README.md": "# Approved\n",
                   "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n", **{f"docs/spec/{d}.md": DOC for files in check.DOCS.values() for d in files}})
         code, out = self.run_check("stage", "--require", "backlog")
         self.assertEqual(code, 3, out)
-        self.assertIn("no pictures of the public pages", out)
-        self.add({"docs/design/approved.md": "# Approved\n\n### Public site\n"})
+        self.assertIn("the public pages have no pictures", out)
+        self.add({"docs/design/screens/public-site/README.md": "# Pictures: public pages\n"})
         self.assertEqual(self.run_check("stage", "--require", "backlog")[0], 0)
 
     def test_a_proposed_adr_does_not_open_the_gate(self):
@@ -345,6 +345,26 @@ class Lists(Repo):
         code, out = self.run_check("spec")
         self.assertEqual(code, 1)
         self.assertIn("split it by topic", out)
+
+    def test_every_picture_and_document_of_the_design_can_be_found(self):
+        self.put()
+        good = {"docs/design/README.md": "# Design\n\n- [Sizes](sizes.md)\n- [A period](screens/period/README.md)\n", "docs/design/sizes.md": "# Sizes\n",
+                "docs/design/screens/period/README.md": "# Pictures\n\n[computer](period.png)\n", "docs/design/screens/period/period.png": ""}
+        write(self.root, good)
+        self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
+        for changed, finding in (({"docs/design/screens/period/day.png": ""}, "period/day.png: not in the README.md of its folder"),
+                                 ({"docs/design/screens/loose.png": ""}, "screens/loose.png: not in the README.md of its folder"),
+                                 ({"docs/design/motion.md": "# Motion\n"}, "motion.md is not on the map"),
+                                 ({"docs/design/sizes.md": "[gone](gone.md)\n"}, "docs/design/sizes.md: link gone.md does not exist"),
+                                 ({"docs/design/sizes.md": "word " * (check.WORDS + 1)}, "split it by topic")):
+            with self.subTest(finding):
+                write(self.root, changed)
+                code, out = self.run_check("spec")
+                self.assertEqual(code, 1)
+                self.assertIn(finding, out)
+                for name in changed:
+                    (self.root / name).unlink()
+                write(self.root, good)
 
     def test_lists_that_fit_give_no_finding(self):
         self.put()

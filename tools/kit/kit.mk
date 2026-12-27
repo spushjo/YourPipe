@@ -12,7 +12,7 @@ kit-check: ## The kit itself: settings, skills, agents, prompt-test files, and t
 	$(PYTHON) -m unittest discover -s tools/kit/tests
 	node --test tools/kit/tests/hooks.test.mjs
 
-spec-check: ## Spec and ADRs: headers, links, no open decision under a finished text
+spec-check: ## Spec, ADRs and design: headers, links, maps, no open decision under a finished text
 	$(PYTHON) tools/kit/check.py spec
 
 backlog-check: ## The feature list, and that this branch changed only what it may

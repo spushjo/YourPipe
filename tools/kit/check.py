@@ -44,17 +44,19 @@ DOCS = {
 }
 SPEC = "docs/spec"
 MAP = f"{SPEC}/README.md"
+DESIGN = "docs/design"
+DESIGN_MAP = f"{DESIGN}/README.md"
+PUBLIC_PICTURES = f"{DESIGN}/screens/public-site/README.md"  # specified after the other pictures had been approved
 WORDS = 3000  # a longer document is two topics, or is read by nobody
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
     "spec": [f"{SPEC}/system/architecture.md"],
     "design": [f"{SPEC}/{d}.md" for d in DOCS["interface"]],
-    "backlog": [MAP, *[f"{SPEC}/{d}.md" for files in DOCS.values() for d in files], "docs/design/approved.md"],
+    "backlog": [MAP, *[f"{SPEC}/{d}.md" for files in DOCS.values() for d in files], DESIGN_MAP],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
-PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site were specified after the other pictures had been approved
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
@@ -129,8 +131,8 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
     if stage != "architecture" and not any("Status: Accepted" in (repo.on(ref, p) or "") for p in
                                            (repo.git("ls-tree", "-r", "--name-only", ref, "docs/adr/") or "").split()):
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
-    if stage == "backlog" and PUBLIC_PICTURES not in (repo.on(ref, "docs/design/approved.md") or PUBLIC_PICTURES):
-        missing.append(f"docs/design/approved.md on {ref} has no pictures of the public pages (heading '{PUBLIC_PICTURES}'); run /screens public pages")
+    if stage == "backlog" and repo.on(ref, PUBLIC_PICTURES) is None:
+        missing.append(f"{PUBLIC_PICTURES} is not on {ref}, so the public pages have no pictures; run /screens public pages")
     return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
 
 
@@ -208,6 +210,26 @@ def documents(repo: Repo) -> dict[str, str]:
     return docs
 
 
+def design(repo: Repo) -> list[str]:
+    """The approved design: a map of its documents, and pictures in folders that each have a list."""
+    base, bad = repo.root / DESIGN, []
+    if not (repo.root / DESIGN_MAP).is_file():
+        return bad
+    leads = {}
+    for p in sorted(base.rglob("*.md")):
+        name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
+        targets = re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", without_code(text))
+        leads[p] = {(p.parent / t.partition("#")[0]).resolve() for t in targets if not t.startswith("#")}
+        bad += [f"{name}: link {e}" for t in targets if (e := broken_link(repo, p.parent, p.name + t if t.startswith("#") else t))]
+        if (n := len(text.split())) > WORDS:
+            bad.append(f"{name}: {n} words, at most {WORDS}: split it by topic")
+    on_map = leads[repo.root / DESIGN_MAP]
+    bad += [f"{DESIGN_MAP}: {p.relative_to(base).as_posix()} is not on the map" for p in leads if p != repo.root / DESIGN_MAP and p.resolve() not in on_map]
+    bad += [f"{p.relative_to(repo.root).as_posix()}: not in the README.md of its folder"
+            for p in sorted(base.rglob("*.png")) if p.resolve() not in leads.get(p.parent / "README.md", set())]
+    return bad
+
+
 def spec(repo: Repo) -> int:
     bad, defaults = [], {}
     found = decisions(repo.here(DECISIONS))
@@ -242,7 +264,7 @@ def spec(repo: Repo) -> int:
         bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
         bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
                 if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
-    bad += spec_lists.problems(documents(repo))
+    bad += spec_lists.problems(documents(repo)) + design(repo)
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
         print("Rests on a default, to be rewritten if the answer changes:")

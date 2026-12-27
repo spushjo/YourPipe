@@ -23,7 +23,7 @@ The request, empty for the whole backlog: $ARGUMENTS
 
 ## Cut
 
-Read every document on the map, `docs/spec/README.md`, the ADRs and `docs/design/approved.md`. Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`.
+Read every document on the map, `docs/spec/README.md`, the ADRs, and `docs/design/README.md` with what it links to. Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`.
 
 - A feature is a slice someone can see working, from the database to the screen or the API, that fits one session and about 600 changed lines without generated files.
 - It changes one module. When a user's step needs two modules, the first feature adds the contract and the second uses it.
@@ -34,7 +34,7 @@ Read every document on the map, `docs/spec/README.md`, the ADRs and `docs/design
 - Each criterion names an input, an action and a result one can watch fail. Expected numbers are named by their place in `tools/reference/expected/`, not copied.
 - Put what is most uncertain early. Here that is the numbers and isolation, not the screens.
 
-Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/operations/environments.md#the-test-server). Its first features carry over from WTrain what `docs/setup/from-wtrain.md` lists, adapted to the ADRs. After M0 the workflow itself is proven, before much is built on it.
+Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/operations/environments.md#the-test-server). Its first features carry over from WTrain what `docs/spec/development/repository.md` lists under "What the first features take from WTrain". After M0 the workflow itself is proven, before much is built on it.
 
 ## Gaps
 

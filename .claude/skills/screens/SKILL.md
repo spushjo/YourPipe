@@ -28,7 +28,7 @@ The request, empty to continue: $ARGUMENTS
 1. Find where the work stands: an open pull request on a `design/` branch, its comments, and the comments on the design itself. If there is none, branch `design/<topic>` from `origin/main` and start with round 1.
 2. Read `docs/spec/interface/` and the documents it links to. They decide which screens, states and words exist; DTF decides how they look.
 3. Open the DTF design system (the link is in `CLAUDE.md`) with the Artifact tool: `project/README.md`, `project/guidelines/page-layout.md`, `project/components/index.d.ts` and the README of each component you use. Note its version. If you can't open it, or this session can't make an artifact of the Design type, stop with `Status: BLOCKED` and ask the owner to sign in to the claude.ai account that owns DTF; don't work from memory, and don't build the screens as plain web pages instead.
-4. See what WTrain already solved: `docs/design/dtf-map.json`, `docs/design/dtf-measurements.json` and `frontend/src/shared/ui/` at the commit in `docs/setup/from-wtrain.md`. It has a plain data table, badges, form fields and states in DTF's look.
+4. See what WTrain already solved: `dtf-map.json` and `dtf-measurements.json` in its `docs/design/`, and its `frontend/src/shared/ui/`, at the commit named in `CLAUDE.md`. It has a plain data table, badges, form fields and states in DTF's look.
 5. Fill the screens with real rows from `tools/reference/expected/` and `docs/discovery/sources/`. Invented numbers hide the problems real ones have: long values, zeros, a day that is missing.
 
 ## Round 1: two screens
@@ -59,11 +59,11 @@ The journal that is printed or sent is not a DTF screen. It follows the supplier
 3. There is no DTF render to compare with. `design-reviewer` gets the picture and the brief, and judges whether each scene says what its row says, whether it looks like the same company as the product, and whether text and contrast hold.
 4. Figures are of a made-up month and say so. Nothing on a picture may claim what the documents don't.
 
-Their pictures stand in `approved.md` under the heading `### Public site`; the backlog waits for it. What moves, with times and curves, goes into `docs/spec/public-site/look.md`.
+Their pictures and the list of them go into `docs/design/screens/public-site/`; the backlog waits for its `README.md`. What moves, with times and curves, goes into `docs/spec/public-site/look.md`.
 
 ## Record and finish
 
-`docs/design/approved.md`, with `Status: Approved`, holds: the design's link and version, DTF's version, a table of screens with their screenshots, each new component with the DTF parts it is made from, and every deviation from DTF with its reason. The screenshots go beside it, exported from the design.
+`docs/design/README.md`, with `Status: Approved`, is the map: the design's link and version, DTF's version, what is made up, and every other document and folder there. The screenshots, exported from the design, go into `docs/design/screens/<group of pages>/`, each named in the table of its folder's `README.md`. `components.md` has each new component with the DTF parts it is made from, `departures.md` every deviation with its reason, `sizes.md` what was measured, `review.md` the scores. `make spec-check` refuses a picture without an entry.
 
 Contrast, colour that carries meaning alone, and target size are the only reasons to deviate; make the smallest change, with another DTF token before a new colour. Nothing of DTF's own identity goes into the repository: no name, logo, illustration, font file, icon path or bundle.
 

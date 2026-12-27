@@ -5,7 +5,7 @@ paths:
 
 # Frontend rules
 
-Pages, texts and components are specified in `docs/spec/interface/`, addresses, fetching, forms and failures there in `frontend.md`, the public pages in `docs/spec/public-site/`, the approved look in `docs/design/`, versions and folders in `docs/spec/development/repository.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
+Pages, texts and components are specified in `docs/spec/interface/`, addresses, fetching, forms and failures there in `frontend.md`, the public pages in `docs/spec/public-site/`, the approved look in `docs/design/` (its `README.md` is the map), versions and folders in `docs/spec/development/repository.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
 
 ## What this is
 
@@ -30,7 +30,7 @@ No file is edited by every feature: routes, query keys and texts live with their
 - A component holds its markup, logic and one `<style scoped>` block in plain CSS, which begins with `@reference "@/shared/ui/tailwind.css";` and uses tokens through `@apply`. No other CSS files besides those in `shared/ui/` and `app/styles/`.
 - BEM in each component: the root's class is the block, every selector starts with it, modifiers are switched with object syntax. No utility classes in templates, no class names built from strings, no `style=` except custom properties that carry data.
 - No `:deep()`, `:global()` or unscoped styles. A parent only places a child: margin, grid or flex placement, width, alignment. Anything else goes through the child's props.
-- Colours, sizes and motion come from `tokens.css`. No arbitrary values. A departure from DTF is recorded in `docs/design/` first. DTF's name, logo, illustrations, fonts and icon paths stay out.
+- Colours, sizes and motion come from `tokens.css`. No arbitrary values. A departure from DTF is recorded in `docs/design/departures.md` first, a new component in `components.md` there. DTF's name, logo, illustrations, fonts and icon paths stay out.
 - Icons come from the sprite through `AppIcon`, never as paths in a template.
 - Server data only through TanStack Query; after a write, invalidate every key of the organisation (`docs/spec/interface/frontend.md` says why). Never copy it into Pinia.
 - Every response is parsed with its generated Zod schema in `client.ts`; a mismatch is a bug. Forms validate with the same schemas and show the server's field errors at the fields.

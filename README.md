@@ -69,9 +69,9 @@ Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the Gi
 | `.claude/` | what Claude works by: `CLAUDE.md` (told to every session), `models.toml`, `skills/` (the stages), `agents/` (the reviewers), `rules/`, `hooks/`, `evals/` (prompt tests) |
 | `docs/discovery/` | evidence from the customer's files, decisions, open questions, names |
 | `docs/spec/` | the specification; [its map](docs/spec/README.md) says where to look |
-| `docs/adr/`, `docs/design/` | architecture decisions, approved screens |
+| `docs/adr/` | architecture decisions |
+| `docs/design/` | the approved pictures, sizes and components; [its map](docs/design/README.md) says where to look |
 | `docs/backlog/` | the list of features and its format |
-| `docs/setup/` | what comes from WTrain, until the first milestone is built |
 | `tools/kit/` | the checks, the night runner, the model settings tool |
 | `backend/`, `frontend/`, `deploy/`, `tests/` | the product, once it is being built |
 | `REVIEW.md` | what a code review must catch. Claude's review looks for it in the root only. |
