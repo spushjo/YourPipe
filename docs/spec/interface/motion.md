@@ -3,7 +3,7 @@
 Summary: what moves in the interface, how fast and along which curve, what stands still, and how it is built.
 Read this when: you build anything that appears, leaves, changes its state or its place, or waits for the server.
 
-Every motion here can be played on the page [Motion](../../design/approved.md#motion) of the design; if a demonstration and this text differ, the text counts. Actions in which several parts move one after another are in [Motion of whole actions](motion-of-actions.md).
+Every motion here can be [played](../../design/motion.md) on the page Motion of the design; if a demonstration and this text differ, the text counts. Actions in which several parts move one after another are in [Motion of whole actions](motion-of-actions.md).
 
 Values come from three products that were measured on 27 December 2026. **DTF** (D-08): its styles and the running site. **Telegram:** the source of its two web versions, `telegram-tt` at `205684bc64` and `tweb` at `d738cc3564`. **Google:** the published rules of Material 3 and the running Flights. DTF's value is taken wherever DTF has the part. It has no table, no panel and almost no motion for leaving; there the others decide. "Mine" is a choice without a source.
 

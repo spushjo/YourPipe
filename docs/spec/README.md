@@ -6,14 +6,14 @@ What the product does and how it is built, in eight folders. Start with the ques
 | --- | --- |
 | understand the product | [The product](product/overview.md), then [Journeys](product/journeys.md) |
 | build a feature in a module | the rules of [its folder](#modules), its `data.md` and its `api.md`; before the first one also [Architecture](system/architecture.md) and [API](system/api.md) |
-| build a page | its document in [interface](#interface), [The frame of the product](interface/frame.md) and [How the interface works](interface/frontend.md) |
+| build a page | its [pictures](../design/README.md#pictures), its document in [interface](#interface), [The frame of the product](interface/frame.md) and [How the interface works](interface/frontend.md) |
 | build a public page | the folder [public-site](#public-site) |
 | know why a number is what it is | [Calculation](modules/periods/calculation.md) and [the comparison with the customer's journal](modules/periods/comparison.md) |
 | know what follows in the other modules | [Events and operations](system/events.md) |
 | run, release or repair the installation | the folder [operations](#operations) |
 | open or repair a pull request | [Git and CI](development/git-and-ci.md) |
 
-Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures in [approved.md](../design/approved.md).
+Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures, sizes and components in [docs/design](../design/README.md).
 
 ## Product
 

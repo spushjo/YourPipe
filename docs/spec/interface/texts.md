@@ -63,7 +63,7 @@ The three links open in a new window, so that nothing typed is lost.
 
 ## Sentences on the pages
 
-What the design added. Labels of one or two words are in the pictures of [approved.md](../../design/approved.md).
+What the design added. Labels of one or two words are in the [approved pictures](../../design/README.md#pictures).
 
 | Where | Text |
 | --- | --- |
