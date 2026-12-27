@@ -52,7 +52,7 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 
 ## Backups
 
-- **pgBackRest** makes a full copy every Sunday, a differential one every other night at 3:00 Moscow time, and sends the write-ahead log at least every 5 minutes. The copies are encrypted and go to storage of another company in another city, in Russia. Its version is pinned by the feature that builds it.
+- **pgBackRest** makes a full copy every Sunday, a differential one every other night at 3:00 Moscow time, and sends the write-ahead log at least every 5 minutes. The copies are encrypted and go to storage of another company in another city, in Russia. After each copy that succeeded the script notes it with `server -backed-up` in the table `operation`. When the log last went out is known to PostgreSQL itself (`pg_stat_archiver`). If either is too old or missing, `server -check` [says so](#what-wakes-a-person-up). Its version is pinned by the feature that builds it.
 - Promise to ourselves: at most 5 minutes of work are lost, and the platform is back within 4 hours after the machine is gone.
 - **Rehearsal, on the first Monday of each month:** `deploy/rehearse.sh` works on the rehearsal server:
   1. it restores last night's backup, with the log up to the last piece;
@@ -83,7 +83,7 @@ The [measures](product.md#measures-of-success) span organisations, and row secur
 | Measure | Rows, for the month of the period | Counted from |
 | --- | --- | --- |
 | Estimated days without a mark | `estimated_days`, `estimated_days_unmarked` | `journals`: estimated days of each statement against the marks in the stored Excel file |
-| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment the journal after it is marked as sent, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then, which is what makes a [correction](periods.md#changes-after-closing) |
+| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment a journal of the period after it is marked as sent for the first time, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then, which is what makes a [correction](periods.md#changes-after-closing) |
 | Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
@@ -99,9 +99,9 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 | Name | Meaning |
 | --- | --- |
 | `DATABASE_URL`, `CALL_SECRET`, `PDF_URL` | as in [architecture.md](architecture.md#configuration) |
-| `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`. The program that serves people never gets it |
+| `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-backed-up`. The program that serves people never gets it |
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
-| `SITE_NAME` | the product's name in the head of each page and in mails; "YourPipe" until the owner has chosen one |
+| `SITE_NAME` | the product's name in the head of each page and in mails; "YourPipe" if it is not set, until the owner has chosen one |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |
 | `TBANK_TERMINAL`, `TBANK_PASSWORD`, `TBANK_URL` | card payment; without them the page offers payment by invoice only |
 | `RECEIPT_TAXATION`, `RECEIPT_VAT` | tax system and VAT rate on receipts, in the bank's words; needed with the three above |
@@ -143,7 +143,7 @@ Background work is shared fairly without a limit: organisations take turns, and 
 | An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
 | A payment has no final answer | 24 hours | look it up at the bank; a platform administrator [settles it](accounts-subscription.md#by-card) as paid or failed. Until then nothing else is charged for this customer |
-| The last backup, the last piece of the log | 26 hours, 15 minutes | before anything else: space, network, keys of the storage |
+| The last backup, the last piece of the log | older than 26 hours, than 15 minutes, or never made. `server -check` writes something itself every 5 minutes, so there is always a new piece | before anything else: space, network, keys of the storage |
 | The last good rehearsal | 35 days | run it |
 | Disk | 80 % full | exports, logs; a larger disk |
 | The certificate ends | in 10 days | Caddy's log |

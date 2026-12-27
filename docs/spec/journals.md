@@ -8,6 +8,7 @@ Fields are in [data-model.md](data-model.md#entities-of-journals). `journals` co
 ## Suppliers and contract data
 
 - A keeper or administrator adds a **supplier** with a name and one of the published templates. One supplier serves any number of buildings of the organisation. The first version has one template (D-12), and it is chosen already.
+- A supplier that is archived can't be chosen any more and stays where it was chosen. It doesn't come back; one with the same name can be added.
 - A building gets a supplier and a **due day**, the day of the month on which the supplier wants the journal. Both may be missing. Without a supplier, the template marked as standard is used; without a due day there is no [reminder](accounts.md#what-people-are-told).
 - **Contract data and device settings** are the fields that the template asks for: some for the building, some for the metering point. Values are texts of up to 200 characters. When a meter is replaced, the settings of its point stay. If its newest meter was added after they were last saved, the answer says `to_check`, and the page asks to check them until they are saved again, changed or not. Serial number and model come from the meter.
 - What is empty is listed on the page of the period before closing, and stops nothing (D-20): on all 13 sheets of the sample they are empty.

@@ -76,13 +76,13 @@ One line for each [action](accounts.md#record-of-changes): when, who ("плат�
 | `journals.mark_taken_back` | Журнал за {period}: отметка «{state}» снята |
 | `journals.old_journal_added`; `old_journal_hidden` | Загружен старый журнал «{name}»; Старый журнал «{name}» скрыт |
 
-`{field}` and the names beside before and after are these words. Quantities have the names of the form (Q, V1, t1 …), days and numbers their usual format, a missing value is "–".
+`{field}` and the names beside before and after are these words. If one step changes several fields, the parts follow each other with "; ". Quantities have the names of the form (Q, V1, t1 …), days and numbers their usual format, a missing value is "–".
 
 | Of | Words |
 | --- | --- |
 | organisation, building | "название", "часовой пояс", "адрес", "последний день периода" ("последний день месяца" for 31) |
 | point, meter | "ввод", "номер прибора", "модель", "день показаний на начало", "показания на начало", "где сняты", "последний день", "причина" |
-| supplier `{what}` | "добавлен", "новое название «{is}»", "форма «{template}»", "в архиве", "возвращён из архива" |
+| supplier `{what}` | "добавлен", "новое название «{is}»", "форма «{template}»", "в архиве" |
 | supplier of a building | "поставщик", "срок" |
 | period, journal | "первый день", "последний день", "причина потери часов", "тепло от поставщика", "документ", "отметка" |
 | member | "роль" |

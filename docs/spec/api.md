@@ -100,7 +100,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `POST /accounts/prices` | PA | id, counts, length, amount | `amount` |
 | `GET /accounts/payers?email=` | PA | name and id of the user with exactly this address, their subscription with its terms, and its payments | `payer` |
 | `POST /accounts/invoices`; `POST /accounts/invoices/{payment_id}/withdrawing` | PA | id, user, counts, units, first and last day, amount, number; reason | `payer`, `payment`, `units`, `amount`, `dates` |
-| `POST /accounts/payments/{id}/refund-notes` | PA | id, sum, reason, and the last paid day if the subscription ends | `payment`, `amount`, `dates` |
+| `PUT /accounts/payments/{id}/refund-note` | PA | the sum refunded so far, which replaces an earlier one, reason, and the last paid day if the subscription ends | `payment`, `amount`, `dates` |
 
 "P or U": whoever has no subscription yet makes their own by paying. `quote_changed` protects the payer: if price or days changed since the quote, nothing is charged.
 
@@ -112,7 +112,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /metering/points?building_id=` or `?organisation_id=` | AKV | points with all their meters and gaps; a meter that began by a replacement has its `replacement_id` | |
 | `POST /metering/points` | AK | ids of point and meter, building, name, resource (heat if left out), serial number, model, opening day and readings, source | `serial_taken`, `name_taken`, `too_many_points`, `opening_day`, `values`, `accounts.unit_limit`, `accounts.no_subscription`, `accounts.building` |
 | `PATCH /metering/points/{id}`; `POST …/archiving`; `POST …/restoring` | AK | name | `point`, `name_taken`, `serial_taken`, `too_many_points`, `accounts.unit_limit`, `accounts.no_subscription` |
-| `PATCH /metering/meters/{id}`; `POST …/preview` | AK | serial number, model, opening readings, source; reason; how many days from files would go with a corrected number | `meter`, `serial_taken`, `values` |
+| `PATCH /metering/meters/{id}`; `POST …/preview` | AK | serial number, model, opening readings, source; reason; how many days from files would go with a corrected number, and the first of them: every closed period from that day on is named in the dialog | `meter`, `serial_taken`, `values` |
 | `GET /metering/points/{id}/days?from=&to=` | AKV | each day: the values that count, source, offer, checks; at most 100 days | `point` |
 | `GET /metering/points/{id}/days/{day}` | AKV | all revisions of a day, newest first, with their origin; which counts and why; the open offer; checks with their answers | `point` |
 | `GET /metering/readings/{id}` | AKV | one revision with its origin: import and line, or person, moment and reason. File name and uploader come with `GET /ingestion/imports/{id}` | `reading` |
@@ -166,7 +166,7 @@ A blocker is `{"code", "days", "reason", "subject_id"}`: the days it concerns, f
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `GET /journals/overview?organisation_id=&month=&group=&search=&supplier_id=` | AKV | the round of a month ([rule](screens.md#the-month)): the number in each group; and of the group its periods with building, point, meter, days, state, blockers, `fingerprint`, heat, whether it has open corrections or an open offer, numbers of missing, estimated, typed and suspicious days, due date and the newest journal with its state. The numbers follow supplier and search, which looks into address, name and serial number. Without `month` it takes [the one to start with](screens.md#the-month) and says which; `first_month` is the earliest that has a period | |
+| `GET /journals/overview?organisation_id=&month=&group=&search=&supplier_id=` | AKV | the round of a month ([rule](screens.md#the-month)): the number in each group; and of the group its periods with building, point, meter, days, state, blockers, `fingerprint`, heat, whether it has open corrections or an open offer, numbers of missing, estimated, typed and suspicious days, due date and the newest journal with its state. The numbers follow supplier and search, which looks into address, name and serial number. Without `month` it takes [the one to start with](screens.md#the-month) and says which; `first_month` is the earliest that has a period. Without `group` it takes the first one that has a period, and says which | |
 | `GET /journals/periods/{period_id}` | AKV | what `journals` adds to the page of a period: its own blockers, contract data that is missing, supplier and due date, all journals of the period, and whether the next one takes the place of the newest or stands beside it | `periods.period` |
 | `GET /journals/journals?building_id=` or `?period_id=` | AKV | journals with their marks | |
 | `POST /journals/journals` | AK | id, period, `fingerprint`, which may be left out for a closed period without open corrections; closes the period and makes its journal, or [makes it again](journals.md#making-a-journal-again); 202 | `periods.period`, the blockers of `periods` and `journals`, `periods.changed`, `being_made`, `nothing_new` |

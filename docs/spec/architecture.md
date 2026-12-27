@@ -207,7 +207,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
-| `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-quiet` | commands and a mode of [operations.md](operations.md) |
+| `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-rehearsal-user`, `-backed-up`, `-quiet` | commands and a mode of [operations.md](operations.md) |
 | `-pool`, `-workers` | connections, and workers for each consumer; 20 and 1 if left out, as [measured](../adr/0001-one-program-made-of-modules.md#measured) |
 
 A process with a missing or empty setting it needs does not start, and says which. This includes a module it calls that neither runs here nor has an address.
