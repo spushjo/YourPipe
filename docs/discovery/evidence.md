@@ -19,13 +19,14 @@ Someone exports the meter's archive, pastes it into columns V to AF of a copy of
 | --- | --- | --- | --- |
 | E-01 | The last 1 to 4 days repeat earlier days exactly, unmarked. The copies are the last real days, in order; only in `02.26` does 23 February repeat the 21st and not the 22nd. The next sheet starts from the copied total, so the difference is never settled. | 10 of 13 sheets | 19 days; 66.56 of 949.85 Gcal, 7.0 % of all reported heat, 14.0 % in sheet `11.25` |
 | E-02 | The meter file proves it for 22 and 23 October 2026. | `10.26 2`, rows 31 and 32 | Journal 588.3 m³ and 5.69 Gcal, meter 539.5 m³ and 5.59 Gcal |
-| E-03 | Period averages count empty rows as zero. | N49, O49, P49 of 12 sheets | October 2026: supply 42.70 °C shown, 75.91 °C over the 18 filled days |
+| E-03 | Period averages count empty rows as zero. | M49, N49, O49, P49 of 12 sheets | October 2026: supply 42.70 °C shown, 75.91 °C over the 18 filled days |
 | E-04 | Typed dates are a month off. | `12.25` B9, `08.26` B9, `02.26` V45 and with it B10 | 23.10.2025 for 23.11.2025; 22.06.2026 for 22.07.2026; 23.03.2026 for 23.02.2026 |
-| E-05 | Hours the meter did not work are left out: "Тн" is 0 and so is the correction. | F49 and T55 of 6 sheets | June 2026: 184.48 h. The formula printed on the form would give 8.82 Gcal, on top of 23.30 |
-| E-06 | Cubic metres stand in the tonnes columns unchanged. | K and L of all 13 sheets | 63 523 m³ would be about 61 711 t by density, 2.9 % less |
+| E-05 | Hours the meter did not work are left out: "Тн" is 0 and so is the correction. The column "НС" is 0 as well, although the pasted archive has status codes on 34 days. | F49 and T55 of 6 sheets; column G of all 13 | June 2026: 184.48 h. The formula printed on the form would give 8.82 Gcal, on top of 23.30 |
+| E-06 | Cubic metres stand in the tonnes columns unchanged. | K and L of all 13 sheets | 63 523 m³ would be about 61 748 t by density, 2.8 % less |
 | E-07 | The workbook has no sheet for 63 days, and after them all running totals start again. | Between `03.26` (ends 23.03.2026) and `06.26` (starts 26.05.2026) | Supply 200 254.5 before, 525.491 after, same serial number |
 | E-08 | Closing readings are rounded when they are typed into the next sheet. | 9 cells in 6 sheets | Up to 0.48 h |
 | E-09 | Every sheet carries eight days of July 2022 from some other table, outside the printed area. | AL18 to AU38 | 80 cells per sheet. If they belong to another building, its data has been sent along |
+| E-10 | June's averages also count the seven days on which the meter worked 0 hours and reported 18 to 20 °C. | `06.26` M49 to P49 | Supply 59.39 °C over all 28 days, 72.71 °C over the 21 days it worked |
 
 ## What the form shows and leaves empty
 

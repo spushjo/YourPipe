@@ -17,9 +17,11 @@ flowchart LR
     IN[ingestion]
     PE[periods]
     JO[journals]
-    PL[platform: web, call, event, db, scope, fault]
+    PL[platform: web, call, event, timer, db, scope, fault]
   end
   G -- "one role per module" --> D[(PostgreSQL: one schema per module, and platform)]
+  JO -- "Excel in, PDF out" --> F[pdf: LibreOffice in a container]
+  AC -- HTTPS --> T[card payment, mail server]
 ```
 
 One program, one database, one proxy. `platform` is the technical base: it knows no module and no word of the business.
@@ -28,23 +30,25 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 | Module | Tables, at least | Offers to others | Publishes |
 | --- | --- | --- | --- |
-| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `unit` | who is asking; an organisation the user belongs to; buildings by ids; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)) | building moved or archived |
-| `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading` | the meter with a serial number; accept readings; the days of a point; the list of quantities | meter added; readings accepted; meter replaced |
-| `ingestion` | `device_profile`, `import`, `import_file`, `meter_connection` | nothing | its own background work |
-| `periods` | `period`, `closing_day`, `statement`, `correction` | close a period and get its statement | period closed; correction found |
-| `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_file` | nothing | journal sent, returned, accepted |
+| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `term`, `unit`, `payment`, `support_access`, `notification`, `mail`, `export` | who is asking; an organisation the user belongs to; buildings by ids; whether something may be changed; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)); messages to members; files for the full download | building archived, restored; units locked or unlocked; organisation closed; a day started; full download requested |
+| `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading`, `check_answer` | the meters with a serial number; accept readings; the days of a point; replace a meter; check days that are not stored; the list of quantities | meter added, changed, replaced; metering point archived, restored; readings accepted |
+| `ingestion` | `device_model`, `device_profile`, `import`, `import_file`; later `meter_connection` | nothing | its own background work |
+| `periods` | `period`, `closing_day`, `lost_hours_cause`, `supplier_heat`, `statement`, `correction` | close a period and get its statement; the periods of a month; the points of a building, as `metering` names them | period closed; correction found |
+| `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_mark`, `journal_file`, `old_journal` | nothing | journal sent, returned, accepted; its own background work |
 
 A table is called what the [glossary](../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../adr/0007-users-and-organisations.md#decision)).
 
-`data-model.md` settles entities and fields and may add tables. It may not move one to another owner without a new ADR. Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
+[data-model.md](data-model.md) has every table and field. A new table may be added there; moving one to another owner takes a new ADR. Each module also keeps its own [record of changes](data-model.md#record-of-changes). Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
 
 Points that are easy to put in the wrong place:
 
 - An **estimate** exists only in `periods`. `metering` holds what a meter said and nothing else, so an estimate can't be taken for a reading.
 - **Whether a value is plausible** is judged in `metering`, because it takes the days before. **Whether a line can be read** is judged in `ingestion`.
 - The **status codes** of a model are translated by its profile in `ingestion`. What downtime means for the figures is decided in `periods`.
+- **Work at a set time**, such as reminders and renewals, begins with a timer in `accounts`; the others listen to `accounts.day_started.v1` ([ADR-0008](../adr/0008-work-at-a-set-time.md)).
+- **Replacing a meter** is a request to `periods`, which knows the closed periods and then calls `metering`.
 - A **file belongs to an organisation from the start.** Whoever uploads it names one, and it must be theirs. The meter is looked for in that organisation only. Two organisations may have the same serial number, or send the same file, and neither learns of the other.
-- A **statement** is the frozen result of a period: every day with source, values, revision, import and line, the totals, and the version of the rules. `periods` stores it once, when the period is closed. A **journal** is the document made from a statement.
+- A **statement** is the frozen result of a period: every day with its source, its values and the id of the reading they came from, which never changes and names file and line; the totals; and the version of the rules. `periods` stores it once, when the period is closed. A **journal** is the document made from a statement.
 - **Closing and sending** are two steps in two modules. `journals` calls `periods.close`, then stores the rendered file and its own state. If the process dies in between, the period is closed, no journal is sent, and the same request finishes the work.
 
 ## The path of a request
@@ -55,7 +59,7 @@ Points that are easy to put in the wrong place:
 2. `platform/web` finds the route, which `periods` declared itself, and asks `accounts.authenticate` who holds the session. The answer is the scope: the user, and their role in each of their organisations. If the route names roles, the scope keeps only the organisations where the user has one of them; if none is left, the answer is `forbidden`.
 3. The request type is filled from path, query and body, and the handler runs with the scope in its context.
 4. The handler reads its own tables in `Store.Tx`, then calls `metering.days`, then computes in `periods/calc`. Calls to other modules stand before or between transactions, never inside.
-5. The result type becomes JSON. A `fault` becomes a status and a body `{"error": {"kind", "code", "message"}}`; the interface translates `code`, for example `periods.period`. Any other error is logged and answered as `internal`.
+5. The result type becomes JSON. A `fault` becomes a status and a body `{"error": {"kind", "code", "message", "data"}}` ([fields](api.md#conventions)); the interface translates `code`, for example `periods.period`. Any other error is logged and answered as `internal`.
 
 | Kind | Status | Kind | Status |
 | --- | --- | --- | --- |
@@ -73,17 +77,17 @@ A path begins with the module, so its name in the address is how the proxy finds
 The two real days of 22 and 23 October 2026, whose readings came after the journal (E-02):
 
 1. A file is uploaded for an organisation. `ingestion` asks `accounts.organisation` whether the user belongs to it; if not, the answer is "not found". In one transaction it then stores the import, the file and the event `ingestion.import_received.v1`. The same bytes sent again for the same organisation return the import that exists.
-2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: it tries the profiles one after another. The first that can read the file, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number, is the one. Nobody chooses a model when uploading.
-3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: new revisions for days that are new or differ, and the event `metering.readings_accepted.v1` with the point and the first and last day.
+2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: the one that can read it, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number ([all cases](ingestion.md#how-a-file-finds-its-profile-and-its-meter)). Nobody chooses a model when uploading.
+3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: a new revision for each day about which this import says something it hasn't said before, also if another file said the same ([why](metering.md#which-value-counts)), and the event `metering.readings_accepted.v1` with the point and the first and last day.
 4. `Finish` marks the import `accepted`. If something only a person can settle is missing, it marks it `waiting`, with a reason code and the serial number if one was found.
-5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day that was an estimate. The statement and the sent file stay as they are.
+5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day whose value differs from the one in the statement, whether that was an estimate or a reading (D-25; [all kinds](periods.md#changes-after-closing)). A day corrected by hand arrives the same way. The statement and the sent file stay as they are.
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 
-- **By itself, when a meter is added.** The consumer `ingestion.import` also listens to `metering.meter_added.v1`, which carries the meter's id and serial number, and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed. A replacement that brings a new device publishes this event too, beside `metering.meter_replaced.v1`.
-- **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`. That is the way after a new profile: a profile serves everybody, and background work never crosses from one organisation to the next.
+- **By itself, when what it waited for has changed.** The consumer `ingestion.import` also listens to `metering.meter_added.v1`, which carries the meter's id and serial number, and takes up the imports of that organisation that wait for this serial number. It is the same consumer as for new files, so a meter added while its file is being read is not missed. A replacement that brings a new device publishes this event too, beside `metering.meter_replaced.v1`. The other events are a corrected serial number or model, a restored point or building, and unlocked units ([list](ingestion.md#how-a-file-finds-its-profile-and-its-meter)).
+- **By a person,** with `POST /api/v1/ingestion/imports/{id}/retry`, which also reads an accepted import again. That is the way after a new profile: a profile serves everybody, and background work never crosses from one organisation to the next.
 
-If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt marks it `waiting` with the code `ingestion.failed`, and the cause is in the log.
+If reading a file fails for a reason of our own eight times, the import is not left in `received`: the last attempt ends it with the code `ingestion.failed`: `waiting`, or `accepted` as before if it had brought readings already; and the cause is in the log.
 
 If the process dies between two steps, the event is delivered again and the step repeats without a second effect. [ADR-0002](../adr/0002-contracts-and-events.md) has the rules.
 
@@ -158,14 +162,14 @@ Two later steps are possible, and neither is prepared further than this:
 | `backend/cmd/server/` | the program: flags and environment |
 | `backend/cmd/apigen/` | writes the API descriptions and what the interface derives from them |
 | `backend/internal/app/` | start-up: the list of modules |
-| `backend/internal/platform/` | `web`, `call`, `event`, `db`, `scope`, `fault`, `module` |
+| `backend/internal/platform/` | `web`, `call`, `event`, `timer`, `db`, `scope`, `fault`, `module` |
 | `backend/internal/modules/<name>/` | the modules |
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
 | `frontend/src/` | the interface, in the layers of Feature-Sliced Design |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
-| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL), `Caddyfile`, `server.Dockerfile`, `web.Dockerfile` |
+| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` |
 | `tests/e2e/` | journeys through the whole product in a browser |
 | `tools/reference/` | the answer key for numbers |
 
@@ -178,7 +182,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | Target | Does |
 | --- | --- |
 | `deps` | downloads Go modules and frontend packages |
-| `db` | starts PostgreSQL from `deploy/compose.dev.yaml` and waits until it answers; `test-go` and `e2e` need it |
+| `db` | starts PostgreSQL and `pdf` from `deploy/compose.dev.yaml` and waits until they answer; `test-go` and `e2e` need them |
 | `dev` | migrates, then runs the program and Vite, which forwards `/api` to it |
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
@@ -188,6 +192,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
 | `build` *, `e2e` * | both images; the journeys against them |
+| `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
 ## Configuration
@@ -195,11 +200,14 @@ The kit's targets exist. The first features add these; those marked * become par
 | Name | Meaning |
 | --- | --- |
 | `DATABASE_URL` | the database, as `yp_app` |
-| `DATABASE_OWNER_URL` | the same as its owner; only for `server -migrate` |
+| `DATABASE_OWNER_URL` | the same as its owner; only for the [commands](operations.md#settings) that a person or a timer starts, never for the program that serves people |
 | `CALL_SECRET` | signs calls between processes; at least 32 random bytes, the same in all of them |
+| `PDF_URL` | the converter from Excel to PDF, needed where `journals` runs |
+| `SITE_URL`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address for links; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
+| `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-rehearsal-user`, `-backed-up`, `-quiet` | commands and a mode of [operations.md](operations.md) |
 | `-pool`, `-workers` | connections, and workers for each consumer; 20 and 1 if left out, as [measured](../adr/0001-one-program-made-of-modules.md#measured) |
 
 A process with a missing or empty setting it needs does not start, and says which. This includes a module it calls that neither runs here nor has an address.
@@ -218,6 +226,8 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 | `github.com/jackc/pgx/v5` | 5.14.0 |
 | `github.com/shopspring/decimal` | 1.6.0, with `github.com/jackc/pgx-shopspring-decimal` 0.0.0-20220624020537-1d36b5a1853e |
 | `github.com/xuri/excelize/v2` | 2.11.1 |
+| The reader for XLS | to be chosen by the feature that builds it, by the [test in ingestion.md](ingestion.md#formats) |
+| PDF | `gotenberg/gotenberg:9.8.0-libreoffice` ([ADR-0009](../adr/0009-pdf-from-the-excel-file.md)) |
 | golangci-lint, govulncheck, actionlint | 2.16.0, 1.11.0, 1.7.12 |
 | `typescript`, `vue-tsc`, `typescript-eslint` | 6.0.3, 3.4.5, 8.77.0; not TypeScript 7, see [ADR-0006](../adr/0006-what-comes-from-wtrain.md#decision-kept) |
 | `vue`, `vue-router`, `pinia`, `vue-i18n` | 3.5.48, 5.7.7, 4.1.1, 11.6.0 |
@@ -229,12 +239,12 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 | `husky`, `lint-staged`, `@commitlint/cli` | 9.1.7, 17.7.1, 21.3.0 |
 | `@types/node`, `@fontsource/roboto` | 26.6.12, 6.0.0 |
 
-## Left to later documents
+## Where the rest is settled
 
-- Fields, precision, and what a day is: `data-model.md`. The checks on readings: `metering.md`. The fields of a profile, what happens when two profiles of one model read a file, and which import states exist beside `received`, `waiting` and `accepted`: `ingestion.md`.
-- How a missing day is estimated and a difference settled: `periods.md`. The spike copied days as the old journal does, only to have a number.
-- How the PDF is made: `journals.md`. It happens in `journals`, in the background, and the result is stored as bytes.
-- Whether public addresses keep the module's name, which gives `/api/v1/periods/periods/{id}`: `api.md`. Without it, taking `ingestion` out needs a list of its resources in the `Caddyfile`.
-- What the subscription counts and what its limit stops: `accounts.md`. The architecture only makes the count exact.
-- The audit log: `accounts.md` says which facts, and names the owner in the module table.
-- Deployment, backups, and how long done events are kept: `operations.md`.
+- Fields, precision, and what a day is: [data-model.md](data-model.md). The checks on readings: [metering.md](metering.md#checks-on-readings). The fields of a profile and the states of an import: [ingestion.md](ingestion.md).
+- How a missing day is estimated and a difference settled: [periods.md](periods.md). The spike copied days as the old journal does, only to have a number.
+- How the PDF is made: [ADR-0009](../adr/0009-pdf-from-the-excel-file.md).
+- Addresses, and why they keep the module's name: [api.md](api.md).
+- What the subscription counts and what its limit stops: [accounts-subscription.md](accounts-subscription.md). Which facts are recorded: [accounts.md](accounts.md#record-of-changes).
+- Deployment, backups, and how long done events are kept: [operations.md](operations.md).
+- Which test proves what, and where expected numbers come from: [testing.md](testing.md).

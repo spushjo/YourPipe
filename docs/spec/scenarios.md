@@ -22,6 +22,6 @@ They were written before the design. "Files changed" counts files under `backend
 
 ## What was left out
 
-- Hundreds of thousands of meters. How many the first organisations have is not known (question Q-19); S-09 is measured with more than the evidence suggests, and [ADR-0005](../adr/0005-storage-and-migrations.md) names the size at which to think again.
+- Hundreds of thousands of meters. The first three customers together have 30 to 300 buildings, by the owner's estimate ([evidence](../discovery/evidence.md)); S-09 is measured with more than that, and [ADR-0005](../adr/0005-storage-and-migrations.md) names the size at which to think again.
 - Several regions, or a database per organisation. No decision asks for it.
 - Work without a connection. Nobody keeps a journal offline (`docs/setup/from-wtrain.md`).
