@@ -3,7 +3,7 @@
 Summary: the map of the interface, the monthly round with 50 or 300 buildings, each screen with purpose, content and states, the DTF parts it is made of, what works on a phone, and the rules for keyboard and accessibility.
 Read this when: you design or build a page, add a state to one, or decide where something is shown. The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md).
 
-What an action does is in the module's document, who may do it in [Roles](accounts.md#roles). The look follows DTF (D-08, D-09); the approved pictures will be in `docs/design/`. A choice without a source is mine. In quotes are the labels as the user reads them; longer texts have a key.
+What an action does is in the module's document, who may do it in [Roles](accounts.md#roles). The look follows DTF (D-08, D-09); the approved pictures and every new component are in [approved.md](../design/approved.md). A choice without a source is mine. In quotes are the labels as the user reads them; longer texts have a key. A short label that stands in no document is taken from the picture.
 
 ## The frame
 
@@ -11,7 +11,7 @@ What an action does is in the module's document, who may do it in [Roles](accoun
 | --- | --- |
 | Top bar | name of the product, the organisation (a menu of all organisations of the user, with "Создать организацию" at its end), search, the bell with messages, the account menu. The search knows address, name, serial number of every building and metering point; it filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building |
 | Left column, 220 px | "Месяц", "Дома", "Файлы" with the number of those that wait, "Организация", and "Подписка" for whoever has one. For a platform administrator a second group: "Приборы", "Формы", "Оплаты", "Доступы" |
-| Middle | the page. Tables and forms use the whole width that is left, up to 1 600 px. DTF's reading column of 640 px is kept for forms, sign-in and settings |
+| Middle | the page. Tables and forms use the whole width that is left, up to 1 600 px. DTF's reading column of 640 px is kept for the account; the pages for signing in have one surface of 400 px |
 | Strips under the top bar | one at a time, the most serious, in this order: "you look as support"; the organisation is closed; lapsed; overdue or without a subscription, for every member, with the day it lapses; access for support is open, for administrators; a new version ([texts](screens-texts.md#strips-and-notices)) |
 
 - The organisation is part of the address (`/o/<id>/…`), so that a link opens the right one and two windows can show two.
@@ -56,7 +56,7 @@ States: loading; no building yet ([first day](#the-first-day)); nothing in this 
 1. **Head:** address, "Ноябрь 2026, 24.10–23.11", meter with model and number, state, and arrows to the period before and after.
 2. **"Что мешает закрыть"**: every blocker with its days and a button that leads to its solution: name the cause, choose between two values, answer the check, enter the supplier's heat, go to the period before. Then what is only missing (contract data), as one line that can be opened. If nothing is left: "Всё готово. Можно закрыть." The main button "Закрыть период" is inactive until then.
 3. **The days,** the table below.
-4. **Totals:** opening and closing readings, the period, means "по 30 дням с показаниями", correction, supplier's heat, heat of the period. The same order as on the form.
+4. **Totals:** opening and closing readings, the period, means "по 30 дням с показаниями", correction, supplier's heat, heat of the period and, under it, how much of it is estimated. The same order as on the form.
 5. **The journal,** once closed: state, "Скачать PDF", "Скачать Excel", "Отметить отправку", "Принят", "Возвращён", earlier journals and what changed between them. "Сделать журнал" if there is none, "Сделать журнал заново" if the newest is ready, failed or returned; the text beside it says whether the new one takes the place of the old or stands beside it.
 6. **"Ещё":** move the end, split, undo either, history of this period ([labels](#where-smaller-actions-are)).
 
@@ -75,23 +75,23 @@ Up to 34 rows. Of the 18 value columns of the form it shows the 11 that can have
 
 ### Marks of a day
 
-Each mark is a word and a shape beside the date; colour only adds to it. A day can have several.
+Each mark is a word and a shape beside the date; colour only adds to it. A day can have several. The line is red because DTF's only orange has a contrast of about 1.9 to 1 on white, too little for a line that means something.
 
 | Mark | Text | Row |
 | --- | --- | --- |
 | estimate | "расчёт" | italics, light grey |
 | typed | "вручную" | pen |
 | no value | "нет данных" | hatched, empty cells |
-| lost hours without a cause | "нужна причина" | orange line at the left |
+| lost hours without a cause | "нужна причина" | red line at the left |
 | cause named | "отключено", "отказ" | |
-| a check asks | "проверить" | orange line at the left |
-| two values | "выбрать" | orange line at the left |
+| a check asks | "проверить" | red line at the left |
+| two values | "выбрать" | red line at the left |
 | changed after closing | "изменено" | old value struck through under the new |
 | a note | "есть замечание" | small sign |
 
 ### The day
 
-A panel at the side; the table stays usable.
+A panel of 400 px at the side; the table stays usable. While it is open, the table keeps date, mark, Тш, Тн, V1, dt and Q, and the panel shows all 11 values.
 
 - The values with their origin in one sentence: "Из файла «archive.csv», строка 26. Загружен 23.11.2026 в 14:05, И. Петрова", "Введено вручную …, причина …", or "Показаний нет. Повторены показания за 22.11.2026". The file name is a link to the import.
 - All earlier values, newest first, each with origin.
@@ -104,7 +104,7 @@ Arrow up and down go to the next day while the panel is open.
 
 ### Naming a cause
 
-From the blocker or the day. A list of all days that need one, with hours lost, status codes and temperatures. Days are ticked, all at first; then "Тепло было отключено" or "Прибор не работал", with what follows from it under each: "Корректировки не будет", "Добавится 8,82 Гкал по формуле п. 61". The sum is asked from the server for the ticked days. The platform doesn't propose one of them.
+From the blocker or the day. A list of all days that need one, with hours lost, status codes and temperatures. Days are ticked, all at first; then "Тепло было отключено" or "Прибор не работал", with what follows from it under each: "Корректировки не будет", "Добавится 8,82 Гкал по формуле п. 61". The sum is asked from the server for the ticked days. The platform doesn't propose one of them: neither is chosen at first, and the button is inactive until one is.
 
 ### Closing
 
@@ -119,7 +119,7 @@ If a period has open corrections, its page opens with them: "Показания 
 `/o/<id>/files`, and one import at `/o/<id>/files/<id>`. Journeys 1 and 4; C-05, C-06.
 
 - **List:** file, when and by whom, building and meter if found, days, state, result in one line: "34 дня: 30 новых, 2 изменены, 2 без изменений". Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
-- **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it. "Прочитать снова"; if a person chose the order of the dates, the other reading.
+- **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it. What needs a person comes first, in this order: a closed period whose figures changed, with "Посмотреть и закрыть заново", which opens the period; refused lines; days to check. A refused line names the column as the file does and underlines the part at fault. "Прочитать снова"; if a person chose the order of the dates, the other reading.
 - **One import, waiting:** the reason in one sentence, and the button that solves it ([texts](screens-texts.md#why-a-file-waits)): "Добавить прибор" with number and model filled in, "Исправить модель", choose between two readings of the dates, "Написать нам". Every waiting file also has "Прочитать снова" and "Файл не нужен". The first 20 rows of the file are shown, so that one sees what it is.
 - While it is read, the page says so and follows it. It can be left.
 
@@ -220,7 +220,7 @@ A form keeps what was typed after an error, puts the text beside the field, and 
 
 ## DTF parts
 
-DTF was made for a site with posts. What it has is used as it is; what it lacks is made from its parts and recorded in `docs/design/` first.
+DTF was made for a site with posts. What it has is used as it is; what it lacks is made from its parts and recorded in [approved.md](../design/approved.md) first.
 
 | Part of our screens | Made from |
 | --- | --- |
@@ -242,7 +242,7 @@ There is a **light and a dark theme**, because DTF has both. It follows the syst
 
 ## On a phone
 
-From 360 px every page can be used: nothing overlaps, every action can be reached, and a table that is too wide scrolls inside its frame with its first column in view. Laid out for the phone are the things done away from the desk: signing in; the month with its groups; the state of a period with blockers and totals; marking a journal as sent, accepted or returned; downloading; the messages; uploading a file; members and invitations; ending an access for support. The rest is laid out for 1 280 px and wider. In between DTF's widths hold: the left column disappears below 925 px and the bar at the bottom takes its place.
+From 360 px every page can be used: nothing overlaps, every action can be reached, and a table that is too wide scrolls inside its frame with its first column in view. Laid out for the phone are the things done away from the desk: signing in; the month with its groups; the state of a period with blockers and totals; marking a journal as sent, accepted or returned; downloading; the messages; uploading a file; members and invitations; ending an access for support. The rest is laid out for 1 280 px and wider. On a phone the totals of a period come before its days and the chart last; in the table of days the mark stands under the date, heat comes first, and the other columns follow in the form's order. In between DTF's widths hold: the left column disappears below 925 px and the bar at the bottom takes its place.
 
 ## Keyboard and accessibility
 
@@ -251,4 +251,4 @@ From 360 px every page can be used: nothing overlaps, every action can be reache
 - One `h1`, which has the focus after each change of page; its text is also the title of the window: "Ноябрь 2026, ул. Барбюса, 18".
 - Table heads are real heads; a mark is text for a screen reader too. A change that happens by itself, such as "Файл принят", is announced politely.
 - Contrast of text 4.5 to 1, of signs and lines that mean something 3 to 1. No meaning by colour alone.
-- Numbers, dates and units look the same everywhere: `1 234,50 Гкал`, `22.10.2026`, `24.10–23.11.2026`, a narrow no-break space between thousands and before the unit.
+- Numbers, dates and units look the same everywhere: `1 234,50 Гкал`, `22.10.2026`, `24.10–23.11.2026`, a no-break space (U+00A0) between thousands and before the unit.
