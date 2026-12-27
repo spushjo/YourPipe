@@ -57,9 +57,9 @@ Before launch the owner has to: have a lawyer check this and the texts for users
 - **Rehearsal, on the first Monday of each month:** `deploy/rehearse.sh` works on the rehearsal server:
   1. it restores last night's backup, with the log up to the last piece;
   2. it starts the current version with `-quiet`: no timers, no consumers, no mail, no payment provider. So the copy writes to nobody and charges no card;
-  3. `server -check -deep` finds that the newest row is at most 10 minutes older than the moment of the copy, recomputes the sums of 100 random statements (I-04), and compares the hashes of 100 random files;
-  4. the script makes a user in the copy by a command, signs in as them, and opens a page;
-  5. it deletes the data, writes how long it took, and tells production with `server -rehearsed <day>`, which keeps it in the table `operation`. If that is older than 35 days, `server -check` says so.
+  3. `server -check -deep` finds that nothing is missing at the end: production notes the time of every check, each 5 minutes, and the last one in the copy is at most 15 minutes older than the start of the rehearsal. It recomputes the sums of 100 random statements (I-04), and compares the hashes of 100 random files;
+  4. the script makes a user in the copy (`server -rehearsal-user`, which works only with `-quiet`), signs in as them, and opens a page;
+  5. it deletes the data, writes how long it took, and tells production with `server -rehearsed <day>`, over SSH with a key that may run only this. It is kept in the table `operation`. If that is older than 35 days, `server -check` says so.
 - A backup nobody has restored doesn't count as one: the first customer is not let in before the first rehearsal has passed.
 
 ## Mail
@@ -78,7 +78,7 @@ Caddy logs the address of the caller, time, path without the query, and status, 
 
 ## Measures of success
 
-The [measures](product.md#measures-of-success) span organisations, and row security shows a module one at a time. So each organisation is counted by itself: on `accounts.day_started.v1` the consumers `periods.measure` and `journals.measure` write rows of month, name and number into `periods_measure` and `journals_measure`. These tables hold counts and no content, so they are on the list of tables without protection. `server -measures` prints the sums by month.
+The [measures](product.md#measures-of-success) span organisations, and row security shows a module one at a time. So each organisation is counted by itself: on `accounts.day_started.v1` the consumers `periods.measure` and `journals.measure` write rows of month, name and number into `periods_measure` and `journals_measure`. These tables hold counts and no content, so they are on the list of tables without protection.
 
 | Measure | Rows, for the month of the period | Counted from |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ The [measures](product.md#measures-of-success) span organisations, and row secur
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
 
-The months of the last 3 are counted anew every day, because journals are sent and returned late; older ones stand.
+`working_minutes` grows with each day's signals, and the two rows about the next sending are written by the event of this sending; neither is counted again. The others are counted anew each day for the last 3 months, because journals are sent and returned late. `server -measures` prints them by month, the working time as the median of its periods.
 
 **Working time.** While a keeper or administrator has a page of an organisation open, the interface sends `POST /api/v1/periods/activity` with the organisation, the period if the page is about one, and a random number that the browser makes for one day: on opening, on every action, and once a minute if there was a key or pointer in the last 5 minutes. The next morning `periods.measure` takes the pauses of up to 5 minutes between two signals with the same number. A pause counts for the period of its first signal. If that one had none, as on the page of the month or of files, it is shared equally among the periods that this number worked on and that were closed on that day; if there are none, it is dropped. The signals name no person, are deleted after counting, and no figure about a person exists: the measure is for us, not for watching staff.
 
@@ -99,8 +99,9 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 | Name | Meaning |
 | --- | --- |
 | `DATABASE_URL`, `CALL_SECRET`, `PDF_URL` | as in [architecture.md](architecture.md#configuration) |
-| `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-remove-closed`, `-platform-administrator`, `-rehearsed`. The program that serves people never gets it |
+| `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`. The program that serves people never gets it |
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
+| `SITE_NAME` | the product's name in the head of each page and in mails; "YourPipe" until the owner has chosen one |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |
 | `TBANK_TERMINAL`, `TBANK_PASSWORD`, `TBANK_URL` | card payment; without them the page offers payment by invoice only |
 | `RECEIPT_TAXATION`, `RECEIPT_VAT` | tax system and VAT rate on receipts, in the bank's words; needed with the three above |
@@ -139,9 +140,9 @@ Background work is shared fairly without a limit: organisations take turns, and 
 | An event is parked | at once | `server -parked` names it and the log its error; repair, then `server -retry` |
 | The oldest waiting event is old | 10 minutes | is a consumer hanging, or `pdf` down? restart that service |
 | A journal is being made | 15 minutes | as above |
-| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request answered `platform.internal` | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
+| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
-| A payment got no answer from the provider | 24 hours | a platform administrator has it [asked again](accounts-subscription.md#by-card); if the bank confirms it only in its own interface, enter it as a payment by invoice |
+| A payment has no final answer | 24 hours | look it up at the bank; a platform administrator [settles it](accounts-subscription.md#by-card) as paid or failed. Until then nothing else is charged for this customer |
 | The last backup, the last piece of the log | 26 hours, 15 minutes | before anything else: space, network, keys of the storage |
 | The last good rehearsal | 35 days | run it |
 | Disk | 80 % full | exports, logs; a larger disk |

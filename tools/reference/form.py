@@ -15,6 +15,10 @@ CAUSES = {"heat_off": ("отключено", "тепло было отключе
 LABELS = [("heat", "Q", "Гкал"), ("v1", "V1", "м³"), ("v2", "V2", "м³"), ("m1", "М1", "т"), ("m2", "М2", "т"), ("t1", "t1", "°C"), ("t2", "t2", "°C"), ("hours", "Тш", "ч"), ("lost", "Тн", "ч")]
 
 
+def word(d: Day) -> str | None:
+    return "вручную" if d.typed else SOURCES[d.source]
+
+
 def printed(p: Period) -> dict[str, object]:
     """What the form shows where the sample shows a date or a number. None is an empty cell."""
     out: dict[str, object] = {"B9": p.first - dt.timedelta(days=1), "B10": p.last, "U11": p.total("lost"), "T55": p.correction()}
@@ -63,8 +67,8 @@ def changes(old: Period, new: Period) -> list[str]:
         return "; ".join(f"{label} {ru(a(q))} → {ru(b(q))} {unit}" for q, label, unit in LABELS if (a(q) is None) != (b(q) is None) or a(q) is not None and rounded(a(q)) != rounded(b(q)))
     out = [] if old.last == new.last else [f"Последний день периода: {date(old.last)} → {date(new.last)}."]  # days that left the period have no line of their own
     for a, b in zip(old.days, new.days):
-        words = lambda d: SOURCES[d.source] or "показания"  # noqa: E731
-        why = f" ({words(a)} → {words(b)})" if a.source != b.source else ""
+        words = lambda d: word(d) or "показания"  # noqa: E731
+        why = f" ({words(a)} → {words(b)})" if words(a) != words(b) else ""
         found = differ(a.value, b.value)
         if found or why:
             out.append(f"{date(a.day)}{why}: {found or 'значения те же'}.")
@@ -85,6 +89,7 @@ def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, doc
         old, count, sent = replaces
         out += [f"Исправленный журнал № {count}. Заменяет журнал, переданный {date(sent)}.", *changes(old, p)]
     out += [f"{date(d.day)}: показаний нет. Повторены показания за {date(d.copied_from)}." for d in p.days if d.source == "estimate"]
+    out += [f"{date(d.day)}: значения введены вручную. Причина: {d.typed}." for d in p.days if d.typed]
     out += [f"{days(r[0].day, r[-1].day)}: показаний нет, значения не рассчитаны." for r in runs([d for d in p.days if d.source == "missing"], lambda d: 0)]
     out += [f"{days(r[0].day, r[-1].day)}: потеряно {ru(p.total('lost', r))} ч. Причина: {CAUSES[r[0].cause][1]}." for r in runs([d for d in p.days if d.counting_cause()], lambda d: d.cause)]
     if p.failed() and not p.needs_supplier():
@@ -106,7 +111,7 @@ def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, doc
 def form(p: Period, made: dt.date | None = None, **about) -> dict[str, object]:
     """Every number and date of the form, rounded as printed, the mark of each day, the two lines that lead to the second sheet, and that sheet."""
     out: dict[str, object] = {c: plain(rounded(v)) if isinstance(v, Decimal) else v and v.isoformat() for c, v in printed(p).items()}
-    out |= {f"G{row}": SOURCES[d.source] or (CAUSES[d.counting_cause()][0] if d.counting_cause() else None) for row, d in enumerate(p.days, FIRST_ROW)}
+    out |= {f"G{row}": ", ".join(w for w in (word(d), CAUSES[d.counting_cause()][0] if d.counting_cause() else None) if w) or None for row, d in enumerate(p.days, FIRST_ROW)}
     lines, old = notes(p, **about), about.get("replaces")
     out["B2"] = f"Исправленный журнал № {old[1]} от {date(made)}. Заменяет журнал, переданный {date(old[2])}." if old else None
     out["B51"] = "Есть пояснения, см. лист 2" if lines else None

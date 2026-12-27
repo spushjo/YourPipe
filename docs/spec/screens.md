@@ -9,10 +9,10 @@ What an action does is in the module's document, who may do it in [Roles](accoun
 
 | Part | Content |
 | --- | --- |
-| Top bar | name of the product, the organisation (a menu if there are several, with "Создать организацию" at its end), search, the bell with messages, the account menu. The search knows address, name, serial number of every building and metering point; it filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building |
+| Top bar | name of the product, the organisation (a menu of all organisations of the user, with "Создать организацию" at its end), search, the bell with messages, the account menu. The search knows address, name, serial number of every building and metering point; it filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building |
 | Left column, 220 px | "Месяц", "Дома", "Файлы" with the number of those that wait, "Организация", and "Подписка" for whoever has one. For a platform administrator a second group: "Приборы", "Формы", "Оплаты", "Доступы" |
 | Middle | the page. Tables and forms use the whole width that is left, up to 1 600 px. DTF's reading column of 640 px is kept for forms, sign-in and settings |
-| Strips under the top bar | one at a time, the most serious, in this order: "you look as support"; lapsed; overdue or without a subscription, for every member, with the day it lapses; access for support is open, for administrators; a new version ([texts](screens-texts.md#strips-and-notices)) |
+| Strips under the top bar | one at a time, the most serious, in this order: "you look as support"; the organisation is closed; lapsed; overdue or without a subscription, for every member, with the day it lapses; access for support is open, for administrators; a new version ([texts](screens-texts.md#strips-and-notices)) |
 
 - The organisation is part of the address (`/o/<id>/…`), so that a link opens the right one and two windows can show two.
 - What a role may not do is not shown. What it may do and can't now is shown inactive with the reason beside it, not only in a tooltip.
@@ -38,7 +38,7 @@ Each period of the month is in the **first group that fits**. "Has ended" means 
 
 "5 days": in the sample the last 1 to 4 days were missing when the journal was made (E-01). With those the keeper can go on and let them be estimated. More missing at the end means that the file has not come yet.
 
-- **The month to start with** is the earliest one, at most 3 before the running one, in which a period has ended and is not `done`; otherwise the running one: the earliest month that a period with today in it belongs to.
+- **The month to start with** is the earliest one, at most 3 before the running one, in which a period has ended and is not `done`; otherwise the running one: the earliest month that a period with today in it belongs to, or the calendar's if there is none. The tab that is open is the first group in the order of the table that has a period.
 - A building is **finished** when all its periods of the month are `done`: two parts of a split month are two rows, and so are two meters.
 - A split period and one with a moved end stay in the month whose name they carry ([rule](periods.md#first-and-last-day)). A gap between two meters has no row here; it is on the building's page.
 - **A row:** address and name; point, if there are several; days of the period; heat; missing, estimated, typed and suspicious days as numbers with a mark; the first thing to do, as a link that opens the right place; due day, with "просрочено" once it has passed and no journal was sent; state of the journal.
@@ -131,7 +131,7 @@ If a period has open corrections, its page opens with them: "Показания 
 - **One building:**
   - address, name, closing day ("Последний день периода"), due day, supplier. A new closing day shows the next three periods before it is saved;
   - each metering point with its meter, earlier meters and gaps on a line of time; "Заменить или сбросить прибор", "Исправить данные прибора", "В архив";
-  - contract data and device settings, with "Для журнала не хватает: …";
+  - contract data and device settings, with "Для журнала не хватает: …", and after a new meter "Прибор заменён: проверьте настройки и сохраните их";
   - periods, newest first, with state and journal;
   - old journals: upload, list, download;
   - history.
@@ -168,7 +168,7 @@ Sign in, sign up (name and email, then the password after the letter), forgotten
 
 - **"Приборы"** (`/admin/devices`): models with their other names; for each the versions of its profile with state and use. The **profile page** has the sample at the left, as rows of cells, and the fields at the right: clicking a column's title in the sample puts it into the field. "Проверить на образце" shows what an import would give: number, days, values, codes, refused lines, checks. "Опубликовать" is active after a trial of exactly this version. C-23.
 - **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the three made-up journals, "Опубликовать". C-24.
-- **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked again about a payment without a result. C-25.
+- **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked about a payment without a result, or settle it by hand. C-25.
 - **"Доступы"** (`/admin/support`): organisations that opened access, with note and end; "Войти".
 
 ## Where smaller actions are
@@ -186,7 +186,7 @@ Sign in, sign up (name and email, then the password after the letter), forgotten
 | Leave an organisation | organisation, "Участники" | "Выйти из организации" |
 | Stop covering an organisation | subscription, beside its name | "Больше не оплачивать" |
 | Swap kept and locked units | subscription, while it is [possible](accounts-subscription.md#renewing-for-fewer-units) | "Выбрать, что оставить" |
-| Withdraw an invoice; ask the bank again | "Оплаты", beside the payment | "Отозвать счёт"; "Спросить банк ещё раз" |
+| Withdraw an invoice; ask the bank; settle by hand | "Оплаты", beside the payment | "Отозвать счёт"; "Спросить банк"; "Оплачен", "Не прошёл" |
 
 ## The first day
 

@@ -167,10 +167,10 @@ The **result** counts days that are new, changed, the same, older than what coun
 
 ### Reading an import again
 
-A keeper can do it with any import that is waiting or accepted. Use it after a new profile, or after correcting an opening day. The moment of upload stays the first one, so old values never win over newer files.
+A keeper can do it with any import that is waiting or accepted. The platform does it by itself when the [serial number of a meter is corrected](metering.md#correcting-what-was-typed) under which the file was accepted. Use it after a new profile, or after correcting an opening day. The moment of upload stays the first one, so old values never win over newer files.
 
-- The new reading replaces everything the import said before ([rule](metering.md#which-value-counts)): other values take the place of the old ones, and a day that the file no longer has, because the profile or the order of the date was corrected, is taken away again. Going back to an earlier profile's values works the same way.
-- **If an accepted import can't be read any more,** because its profile was withdrawn or its building archived, it stays `accepted` with the result it had, and the page adds why the last attempt failed (`reason_code`). What it brought stays.
+- The new reading replaces everything the import said before ([rule](metering.md#which-value-counts)): other values take the place of the old ones, and a day for which it now gives no value, because the corrected profile or order of the date finds no row for it or refuses the row, is taken away again. A day that is now outside, because the meter was replaced or moved since, stays as it is. Going back to an earlier profile's values works the same way.
+- **If an accepted import can't be read any more,** because its profile was withdrawn or its building archived, it stays `accepted` with the result it had, and the page adds why the last attempt failed (`reason_code`). What it brought stays. After a corrected serial number nothing is left of it, so there the import waits like a new one.
 
 ## Making a device profile
 

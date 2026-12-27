@@ -9,7 +9,7 @@ Fields are in [data-model.md](data-model.md#entities-of-journals). `journals` co
 
 - A keeper or administrator adds a **supplier** with a name and one of the published templates. One supplier serves any number of buildings of the organisation. The first version has one template (D-12), and it is chosen already.
 - A building gets a supplier and a **due day**, the day of the month on which the supplier wants the journal. Both may be missing. Without a supplier, the template marked as standard is used; without a due day there is no [reminder](accounts.md#what-people-are-told).
-- **Contract data and device settings** are the fields that the template asks for: some for the building, some for the metering point. Values are texts of up to 200 characters. When a meter is replaced, the settings of its point stay, and the page asks to check them until they are saved again. Serial number and model come from the meter.
+- **Contract data and device settings** are the fields that the template asks for: some for the building, some for the metering point. Values are texts of up to 200 characters. When a meter is replaced, the settings of its point stay. If its newest meter was added after they were last saved, the answer says `to_check`, and the page asks to check them until they are saved again, changed or not. Serial number and model come from the meter.
 - What is empty is listed on the page of the period before closing, and stops nothing (D-20): on all 13 sheets of the sample they are empty.
 - A change counts for journals made afterwards. It never leads to a corrected journal by itself, because no figure changed; the same holds for the serial number and model. A keeper can [make the journal again](#making-a-journal-again).
 
@@ -52,9 +52,9 @@ A cell that holds nothing but one placeholder for a number or a date gets a numb
 
 A platform administrator uploads the workbook, fills the definition, and **tries it** on three made-up journals that ship with the platform:
 
-1. a first period of 34 days with readings, typed and estimated days, both causes, a correction for lost hours, a moved end and a split;
+1. a first period of 34 days with readings, typed and estimated days, both causes, a correction for lost hours and a moved end;
 2. the corrected journal of the same period, with other values for two days;
-3. a period with 16 missing days and the supplier's heat.
+3. the second part of a split month, with 16 missing days and the supplier's heat.
 
 All values are invented; nobody's data is opened (C-24). The trial runs inside the request, and its six files, an Excel file and a PDF of each, are kept until the next trial. Publishing needs a trial of exactly this workbook and definition: `journals.not_tried`. A published version never changes; the next one of the same name replaces it for journals made from then on. A withdrawn template goes on serving the suppliers that have it until they are given another; it can't be chosen any more.
 
@@ -105,6 +105,7 @@ The sample's form is sheet `10.26 2` of the workbook, cells B1 to U56, without t
 | `form_october.json`, `form_october_corrected.json`, `form_november.json` | October 2026 as first sent on 24 October, corrected on 24 November, and the November after it |
 | `form_october_shortened.json` | October corrected because the meter ended on 20 October |
 | `form_june.json` | June 2026 with `meter_failed`, a moved end, and the opening readings: the first journal of the meter |
+| `form_june_corrected.json` | June first sent with `heat_off`; then all causes changed, and 2 June typed by hand |
 | `form_supplier_heat.json`, `form_failed_16_days.json` | October with 16 days missing, and with 16 days of a failed meter |
 
 They hold numbers, dates, marks, B2, B51, R57 and the lines. The other texts are those of this table, with contract data that the test makes up. The chain begins with the opening readings of 25 May 2026 and gets its readings from `history.csv` there, so October's masses have added up since June. How a test sets this up is in [testing.md](testing.md#the-sample-as-a-customer). Fonts, borders, number formats, widths, heights and merged cells are compared with the sample; the differences allowed are those of this table. Then the file is converted, and the form must be one page.
@@ -143,7 +144,7 @@ The sample's column is always 0, although the archive has status codes on 34 day
 
 #### What changed
 
-Compared with the last journal of the period that was sent, one line for each day and each sum that differs in a printed number, in this order:
+Compared with the last journal of the period that was sent, one line for each day and each sum that differs in a printed number. First the last day of the period, then date by date the values of a day and after them its cause, then the sums:
 
 - `Последний день периода: 23.10.2026 → 20.10.2026.` if the meter ended earlier. The days that left the period have no line of their own;
 - `22.10.2026 (расчёт → показания): Q 2,88 → 2,78 Гкал; V1 296,00 → 271,90 м³; …` with the form's own names Q, V1, V2, М1, М2, t1, t2, Тш, Тн. The words in brackets stand there if the day was something else before (`показания`, `вручную`, `расчёт`, `нет данных`); if only that changed, `значения те же` follows. A missing number is `–`;

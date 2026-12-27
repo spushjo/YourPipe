@@ -47,7 +47,7 @@ def journals() -> dict[str, Period]:
 
 
 def day_json(d) -> dict:
-    out = {"day": d.day.isoformat(), "source": d.source}
+    out = {"day": d.day.isoformat(), "source": "hand" if d.typed else d.source}
     if d.copied_from:
         out["copied_from"] = d.copied_from.isoformat()
     if d.source == "missing":
@@ -91,6 +91,14 @@ def june(cause: str, last: dt.date | None = None) -> Period:
     last = last or p.last
     days = [d.reading for d in [*p.days, *nxt.days] if d.source == "reading" and d.day <= last]
     return period(p.first, last, days, p.opening, {r.day: cause for r in days})  # also on days that lost an hour or less, where it must not count
+
+
+def june_corrected() -> Period:
+    """Made up: June again after the cause was changed to a failed meter, and 2 June typed by hand with 8 hours of work instead of 7.52."""
+    p = june("meter_failed")
+    day = p.days[7]
+    typed = replace(day, reading=replace(day.reading, hours=D(8), heat=D("0.51"), status=()), typed="по распечатке с прибора")
+    return replace(p, days=[*p.days[:7], typed, *p.days[8:]])
 
 
 def missing(first_missing: dt.date, supplier_heat: str | None = None) -> Period:
@@ -201,7 +209,7 @@ def all_cases() -> dict[str, object]:
         "readings_export": [day_json(Day_from(r)) for r in export()],
         "journals": {n: period_json(p) for n, p in journals().items()},
         "october_corrected": period_json(corrected), "november": period_json(november),
-        "june_heat_off": period_json(off), "june_meter_failed": period_json(failed),
+        "june_heat_off": period_json(off), "june_meter_failed": period_json(failed), "june_corrected": period_json(june_corrected()),
         "over_15_days": period_json(many), "exactly_15_days": period_json(some),
         "failed_15_days": period_json(failing(15)), "failed_16_days": period_json(failing(16)),
         "density": [{"temperature": t, "density": text(density(D(t)))} for t in ("0", "20", "50", "65.54", "75.45", "90", "105.41", "150")],

@@ -52,7 +52,7 @@ A term keeps its price (`unit_price`), also for units added in it. A term bought
 
 ## Adding units
 
-The payer adds units at any time in a paid term. They are charged at once: price of the term × added units × days left ÷ days of the term, both counted with today, rounded to the kopeck. If a term has been bought ahead that counts the same, its added units are charged in the same payment, in full. If it counts the other kind, only the current term gets them, and the page says that the next one stays as it is. The units work once the payment is `paid`. In the trial there is nothing to add to; the payer buys a term. In the 14 days after the paid date the term comes first: `accounts.pay_term_first`.
+The payer adds units at any time in a paid term. They are charged at once: price of the term × added units × days left ÷ days of the term, both counted with today, rounded to the kopeck. If a term has been bought ahead that counts the same, its added units are charged in the same payment, in full. If it counts the other kind, only the current term gets them, and the page says that the next one stays as it is. The units work once the payment is `paid`. In the trial and in the 14 days after the paid date there is no term to add to, and the payer buys one first: `accounts.pay_term_first`.
 
 <!-- BEGIN GENERATED: money -->
 | Case, with made-up prices of 5 000 ₽ a year and 500 ₽ a month for a building | Charged |
@@ -74,7 +74,8 @@ D-37. Before the renewal the payer sets a smaller number (`next_units`, at least
 3. For 14 days from that day (`choice_until`) the payer may swap kept and locked units. Then the choice stands until the next term: `accounts.choice_over`.
 4. Units unlock when more are bought, those added first before others, unless the payer names them. Archiving a kept unit makes room for a new one or for a locked one, which the payer may unlock at any time; nothing unlocks by itself. This follows from D-23, by which an archived unit stops counting at once.
 5. The same happens when a term is bought by hand for fewer units than are in use.
-6. Whenever units of an organisation are locked or unlocked, `accounts.units_changed.v1` says so.
+6. **When a term begins that counts the other kind,** all locks of the kind that is no longer counted are lifted. The new kind is locked by the rules above if there is more of it than was paid for.
+7. Whenever units of an organisation are locked or unlocked, `accounts.units_changed.v1` says so.
 
 A payer sees units of organisations they don't belong to only as a number, so they can't name them; there the order of adding decides. An administrator of such an organisation who wants to choose puts it under a subscription of their own.
 
@@ -86,20 +87,20 @@ One part of `accounts` knows payments; a provider is a folder `accounts/pay/<nam
 
 1. The payer chooses. The server computes the amount from its own data and stores a `payment` in the state `created`; the browser never sends an amount. It gets the provider's address and goes there. Card data never touches our server.
 2. The provider notifies us. A genuine notification moves the payment to `paid` or `failed`. In one transaction the payment, the terms, the organisation that is taken over and locked units change. A second notification finds the payment settled and changes nothing.
-3. A payment still `created` after 15 minutes is asked about every 15 minutes, for 24 hours; then it is `failed`. If the provider never answered in that time, [somebody of us is told](operations.md#what-wakes-a-person-up), and a platform administrator can have the provider asked again. This holds for a charge of a stored card too: as long as nobody knows how it ended, the payment stays `created`, and no second charge is tried. `accounts.payment_provider` is the answer only when the provider refused to start, or couldn't be reached before anything was charged.
-4. **One payment for a term at a time.** While one is `created`, another one, by hand or by renewal, answers `accounts.payment_open`, and the page offers to go on with it (`provider_url`) or to start again. Starting again asks the provider first; if the old one isn't paid, it is `abandoned`.
+3. **A payment ends only by a final answer.** `paid` and `failed` are what the provider says is final; "still being processed", an error and silence are neither, and the payment stays `created`. We ask every 15 minutes, from the 15th minute on, and after 24 hours every 3 hours. After those 24 hours [somebody of us is told](operations.md#what-wakes-a-person-up). They look at the bank, and a platform administrator settles the payment by hand as `paid` or `failed`, with a reason; that has the same effect as the provider's answer.
+4. **One payment at a time.** While one is `created`, no other charge of any kind is made for this subscription: no term, no added units, no renewal by the timer. So nobody is charged twice because an answer was late. A request answers `accounts.payment_open`, and the page offers to go on with the open one (`provider_url`), or to start again if its page at the provider was opened and nothing was charged there. Starting again asks the provider first. If the old one turns out to be paid, that is the answer. If it is being processed, or the provider can't be reached, the code is the same; otherwise the old one is `abandoned`. A renewal that had to wait is tried on the next of its [days](#reminders-and-retries).
 5. **A "paid" that comes late,** for a payment that was `failed` or `abandoned`, still buys what it was for. If its days are covered by then, its term starts after the last one, and it is logged as an error for us to look at. Money never disappears.
 6. When the payer returns before the notification, the page shows that the payment is being checked and follows its state.
 7. The first payment asks the provider to remember the card and stores its token. Added units charge it without the provider's page; the payer sees the amount and confirms with one click. Without a stored card they go to the provider's page.
 8. **Renewal** is a box beside the amount, "Продлевать автоматически", ticked at first (D-28). It can be changed at any time until the charge, together with the next number of units and the next length. Switching it off is the cancellation of D-23 (`cancelled_at`): it changes nothing else.
 9. The payer may remove the card. Then nothing renews; the reminder asks to pay by hand. A payment on the provider's page stores the new card in its place.
 
-Only the payer starts any of this (D-36). Others get `not_found`; what they see of the subscription stands under [Roles](accounts.md#roles). `accounts.unit_limit` names the paid number only to the payer and to administrators.
+Only the payer starts any of this (D-36). Others get `not_found`; what they see of the subscription stands under [Roles](accounts.md#roles). `accounts.unit_limit` names the paid and the used number of the whole subscription, and only to the payer and to administrators.
 
 **T-Bank**, as its [documentation](https://developer.tbank.ru/eacq/api/init) and libraries describe it on 26 December 2026; the exact fields are taken from there when the provider is built:
 
 - `Init` with `Recurrent=Y`, `OperationInitiatorType=1` and our user id as `CustomerKey` starts the first payment; amounts are in kopecks. The notification for `AUTHORIZED` brings the `RebillId`, which is the token. A repeated charge is a new `Init` and then [`Charge`](https://developer.tbank.ru/eacq/api/charge) with that `RebillId`.
-- `CONFIRMED` means paid; `REJECTED`, `CANCELED` and an expired deadline mean failed; every other status changes nothing.
+- `CONFIRMED` means paid; `REJECTED`, `CANCELED` and `DEADLINE_EXPIRED` mean failed; `NEW` and `FORM_SHOWED` mean that nothing was charged yet; every other status is no final answer. The provider's page lives for 24 hours, so one that nobody pays on ends by itself.
 - A notification is genuine if its `Token`, a SHA-256 over its fields and the terminal's password, is right. It is answered with status 200 and the two letters `OK`; anything else makes the bank send it again.
 - The receipt that law 54-FZ asks for is made by the bank from the `Receipt` in `Init`: the payer's email, one line ("Подписка, дома: 10, 1 год"), our tax system and VAT rate. The last two are settings of the installation; without them the program doesn't offer card payment.
 
@@ -116,7 +117,7 @@ The platform refunds nothing (D-28). If the law demands it, somebody does it at 
 | When, counted from the paid date | What happens |
 | --- | --- |
 | 14 days before | if it doesn't renew and nothing was bought ahead: mail to the payer |
-| 3 days before | mail to the payer. If it renews: with amount, day and the last digits of the card |
+| 3 days before | if nothing was bought ahead: mail to the payer; if it renews, with amount, day and the last digits of the card |
 | on the paid date | the card is charged for the next term, which starts the day after |
 | day 1 after | if nothing was paid: overdue; mail to the payer and the administrators, with the day it lapses |
 | days 3, 7 and 14 after | the card is charged again; each failure is mailed to the payer |
@@ -143,4 +144,4 @@ All at 10:00 in the subscription's time zone. The trial has reminders 7 days and
 
 ## Errors
 
-`accounts.payment`, `accounts.payer` (not found); `accounts.unit_locked`, `accounts.subscription_lapsed`, `accounts.no_subscription`, `accounts.no_price`, `accounts.pay_term_first`, `accounts.too_early`, `accounts.payment_open`, `accounts.quote_changed`, `accounts.choice_over` (conflict); `accounts.unit_limit` (limit); `accounts.payment_provider` (unavailable); `accounts.units`, `accounts.amount`, `accounts.dates` (invalid).
+`accounts.payment`, `accounts.payer` (not found); `accounts.unit_locked`, `accounts.subscription_lapsed`, `accounts.no_subscription`, `accounts.no_price`, `accounts.pay_term_first`, `accounts.too_early`, `accounts.payment_open`, `accounts.quote_changed`, `accounts.choice_over` (conflict); `accounts.unit_limit` (limit); `accounts.payment_provider` (unavailable), when the provider refused to start a payment or couldn't be reached before anything was charged; `accounts.units`, `accounts.amount`, `accounts.dates` (invalid).

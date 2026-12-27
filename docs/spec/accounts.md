@@ -163,7 +163,7 @@ A building without a due day has no reminder; its page says so.
 
 ## The full download
 
-C-21: one ZIP file with everything of an organisation, for any member, also after the subscription lapsed or the organisation was closed. Email addresses of members and invitations are in it only if an administrator asked.
+C-21: one ZIP file with everything of an organisation, for any member, also after the subscription lapsed or the organisation was closed. Email addresses of members are in it only if an administrator asked for them; open invitations are not in it.
 
 1. The member asks. `accounts` stores the `export` in the state `received` and publishes `accounts.export_requested.v1`. An export belongs to the one who asked: nobody else sees or fetches it, because it may hold addresses. While theirs is being made, asking again returns it.
 2. Each of the other four modules hands over its files with `accounts.add_export_files`, at most 20 MB a call, and says which call is its last: `metering` a CSV of all readings with all revisions for each metering point, and its record; `ingestion` the uploaded files, a list of imports and its record; `periods` the statements as JSON, the closing days and its record; `journals` every journal in both formats, the old journals, suppliers with due days, contract data and its record. `accounts` adds buildings, members and its own record.

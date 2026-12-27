@@ -11,7 +11,7 @@ The bell shows the subject as one line. A mail has the subject, the text, one li
 
 | Kind | Subject | Text | Link |
 | --- | --- | --- | --- |
-| `journals_due` | Скоро срок журналов: {n} дом \| {n} дома \| {n} домов | {address}, срок {date}: {state}. (one line for each; the state is "нет показаний", "нужно решение", "можно закрыть", "не отправлен" or "возвращён") | the month |
+| `journals_due` | Скоро срок журналов: {n} дом \| {n} дома \| {n} домов | {address}, срок {date}: {state}. (one line for each; the state follows from the [group](screens.md#the-month): "нет показаний", "нужно решение", "можно закрыть", "ждёт прошлый месяц", "не отправлен", and "возвращён" for a returned one) | the month |
 | `readings_missing` | Нет показаний за {month}: {n} дом \| {n} дома \| {n} домов | За период не пришло ни одного показания: {addresses}. Загрузите архив прибора. | the month |
 | `correction_found` | Показания изменились после закрытия: {n} дом \| {n} дома \| {n} домов | {address}, {period}: пришли другие показания. Закройте период заново и передайте исправленный журнал. | the period, or the month |
 | `journal_returned` | Поставщик вернул журнал: {address} | {period}. Причина: {reason}. | the period |
@@ -76,6 +76,17 @@ One line for each [action](accounts.md#record-of-changes): when, who ("плат�
 | `journals.mark_taken_back` | Журнал за {period}: отметка «{state}» снята |
 | `journals.old_journal_added`; `old_journal_hidden` | Загружен старый журнал «{name}»; Старый журнал «{name}» скрыт |
 
+`{field}` and the names beside before and after are these words. Quantities have the names of the form (Q, V1, t1 …), days and numbers their usual format, a missing value is "–".
+
+| Of | Words |
+| --- | --- |
+| organisation, building | "название", "часовой пояс", "адрес", "последний день периода" ("последний день месяца" for 31) |
+| point, meter | "ввод", "номер прибора", "модель", "день показаний на начало", "показания на начало", "где сняты", "последний день", "причина" |
+| supplier `{what}` | "добавлен", "новое название «{is}»", "форма «{template}»", "в архиве", "возвращён из архива" |
+| supplier of a building | "поставщик", "срок" |
+| period, journal | "первый день", "последний день", "причина потери часов", "тепло от поставщика", "документ", "отметка" |
+| member | "роль" |
+
 ## Where support has been
 
 One line for each use: when, who, the part of the platform, and "открыто" or "скачано", with a link if the object has a page. The part follows from the module of the request: "Организация и дома" (`accounts`), "Показания" (`metering`), "Файлы" (`ingestion`), "Периоды" (`periods`), "Журналы" (`journals`). Entering and leaving are "вход" and "выход".
@@ -88,7 +99,7 @@ One ZIP, `<organisation> <day>.zip`. Characters that file systems refuse become 
 | --- | --- | --- |
 | `Прочтите.txt` | `accounts` | the text below |
 | `Дома.csv` | `accounts` | `Адрес;Название;В архиве с` |
-| `Участники.csv` | `accounts` | `Имя;Роль;С;По`, and `Почта` if an administrator asked for it |
+| `Участники.csv` | `accounts` | `Имя;Роль;С;По`, everybody who is or was a member, and `Почта` if an administrator asked for it |
 | `Последние дни периодов.csv` | `periods` | `Адрес;Последний день периода;Установлен;Кто`, every one there ever was |
 | `Поставщики.csv` | `journals` | `Адрес;Поставщик;Форма;Срок` |
 | `<address>/Договорные данные.csv` | `journals` | `Ввод;Поле;Значение;Введено;Кто`, every value there ever was |
@@ -97,9 +108,9 @@ One ZIP, `<organisation> <day>.zip`. Characters that file systems refuse become 
 | `<address>/<point>/Расчёты/` | `periods` | the statements as JSON, `<first day>–<last day> <version>.json` |
 | `<address>/<point>/Журналы/` | `journals` | every journal in both formats, and `Журналы.csv`: `Первый день;Последний день;Исправленный;Отметка;День;Причина;Кто;Когда;Файл`, one row for each mark |
 | `<address>/Старые журналы/` | `journals` | the files as they came |
-| `Файлы/<year>-<month>/` | `ingestion` | uploaded files as they came, and in `Файлы/` the list `Файлы.csv`: `Номер;Название;Загружен;Кто;Состояние;Заводской номер;Первый день;Последний день;Файл в выгрузке` |
+| `Файлы/<year>-<month>/` | `ingestion` | uploaded files as they came, and in `Файлы/` the list `Файлы.csv`, whose `Номер` is the import's id: `Номер;Название;Загружен;Кто;Состояние;Заводской номер;Первый день;Последний день;Файл в выгрузке` |
 | `История/<module>.csv` | each | `Когда;Кто;Действие;Причина;Было;Стало`, with the action's code and the values as JSON; from `accounts` also `Поддержка.csv` with the uses of support |
 
 > Все данные организации «{organisation}» на {date}, {time}.
 >
-> Тепло — в Гкал, объём — в м³, масса — в тоннах, температура — в °C, время — в часах. Таблицы открываются в Excel. В «Показаниях» есть каждая версия каждого дня, в журнал вошла та, у которой стоит «да» в графе «Учитывается» на день закрытия.
+> Тепло — в Гкал, объём — в м³, масса — в тоннах, температура — в °C, время — в часах. Таблицы открываются в Excel. В «Показаниях» есть каждая версия каждого дня; «да» в графе «Учитывается» стоит у той, которая действует сейчас. Что вошло в каждый журнал, записано в папке «Расчёты».

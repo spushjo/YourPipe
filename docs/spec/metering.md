@@ -27,7 +27,7 @@ If the last journal by hand has cubic metres under the heading of tonnes, as the
 
 ### Correcting what was typed
 
-- **Serial number and model** can be corrected at any time, with a reason. They belong to the device, so all rows with its `device_id` change together. A number that another device of the organisation has or ever had is refused (`metering.serial_taken`). The event `metering.meter_changed.v1` carries the new number ([ADR-0010](../adr/0010-a-serial-number-can-be-corrected.md)), and files that waited for it are taken up. Journals that exist keep the old one; a journal made or made again afterwards prints the new one ([what a journal freezes](journals.md#closing-a-period-and-making-its-journal)).
+- **Serial number and model** can be corrected at any time, with a reason. They belong to the device, so all rows with its `device_id` change together. A number that another device of the organisation has or ever had is refused (`metering.serial_taken`). The event `metering.meter_changed.v1` carries the new number ([ADR-0010](../adr/0010-a-serial-number-can-be-corrected.md)), and files that waited for it are taken up. **What files brought under the wrong number was measured by another device.** So a corrected number takes all of it away in the same step, with a revision without values for each such day, and `ingestion` reads those files again: they go to the meter that has their number, or wait for it. Typed days stay, because a person meant this place. Before it is confirmed, the dialog says how many days will go. A number that differs only in the case of its letters is the same number, and nothing goes. Journals that exist keep the old one; a journal made or made again afterwards prints the new one ([what a journal freezes](journals.md#closing-a-period-and-making-its-journal)).
 - **Opening readings** can be corrected at any time, with a reason. In a closed period this changes printed numbers and leads to a correction (D-25). The event is the same.
 - **The opening day** can be corrected only through `periods`, because it moves the edge of a period: as long as the meter's first period is open ([rule](periods.md#a-meter-that-is-replaced-or-reset)).
 
@@ -76,13 +76,13 @@ Every value a day ever had is kept as a revision (`reading`), and no row ever ch
 | What happens | Stored |
 | --- | --- |
 | a file has the day | a revision with import, line and moment of upload; nothing if this import said the same last time, so a repeat has no effect |
-| a file is read again and has the day no more | a revision of this import without values; the day falls back to the next file |
+| a file is read again and gives no value for the day: its row is gone, refused or can't be read | a revision of this import without values; the day falls back to the next file. A day that is now [outside](#what-another-module-asks), because the meter was replaced or moved since, is not meant: it keeps what it has |
 | a person types values | a decision with these values and the reason |
-| they choose the typed value | a decision that repeats it, with `decided_on`, the revision they decided against |
+| they choose the typed value | a decision that repeats values and reason, with `decided_on`, the revision they decided against |
 | they choose the file's value, or take back what was typed | a decision without values, with `decided_on`; for taking back also a reason |
 
 - Two values of files are "the same" if they are equal in every quantity and in the status codes. A typed value and a file's are the same if heat, both volumes, both temperatures and the hours worked of the day are equal. `24` and `24.00` are equal.
-- **A typed value that a file confirms stays typed** and is marked as entered by hand, because that is what happened. The day shows that the file says the same, and the keeper can take the file's.
+- **A typed value that a file confirms stays typed** and is marked as entered by hand, because that is what happened. The day shows that the file says the same, and the keeper can take the file's by the same request as for an offer.
 - A person decides about what they saw. The request names the newest revision they had before them; if there is a newer one by then, the answer is `metering.day_changed`, and the page shows it.
 - An offer on a day of a **closed** period reopens nothing, because the value that counts has not changed. It stops the next period from being closed, like a correction, so that a doubt about a sent number is not carried on.
 - When the value that counts changes, or an offer appears or is gone, `metering.readings_accepted.v1` is published with the point and the first and last day concerned.
@@ -154,7 +154,7 @@ A revision names its import and line, or the person, the moment and the reason. 
 | Operation | Answers |
 | --- | --- |
 | `metering.find_meter` | the meters with a serial number in one organisation, those that ended or are archived too: point, building, model, opening and last day, in use or not |
-| `metering.accept` | takes the days of one import for one metering point, with moment of upload and lines, as the whole of what this file says. Gives the numbers of days that are new, changed, the same, older than what counts, offered, outside, and to be checked, and the lines that a check refused. May be repeated |
+| `metering.accept` | takes the days of one import for one metering point, with moment of upload and lines, as the whole of what this file says. Gives the numbers of days that are new, changed (also those the file has no more), the same (also a value that was turned down before), older than what counts, offered, outside, and to be checked, and the lines that a check refused. May be repeated |
 | `metering.points` | points with their names and all their meters, by ids, for a building or for an organisation |
 | `metering.days` | for a point and a range: each day with the value that counts, its source and reason, an open offer, the results of the checks and which of them are answered |
 | `metering.quantities` | the list |

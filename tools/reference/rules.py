@@ -39,6 +39,7 @@ class Day:
     reading: Reading | None = None
     copied_from: dt.date | None = None
     cause: str | None = None  # heat_off, meter_failed
+    typed: str | None = None  # the reason, if a person typed the values; the day counts like a reading (metering.md)
 
     def value(self, name: str) -> Decimal | None:
         r = self.reading

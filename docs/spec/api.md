@@ -89,9 +89,9 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /accounts/prices/history` | PA | all prices ever set, with moment and person | |
 | `POST /accounts/payment-quotes` | P or U | reason (`term`, `more_units`), counts, units, length, and an organisation to take over; gives the amount, the days, which units would be locked, and whether a term bought ahead gets the added units too | `no_price`, `pay_term_first`, `too_early`, `units`, `organisation` |
 | `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `payment_open`, `payment_provider` |
-| `POST /accounts/payments/{id}/abandoning` | P | asks the provider, then gives up a payment that is still `created` | `payment`, `payment_provider` |
+| `POST /accounts/payments/{id}/abandoning` | P | asks the provider, then gives up a payment on whose page nothing was charged yet; gives the payment as it is now | `payment`, `payment_open` |
 | `GET /accounts/payments`; `GET /accounts/payments/{id}` | P | own payments; one with its state and, while it is `created`, the provider's address | `payment` |
-| `POST /accounts/payments/{id}/checking` | PA | has the provider asked once more what became of it; the answer counts like a notification | `payment`, `payment_provider` |
+| `POST /accounts/payments/{id}/checking`; `POST …/settling` | PA | has the provider asked now what became of it, and gives the payment as it is then; settles one that is still `created` by hand as `paid` or `failed`, with a reason | `payment` |
 | `PUT /accounts/subscription/renewal` | P | renews or not, next units, next length; shows the price that will be charged | `units`, `no_price` |
 | `PUT /accounts/subscription/kept-units` | P | the ids that stay active | `units`, `choice_over` |
 | `DELETE /accounts/subscription/card` | P | | |
@@ -112,7 +112,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /metering/points?building_id=` or `?organisation_id=` | AKV | points with all their meters and gaps; a meter that began by a replacement has its `replacement_id` | |
 | `POST /metering/points` | AK | ids of point and meter, building, name, resource (heat if left out), serial number, model, opening day and readings, source | `serial_taken`, `name_taken`, `too_many_points`, `opening_day`, `values`, `accounts.unit_limit`, `accounts.no_subscription`, `accounts.building` |
 | `PATCH /metering/points/{id}`; `POST …/archiving`; `POST …/restoring` | AK | name | `point`, `name_taken`, `serial_taken`, `too_many_points`, `accounts.unit_limit`, `accounts.no_subscription` |
-| `PATCH /metering/meters/{id}` | AK | serial number, model, opening readings, source; reason | `meter`, `serial_taken`, `values` |
+| `PATCH /metering/meters/{id}`; `POST …/preview` | AK | serial number, model, opening readings, source; reason; how many days from files would go with a corrected number | `meter`, `serial_taken`, `values` |
 | `GET /metering/points/{id}/days?from=&to=` | AKV | each day: the values that count, source, offer, checks; at most 100 days | `point` |
 | `GET /metering/points/{id}/days/{day}` | AKV | all revisions of a day, newest first, with their origin; which counts and why; the open offer; checks with their answers | `point` |
 | `GET /metering/readings/{id}` | AKV | one revision with its origin: import and line, or person, moment and reason. File name and uploader come with `GET /ingestion/imports/{id}` | `reading` |
@@ -151,7 +151,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `PUT /periods/periods/{id}/end`; `DELETE …/end` | AK | last day, reason; back to the closing date | `period`, `closed`, `end` |
 | `POST /periods/periods/{id}/split`; `DELETE …/split` | AK | id of the second part, its first day, reason; joins it with the part before | `period`, `closed`, `split_day`, `end` |
 | `POST /periods/causes`; `POST /periods/causes/preview` | AK | point, cause, note, and for each day an id; for the days and a cause: correction and heat of each period concerned as they would be | `metering.point`, `cause_not_needed` |
-| `POST /periods/supplier-heats`; `DELETE /periods/supplier-heats/{id}` | AK | id, period, heat, document; takes it back | `period`, `supplier_heat_not_needed` |
+| `POST /periods/supplier-heats`; `DELETE /periods/supplier-heats/{id}` | AK | id, period, heat, document; takes it back | `period`, `not_over`, `supplier_heat_not_needed` |
 | `GET /periods/closing-days?organisation_id=` | AKV | the closing day of each building | |
 | `GET /periods/closing-days/{building_id}`; `PUT`; `POST …/preview` | AKV; A | day; what the next periods would be, and whether moves and splits are lost | `accounts.building`, `closing_day`, `end` |
 | `POST /periods/meter-replacements`; `POST …/preview` | AK | ids, point, kind, last day, opening day and readings, source, serial number and model, reason; what would follow | `metering.point`, `closed_after`, `metering.last_day`, `metering.opening_day`, `metering.values`, `metering.serial_taken` |
@@ -166,7 +166,7 @@ A blocker is `{"code", "days", "reason", "subject_id"}`: the days it concerns, f
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `GET /journals/overview?organisation_id=&month=&group=&search=&supplier_id=` | AKV | the round of a month ([rule](screens.md#the-month)): the number in each group; and of the group its periods with building, point, meter, days, blockers, `fingerprint`, heat, numbers of missing, estimated, typed and suspicious days, due date and the newest journal with its state. The numbers follow supplier and search, which looks into address, name and serial number. Without `month` it takes [the one to start with](screens.md#the-month) and says which | |
+| `GET /journals/overview?organisation_id=&month=&group=&search=&supplier_id=` | AKV | the round of a month ([rule](screens.md#the-month)): the number in each group; and of the group its periods with building, point, meter, days, state, blockers, `fingerprint`, heat, whether it has open corrections or an open offer, numbers of missing, estimated, typed and suspicious days, due date and the newest journal with its state. The numbers follow supplier and search, which looks into address, name and serial number. Without `month` it takes [the one to start with](screens.md#the-month) and says which; `first_month` is the earliest that has a period | |
 | `GET /journals/periods/{period_id}` | AKV | what `journals` adds to the page of a period: its own blockers, contract data that is missing, supplier and due date, all journals of the period, and whether the next one takes the place of the newest or stands beside it | `periods.period` |
 | `GET /journals/journals?building_id=` or `?period_id=` | AKV | journals with their marks | |
 | `POST /journals/journals` | AK | id, period, `fingerprint`, which may be left out for a closed period without open corrections; closes the period and makes its journal, or [makes it again](journals.md#making-a-journal-again); 202 | `periods.period`, the blockers of `periods` and `journals`, `periods.changed`, `being_made`, `nothing_new` |
@@ -175,10 +175,10 @@ A blocker is `{"code", "days", "reason", "subject_id"}`: the days it concerns, f
 | `POST /journals/journals/{id}/marks/taking-back` | AK | id, reason | `journal`, `mark` |
 | `GET /journals/suppliers?organisation_id=`; `POST`; `PATCH …/{id}`; `POST …/{id}/archiving` | AKV; AK | id, organisation, name, template | `supplier`, `template` |
 | `GET /journals/building-suppliers?organisation_id=` | AKV | for each building supplier, due day, and which needed contract data are missing | |
-| `GET /journals/requisites?building_id=`; `PUT` | AKV; AK | supplier, due day, and the fields of the template with their values for the building and each point | `accounts.building`, `supplier`, `field` |
+| `GET /journals/requisites?building_id=`; `PUT` | AKV; AK | supplier, due day, and the fields of the template with their values for the building and each point, each point with `to_check` after a new meter | `accounts.building`, `supplier`, `field` |
 | `GET /journals/old-journals?building_id=`; `POST`; `GET …/{id}/file`; `POST …/{id}/hiding` | AKV; AK | a form with id, building, note and file; the file; reason | `old_journal`, `too_large`, `old_journals_full` |
 | `GET /journals/templates` | U | published templates: name and id | |
-| `GET /journals/journal-templates`; `GET …/{id}`; `POST`; `PUT …/{id}` | PA | versions; a draft with workbook and definition | `template`, `template_field`, `template_workbook`, `template_published` |
+| `GET /journals/journal-templates`; `GET …/{id}`; `POST`; `PUT …/{id}` | PA | versions; a draft, as a form with the definition as JSON and the workbook as a file, which may be left out when only the definition changes | `template`, `template_field`, `template_workbook`, `template_published` |
 | `POST /journals/journal-templates/{id}/trials`; `GET …/trials/{number}/{format}` | PA | makes both files of the [three made-up journals](journals.md#making-a-new-template) and waits for them; gives one, `number` from 1 to 3 | `template` |
 | `POST /journals/journal-templates/{id}/publishing`; `…/withdrawing` | PA | | `template`, `not_tried` |
 | `GET /journals/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |

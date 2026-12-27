@@ -45,7 +45,7 @@ A journey runs against finished images, so nothing inside the program can be mov
 | `readings_export.json` | the 34 days of the sample CSV as they must be read |
 | `history.csv` | the 313 real days of the workbook, as a file of the meter, to be uploaded |
 | `journals.json` | the 13 periods of the workbook as the platform makes them |
-| `october_corrected.json`, `november.json`, `june_heat_off.json`, `june_meter_failed.json`, `exactly_15_days.json`, `over_15_days.json`, `failed_15_days.json`, `failed_16_days.json` | further periods, day by day |
+| `october_corrected.json`, `november.json`, `june_heat_off.json`, `june_meter_failed.json`, `june_corrected.json`, `exactly_15_days.json`, `over_15_days.json`, `failed_15_days.json`, `failed_16_days.json` | further periods, day by day |
 | `form_*.json` | what stands in the cells and on the second sheet ([which journal](journals.md#what-stands-in-each-cell)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `water.json` | the made-up water meter of S-10 |
@@ -94,6 +94,7 @@ Every release passes them. Files are those of the table above.
 | The corrected journal is sent, November closed | `november.json`; it opens with 194.311 Gcal; 23 November repeats the 22nd |
 | The change of mode, 9 to 11 November | no check asks |
 | June 2026 with each cause | `june_heat_off.json`, `june_meter_failed.json`; seven idle days are in no mean, none is ever repeated |
+| June sent with the wrong cause, then the causes and one day corrected by hand | `june_corrected.json`, `form_june_corrected.json` |
 | 15 and 16 days without readings | `exactly_15_days.json`, `over_15_days.json` |
 | 15 and 16 days of a failed meter | `failed_15_days.json`, `failed_16_days.json` |
 | 23 February 2026 | repeats the 22nd, not the 21st as the old sheet did (E-01) |
