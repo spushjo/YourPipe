@@ -233,6 +233,15 @@ class Stage(Repo):
                 git(self.root, "merge", "-q", "--ff-only", "architecture/modules")
                 self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
 
+    def test_the_backlog_waits_for_the_pictures_of_the_public_pages(self):
+        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/architecture.md": DOC, "docs/design/approved.md": "# Approved\n",
+                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), **{f"docs/spec/{d}.md": DOC for d in check.DOCS}})
+        code, out = self.run_check("stage", "--require", "backlog")
+        self.assertEqual(code, 3, out)
+        self.assertIn("no pictures of the public pages", out)
+        self.add({"docs/design/approved.md": "# Approved\n\n### Public site\n"})
+        self.assertEqual(self.run_check("stage", "--require", "backlog")[0], 0)
+
     def test_a_proposed_adr_does_not_open_the_gate(self):
         self.add({"docs/spec/architecture.md": DOC, "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"),
                   "docs/adr/0001-modules.md": ADR.replace("Accepted", "Proposed")})
@@ -242,7 +251,7 @@ class Stage(Repo):
 
     def test_the_whole_specification_waits_for_every_decision_a_document_needs(self):
         self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/architecture.md": DOC,
-                  "docs/discovery/decisions.md": DECISIONS.replace("| open | spec |", "| open | 04-journals, screens |")})
+                  "docs/discovery/decisions.md": DECISIONS.replace("| open | spec |", "| open | journals, screens |")})
         self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
         self.assertEqual(self.run_check("stage", "--require", "spec", "--doc", "periods")[0], 0)
         for doc in ("journals", "screens", "all"):

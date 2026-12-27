@@ -1,15 +1,17 @@
 # The specification, in writing order
 
-Twelve documents, beside `architecture.md` and `scenarios.md`, which exist. Each says what it must settle, not what the answer is.
+Fifteen documents, beside `architecture.md` and `scenarios.md`, which exist. Each says what it must settle, not what the answer is.
 
-A module has the document of its name: `accounts`, `metering`, `ingestion`, `periods`, `journals`. Whoever builds in a module finds its rules there. The other seven are about the whole product. A document that outgrows 400 lines is split by topic into `<document>-<topic>.md`, linked from the first.
+A module has the document of its name: `accounts`, `metering`, `ingestion`, `periods`, `journals`. Whoever builds in a module finds its rules there. The other ten are about the whole product. A document that outgrows 400 lines is split by topic into `<document>-<topic>.md`, linked from the first.
 
 | What | Has its home in | The others |
 | --- | --- | --- |
 | Why a thing exists and for whom | `product` | name the capability, `C-NN` |
 | An entity, its fields, types and units | `data-model` | use the names |
 | A rule, its limits and its error codes | the module's document | link to the heading |
-| A request | `api` | name the action |
+| A request, and what its errors hold | `api` | name the action |
+| An event, a consumer, a call between modules | `contracts` | name it |
+| How the interface fetches, fails and keeps what was typed | `frontend` | link to the heading |
 | A Russian text | `screens`; for the printed form, `journals` | name the error code or the element |
 
 ## product
@@ -33,16 +35,17 @@ The page the owner reads in full, and every later choice is measured against. In
 - Units and precision for volume, mass, heat, temperature and hours, and where rounding is allowed.
 - What a "day" is: time zone, the meter's report hour, and which day a reading stamped 0:00 belongs to.
 - The states of everything that has states, in one place: who or what moves it from one to the next, and what can't be undone.
+- Unique keys and indexes, the shape of every `jsonb` field, and what happens when two requests, or a request and background work, change the same thing at once.
 - The invariants, numbered `I-01` onwards, each with the test that would break it. Isolation between organisations is the first.
 
 ## accounts
 
-- User, organisation, membership, building: who creates each, how one is changed, archived or removed, and what moving a building to another organisation does to its history.
+- User, organisation, membership, building: who creates each, how one is changed, archived or removed.
 - Roles, and one table of who may do what, down to each action the other documents name.
 - Invitations, sign-in, a forgotten password, sessions, leaving staff, and access for the platform's support with a trace of its use.
 - Subscriptions by building or by meter: when units are counted, what the limit stops and what it never stops, how a payment becomes known, what happens when it lapses, and what an organisation can always take out.
 - Which facts are kept as an audit log, by which module, and for how long.
-- Personal data: what is stored about users and signers, and what remains when one asks to be removed.
+- Personal data: what is stored about users and signers, and what remains when one asks to be removed. What people agree to, where, and how it is proved.
 
 ## metering
 
@@ -82,10 +85,17 @@ The page the owner reads in full, and every later choice is measured against. In
 - How a journal is checked, signed, sent, accepted or returned, and what a correction after sending looks like.
 - What happens to the journals an organisation already has: kept as files, read in, or left where they are.
 
+## contracts
+
+- Every event with its fields, who publishes it when, and every consumer that gets it.
+- Every consumer: what it does for each event, in which order, the key that makes a repeat harmless, and what it leaves behind when it fails for good.
+- Every operation between modules: fields, answer, faults, callers, and what a repeat does.
+
 ## api
 
 - Conventions: addresses, and whether they keep the module's name as in `/api/v1/periods/periods/{id}`; names of fields and error codes; paging, time, units, versions, limits.
-- Every request in a table for each module: method, path, who may, what it does, the entity or fields it takes and gives, its error codes. The exact types are not repeated here: `data-model` has the fields, and once a module is built, its generated description in `backend/api/` is exact.
+- For each error code, the data its text needs.
+- Every request in a table for each module: method, path written out, who may, what it does, the entity or fields it takes and gives, its error codes. The exact types are not repeated here: `data-model` has the fields, and once a module is built, its generated description in `backend/api/` is exact.
 - What an id of another organisation returns.
 - Which requests may be repeated safely, and how. Imports and exports as jobs: how a client follows one.
 - How the routes are declared once per module, and how the OpenAPI document and the frontend types are generated from that.
@@ -101,6 +111,23 @@ The page the owner reads in full, and every later choice is measured against. In
 - Which tasks work on a phone, and at what width. The rest are designed for 1280 px and wider. Whether there is a dark theme.
 - For each part of a screen, the DTF component it uses. DTF has no table, file upload or date picker: name the DTF parts each of these is made from.
 - Keyboard use and accessibility.
+- What moves, why, how long and in which order, and what happens for people who want less motion.
+
+## frontend
+
+- Every address with its page and who may open it, where one lands after signing in, and what a mailed link opens.
+- How data is fetched, what is fetched again after an action and after background work, and what is never shown before the server has said so.
+- A session that ends, a connection that breaks, a new version, an error in the browser itself.
+- Forms, files, numbers, days, time zones, plurals.
+- Supported browsers, and how heavy a page may be.
+
+## public-site
+
+- Whom the pages for people without an account have to convince, and what may be claimed.
+- Every page with address, title, description and content; the legal texts and who writes them.
+- What search engines need, and how it is proved. How the pages are built so that they stand without a script.
+- What has to impress, and its limits in weight and motion.
+- What is measured without following anybody.
 
 ## testing
 
@@ -113,7 +140,9 @@ The page the owner reads in full, and every later choice is measured against. In
 
 ## operations
 
-- Environments, deployment, and migrations while the previous version is still serving.
+- Environments, one for the owner to look at among them, with their stand-ins and data; deployment, and migrations while the previous version is still serving.
+- What the proxy answers, the headers for security, and limits for files made to do harm.
+- What has to be true before the first customer, and who sees to it.
 - Where data lives and any legal limits on that, personal data included; backups, and how a restore is rehearsed.
 - How the product sends mail, and what still works while it can't.
 - What is logged and measured, the measures of success among them, and what must never be.

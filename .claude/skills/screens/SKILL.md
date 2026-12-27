@@ -50,6 +50,17 @@ Once the owner has approved the two screens, apply their comments, then design e
 
 The journal that is printed or sent is not a DTF screen. It follows the supplier's form in `docs/spec/journals.md`.
 
+## The public pages
+
+`docs/spec/public-site.md` has their brief: whom they convince, the scenes of the first page, how far they may go. They are the one place where the product may be spectacular, so the routine differs:
+
+1. Two different first pages, complete from head to foot at 1 280 px, with motion one can play. They share the scenes and the texts, and differ in how they look. The owner chooses one, or parts of both. End with `Status: WAITING`.
+2. The chosen one at 360, 768 and 1 920 px and in both themes, one page of each other kind (prices, an article, the guide, a legal text), and the parts of the working screens that changed with them: signing up and an invitation with the consent, paying with the offer, `/start` without an organisation.
+3. There is no DTF render to compare with. `design-reviewer` gets the picture and the brief, and judges whether each scene says what its row says, whether it looks like the same company as the product, and whether text and contrast hold.
+4. Figures are of a made-up month and say so. Nothing on a picture may claim what the document doesn't.
+
+Their pictures stand in `approved.md` under the heading `### Public site`; the backlog waits for it. What moves, with times and curves, goes into `docs/spec/public-site.md`.
+
 ## Record and finish
 
 `docs/design/approved.md`, with `Status: Approved`, holds: the design's link and version, DTF's version, a table of screens with their screenshots, each new component with the DTF parts it is made from, and every deviation from DTF with its reason. The screenshots go beside it, exported from the design.

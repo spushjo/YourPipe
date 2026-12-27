@@ -26,9 +26,8 @@ import sys
 from pathlib import Path
 
 # In writing order, as .claude/skills/spec/documents.md describes them.
-DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations", "git-and-ci"]
-# decisions.md still uses the first names, and only a discover/ branch may change it. Delete this once it has the new ones.
-RENAMED = {"02-readings": "ingestion", "03-periods": "periods", "04-journals": "journals", "05-accounts": "accounts", "09-operations": "operations"}
+DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "contracts", "api", "screens", "frontend", "public-site",
+        "testing", "operations", "git-and-ci"]
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
@@ -40,6 +39,7 @@ NEEDS = {
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
+PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site.md were specified after the other pictures had been approved
 STATUSES = {"decided", "default", "open"}
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
@@ -87,7 +87,7 @@ def decisions(text: str | None) -> dict[str, dict]:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if len(cells) != 5 or not re.fullmatch(r"D-\d{2}", cells[0]) or cells[2] not in STATUSES or cells[0] in rows:
             raise Broken(f"{DECISIONS}: can't read this row (ID | Decision | {', '.join(sorted(STATUSES))} | Blocks | Source): {line[:100]}")
-        blocks = [] if cells[3] in ("-", "") else [RENAMED.get(b.strip(), b.strip()) for b in cells[3].split(",")]
+        blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
         for b in blocks:
             if b not in STAGES and b not in DOCS:
                 raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a spec document")
@@ -114,6 +114,8 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
     return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
 
+    if stage == "backlog" and PUBLIC_PICTURES not in (repo.on(ref, "docs/design/approved.md") or PUBLIC_PICTURES):
+        missing.append(f"docs/design/approved.md on {ref} has no pictures of the public pages (heading '{PUBLIC_PICTURES}'); run /screens public pages")
 
 def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     ref = repo.main_ref()
