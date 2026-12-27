@@ -30,15 +30,15 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 | Module | Tables, at least | Offers to others | Publishes |
 | --- | --- | --- | --- |
-| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `term`, `unit`, `payment`, `support_access`, `notification`, `mail`, `export` | who is asking; an organisation the user belongs to; buildings by ids; whether something may be changed; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)); messages to members; files for the full download | building archived, restored; units locked or unlocked; organisation closed; a day started; full download requested |
+| `accounts` | `user_account`, `session`, `organisation`, `membership`, `building`, `subscription`, `term`, `unit`, `payment`, `support_access`, `notification`, `mail`, `export` | who is asking; an organisation the user belongs to; buildings by ids; whether something may be changed; claim and release a unit of the subscription ([how](../adr/0007-users-and-organisations.md#decision)); messages to members; files for the full download | building archived, restored; units locked or unlocked; news of the subscription; organisation closed; a day started; full download requested |
 | `metering` | `metering_point`, `meter`, `meter_replacement`, `quantity`, `reading`, `check_answer` | the meters with a serial number; accept readings; the days of a point; replace a meter; check days that are not stored; the list of quantities | meter added, changed, replaced; metering point archived, restored; readings accepted |
 | `ingestion` | `device_model`, `device_profile`, `import`, `import_file`; later `meter_connection` | nothing | its own background work |
-| `periods` | `period`, `closing_day`, `lost_hours_cause`, `supplier_heat`, `statement`, `correction` | close a period and get its statement; the periods of a month; the points of a building, as `metering` names them | period closed; correction found |
-| `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_mark`, `journal_file`, `old_journal` | nothing | journal sent, returned, accepted; its own background work |
+| `periods` | `period`, `closing_day`, `lost_hours_cause`, `supplier_heat`, `statement`, `correction` | close a period and get its statement; the periods of a month; the points of a building, as `metering` names them | period closed; correction found, settled |
+| `journals` | `supplier`, `supplier_requisite`, `journal_template`, `journal`, `journal_mark`, `journal_file`, `old_journal` | nothing | a journal was marked; its own background work |
 
 A table is called what the [glossary](../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../adr/0007-users-and-organisations.md#decision)).
 
-[data-model.md](data-model.md) has every table and field. A new table may be added there; moving one to another owner takes a new ADR. Each module also keeps its own [record of changes](data-model.md#record-of-changes). Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
+The table above is the overview; every event and operation, with its fields and who uses it, is in [contracts.md](contracts.md). [data-model.md](data-model.md) has every table and field. A new table may be added there; moving one to another owner takes a new ADR. Each module also keeps its own [record of changes](data-model.md#record-of-changes). Who may call whom is in [ADR-0001](../adr/0001-one-program-made-of-modules.md#decision).
 
 Points that are easy to put in the wrong place:
 

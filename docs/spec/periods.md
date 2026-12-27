@@ -176,7 +176,7 @@ A keeper closes a period from its last day on (D-32), and may do so on that day 
 | `periods.supplier_heat` | the supplier's heat for these days is entered, where it is needed; only from the period's last day on |
 
 - What is empty in the contract data stops nothing (D-20).
-- The request names the figures the keeper saw, by a fingerprint of the draft statement. If something changed since, the answer is `periods.changed`, and the page shows the new figures. So nobody closes numbers they haven't seen.
+- The request names the figures the keeper saw, by a [fingerprint](data-model-storage.md#the-fingerprint) of the draft statement. If something changed since, the answer is `periods.changed`, and the page shows the new figures. So nobody closes numbers they haven't seen.
 - Closing compares anew with what holds at this moment and waits for no event: readings accepted a second before are in it.
 - Closing stores the statement and publishes `periods.period_closed.v1`. From then on the period's days, causes and figures are read from the statement. Its rows elsewhere may change; that is a correction.
 - The same request sent twice gives the same statement.
@@ -195,7 +195,7 @@ D-25. The consumer `periods.settle` listens to accepted readings, changed or rep
 
 - Each difference becomes one `correction`, once. Inputs are compared, not results: new rules for rounding must not cast doubt on a journal that nobody questions.
 - **No difference:** another file with the same values, another status code, and a typed value that a file confirms, also when the keeper then takes the file's. Real readings in place of an estimate are always one, also with the same values, because the supplier was told that they were missing.
-- **Open is what differs now.** If a change is undone before the period was closed again, nothing is open any more; the `correction` rows stay as a record that there was something.
+- **Open is what differs now.** The page of a period compares at the moment it is asked, so a keeper who has just corrected a day sees the difference at once; the overview and the blockers use `outdated_since`, which `periods.settle` brings up to date within seconds. If a change is undone before the period was closed again, nothing is open any more; the `correction` rows stay as a record that there was something.
 - **A closed period with open corrections is closed again** by the same request. The new statement is made from what holds now, by the rules of now; the old one stays. The blockers above apply again. If nothing differs, the answer is `periods.nothing_to_correct`. Before the keeper confirms, the page says which closed periods after it will then need a further journal. The same comparison is run for them with the new figures: as a rule it finds all of them if the closing reading changes, and none if it doesn't.
 - The period after it opens with the newest closing reading. If it is closed already, the comparison finds the changed `opening` and it needs a further statement too, and so on, one after the other from the oldest. A change that leaves the closing reading alone, such as another cause, stops at its period, because the correction for lost hours is not part of the reading (D-33).
 - An estimate follows its source. If the 21st of October changes and the 23rd repeats it, both are corrected; the same if the source lies in the period before.
@@ -294,14 +294,7 @@ Not compared: columns that the sample fills with 0 and the platform leaves empty
 
 ## What another module asks
 
-| Operation | Answers |
-| --- | --- |
-| `periods.close` | the statement, the serial number and model of its meter as they are now, or the first blocker. For `journals` only |
-| `periods.statement` | a statement by id, or the newest of a period, with the same two and with `outdated_since`; for a list of periods, whether they have open corrections |
-| `periods.overview` | the periods of a month or of points, each with days, month, state, heat, fingerprint, blockers, whether it has open corrections, and the numbers of missing, estimated, typed and suspicious days and of open offers |
-| `periods.points` | the metering points of a building or an organisation with name, resource, serial number and model of the newest meter, and the moment at which it was added. It passes on what `metering` says, so that `journals` can ask for the settings of a point without calling a third module |
-
-It publishes `periods.period_closed.v1` (period, statement, version) and `periods.correction_found.v1` (period).
+Only `journals` asks, with the operations in [contracts.md](contracts.md#operations-of-periods); the events are there too. `periods.points` passes on what `metering` says, so that `journals` can ask for the settings of a point without calling a third module.
 
 ## Errors
 

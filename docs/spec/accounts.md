@@ -7,18 +7,29 @@ Fields are in [data-model.md](data-model.md#entities-of-accounts). A rule withou
 
 ## Users
 
-- **Signing up** (D-26) asks for name and email. The answer is always "we sent you a letter", so nobody learns who has an account. A new address gets a link, valid for 24 hours, that opens a page to choose a password; only then does the account exist, and the person is signed in. A known address gets a letter saying that an account exists, with a link to set a new password. So there are no unconfirmed accounts, and nobody can put their own password on somebody else's address.
+- **Signing up** (D-26) asks for name, email and [consent](#consent-and-offer). The answer is always "we sent you a letter", so nobody learns who has an account. A new address gets a link, valid for 24 hours, that opens a page to choose a password; only then does the account exist, and the person is signed in. A known address gets a letter saying that an account exists, with a link to set a new password. So there are no unconfirmed accounts, and nobody can put their own password on somebody else's address.
 - A later sign-up for the same address makes the earlier link invalid. Any link that somebody opened from the mailbox proves the address; no second proof is asked.
 - **Email** is kept in lower case, without spaces around it, at most 254 characters. **Name** has 1 to 100 characters and is what the record of changes shows. **Password** has 10 to 200 characters and is not the email; there are no other demands, because length is what helps. It is stored with Argon2id (19 MiB, 2 passes, 1 thread) and a salt of its own.
 - **A new email** counts after the link sent to it is opened (24 hours); until then the old one does. The password is needed for it, and the old address is told. If the new address has an account already, the answer is the same, and that address gets a notice without a link.
 - **A forgotten password:** a link valid for 1 hour, once. The answer is the same whether or not the address is known. A new password ends every session of the user, and the user is told by mail. Changing it while signed in takes the old one.
-- **Attempts:** after 10 wrong passwords for one email within 15 minutes, further ones answer `accounts.too_many_attempts` until 15 minutes have passed since the first, also with the right password. A new password set through the link ends this at once. A wrong email and a wrong password both answer `accounts.credentials`.
-- **Letters** that a stranger can cause (signing up, forgotten password, new address): 5 in an hour to one address. A further request is answered as usual and sends nothing. Other mail has no such limit.
+- **Attempts:** after 10 wrong passwords for one email within 15 minutes, further ones answer `accounts.too_many_attempts` until 15 minutes have passed since the first, also with the right password. The count is kept in `sign_in_failure` for the typed address, whether or not it has an account, and is increased in one statement, so that attempts at the same moment all count. A right password deletes the row. A password that is asked for while signed in counts the same way. A new password set through the link ends this at once. A wrong email and a wrong password both answer `accounts.credentials`.
+- **Letters** that a stranger can cause (signing up, forgotten password, new address): 5 in an hour to one address. A further request is answered as usual and sends nothing. They are counted in `mail`. Other mail has no such limit.
+- **A link** is `<site>/link#<token>`, for every purpose. The token is 32 random bytes in base64url; the database holds only its SHA-256. It stands after the `#`, because a browser sends this part to nobody, so it is in no log.
 - A link that is used, too old or replaced answers `accounts.link_expired`, whatever it was for.
+
+### Consent and offer
+
+Law 152-FZ asks for a consent to the processing of personal data that stands apart from every other text (since 1 September 2025, article 9); a sale over the internet needs a public offer. What the texts say is for the owner's lawyer; what the platform does with them is my own choice:
+
+- **When.** Whoever gives us their name and email for the first time ticks a box of its own, which is empty at first: on the page for signing up, and on the page of an invitation if the address has no account. Without it the button stays inactive, and the server answers `platform.invalid` with the field `consent_version`. The box links to the text of the [consent](public-site.md#pages) and, in a sentence of its own, to the policy.
+- **What is stored:** which text, its version and the moment, in `accepted_document`. A version is the date from which a text holds; the interface sends the one it showed. Until the account exists it waits in `user_link` and disappears with it.
+- **The offer** is accepted by paying: beside the button stands "Оплачивая, вы принимаете оферту" with the link. The payment keeps the version (`offer_version`), and `accepted_document` gets a row the first time.
+- **A new version** of a text asks nobody by itself. The offer that counts is the one of the last payment. If the lawyer says that everybody has to consent anew, that is a feature.
+- **Withdrawing the consent** is removing the account, or a letter to us; the policy says so.
 
 ### Sessions
 
-A session is 32 random bytes in the cookie `yp_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, path `/`). The database holds only their SHA-256. It ends after 30 days without use, on signing out, or when the user ends it in their settings, where all are listed with their last use. Changing the password ends all others. A request that changes something must also carry an `Origin` header equal to the site's own address; otherwise the answer is `accounts.origin`. The one exception is the notification of a payment provider, which proves itself by its signature.
+A session is 32 random bytes in the cookie `yp_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, path `/`). The database holds only their SHA-256. It ends after 30 days without use, on signing out, or when the user ends it in their settings, where all are listed with their last use. Changing the password ends all others. A request that changes something must also carry an `Origin` header equal to the site's own address; otherwise the answer is `accounts.origin`. The one exception is the notification of a payment provider, which proves itself by its signature. Beside it the browser gets a cookie `yp_in=1` that scripts may read and that proves nothing: with it the proxy leads from the [public first page](public-site.md#who-is-signed-in-already) into the product. It is set and deleted together with the session, and deleted with every answer `platform.sign_in`.
 
 Memberships are read with every request and never cached. So whoever is removed is out with their next click (C-02).
 
@@ -43,8 +54,8 @@ The email can be used for a new account afterwards. It is a new user, without th
 
 ## Members
 
-- An administrator **invites** by email and role. The link is valid for 7 days and once; used, withdrawn or too old it answers `accounts.link_expired`. Sending it again makes a new link with 7 new days, and the old one dies. A second invitation to the same address replaces the first, with its role.
-- Whoever opens the link and is signed in with the invited address joins with one click. Without an account they choose name and password on that page; with one, they sign in first. Signed in with another address, the answer is `accounts.invitation_other_email`. Inviting a member answers `accounts.already_member`.
+- An administrator **invites** by email and role. The link is a row of `user_link` that names organisation and invitation; it is valid for 7 days and once; used, withdrawn or too old it answers `accounts.link_expired`. Sending it again makes a new link with 7 new days, and the old one dies. A second invitation to the same address replaces the first, with its role.
+- Whoever opens the link and is signed in with the invited address joins with one click. Without an account they choose name and password on that page, with the [consent](#consent-and-offer); with one, they sign in first. Signed in with another address, the answer is `accounts.invitation_other_email`. Inviting a member answers `accounts.already_member`.
 - An administrator changes a member's **role** or **removes** them. Any member may leave. The last administrator can neither leave nor lose the role: `accounts.last_administrator`.
 - What a removed person did remains, under their name.
 - If they pay for the organisation, it stays covered until an administrator [puts it under another subscription](accounts-subscription.md#which-organisations-a-subscription-covers).
@@ -101,20 +112,15 @@ Support gets no full download: it is the one request that copies everything at o
 
 ## What another module asks
 
-| Operation | Answers |
-| --- | --- |
-| `accounts.authenticate` | the scope for a session, method and path |
-| `accounts.organisation` | an organisation in scope: name, time zone, closed or not |
-| `accounts.buildings` | buildings by ids or all of an organisation: address, name, archived, locked, and the ids of their locked metering points |
-| `accounts.check_write` | nothing, or the fault that forbids changes, the first that holds: `accounts.organisation_closed`, `accounts.building_archived`, `accounts.unit_locked`, `accounts.subscription_lapsed`. Takes the organisation and, where it is about one, the building **and** the metering point |
-| `accounts.claim_unit`, `accounts.release_unit` | counts a building or metering point ([ADR-0007](../adr/0007-users-and-organisations.md#decision)); takes the building's id for a point too |
-| `accounts.names` | names of users by ids, for "who did it"; only of those who are or were members of an organisation in scope, or of support that used an access to it |
-| `accounts.notify`, `accounts.clear_notice` | stores a message for the members with given roles, once for each key; removes the messages about a subject whose cause is gone |
-| `accounts.add_export_files` | takes files for a full download |
+Fields, answers and faults of each operation are in [contracts.md](contracts.md#operations-of-accounts), and so are its events.
+
+**`accounts.check_write`** says whether something may be changed: nothing, or the first of these that holds: `accounts.organisation_closed`, `accounts.building_archived`, `accounts.unit_locked`, `accounts.subscription_lapsed`. It takes the organisation and, where the request is about one, the building **and** the metering point.
+
+**`accounts.names`** gives names only of those who are or were members of an organisation in scope, or of support that used an access to it.
 
 Every request in the four other modules that changes something calls `accounts.check_write` first. The exceptions are those of D-38 ([list](accounts-subscription.md#what-a-lapsed-subscription-stops)). Background work doesn't stop because a subscription lapsed meanwhile: what was accepted while it was allowed is finished. `ingestion` alone asks before it takes a file, because the unit of the meter may be locked while the organisation as a whole may work.
 
-`accounts` publishes `accounts.building_archived.v1`, `accounts.building_restored.v1`, `accounts.units_changed.v1` (units of the organisation were locked or unlocked), `accounts.organisation_closed.v1`, `accounts.export_requested.v1` and `accounts.day_started.v1`. The last one appears once a day for each organisation, at 9:00 in its time zone, and says whether it is closed ([ADR-0008](../adr/0008-work-at-a-set-time.md)). Reminders and new periods hang on it. For a closed organisation only `accounts` acts on it.
+**`accounts.day_started.v1`** appears once a day for each organisation, at 9:00 in its time zone, and says whether it is closed ([ADR-0008](../adr/0008-work-at-a-set-time.md)). Reminders and new periods hang on it. For a closed organisation only `accounts` acts on it.
 
 ## Record of changes
 
@@ -138,18 +144,33 @@ The `action` in the table is the module's name, a full stop and this word: `peri
 | --- | --- | --- |
 | `journals_due` | in the morning two days before the day the supplier wants the journal ([below](#the-reminder-before-the-due-day)); one mail for the organisation, naming all such buildings | keepers, administrators |
 | `readings_missing` | in the morning after a period ended, if it has no reading at all; one mail for the organisation | keepers, administrators |
-| `correction_found` | the message at once; one mail the next morning, naming all buildings where a sent journal has got a correction since the last such mail | keepers, administrators |
+| `correction_found` | the message at once; one mail the next morning, naming all buildings where a sent journal has got a correction since the last such mail and still has it | keepers, administrators |
 | `journal_returned` | a journal was marked as returned | keepers and administrators, except who marked it |
 | `support_opened` | access was opened | administrators |
-| `subscription` | see [Reminders](accounts-subscription.md#reminders-and-retries) | the payer; the administrators when it is overdue or lapsed |
+| `subscription` | see [Reminders](accounts-subscription.md#reminders-and-retries) | the payer; the administrators when it is overdue, lapsed, given up or taken over |
 | `export_ready` | the full download can be fetched | who asked |
 | `organisation_removed_soon` | 30 days before the data is deleted | the administrators who remain |
 
 "In the morning" is the event `accounts.day_started.v1`, 9:00 in the organisation's time zone. Messages about a subscription go out at 10:00 in the subscription's.
 
 - Each member can switch off mails about work (`journals_due`, `readings_missing`, `correction_found`, `journal_returned`) for an organisation. The messages on the page stay.
-- A message has a key (kind, subject, day), so news delivered twice makes one message.
-- The four mails about work go only to people who are members at the moment of sending. Mail that can't be sent is tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and is then `failed`. Nothing else waits for a mail.
+- **What a message is about** (`subject_id`) and its `day`, which together with the kind make it unique, so that news delivered twice makes one message:
+
+| Kind | Subject | Day | Gone when |
+| --- | --- | --- | --- |
+| `journals_due` | period | its due date | its newest journal is sent or accepted; building or point is archived |
+| `readings_missing` | period | its last day | a reading arrived, it was closed, or building or point is archived |
+| `correction_found` | period | the day it was found | it was closed again, or the change was undone |
+| `journal_returned` | period | the day it was recorded | a new journal is made, or it is marked otherwise |
+| `support_opened` | access | its first day | the access ended |
+| `subscription` | subscription, for the payer; organisation, for administrators | the day of the news | the next news of the same subject, or a payment |
+| `export_ready` | export | the day it was ready | the file is deleted |
+| `organisation_removed_soon` | organisation | `remove_after` | never |
+
+- **In the bell,** messages of the same kind, organisation and day are one line with their number, such as "Показания изменились после закрытия: 3 дома". `journals_due` and `readings_missing` are grouped by the day on which they were stored.
+- A message is for whoever was a member when it was stored. Whoever joins later sees the month, not old messages.
+- The payer's messages about their subscription belong to no organisation and lie in `payer_notification`; the bell shows both.
+- The mails about work are stored with their organisation (`organisation_id`). When a membership ends, those that wait for this person and organisation are deleted in the same step, so nobody gets a mail about an organisation they have left. Mail that can't be sent is tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and is then `failed`. Nothing else waits for a mail.
 
 ### The reminder before the due day
 
@@ -169,7 +190,7 @@ C-21: one ZIP file with everything of an organisation, for any member, also afte
 2. Each of the other four modules hands over its files with `accounts.add_export_files`, at most 20 MB a call, and says which call is its last: `metering` a CSV of all readings with all revisions for each metering point, and its record; `ingestion` the uploaded files, a list of imports and its record; `periods` the statements as JSON, the closing days and its record; `journals` every journal in both formats, the old journals, suppliers with due days, contract data and its record. `accounts` adds buildings, members and its own record.
 3. When all have finished it is `ready`. The download reads the files one after another from the database, so its size does not matter to memory. It can be fetched for 7 days, then the copy is deleted. If a module fails eight times, the export is `failed` and may be asked for again.
 
-The tables are `export` (`with_addresses boolean`, `state`, `ready_at?`, `delete_after`; `created_by` is who asked) and `export_file` (`export_id`, `module`, `path text`, `bytes`), both of the kind `organisation`. They are deleted by the consumer `accounts.daily`, which listens to `accounts.day_started.v1` like every work inside one organisation. Names and folders inside the ZIP are in [screens-messages.md](screens-messages.md#the-full-download).
+The tables are `export` (`with_addresses boolean`, `state` (`received`, `ready`, `failed`), `handed_over text[]`: the modules that have finished, `ready_at?`, `delete_after`; `created_by` is who asked) and `export_file` (`export_id`, `module`, `path text`, `bytes`), both of the kind `organisation`. They are deleted by the consumer `accounts.daily`, which listens to `accounts.day_started.v1` like every work inside one organisation. Names and folders inside the ZIP are in [screens-messages.md](screens-messages.md#the-full-download).
 
 ## Personal data
 
@@ -179,6 +200,9 @@ The tables are `export` (`with_addresses boolean`, `state`, `ready_at?`, `delete
 | Address of an invited person | `invitation` | 30 days after it was accepted, withdrawn or expired |
 | Address and content of mails | `mail` | 30 days after sending or the last attempt |
 | Session times | `session` | 90 days after the end |
+| What a person agreed to, and when | `accepted_document`, `user_link` | 3 years after the account was removed, to prove the consent; to be checked by the lawyer |
+| Failed sign-ins: a keyed hash of the address | `sign_in_failure` | one day |
+| Messages | `notification`, `payer_notification` | 90 days after they are gone |
 | The responsible person and telephone of a building, printed on the form | `supplier_requisite`, `journal` | with the organisation's data |
 | Card | only the provider's token and the last four digits | the payer removes it or their account |
 

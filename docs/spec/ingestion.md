@@ -113,7 +113,7 @@ The consumer `ingestion.import` does this for one import after another. It ends 
 | `accounts.check_write` refuses for the building or the point | waits, with its code: `accounts.building_archived`, `accounts.unit_locked`. That the subscription lapsed after the upload stops nothing here |
 | the metering point is archived | waits: `ingestion.point_archived` |
 
-5. The lines are read, the days found ([below](#dates-in-either-order)), and `metering.accept` takes them for the point of that meter.
+5. The lines are read, the days found ([below](#dates-in-either-order)), `metering.check` says which of them would be refused or lie outside, the file as a whole is [judged](#lines), and `metering.accept` takes the good ones for the point of that meter.
 6. The import is `accepted` with its result, or `waiting` with a reason.
 
 A device that was moved has meters at two points. Its file, which may hold the days of both places, goes to the place where it is now; the days before are counted as outside. Whoever still lacks days of the old place types them there. This keeps one import to one point, and the case is rare.
@@ -161,7 +161,7 @@ The Эльф-03's file has `10/20/2026`, the archive in the journal `20.10.2026`
 | `waiting` | nothing was ever taken from it; `reason_code` says why and `reason_data` with what | by itself, by "read again", or it is dropped |
 | `dropped` | a keeper said it is not needed, or the organisation was closed | uploading it again takes it up |
 
-The **result** counts days that are new, changed, the same, older than what counts (an earlier upload), offered against a typed value, outside the meter and to be checked, and refused lines, and has the first and last day and every status code that the profile doesn't know, with its days. 
+The **result** counts days that are new, changed, the same, older than what counts (an earlier upload), offered against a typed value, outside the meter and to be checked, and refused lines, and has the first and last day and every status code that the profile doesn't know, with its days ([shape](data-model-storage.md#shapes-of-the-jsonb-fields)). Whether a closed period changed by it is not in the result, because `periods` finds that out afterwards: the page asks for the periods of the point and shows those between the two days that differ from what was closed.
 
 `ingestion.failed` is a fault of ours after eight attempts; the text says so and asks to try later. Every other reason names what the person can do ([texts](screens-texts.md#why-a-file-waits)).
 

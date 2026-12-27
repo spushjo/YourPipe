@@ -200,7 +200,7 @@ People deliver the paper outside the platform and record it here (D-20).
 - **Sent**, with the day: not before the period's last day and not after today. Only a journal that is `ready`. It must hold what is true now: if the period has [open corrections](periods.md#changes-after-closing), or the journal was not made from the newest statement, the answer is `journals.outdated`. One case is allowed: the day given is before the day on which the first of these corrections was found. Then the paper was out already, and a corrected journal follows.
 - **Accepted**, with the day. **Returned**, with day and reason (1 to 500 characters); also after it was accepted. Nothing requires a journal to be accepted: the next period waits only for a corrected or returned one.
 - A mark set by mistake can be taken back as [data-model.md](data-model.md#states) says.
-- Each mark publishes its event. A returned journal is a message to the others who work on it.
+- Each mark a person sets or takes back publishes `journals.journal_marked.v1`. A returned journal is a message to the others who work on it.
 - The sent files can be downloaded for as long as the organisation's data exists. Next to a corrected journal the page lists the earlier ones with their marks, and what changed, in the words of the [second sheet](#what-changed).
 
 **October 2026.** The first journal has the correction number 0 and is sent on 24 October. The November file brings two real days; the period gets two corrections. The keeper closes October again: journal 1, "Исправленный журнал № 1", beside the old one. Once it is marked as sent, November can be closed.

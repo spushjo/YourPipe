@@ -11,9 +11,9 @@ Fields are named as in [data-model.md](data-model.md), rules are in the module's
 - **JSON** in both directions, fields in lower case with underscores. A field without a value is left out. Unknown fields in a request are refused as `platform.invalid`, so that a misspelt one is noticed.
 - **Values.** Ids are UUIDs in small letters. Days are `2026-10-22`, months `2026-10`, moments RFC 3339 in UTC. Every decimal number is a string: `"2.88"`. Units are those of [data-model.md](data-model.md#quantities) and never in the value.
 - **Methods.** `GET` reads. `POST` makes something or does an action, `PATCH` changes the fields it is given, `PUT` replaces, `DELETE` ends. Answers are 200 with the new state of the thing, and 202 when the work is finished later: an uploaded file, a file read again, a journal, a full download.
-- **Versions.** Interface and program are released together. Within `v1`, fields and requests are added and never renamed. An open page notices a new version by the header `X-Version` and offers to reload; for the time in between, requests of the version before keep working (S-11).
-- **Caching.** `Cache-Control: no-store` for everything under `/api/`; files come as attachments with their name.
-- **Errors:** `{"error": {"kind", "code", "message", "data"}}`. The interface shows the Russian text of the `code`; `message` is English and for the log; `data` holds what the text needs, such as `{"field": "opening.heat"}` or `{"paid_units": 10}`. Kinds and their status are in [architecture.md](architecture.md#the-path-of-a-request). Every request can answer `platform.sign_in`, `platform.forbidden`, `platform.invalid`, `platform.too_many`, `platform.unavailable` and `platform.internal`; they are not repeated below. Every request that changes something for an organisation can answer the four codes of `accounts.check_write` ([list](accounts.md#what-another-module-asks)).
+- **Versions.** Interface and program are released together. Within `v1`, fields and requests are added and never renamed. An open page notices a new version by the header `X-Version`, the commit of the program in every answer: the interface has the commit it was built from, and both images of a release have the same. If they differ, it offers to reload; for the time in between, requests of the version before keep working (S-11).
+- **Caching.** `Cache-Control: no-store` for everything under `/api/`, `GET /accounts/site` aside; files come as attachments with their name.
+- **Errors:** `{"error": {"kind", "code", "message", "data"}}`. The interface shows the Russian text of the `code`; `message` is English and for the log; `data` holds what the text needs, for each code as in [api-errors.md](api-errors.md). Kinds and their status are in [architecture.md](architecture.md#the-path-of-a-request). Every request can answer `platform.sign_in`, `platform.forbidden`, `platform.invalid`, `platform.too_many`, `platform.unavailable` and `platform.internal`; they are not repeated below. Every request that changes something for an organisation can answer the four codes of `accounts.check_write` ([list](accounts.md#what-another-module-asks)).
 
 **A field that is missing, too long or not of its type** is always `platform.invalid`, in every module: `data` has the `field`, the `problem` (`missing`, `too_long`, `too_short`, `format`, `unknown`) and the `limit`. The interface puts the text beside the field. A module has a code of its own only where one of its rules is broken, such as a day outside the period.
 
@@ -46,12 +46,20 @@ A module declares its routes in Go with `web.JSON` or `web.File`: method, addres
 
 Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer; `AKV` includes support while access is open. **U** any signed-in user, **P** the payer, **PA** platform administrator, **–** nobody has to be signed in. A role holds in the organisation concerned.
 
+## platform
+
+| Request | Who | Does | Codes |
+| --- | --- | --- | --- |
+| `POST /platform/browser-failures` | – | `kind` (`script`, `answer`, `chunk`), `place`: file and line in our bundle, `route`: the pattern of the address, `version`; noted in `failure` as `browser.<kind>` ([what the interface sends](frontend.md#when-the-interface-itself-fails)); always 200 | |
+
+`platform/web` answers it itself. `/healthz` stands outside `/api/` ([operations.md](operations.md#releasing-a-version)).
+
 ## accounts
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with | |
-| `POST /accounts/sign-ups` | – | name, email; sends a letter; always 200 | |
+| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with, the length of the trial, and the prices of now (`counts`, `length`, `amount`), those that are set; may be cached for 5 minutes | |
+| `POST /accounts/sign-ups` | – | name, email, `consent_version`, `came_from` ([what it holds](public-site.md#what-we-measure)); sends a letter; always 200 | |
 | `POST /accounts/link-views` | – | token of any mailed link; says what it is for, and for an invitation the organisation's name, the role and whether the address has an account | `link_expired` |
 | `POST /accounts/sign-up-answers` | – | token, password; makes the account and signs in | `link_expired`, `password` |
 | `POST /accounts/email-answers` | – | token; the new address counts from now on | `link_expired` |
@@ -69,14 +77,14 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `PATCH /accounts/members/{id}`; `DELETE /accounts/members/{id}` | A; for their own membership `DELETE` by AKV | role; removes | `member`, `last_administrator` |
 | `PUT /accounts/members/{id}/work-mail` | AKV, own | on or off | `member` |
 | `POST /accounts/invitations`; `POST /accounts/invitations/{id}/again`; `DELETE /accounts/invitations/{id}` | A | id, organisation, email, role; sends again; withdraws | `already_member`, `invitation`, `too_many_members` |
-| `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name and password, which makes it and signs in; joins | `link_expired`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
+| `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name, password and `consent_version`, which makes it and signs in; joins | `link_expired`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
 | `GET /accounts/buildings?organisation_id=&archived=` | AKV | buildings, each with `locked` and `locked_points` | |
 | `POST /accounts/buildings`; `PATCH /accounts/buildings/{id}` | A | id, organisation, address, name | `unit_limit`, `no_subscription`, `address_taken`, `building` |
 | `POST /accounts/buildings/{id}/archiving`; `…/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
 | `GET /accounts/support-accesses?organisation_id=`; `POST /accounts/support-accesses`; `DELETE /accounts/support-accesses/{id}` | A | open and past ones; id, organisation, days, note; ends | `support_access`, `support_days` |
 | `GET /accounts/support-accesses/{id}/uses` | A | list of uses | `support_access` |
 | `GET /accounts/open-support-accesses`; `POST /accounts/support-visits`; `DELETE /accounts/support-visits/current` | PA | what is open now; enters; leaves | `support_access` |
-| `GET /accounts/notifications`; `POST /accounts/notifications/reading` | U | own messages of all organisations, and `unread`, their number; the id of the newest one seen: it and all older ones are read | `notification` |
+| `GET /accounts/notifications`; `POST /accounts/notifications/reading` | U | own messages of all organisations and about the own subscription, [grouped](accounts.md#what-people-are-told), and `unread`, the number of groups with a new one; the id of the newest one seen: it and all older ones are read | `notification` |
 | `GET /accounts/exports?organisation_id=`; `POST /accounts/exports`; `GET /accounts/exports/{id}`; `GET /accounts/exports/{id}/file` | AKV, not support | own ones of the last 7 days; id, organisation, `with_addresses` (A only); state; the ZIP | `export`, `export_not_ready` |
 | `GET /accounts/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
 
@@ -88,7 +96,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `GET /accounts/prices` | U | the prices of now | |
 | `GET /accounts/prices/history` | PA | all prices ever set, with moment and person | |
 | `POST /accounts/payment-quotes` | P or U | reason (`term`, `more_units`), counts, units, length, and an organisation to take over; gives the amount, the days, which units would be locked, and whether a term bought ahead gets the added units too | `no_price`, `pay_term_first`, `too_early`, `units`, `organisation` |
-| `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `payment_open`, `payment_provider` |
+| `POST /accounts/payments` | P or U | id and the fields of the quote, its amount, `renews`, `keep`, `offer_version`; gives the payment and, without a stored card, the provider's address | as above, `quote_changed`, `payment_open`, `payment_provider` |
 | `POST /accounts/payments/{id}/abandoning` | P | asks the provider, then gives up a payment on whose page nothing was charged yet; gives the payment as it is now | `payment`, `payment_open` |
 | `GET /accounts/payments`; `GET /accounts/payments/{id}` | P | own payments; one with its state and, while it is `created`, the provider's address | `payment` |
 | `POST /accounts/payments/{id}/checking`; `POST …/settling` | PA | has the provider asked now what became of it, and gives the payment as it is then; settles one that is still `created` by hand as `paid` or `failed`, with a reason | `payment` |
@@ -160,7 +168,7 @@ Who may, in the tables: **A** administrator, **K** journal keeper, **V** viewer;
 | `POST /periods/activity` | AK | organisation, the period if the page is about one, and the browser's random number of today; for the [measure of working time](operations.md#measures-of-success) | |
 | `GET /periods/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
 
-A blocker is `{"code", "days", "reason", "subject_id"}`: the days it concerns, for `supplier_heat` [its reason](periods.md#when-a-person-must-enter-the-suppliers-heat), and the period, journal or import that has to be opened to settle it.
+A blocker is `{"code", "days", "reason", "subject_id", "data"}` ([contents](api-errors.md#periods)): the days it concerns, for `supplier_heat` [its reason](periods.md#when-a-person-must-enter-the-suppliers-heat), and the period, journal or import that has to be opened to settle it.
 
 ## journals
 
@@ -169,7 +177,7 @@ A blocker is `{"code", "days", "reason", "subject_id"}`: the days it concerns, f
 | `GET /journals/overview?organisation_id=&month=&group=&search=&supplier_id=` | AKV | the round of a month ([rule](screens.md#the-month)): the number in each group; and of the group its periods with building, point, meter, days, state, blockers, `fingerprint`, heat, whether it has open corrections or an open offer, numbers of missing, estimated, typed and suspicious days, due date and the newest journal with its state. The numbers follow supplier and search, which looks into address, name and serial number. Without `month` it takes [the one to start with](screens.md#the-month) and says which; `first_month` is the earliest that has a period. Without `group` it takes the first one that has a period, and says which | |
 | `GET /journals/periods/{period_id}` | AKV | what `journals` adds to the page of a period: its own blockers, contract data that is missing, supplier and due date, all journals of the period, and whether the next one takes the place of the newest or stands beside it | `periods.period` |
 | `GET /journals/journals?building_id=` or `?period_id=` | AKV | journals with their marks | |
-| `POST /journals/journals` | AK | id, period, `fingerprint`, which may be left out for a closed period without open corrections; closes the period and makes its journal, or [makes it again](journals.md#making-a-journal-again); 202 | `periods.period`, the blockers of `periods` and `journals`, `periods.changed`, `being_made`, `nothing_new` |
+| `POST /journals/journals` | AK | id, period, `fingerprint`, which may be left out for a closed period without open corrections; closes the period and makes its journal, or [makes it again](journals.md#making-a-journal-again); 202 | `periods.period`, the blockers of `periods` and `journals`, `periods.changed`, `periods.nothing_to_correct`, `being_made`, `nothing_new` |
 | `GET /journals/journals/{id}`; `GET …/files/{format}` | AKV | state, marks, contract data, for a corrected journal [what changed](journals.md#what-changed) since the last one that was sent; the file | `journal`, `not_ready` |
 | `POST /journals/journals/{id}/marks` | AK | id, state (`sent`, `accepted`, `returned`), day, reason for `returned` | `journal`, `not_ready`, `outdated`, `mark`, `on_day` |
 | `POST /journals/journals/{id}/marks/taking-back` | AK | id, reason | `journal`, `mark` |

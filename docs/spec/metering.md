@@ -151,15 +151,7 @@ A revision names its import and line, or the person, the moment and the reason. 
 
 ## What another module asks
 
-| Operation | Answers |
-| --- | --- |
-| `metering.find_meter` | the meters with a serial number in one organisation, those that ended or are archived too: point, building, model, opening and last day, in use or not |
-| `metering.accept` | takes the days of one import for one metering point, with moment of upload and lines, as the whole of what this file says. Gives the numbers of days that are new, changed (also those the file has no more), the same (also a value that was turned down before), older than what counts, offered, outside, and to be checked, and the lines that a check refused. May be repeated |
-| `metering.points` | points with their names and all their meters, by ids, for a building or for an organisation |
-| `metering.days` | for a point and a range: each day with the value that counts, its source and reason, an open offer, the results of the checks and which of them are answered |
-| `metering.quantities` | the list |
-| `metering.check` | the results of the checks for a row of days that is not stored, for the trial of a profile |
-| `metering.replace_meter`, `metering.take_back_replacement`, `metering.change_opening_day` | for `periods` only |
+Fields, answers and faults of each operation are in [contracts.md](contracts.md#operations-of-metering), and so are its events. `metering.accept` may be repeated and takes the days of one import for one point as the whole of what this file says; in its numbers, "changed" also counts days that the file has no more, "the same" also a value that was turned down before.
 
 A day of a file that is no [day of the device](#replacing-or-resetting-a-meter) at this point (on or before the opening day, in a gap, after the last day) is not stored. The import says how many there were. If the opening day is corrected later, the import can be [read again](ingestion.md#reading-an-import-again).
 

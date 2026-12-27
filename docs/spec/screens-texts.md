@@ -23,6 +23,7 @@ The texts live in `frontend/src/shared/i18n/ru/<module>.json`, a code under its 
 | `platform.invalid`, `missing` | Заполните это поле. |
 | `platform.invalid`, `too_long`; `too_short` | Не больше {limit} знаков; Не меньше {limit} знаков. |
 | `platform.invalid`, `format` | Проверьте, что здесь введено. |
+| `platform.browser` | Не получилось показать страницу. Обновите её. Если не поможет, напишите нам. |
 | `platform.invalid`, `unknown` | Страница устарела. Обновите её. |
 | `platform.too_many` | Слишком много запросов. Подождите минуту. |
 | `platform.unavailable` | Эта часть системы сейчас недоступна. Остальное работает. Попробуйте через несколько минут. |
@@ -45,13 +46,13 @@ The fields of `format`: a number is "Введите число, например
 | `accounts.already_member` | {name} уже в этой организации. |
 | `accounts.invitation_other_email` | Приглашение отправлено на {email}, а вы вошли как {own}. Выйдите и откройте ссылку снова. |
 | `accounts.too_many_members` | В организации уже 200 участников, больше добавить нельзя. |
-| `accounts.address_taken` | Дом с таким адресом уже есть{, archived: в архиве. Его можно вернуть}. |
+| `accounts.address_taken` | {active: Дом с таким адресом уже есть.}{archived: Дом с таким адресом уже есть, он в архиве. Его можно вернуть.} |
 | `accounts.building_archived` | Дом в архиве. Верните его, чтобы вносить изменения. |
 | `accounts.organisation_closed` | Организация закрыта {date}. Данные можно смотреть и скачивать до {remove_after}. |
 | `accounts.support_days` | Доступ можно открыть на срок от 1 до 7 дней. |
 | `accounts.export_not_ready` | Выгрузка ещё готовится. Мы напишем, когда её можно будет скачать. |
 | `accounts.user`, `session`, `organisation`, `member`, `invitation`, `building`, `support_access`, `notification`, `export` | Этого здесь нет или у вас нет доступа. |
-| `accounts.unit_limit` | {numbers: Оплачено: {paid}, занято: {used}.}{no numbers: В подписке нет места.} {payer: Чтобы добавить ещё, увеличьте подписку.}{not the payer: Подписку оплачивает {payer}.} |
+| `accounts.unit_limit` | {numbers_payer: Оплачено: {paid}, занято: {used}. Чтобы добавить ещё, увеличьте подписку.}{numbers_administrator: Оплачено: {paid}, занято: {used}. Подписку оплачивает {payer}.}{others: В подписке нет места. Напишите администратору.} |
 | `accounts.unit_locked` | Сверх оплаченного числа, только просмотр. Плательщик может выбрать, что оставить, или докупить. |
 | `accounts.subscription_lapsed` | Подписка закончилась {date}. Всё можно смотреть и скачивать. Чтобы работать дальше, нужно оплатить. |
 | `accounts.no_subscription` | У организации нет подписки. До {date} можно работать, но не добавлять новое. Переведите её на свою подписку. |
@@ -61,11 +62,11 @@ The fields of `format`: a number is "Введите число, например
 | `accounts.quote_changed` | Сумма изменилась. Проверьте её и подтвердите ещё раз. |
 | `accounts.payment_provider` | {refused: Банк отклонил оплату: {reason}.}{unreachable: Банк сейчас не отвечает. Попробуйте через несколько минут.} Деньги не списаны. |
 | `accounts.choice_over` | Выбор можно было менять до {date}. Следующий раз — при продлении. |
-| `accounts.units` | Укажите число от 1{, keep: . Отмечено больше, чем оплачено}. |
+| `accounts.units` | {number: Укажите число от 1.}{keep: Отмечено больше, чем оплачено.} |
 | `accounts.amount`, `accounts.dates` | Проверьте сумму; Проверьте даты: срок пересекается с оплаченным. |
 | `accounts.payment`, `accounts.payer` | Такого платежа нет; Пользователя с таким адресом нет. |
 
-A part in braces with a condition, such as `{, archived: …}` or `{payer: …}`, appears only then.
+A part in braces with a condition, such as `{archived: …}` or `{payer: …}`, appears only then. For an error the server names the one that fits ([rule](api-errors.md#rules)).
 
 ## Metering
 
