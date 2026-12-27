@@ -22,7 +22,7 @@ The proxy answers every address of this table with the same file, `app.html`, an
 | `/o/:organisation/organisation`, and below it `/members`, `/suppliers`, `/support`, `/history` | [organisation](screens.md#organisation), a tab for each | members |
 | `/subscription`, `/subscription/pay`, `/subscription/payments/:payment` | [subscription](screens.md#subscription); paying; one payment, to which the bank leads back | signed in |
 | `/account` | name, email, password, sessions, theme | signed in |
-| `/messages`, `/menu` | on a phone the messages and the menu as pages; from 925 px on they lead to `/start` | signed in |
+| `/messages` | on a phone the messages as a page; from 925 px on it leads to `/start` | signed in |
 | `/admin/devices`, `/admin/devices/:profile`, `/admin/forms`, `/admin/forms/:template`, `/admin/payments`, `/admin/support` | [platform administration](screens.md#for-platform-administrators) | platform administrators |
 
 - **What stands in the address:** the page, the thing it is about, the open day, the open tab, and in the month `?group=`, `?search=` and `?supplier=`. So a link shows a colleague the same, and the arrow back works. Dialogs, ticks and what is typed are not in it.
@@ -93,7 +93,7 @@ A role that was taken away, a closed organisation and a lapsed subscription show
 ## When the interface itself fails
 
 - A part of a page that throws an error shows the text of `platform.browser` with "Обновить страницу" in its place; the frame and the other parts go on.
-- A file of an older version that is no longer on the server (`vite:preloadError`) leads to the strip "Вышла новая версия". The proxy keeps the files of the release before ([how](operations.md#releasing-a-version)), so that this is rare.
+- A file of an older version that is no longer on the server (`vite:preloadError`) leads to the strip "Вышла новая версия". The proxy keeps the files of the release before ([how](operations-environments.md#what-the-proxy-answers)), so that this is rare.
 - An answer that doesn't fit its schema is an error of ours and shown as `platform.internal`.
 - Each of the three is reported with [`POST /platform/browser-failures`](api.md#platform), the same one once per page. It holds the kind, the file and line in our bundle, the pattern of the address (`/o/:organisation/periods/:period`) and the version; never the text of the error, which can quote what somebody typed. A new kind wakes [a person](operations.md#what-wakes-a-person-up) like an error of the program.
 
@@ -103,4 +103,4 @@ A role that was taken away, a closed organisation and a lapsed subscription show
 - **Weight,** compressed: at most 220 KB of script and 40 KB of style until the month can be used, at most 80 KB more for any other page. Each page is a part of its own that is loaded when it is opened; those of platform administration are loaded by nobody else. `make build` prints the sizes and fails above them.
 - Fonts are files of our own, `woff2`, Latin and Cyrillic only, with `font-display: swap`.
 - The theme is set by a small script file before anything is drawn, so that nobody sees the wrong one flash.
-- Nothing is loaded from another site: the [security policy](operations.md#headers-of-every-answer) forbids it.
+- Nothing is loaded from another site: the [security policy](operations-environments.md#headers-of-every-answer) forbids it.

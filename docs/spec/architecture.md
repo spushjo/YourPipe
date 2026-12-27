@@ -160,16 +160,18 @@ Two later steps are possible, and neither is prepared further than this:
 | --- | --- |
 | `backend/go.mod` | module `github.com/spushjo/yourpipe/backend` |
 | `backend/cmd/server/` | the program: flags and environment |
+| `backend/cmd/standins/` | the [stand-ins](operations-environments.md#stand-ins) for mail and card payment |
 | `backend/cmd/apigen/` | writes the API descriptions and what the interface derives from them |
 | `backend/internal/app/` | start-up: the list of modules |
 | `backend/internal/platform/` | `web`, `call`, `event`, `timer`, `db`, `scope`, `fault`, `module` |
 | `backend/internal/modules/<name>/` | the modules |
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
-| `frontend/src/` | the interface, in the layers of Feature-Sliced Design |
+| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [frontend.md](frontend.md) says how it works |
+| `frontend/src/site/` | the [public pages](public-site.md), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
-| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` |
+| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `compose.test.yaml` ([test server](operations-environments.md#the-test-server)), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` with its start script, `release.sh`, `rehearse.sh`, `ready.sh`, `reset-test.sh` |
 | `tests/e2e/` | journeys through the whole product in a browser |
 | `tools/reference/` | the answer key for numbers |
 
@@ -183,7 +185,8 @@ The kit's targets exist. The first features add these; those marked * become par
 | --- | --- |
 | `deps` | downloads Go modules and frontend packages |
 | `db` | starts PostgreSQL and `pdf` from `deploy/compose.dev.yaml` and waits until they answer; `test-go` and `e2e` need them |
-| `dev` | migrates, then runs the program and Vite, which forwards `/api` to it |
+| `dev` | migrates, then runs the program, the stand-ins and Vite, which forwards `/api` to the program and draws the public pages on request |
+| `sample` | fills the running `dev` with the [sample](operations-environments.md#a-filled-product-on-ones-own-machine) |
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
 | `typecheck` * | `vue-tsc` |
@@ -191,7 +194,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `test-fe` * | every story in a browser, with accessibility checks |
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
-| `build` *, `e2e` * | both images; the journeys against them |
+| `build` *, `e2e` * | both images, and fails when a page is [too heavy](frontend.md#browsers-and-weight); the journeys against them |
 | `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
@@ -203,7 +206,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `DATABASE_OWNER_URL` | the same as its owner; only for the [commands](operations.md#settings) that a person or a timer starts, never for the program that serves people |
 | `CALL_SECRET` | signs calls between processes; at least 32 random bytes, the same in all of them |
 | `PDF_URL` | the converter from Excel to PDF, needed where `journals` runs |
-| `SITE_URL`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address for links; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
+| `SITE_…`, `SELLER_…`, `MAIL_…`, `TBANK_…`, `RECEIPT_…` | the site's address and name, and who sells the product; the mail server; card payment and its receipts: see [operations.md](operations.md#settings) |
 | `-run`, `-peers` | the modules of this process, all of them if left out; where the others are |
 | `-listen`, `-migrate` | the address, `:8080` if left out; migrate and stop |
 | `-parked`, `-retry <consumer>/<event>` | list the parked events and stop; give one a new start and stop |
@@ -247,5 +250,6 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 - Addresses, and why they keep the module's name: [api.md](api.md).
 - What the subscription counts and what its limit stops: [accounts-subscription.md](accounts-subscription.md). Which facts are recorded: [accounts.md](accounts.md#record-of-changes).
 - Deployment, backups, and how long done events are kept: [operations.md](operations.md).
+- Which event and operation carries what: [contracts.md](contracts.md). Keys, locks and shapes: [data-model-storage.md](data-model-storage.md). How the interface works: [frontend.md](frontend.md).
 - Which test proves what, and where expected numbers come from: [testing.md](testing.md).
 - Branches, pull requests, which CI job runs which target, and what GitHub enforces: [git-and-ci.md](git-and-ci.md).

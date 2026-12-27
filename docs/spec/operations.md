@@ -7,10 +7,13 @@ A rule without a source is my own choice. It is made for a small team with one s
 
 ## Environments
 
+What runs in each, the test server, the proxy and the launch are in the second part, [operations-environments.md](operations-environments.md).
+
 | Environment | Where | Data | For |
 | --- | --- | --- | --- |
 | development | a developer's or session's machine: `make db`, `make dev` | made up, and the sample files | building |
 | CI | GitHub Actions, `make verify` | made up, and the sample files | every pull request |
+| test server | a small server in Russia, always on | made up, and the sample files | the owner looks at what was built, and a release is tried ([more](operations-environments.md#the-test-server)) |
 | rehearsal | a small server in Russia, switched on when needed | restored backups for one day, then deleted | restoring, and trying a release on real sizes |
 | production | one server in Russia | customers' data | customers |
 
@@ -19,9 +22,10 @@ Production is one machine with Docker and `deploy/compose.yaml`: Caddy, the prog
 ## Releasing a version
 
 1. A merge to `main` builds both images in CI, names them after the commit and puts them into GitHub's registry. They hold no customer data. The server reads them there with a token that can do nothing else.
-2. A person starts `deploy/release.sh <commit>` on the server. Nothing is released by itself, and sessions have no access to the server.
+2. A person starts `deploy/release.sh <commit>` on the test server, looks at what changed, and then on the production server. Nothing is released by itself, and sessions have no access to the server.
 3. The script fetches the images, checks that the last backup is younger than 26 hours, runs `server -migrate` while the old version goes on serving, and replaces the program. Caddy holds requests for up to 30 seconds while the program starts, so people see a slow answer and no error.
 4. It then asks `/healthz` and runs `server -check -release`, which looks only at what a new version can have broken: all its migrations have run, every published profile and template can be read, the PDF converter answers, and no event was parked since the start. If either fails within 2 minutes, the script puts the old image back and says so. Other findings, such as a full disk, don't take a release back.
+5. Where `SITE_INDEXED` is `yes`, it tells IndexNow the addresses of the sitemap whose day of change is newer than the release before. If that fails, it says so and the release stands.
 
 **Taking a version back** is the same script with the older commit. That works because every migration fits the version before it (S-11, [rule](../adr/0005-storage-and-migrations.md#decision)). Going back over two releases is not promised.
 
@@ -40,7 +44,7 @@ D-24: server, database, files and backups are in Russia, and so are the mail ser
 | Logs of the program, of Caddy | 30 days, 14 days |
 | Done events | 14 days; `platform/event` deletes them |
 
-Before launch the owner has to: have a lawyer check this and the texts for users against law 152-FZ, register as an operator of personal data, choose the hosting and mail companies and sign with each that they process data on our behalf, and name our tax system and VAT rate for the receipts.
+What the owner has to settle before launch is in the [list](operations-environments.md#before-the-first-customer).
 
 ### Removing a closed organisation
 
@@ -87,6 +91,7 @@ The [measures](product.md#measures-of-success) span organisations, and row secur
 | Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
+| Where customers come from | `sign_up:<came_from>` in `accounts_measure`, by day: finished sign-ups with the [page and source](public-site.md#what-we-measure) they began with; `trial`, `paid` for first trials and first payments | `accounts`, in the step itself |
 
 `working_minutes` grows with each day's signals, and the two rows about the next sending are written by the event of this sending; neither is counted again. The others are counted anew each day for the last 3 months, because journals are sent and returned late. `server -measures` prints them by month, the working time as the median of its periods.
 
@@ -102,6 +107,9 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 | `DATABASE_OWNER_URL` | for the commands that a person or a timer starts: `-migrate`, `-check`, `-measures`, `-remove-closed`, `-platform-administrator`, `-rehearsed`, `-backed-up`. The program that serves people never gets it |
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
 | `SITE_NAME` | the product's name in the head of each page and in mails; "YourPipe" if it is not set, until the owner has chosen one |
+| `SITE_INDEXED` | `yes` only in production: search engines may list the public pages |
+| `SITE_PROOFS` | name and content of the files by which Yandex Webmaster, Search Console and IndexNow know the site; may be empty |
+| `SELLER_NAME`, `SELLER_INN`, `SELLER_OGRN`, `SELLER_ADDRESS`, `SELLER_PHONE` | who sells the product, on the public pages. These, `SITE_…` and `SUPPORT_EMAIL` are also given to the web container, which [fills them in](../adr/0011-public-pages-as-finished-html.md#decision) and doesn't start without them, `SITE_PROOFS` aside |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |
 | `TBANK_TERMINAL`, `TBANK_PASSWORD`, `TBANK_URL` | card payment; without them the page offers payment by invoice only |
 | `RECEIPT_TAXATION`, `RECEIPT_VAT` | tax system and VAT rate on receipts, in the bank's words; needed with the three above |
@@ -111,6 +119,8 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 `CALL_SECRET` and the passwords are changed once a year and at once when somebody with access leaves. A changed `CALL_SECRET` needs a restart of all processes and nothing else.
 
 ## Limits
+
+Requests are counted in the memory of the program, for each minute, by user or by address; a restart forgets them. With several processes the limit holds in each. What a file may hold is limited [as well](operations-environments.md#files-from-outside).
 
 They protect the others from one heavy organisation (S-09) and are far above ordinary use.
 
@@ -140,7 +150,7 @@ Background work is shared fairly without a limit: organisations take turns, and 
 | An event is parked | at once | `server -parked` names it and the log its error; repair, then `server -retry` |
 | The oldest waiting event is old | 10 minutes | is a consumer hanging, or `pdf` down? restart that service |
 | A journal is being made | 15 minutes | as above |
-| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
+| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, or the interface reported [a failure of its own](frontend.md#when-the-interface-itself-fails), which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
 | A payment has no final answer | 24 hours | look it up at the bank; a platform administrator [settles it](accounts-subscription.md#by-card) as paid or failed. Until then nothing else is charged for this customer |
 | The last backup, the last piece of the log | older than 26 hours, than 15 minutes, or never made. `server -check` writes something itself every 5 minutes, so there is always a new piece | before anything else: space, network, keys of the storage |

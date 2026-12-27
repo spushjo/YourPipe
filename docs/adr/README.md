@@ -14,5 +14,6 @@ One decision per file. To change an accepted one, write a new one that supersede
 | [0008](0008-work-at-a-set-time.md) | proposed: timers live in `accounts`, and an event a day tells the others |
 | [0009](0009-pdf-from-the-excel-file.md) | proposed: LibreOffice in a container makes the PDF from the Excel file |
 | [0010](0010-a-serial-number-can-be-corrected.md) | proposed: a serial number can be corrected, and then an event says so; replaces one half-sentence of 0007 |
+| [0011](0011-public-pages-as-finished-html.md) | proposed: public pages are finished HTML, made when the interface is built |
 
 The measurements come from the branch `spike/modules`, commit `b5bd9b6`, and those of ADR-0007 from `spike/users`, commit `bb60e2b`, the newer one. Neither is ever merged. Their tests are `backend/tests/`; the numbers were taken on 26 December 2026 on one Windows laptop with PostgreSQL 18.7 in Docker, so compare them with each other and not with a server.
