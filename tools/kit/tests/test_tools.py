@@ -163,12 +163,12 @@ verify: protected-check kit-check spec-check backlog-check slice-check
 def feature(fid, **over):
     base = {"id": fid, "title": f"Feature {fid}", "milestone": "M0", "module": "metering", "risk": "normal", "depends_on": [],
             "user_story": "As an operator, I want a thing, so that it works.",
-            "acceptance": [{"given": "a", "when": "b", "then": "c"}], "spec_refs": ["docs/spec/data-model.md"], "passes": False}
+            "acceptance": [{"given": "a", "when": "b", "then": "c", "source": "docs/spec/data-model.md#data-model"}], "covers": [], "spec_refs": ["docs/spec/data-model.md"], "passes": False}
     return base | over
 
 
-def backlog(*features):
-    return json.dumps({"$schema": "./feature_list.schema.json", "features": list(features)}, indent=2)
+def backlog(*features, left_out=()):
+    return json.dumps({"$schema": "./feature_list.schema.json", "features": list(features), "left_out": list(left_out)}, indent=2)
 
 
 class Repo(unittest.TestCase):
@@ -298,6 +298,88 @@ class Spec(Repo):
         self.assertNotIn("- D-01", out)
 
 
+HEAD = "# {}\n\nSummary: a text.\nRead this when: you test.\n"
+SMALL = {name: HEAD.format(name) + body for name, body in {
+    "product": "\n## Capabilities\n\n| No. | What |\n| --- | --- |\n| C-01 | Files |\n",
+    "accounts": "\n## Record of changes\n\n| Module | Actions |\n| --- | --- |\n| `metering` | `day_entered` |\n",
+    "contracts": "\n## Events\n\n| Event | Fields | When | Consumers |\n| --- | --- | --- | --- |\n"
+                 "| `metering.day_changed.v1` | none | always | `periods.settle` |\n"
+                 "\n## Consumers\n\n| Consumer | Does |\n| --- | --- |\n| `periods.settle` | compares |\n",
+    "api": "\n## metering\n\n| Request | Who | Codes |\n| --- | --- | --- |\n| `POST /metering/readings`; `GET /metering/readings?day=` | A | `values` |\n",
+    "api-errors": "\n## Data\n\n| Code | Data |\n| --- | --- |\n| `metering.values` | `limit` |\n",
+    "screens-texts": "\n## Codes\n\n| Code | Text |\n| --- | --- |\n| `metering.values` | At most {limit}. |\n",
+    "screens-messages": "\n## The record of changes\n\n| Action | Sentence |\n| --- | --- |\n| `metering.day_entered` | Entered |\n",
+    "testing": "\n## Map\n\n| What | Test |\n| --- | --- |\n| C-01 | a journey |\n",
+}.items()}
+
+
+class Lists(Repo):
+    """The lists that the documents share, in a specification of eight small documents."""
+
+    def put(self, **changed):
+        write(self.root, {f"docs/spec/{n}.md": changed.get(n.replace("-", "_"), text) for n, text in SMALL.items()})
+
+    def test_lists_that_fit_give_no_finding(self):
+        self.put()
+        self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
+
+    def test_each_name_missing_from_its_list_is_found(self):
+        for doc, old, new, expected in (
+            ("contracts", "| always | `periods.settle` |", "| always | `periods.forget` |", "periods.forget, which is no consumer"),
+            ("contracts", "| compares |\n", "| compares |\n| `periods.idle` | nothing |\n", "no event goes to periods.idle"),
+            ("api", "| `values` |", "| `values`, `unheard` |", "metering.unheard has no Russian text"),
+            ("api-errors", "`limit`", "`field`", "needs {limit}"),
+            ("accounts", "`day_entered`", "`day_entered`, `day_lost`", "no sentence for the recorded action metering.day_lost"),
+            ("testing", "C-01", "something", "no test is named for C-01"),
+            ("product", "Files", "Files, with `metering.accept` and `metering.gone.v1`", "metering.gone.v1 is in no list"),
+        ):
+            with self.subTest(expected):
+                text = SMALL[doc].replace(old, new)
+                self.assertNotEqual(text, SMALL[doc])
+                self.put(**{doc.replace("-", "_"): text})
+                code, out = self.run_check("spec")
+                self.assertEqual(code, 1)
+                self.assertIn(expected, out)
+
+
+class Coverage(Repo):
+    """A backlog may neither forget what the specification demands nor add what it doesn't."""
+
+    LEFT_OUT = [{"what": f"docs/spec/{n}.md", "why": "demands nothing here"} for n in SMALL if n not in ("api", "product")]
+    COVERS = ["C-01", "POST /metering/readings", "GET /metering/readings", "metering.day_changed.v1", "periods.settle"]
+    REFS = ["docs/spec/api.md#metering", "docs/spec/product.md"]
+
+    def setUp(self):
+        super().setUp()
+        self.add({**{f"docs/spec/{n}.md": t for n, t in SMALL.items()},
+                  "docs/backlog/feature_list.schema.json": (ROOT / "docs/backlog/feature_list.schema.json").read_text(encoding="utf-8")})
+
+    def of(self, left_out=None, source="docs/spec/product.md#capabilities", **over):
+        entry = feature("F-001", **{"covers": self.COVERS, "spec_refs": self.REFS,
+                                    "acceptance": [{"given": "a", "when": "b", "then": "c", "source": source}]} | over)
+        write(self.root, {"docs/backlog/feature_list.json": backlog(entry, left_out=self.LEFT_OUT if left_out is None else left_out)})
+        return self.run_check("backlog")
+
+    def test_what_is_covered_or_left_out_with_a_reason_passes(self):
+        self.assertEqual(self.of()[0], 0, self.of()[1])
+        self.assertEqual(self.of(covers=self.COVERS[1:], left_out=[*self.LEFT_OUT, {"what": "C-01", "why": "in the next version"}])[0], 0)
+
+    def test_what_is_forgotten_is_named(self):
+        for name in self.COVERS:
+            with self.subTest(name):
+                code, out = self.of(covers=[c for c in self.COVERS if c != name])
+                self.assertEqual(code, 1)
+                self.assertIn(f"{name} (", out)
+        self.assertIn("docs/spec/api.md#metering is read by no feature", self.of(spec_refs=["docs/spec/product.md"])[1])
+        self.assertIn("docs/spec/testing.md#map is read by no feature", self.of(left_out=self.LEFT_OUT[:-1])[1])
+
+    def test_what_is_invented_is_refused(self):
+        self.assertIn("covers 'POST /metering/guesses'", self.of(covers=[*self.COVERS, "POST /metering/guesses"])[1])
+        self.assertIn("#nowhere", self.of(source="docs/spec/product.md#nowhere")[1])
+        self.assertIn("source", self.of(acceptance=[{"given": "a", "when": "b", "then": "c"}])[1])
+        self.assertIn("left_out names 'C-99'", self.of(left_out=[*self.LEFT_OUT, {"what": "C-99", "why": "never heard of it"}])[1])
+
+
 class Backlog(Repo):
     def setUp(self):
         super().setUp()
@@ -322,7 +404,7 @@ class Backlog(Repo):
         git(self.root, "switch", "-q", "-c", "feat/F-001-x")
         self.put(feature("F-001", passes=True), feature("F-002"))
         self.assertEqual(self.run_check("backlog", "--against", "main")[0], 0)
-        self.put(feature("F-001", passes=True, acceptance=[{"given": "a", "when": "b", "then": "easier"}]), feature("F-002"))
+        self.put(feature("F-001", passes=True, acceptance=[{"given": "a", "when": "b", "then": "easier", "source": "docs/spec/data-model.md#data-model"}]), feature("F-002"))
         self.assertIn("acceptance", self.run_check("backlog", "--against", "main")[1])
         self.put(feature("F-001", passes=True), feature("F-002", passes=True))
         self.assertIn("one feature", self.run_check("backlog", "--against", "main")[1])

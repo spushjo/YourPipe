@@ -39,9 +39,9 @@ NEEDS = {
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
+PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site.md were specified after the other pictures had been approved
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
-PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site.md were specified after the other pictures had been approved
 STATUSES = {"decided", "default", "open"}
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
@@ -114,10 +114,10 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
     if stage != "architecture" and not any("Status: Accepted" in (repo.on(ref, p) or "") for p in
                                            (repo.git("ls-tree", "-r", "--name-only", ref, "docs/adr/") or "").split()):
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
-    return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
-
     if stage == "backlog" and PUBLIC_PICTURES not in (repo.on(ref, "docs/design/approved.md") or PUBLIC_PICTURES):
         missing.append(f"docs/design/approved.md on {ref} has no pictures of the public pages (heading '{PUBLIC_PICTURES}'); run /screens public pages")
+    return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
+
 
 def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     ref = repo.main_ref()
@@ -271,6 +271,29 @@ def ready(features: list[dict]) -> list[dict]:
     return [f for f in features if not f["passes"] and done.issuperset(f["depends_on"])]
 
 
+def uncovered(repo: Repo, data: dict) -> list[str]:
+    """What the specification demands and no feature delivers, and what a feature delivers and no document demands.
+
+    A thing on a list (a request, an event, a table, an address ...) needs a feature that names it in `covers`. A heading needs one that
+    names it as the source of a criterion or in `spec_refs`. Either may stand in `left_out` instead, with the reason."""
+    docs = documents(repo)
+    docs.pop("adr-0008", None)
+    demanded, features = spec_lists.required(docs), data["features"]
+    out = {x["what"]: x["why"] for x in data.get("left_out", [])}
+    covered = {c for f in features for c in f["covers"]}
+    bad = [f"{f['id']} covers {c!r}, which no document lists: it is invented, or misspelt" for f in features for c in f["covers"] if c not in demanded]
+    bad += [f"{n} ({d}) is covered by no feature and not in left_out" for n, d in demanded.items() if n not in covered and n not in out]
+    read = {r for f in features for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])]}
+    known = set(demanded)
+    for name, heading in spec_lists.headings(docs):
+        path = f"docs/spec/{name}.md"
+        place = f"{path}#{next(iter(anchors('# ' + heading)))}"
+        known |= {path, place}
+        if place not in read and place not in out and path not in out:
+            bad.append(f"{place} is read by no feature and not in left_out")
+    return bad + [f"left_out names {w!r}, which the specification doesn't have" for w in out if w not in known]
+
+
 def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
     text = repo.here(FEATURES)
     if text is None:
@@ -285,8 +308,10 @@ def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
             if f["id"] in seen:
                 bad.append(f"{f['id']} appears twice")
             bad += [f"{f['id']} depends on {d}, which does not come before it" for d in f["depends_on"] if d not in seen]
-            bad += [f"{f['id']}: {e}" for r in f["spec_refs"] if (e := broken_link(repo, repo.root, r))]
+            bad += [f"{f['id']}: {e}" for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])] if (e := broken_link(repo, repo.root, r))]
             seen.add(f["id"])
+        if not bad:
+            bad = uncovered(repo, json.loads(text))
     branch = branch or repo.branch()
     before = repo.on(against, FEATURES) if against else None
     if before is not None and not branch.startswith("backlog/"):
