@@ -28,6 +28,8 @@ There is no progress file, on purpose. Git and GitHub know the answer already. A
 | How far a session came that broke off | the commits on its branch |
 | What was done, and why | `git log origin/main`: one commit for each pull request, with its description |
 
+**Squashing hides the single steps, not the progress.** What counts as finished is a merged pull request, and each is one commit on `main`. The steps stay with the pull request on GitHub, also after its branch is deleted: `gh pr view <number> --json commits`. But git doesn't recognise a squashed branch as merged: `git branch --merged` leaves it out, and work that goes on there conflicts with its own earlier part. So nobody continues on a merged branch; ask GitHub, not git, whether it was merged.
+
 This holds as long as sessions do three things:
 
 - **Commit after each step that works, and push.** Until then the work exists on one machine only, and whoever goes on after a session that ran out of budget sees nothing of it. A push without a pull request starts no CI.
@@ -47,7 +49,7 @@ Conventional Commits: `type(scope): what is different now`, at most 72 character
 
 - **Types:** `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `revert`.
 - **Scopes:** a module's name, or `platform`, `frontend`, `deploy`, `reference`, `spec`, `adr`, `discovery`, `design`, `backlog`, `kit`, `deps`.
-- A feature's commit ends with `Refs: F-NNN`.
+- A feature's title ends with its number: `feat(periods): close a period (F-012)`, or `(F-012, part 2)` when it takes several pull requests. After the squash, the title is all that `git log --oneline` shows.
 
 On the branch commits are a session's own notes. They may be many, and one in the middle may be red. What stays is one commit for each pull request, so **the pull request's title has to be a good commit title**, and that is what CI checks.
 
