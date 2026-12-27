@@ -1,8 +1,8 @@
 # The specification, in writing order
 
-Eleven documents, beside `architecture.md` and `scenarios.md`, which exist. Each says what it must settle, not what the answer is.
+Twelve documents, beside `architecture.md` and `scenarios.md`, which exist. Each says what it must settle, not what the answer is.
 
-A module has the document of its name: `accounts`, `metering`, `ingestion`, `periods`, `journals`. Whoever builds in a module finds its rules there. The other six are about the whole product. A document that outgrows 400 lines is split by topic into `<document>-<topic>.md`, linked from the first.
+A module has the document of its name: `accounts`, `metering`, `ingestion`, `periods`, `journals`. Whoever builds in a module finds its rules there. The other seven are about the whole product. A document that outgrows 400 lines is split by topic into `<document>-<topic>.md`, linked from the first.
 
 | What | Has its home in | The others |
 | --- | --- | --- |
@@ -119,3 +119,14 @@ The page the owner reads in full, and every later choice is measured against. In
 - What is logged and measured, the measures of success among them, and what must never be.
 - Secrets, limits per organisation, and what one heavy organisation can't do to the others.
 - What wakes a person up, and what they do then.
+
+## git-and-ci
+
+How the sessions work together, not what the product does. `operations` begins where this ends, with the merged commit.
+
+- Names of branches, commits and scopes; what a pull request holds; how it is merged, and how a merged change is taken back.
+- What happens to an open branch when `main` moves on, with and without a conflict.
+- What GitHub itself enforces, setting by setting, and how one sees that it does.
+- The jobs of CI, what each runs and when it is left out, and how it stays at least as strict as `make verify`.
+- What a session does when a check is red, red only in CI, red now and then, or never ran.
+- What CI may cost in a month.

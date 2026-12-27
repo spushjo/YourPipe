@@ -8,6 +8,8 @@
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
+    python3 tools/kit/check.py ci PULL_REQUEST_LINK        whether CI passed on this commit, and what to do if it didn't
+    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/git-and-ci.md says
 
 Approved means merged: a stage counts only when its output is on main, and only a person merges.
 Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
@@ -18,12 +20,13 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 # In writing order, as .claude/skills/spec/documents.md describes them.
-DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations"]
+DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "api", "screens", "testing", "operations", "git-and-ci"]
 # decisions.md still uses the first names, and only a discover/ branch may change it. Delete this once it has the new ones.
 RENAMED = {"02-readings": "ingestion", "03-periods": "periods", "04-journals": "journals", "05-accounts": "accounts", "09-operations": "operations"}
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
@@ -353,6 +356,82 @@ def stamp(repo: Repo, verify: bool) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- GitHub: CI on a pull request, and the lock on main
+
+CHECK = "verify"  # the one check main requires, whatever jobs stand behind it
+NOT_STARTED = "was not started"  # GitHub's words when the account has no minutes or no valid payment; such a job "fails" in seconds
+
+
+def gh(repo: Repo, *args: str):
+    """What the GitHub CLI answers, read as JSON. It only ever reads."""
+    exe = shutil.which("gh")
+    if not exe:
+        raise Broken("the GitHub CLI (gh) is not installed")
+    r = subprocess.run([exe, *args], cwd=repo.root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        if r.returncode == 0:
+            return json.loads(r.stdout)
+    except ValueError:
+        pass
+    raise Broken(f"GitHub did not answer `gh {' '.join(args[:2])}`: {(r.stderr or r.stdout).strip()[-300:]}")
+
+
+def ci_problem(pull: dict, head: str, notes) -> str | None:
+    """Why this pull request is not ready to be handed over, with the next step, or None. `notes` fetches a job's messages."""
+    link = pull["url"]
+    if pull["state"] == "MERGED":
+        return None
+    if pull["headRefOid"] != head:
+        return f"the pull request holds {pull['headRefOid'][:8]} and you are on {head[:8]}: push your last commit, then wait for CI"
+    if pull["mergeable"] == "CONFLICTING":
+        return ("it conflicts with main, and GitHub runs no CI while it does: `git fetch origin`, `git merge origin/main`, "
+                "settle the conflict so that both changes keep their meaning, run `make verify` and push")
+    checks = [c for c in pull["statusCheckRollup"] or [] if c.get("__typename") == "CheckRun"]
+    failed = [c for c in checks if c["status"] == "COMPLETED" and c["conclusion"] not in ("SUCCESS", "SKIPPED", "NEUTRAL")]
+    if failed:
+        job = failed[0]["detailsUrl"].rstrip("/").rsplit("/", 1)[-1]
+        said = next((n for n in notes(job) if NOT_STARTED in n), None)
+        if said:
+            return (f"GitHub did not start CI: \"{said}\" Only the owner can change that. Running it again won't help. "
+                    "End with `Status: BLOCKED`, this message as evidence and `Needed from: owner`")
+        run = re.search(r"/runs/(\d+)", failed[0]["detailsUrl"])
+        return (f"CI failed in {', '.join(sorted({c['name'] for c in failed}))}: read it with `gh run view {run[1] if run else '<run>'} --log-failed`, "
+                "repair the cause, run `make verify` and push")
+    if not any(c["name"] == CHECK and c["status"] == "COMPLETED" for c in checks):
+        return f"CI has not finished: wait with `gh pr checks {link} --watch`"
+    return None
+
+
+def ci(repo: Repo, link: str) -> int:
+    head = (repo.git("rev-parse", "HEAD") or "").strip()
+    pull = gh(repo, "pr", "view", link, "--json", "url,state,headRefOid,mergeable,statusCheckRollup")
+    place = re.search(r"github\.com/([\w.-]+/[\w.-]+)/pull/", link)
+    problem = ci_problem(pull, head, lambda job: [n["message"] for n in gh(repo, "api", f"repos/{place[1] if place else '{owner}/{repo}'}/check-runs/{job}/annotations")])
+    print(problem or ("merged already" if pull["state"] == "MERGED" else f"CI passed on {head[:8]}"))
+    return 1 if problem else 0
+
+
+def github_problems(branch: dict, rules: list[dict], settings: dict, private: bool) -> list[str]:
+    """What stands between main and an agent with write access. `private`: D-15 wants the repository private."""
+    classic = branch.get("protected") and branch.get("protection") or {}
+    required = set((classic.get("required_status_checks") or {}).get("contexts") or [])
+    required |= {c["context"] for r in rules if r["type"] == "required_status_checks" for c in r["parameters"]["required_status_checks"]}
+    bad = []
+    if not branch.get("protected") and not any(r["type"] == "pull_request" for r in rules):
+        bad.append("main is not protected on GitHub; an unattended agent could push to it")
+    if CHECK not in required:
+        bad.append(f"main does not require the check `{CHECK}`; a pull request can be merged while CI is red or never ran")
+    if private and settings.get("visibility") != "PRIVATE":
+        bad.append(f"the repository is {str(settings.get('visibility')).lower()}, and D-15 says it is private because it holds a customer's files")
+    return bad
+
+
+def github(repo: Repo) -> list[str]:
+    wanted = re.search(r"^\| D-15 \| The repository is private\b", repo.on(repo.main_ref(), DECISIONS) or "", re.M)
+    return github_problems(gh(repo, "api", "repos/{owner}/{repo}/branches/main"), gh(repo, "api", "repos/{owner}/{repo}/rules/branches/main"),
+                           gh(repo, "repo", "view", "--json", "visibility"), bool(wanted))
+
+
 def main(argv: list[str] | None = None) -> int:
     for s in (sys.stdout, sys.stderr):
         if hasattr(s, "reconfigure"):
@@ -370,6 +449,8 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--branch")
     s = sub.add_parser("stamp")
     s.add_argument("--verify", action="store_true")
+    sub.add_parser("ci").add_argument("link")
+    sub.add_parser("github")
     a = p.parse_args(argv)
     repo = Repo(a.repo)
     try:
@@ -381,6 +462,12 @@ def main(argv: list[str] | None = None) -> int:
             return backlog(repo, a.against, a.branch)
         if a.what == "protected":
             return protected(repo, a.against or repo.main_ref(), a.branch)
+        if a.what == "ci":
+            return ci(repo, a.link)
+        if a.what == "github":
+            bad = github(repo)
+            print("\n".join([*bad, "How to set it: docs/spec/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
+            return 1 if bad else 0
         return stamp(repo, a.verify)
     except Broken as e:
         print(f"check.py: {e}")

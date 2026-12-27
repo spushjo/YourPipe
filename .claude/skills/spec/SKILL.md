@@ -66,13 +66,13 @@ If you meet one of those after section 1, don't stop. Write everything that does
 Run `make spec-check`. Then start the reviewers with file paths, without your reasoning, those of one round at the same time:
 
 1. **After `journals`,** before four documents are built on these. `spec-critic` on `data-model`, `metering` and `ingestion`; on `accounts`; on `periods` and `journals`. `domain-auditor` on `metering` and `ingestion`; on `periods`, `journals` and the reference scripts.
-2. **After the last document.** `spec-critic` on `api` and `screens`; on `testing` and `operations`; and once on the whole folder, with the task to plan each journey of `product.md` from the first click to the stored row. That one finds what falls between two documents.
+2. **After the last document.** `spec-critic` on `api` and `screens`; on `testing`, `operations` and `git-and-ci`; and once on the whole folder, with the task to plan each journey of `product.md` from the first click to the stored row. That one finds what falls between two documents.
 
 Fix every `BLOCKING`, `CONFLICT`, `UNTESTABLE`, `WRONG`, `SILENT` and `UNSOURCED` finding, then ask again, but only the reviewer that objected. One that passed is asked again only if a later fix changed a rule it had judged. A finding you believe is mistaken may stay if you can point to the line that settles it; say so in the pull request. After three rounds, go on and list what is still open.
 
 ## 6. Finish
 
-Run `make verify`, push and mark the pull request ready, or leave it a draft while something blocks. Nobody reads eleven documents closely in one sitting, so the pull request says where to look:
+Run `make verify`, push and mark the pull request ready, or leave it a draft while something blocks. Nobody reads twelve documents closely in one sitting, so the pull request says where to look:
 
 - the five to ten choices you made yourself that would hurt most if they are wrong, each with a link to its heading;
 - what rests on a default, as `make spec-check` lists it, and who has to answer;

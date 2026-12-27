@@ -1,5 +1,5 @@
-# `verify` is the one required check on main. The first features split it into a job per target, as WTrain does.
-# Then a job named `verify` has to stay and fail when any of the others fails: main asks for it by this name.
+# `verify` is the one check main requires, by this name. docs/spec/git-and-ci.md says how the first features split it
+# into a few jobs, what each may cost, and why a job named `verify` has to stay.
 name: ci
 
 on:
@@ -15,6 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20 # without it, a test that hangs runs for 6 hours
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

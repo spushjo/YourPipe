@@ -5,7 +5,7 @@ BASE ?= $(shell git rev-parse --verify --quiet origin/main >/dev/null && echo or
 MODULES = backend/internal/modules
 PUBLIC = contract
 
-.PHONY: kit-check spec-check backlog-check slice-check protected-check prompt-tests night models start usage
+.PHONY: kit-check spec-check backlog-check slice-check protected-check github-check prompt-tests night models start usage
 
 kit-check: ## The kit itself: settings, skills, agents, prompt-test files, and the tests of its tools and hooks
 	$(PYTHON) tools/kit/config_check.py
@@ -24,6 +24,9 @@ slice-check: ## Module boundaries: imports and table ownership
 
 protected-check: ## Files this branch may not change, and strays in the root (tools/kit/protected.json)
 	$(PYTHON) tools/kit/check.py protected --against $(BASE)
+
+github-check: ## Whether GitHub protects main and keeps the repository private (asks GitHub, so not part of verify)
+	@$(PYTHON) tools/kit/check.py github
 
 models: ## Apply .claude/models.toml (who works with which model) and show the result
 	$(PYTHON) tools/kit/models.py apply

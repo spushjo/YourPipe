@@ -1,9 +1,9 @@
 // Tests of .claude/hooks, run as Claude Code runs them: JSON on stdin, exit code 2 blocks. Run: node --test tools/kit/tests/
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -12,6 +12,7 @@ const HOOKS = join(ROOT, ".claude/hooks");
 const feature = (id, over = {}) => ({ id, title: `Feature ${id}`, acceptance: ["a"], passes: false, ...over });
 const list = (...features) => JSON.stringify({ features }, null, 2);
 let repo;
+let bin;
 
 const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", ...args], { encoding: "utf8" });
 const on = (branch) => git("switch", "-q", "-C", branch);
@@ -19,13 +20,25 @@ const hook = (name, args, input, env = {}) =>
   spawnSync("node", [join(HOOKS, name), ...args], {
     input: JSON.stringify({ cwd: repo, ...input }),
     encoding: "utf8",
-    env: { ...process.env, CLAUDE_PROJECT_DIR: ROOT, KIT_UNATTENDED: "", ...env },
+    env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}`, CLAUDE_PROJECT_DIR: ROOT, KIT_UNATTENDED: "", ...env },
   });
 const edit = (path, tool_input = { old_string: "a", new_string: "b" }) =>
   hook("guard.mjs", [], { tool_name: "Edit", tool_input: { file_path: join(repo, path), ...tool_input } });
 const stop = (args, last_assistant_message, env) => hook("stop-check.mjs", args, { last_assistant_message }, env);
 
+/** What the stand-in for the GitHub CLI says about any pull request: CI on the commit the small repository is on. */
+const pull = (conclusion, headRefOid = git("rev-parse", "HEAD").trim()) =>
+  writeFileSync(join(bin, "answer.json"), JSON.stringify({
+    url: "https://github.com/o/r/pull/7", state: "OPEN", mergeable: "MERGEABLE", headRefOid,
+    statusCheckRollup: [{ __typename: "CheckRun", name: "verify", status: "COMPLETED", conclusion, detailsUrl: "https://github.com/o/r/actions/runs/5/job/6" }],
+  }));
+
 before(() => {
+  bin = mkdtempSync(join(tmpdir(), "kit-bin-"));
+  writeFileSync(join(bin, "gh.mjs"), 'import { readFileSync } from "node:fs";\nconsole.log(process.argv[2] === "api" ? "[]" : readFileSync(new URL("answer.json", import.meta.url), "utf8"));\n');
+  writeFileSync(join(bin, "gh"), '#!/bin/sh\nexec node "$(dirname "$0")/gh.mjs" "$@"\n');
+  writeFileSync(join(bin, "gh.cmd"), '@node "%~dp0gh.mjs" %*\r\n');
+  chmodSync(join(bin, "gh"), 0o755);
   repo = mkdtempSync(join(tmpdir(), "kit-"));
   git("init", "-q", "-b", "main");
   mkdirSync(join(repo, "tools/kit"), { recursive: true });
@@ -36,7 +49,7 @@ before(() => {
   git("add", "-A");
   git("commit", "-q", "-m", "x");
 });
-after(() => rmSync(repo, { recursive: true, force: true }));
+after(() => [repo, bin].forEach((folder) => rmSync(folder, { recursive: true, force: true })));
 
 test("a feature session may change code and may not change its own rules", () => {
   on("feat/F-001-x");
@@ -111,13 +124,26 @@ test("an unattended run may not wait for an answer", () => {
 
 test("finished work needs its pull request", () => {
   assert.match(stop(["pr"], "Status: DONE").stderr, /pull request/);
+  pull("SUCCESS");
   assert.equal(stop(["pr"], "https://github.com/o/r/pull/7\nStatus: DONE").status, 0);
+});
+
+test("finished work needs a green CI on the commit it hands over", () => {
+  const message = "Pull request: [#7](https://github.com/o/r/pull/7)\nStatus: DONE";
+  pull("FAILURE");
+  assert.match(stop(["pr"], message).stderr, /CI failed in verify.*gh run view 5 --log-failed/);
+  assert.equal(stop(["pr"], message.replace("DONE", "BLOCKED")).status, 0, "a blocked session may always end");
+  pull("SUCCESS", "0".repeat(40));
+  assert.match(stop(["pr"], message).stderr, /push your last commit/);
+  pull("SUCCESS");
+  assert.equal(stop(["pr"], message).status, 0);
 });
 
 test("saying that make verify passed is not enough", () => {
   on("feat/F-001-x");
   const message = "make verify passed. https://github.com/o/r/pull/7\nStatus: DONE";
   const check = (...args) => spawnSync("python3", [join(ROOT, "tools/kit/check.py"), "--repo", repo, ...args], { encoding: "utf8" });
+  pull("SUCCESS");
   assert.match(stop(["pr", "verify"], message).stderr, /no record/);
   assert.equal(check("stamp").status, 0);
   assert.equal(stop(["pr", "verify"], message).status, 0);
@@ -127,5 +153,6 @@ test("saying that make verify passed is not enough", () => {
   git("commit", "-q", "-m", "late");
   assert.equal(stop(["pr", "verify"], message).status, 2);
   assert.equal(check("stamp").status, 0);
+  pull("SUCCESS");
   assert.equal(stop(["pr", "verify"], message).status, 0);
 });
