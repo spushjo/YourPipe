@@ -76,6 +76,12 @@ class JournalCheck(unittest.TestCase):
         self.assertEqual([f["cell"] for f in self.of("differs-from-meter")], ["Y31:AC31", "Y32:AC32"])
         self.assertIn("%m/%d/%Y", self.of("meter-file")[0]["finding"])
 
+    def test_the_density_is_that_of_the_reference(self):
+        table = json.loads((ROOT / "tools/reference/expected/density.json").read_text(encoding="utf-8"))
+        for row in table:
+            with self.subTest(row["temperature"]):
+                self.assertAlmostEqual(journal_check.water_density(float(row["temperature"])), float(row["density"]), delta=0.0051)
+
     def test_clean_sheet_gives_no_finding(self):
         cells = {"B9": 46000.0, "B10": 46003.0, "F49": 0.0, "S11": 72.0, "P11": 6.0, "N49": 71.0, "O49": 61.0}
         for i, r in enumerate((15, 16, 17)):

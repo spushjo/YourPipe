@@ -76,7 +76,7 @@ def read_meter_csv(path: str) -> tuple[dict[dt.date, list[float]], str]:
 def water_density(t: float) -> float:
     """kg per m3 at atmospheric pressure (Kell 1975); enough to tell volume from mass."""
     top = 999.83952 + 16.945176 * t - 7.9870401e-3 * t**2 - 46.170461e-6 * t**3 + 105.56302e-9 * t**4 - 280.54253e-12 * t**5
-    return top / (1 + 16.89785e-3 * t)
+    return top / (1 + 16.879850e-3 * t)
 
 
 def check(sheets, meter=None) -> list[dict]:

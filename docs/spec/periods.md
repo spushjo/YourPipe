@@ -147,8 +147,6 @@ It is for 101.325 kPa. The pressure in a heating network raises the density by s
 21 October 2026: 292.3 m³ at 76.39 °C is 284.70 t; 291.1 m³ at 66.57 °C is 285.19 t. Over all 13 sheets 63 523.1 m³ of supply is 61 748.37 t, 2.8 % less than the old journal's tonnes.
 <!-- END GENERATED -->
 
-The kit's `journal_check.py` has 16.89785 in the last coefficient, a known misprint, and so gives 997.94 instead of 998.20 at 20 °C. Don't copy it from there.
-
 ## Totals, means and the carry-over
 
 - **Totals** of heat, volumes, masses, hours worked and hours lost are the sums over all days that have values, estimated ones included.
