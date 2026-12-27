@@ -1,4 +1,4 @@
-"""What the printed form shows for a period: the numbers and dates of its cells, the marks, and the lines of the second sheet (docs/spec/journals.md)."""
+"""What the printed form shows for a period: the numbers and dates of its cells, the marks, and the lines of the second sheet (docs/spec/modules/journals/form.md)."""
 from __future__ import annotations
 
 import datetime as dt

@@ -8,6 +8,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 - The owner starts each stage with a skill: `/discover`, `/architect`, `/spec`, `/screens`, `/backlog`, `/feature`, `/retro`. `python3 tools/kit/check.py stage` shows where the project stands.
 - The files in this repository are the memory between sessions. Put what a later session has to know into one, in the same pull request: a name into the glossary, a choice into an ADR or the spec. The Handover that ends a pull request says only what is unfinished; it stays on GitHub, and few sessions read it. Your own memory folder is for the owner's preferences, not for facts about the project.
 - Run the kit's commands and follow what they print. Read the source of `tools/kit/` and the other stages' skills only when your task is to change them.
+- `docs/spec/README.md` is the map of the specification. A module's folder there holds its rules, its tables (`data.md`) and its requests and errors (`api.md`); read that folder and what it links to, not everything.
 - When sources disagree, this is the order: `docs/discovery/decisions.md`, then `docs/adr/`, then `docs/spec/`, then the code. Report the contradiction; don't settle it quietly.
 - Settle small things yourself and say so in the pull request. What changes a reported number, stored data, who can see what, the API contract or the price is the owner's decision: record a blocker.
 
@@ -22,7 +23,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 ## Commands
 
-- `make verify` is the gate before a pull request, and it records a pass for the exact commit. CI runs the same on Linux, and no stage can report DONE before it has passed on the commit you pushed. `docs/spec/git-and-ci.md` says what to do when a check is red or never ran, and when `main` has moved: merge it into your branch, don't rebase.
+- `make verify` is the gate before a pull request, and it records a pass for the exact commit. CI runs the same on Linux, and no stage can report DONE before it has passed on the commit you pushed. `docs/spec/development/git-and-ci.md` says what to do when a check is red or never ran, and when `main` has moved: merge it into your branch, don't rebase.
 - `.claude/models.toml` decides which model and effort each stage and reviewer uses. When you start one of the reviewers, don't choose a model for it; start any other agent with `model: sonnet`, and only when it saves this session a lot of reading.
 - `make help` lists every target. `make spec-check`, `make backlog-check` and `make slice-check` are the fast ones.
 - `python3 tools/kit/journal_check.py JOURNAL.xlsx [METER.csv]` finds the known kinds of mistakes in a journal.

@@ -155,7 +155,7 @@ def heat_check() -> dict:
         by_volume = mass(r.v1, r.t1) * (r.t1 - r.t2) / 1000
         out.append({"day": r.day.isoformat(), "meter": text(r.heat), "computed": text(rounded(by_volume)), "difference": text(rounded(by_volume - r.heat)),
                     "percent": text(rounded((by_volume / r.heat - 1) * 100, D("0.1")))})
-    # What the checks of metering.md would say if a profile had two columns exchanged, and how far the two volumes lie apart.
+    # What the checks of readings.md would say if a profile had two columns exchanged, and how far the two volumes lie apart.
     asks = lambda heat, v1, t1, t2: abs((c := mass(v1, t1) * (t1 - t2) / 1000) - heat) > D("0.05") and abs(c - heat) > heat * D("0.05")  # noqa: E731
     back = lambda v1, v2: v2 - v1 > 1 and v2 > v1 * D("1.02")  # noqa: E731
     share = lambda a, b: text(rounded((a / b - 1) * 100))  # noqa: E731

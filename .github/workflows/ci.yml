@@ -1,4 +1,4 @@
-# `verify` is the one check main requires, by this name. docs/spec/git-and-ci.md says how the first features split it
+# `verify` is the one check main requires, by this name. docs/spec/development/git-and-ci.md says how the first features split it
 # into a few jobs, what each may cost, and why a job named `verify` has to stay.
 name: ci
 

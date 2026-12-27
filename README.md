@@ -2,7 +2,7 @@
 
 A web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Claude Code and Claude Design specify, design and build it, mostly without anyone watching; you decide and merge.
 
-`python3 tools/kit/check.py stage` shows which stage is next, and [Where progress stands](docs/spec/git-and-ci.md#where-progress-stands) how to see the rest.
+`python3 tools/kit/check.py stage` shows which stage is next, and [Where progress stands](docs/spec/development/git-and-ci.md#where-progress-stands) how to see the rest.
 
 ## How work moves
 
@@ -45,7 +45,7 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 
 ## A night without you
 
-Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/git-and-ci.md#what-github-enforces).
+Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/development/git-and-ci.md#what-github-enforces).
 
 ```sh
 make night                                        # what would run, and whether it is safe
@@ -68,7 +68,8 @@ Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the Gi
 | --- | --- |
 | `.claude/` | what Claude works by: `CLAUDE.md` (told to every session), `models.toml`, `skills/` (the stages), `agents/` (the reviewers), `rules/`, `hooks/`, `evals/` (prompt tests) |
 | `docs/discovery/` | evidence from the customer's files, decisions, open questions, names |
-| `docs/spec/`, `docs/adr/`, `docs/design/` | specification, architecture decisions, approved screens; written by the stages |
+| `docs/spec/` | the specification; [its map](docs/spec/README.md) says where to look |
+| `docs/adr/`, `docs/design/` | architecture decisions, approved screens |
 | `docs/backlog/` | the list of features and its format |
 | `docs/setup/` | what comes from WTrain, until the first milestone is built |
 | `tools/kit/` | the checks, the night runner, the model settings tool |
@@ -84,7 +85,7 @@ Nothing else belongs in the root. `make verify` and a hook refuse new entries; t
 | `GATE CLOSED` | It names what is missing. Merge that pull request, or answer the open decision with `/discover`. |
 | `Status: BLOCKED` | Answer the line "Needed from" in the pull request, then start the same stage again with its name. |
 | A session goes the wrong way | Press Esc and correct it. After the second time, type `/clear` and start again with a better sentence. |
-| A check is red, or never ran | [Git and CI](docs/spec/git-and-ci.md#when-a-check-is-red) says what to do. Don't merge without it. |
+| A check is red, or never ran | [Git and CI](docs/spec/development/git-and-ci.md#when-a-check-is-red) says what to do. Don't merge without it. |
 | A pull request conflicts with `main` | Start its stage again with its name, such as `/feature F-012`. |
 | The same mistake twice | Leave a comment on the pull request. `/retro` turns it into a check. |
 | "can't change on branch" | The kit protects that file (`tools/kit/protected.json`). To change the kit by hand, use a branch named `kit/<topic>`. |

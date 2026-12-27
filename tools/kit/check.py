@@ -9,7 +9,7 @@
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
     python3 tools/kit/check.py ci PULL_REQUEST_LINK        whether CI passed on this commit, and what to do if it didn't
-    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/git-and-ci.md says
+    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/development/git-and-ci.md says
 
 Approved means merged: a stage counts only when its output is on main, and only a person merges.
 Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
@@ -28,18 +28,33 @@ from pathlib import Path
 import spec_lists
 
 # In writing order, as .claude/skills/spec/documents.md describes them.
-DOCS = ["product", "data-model", "accounts", "metering", "ingestion", "periods", "journals", "contracts", "api", "screens", "frontend", "public-site",
-        "testing", "operations", "git-and-ci"]
+# A topic is a folder of docs/spec, and what a decision can block; docs/spec/README.md is the map of all documents.
+DOCS = {
+    "product": ["product/overview", "product/journeys", "product/capabilities"],
+    "system": [f"system/{d}" for d in ("architecture", "scenarios", "data", "states-and-invariants", "storage", "api", "events")],
+    "accounts": [f"modules/accounts/{d}" for d in ("users", "organisations", "subscription", "payment", "messages", "record-of-changes", "full-download", "data", "api")],
+    "metering": [f"modules/metering/{d}" for d in ("meters", "readings", "data", "api")],
+    "ingestion": [f"modules/ingestion/{d}" for d in ("files", "device-profiles", "data", "api")],
+    "periods": [f"modules/periods/{d}" for d in ("dates", "calculation", "closing", "comparison", "data", "api")],
+    "journals": [f"modules/journals/{d}" for d in ("making-and-sending", "form", "templates", "data", "api")],
+    "interface": [f"interface/{d}" for d in ("frame", "month", "period", "other-pages", "texts", "frontend", "motion", "motion-of-actions")],
+    "public-site": [f"public-site/{d}" for d in ("pages", "look", "search", "texts")],
+    "development": [f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci")],
+    "operations": [f"operations/{d}" for d in ("environments", "releasing", "proxy-and-limits", "data-and-backups", "monitoring", "settings")],
+}
+SPEC = "docs/spec"
+MAP = f"{SPEC}/README.md"
+WORDS = 3000  # a longer document is two topics, or is read by nobody
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
-    "spec": ["docs/spec/architecture.md"],
-    "design": ["docs/spec/screens.md"],
-    "backlog": ["docs/spec/architecture.md", *[f"docs/spec/{d}.md" for d in DOCS], "docs/design/approved.md"],
+    "spec": [f"{SPEC}/system/architecture.md"],
+    "design": [f"{SPEC}/{d}.md" for d in DOCS["interface"]],
+    "backlog": [MAP, *[f"{SPEC}/{d}.md" for files in DOCS.values() for d in files], "docs/design/approved.md"],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
-PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site.md were specified after the other pictures had been approved
+PUBLIC_PICTURES = "### Public site"  # the pages of docs/spec/public-site were specified after the other pictures had been approved
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
@@ -137,8 +152,8 @@ def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     for s in STAGES:
         shut = gate(repo, ref, s)
         print(f"{'open  ' if not shut else 'closed'} {s}" + (f": {shut[0]}" + (f" (and {len(shut) - 1} more)" if len(shut) > 1 else "") if shut else ""))
-    written = [d for d in ["architecture", *DOCS] if repo.on(ref, f"docs/spec/{d}.md") is not None]
-    print(f"spec documents on {ref}: {', '.join(written) or 'none'}")
+    written = [topic for topic, files in DOCS.items() if all(repo.on(ref, f"{SPEC}/{d}.md") is not None for d in files)]
+    print(f"complete on {ref}, of the specification: {', '.join(written) or 'nothing'}")
     return 0
 
 
@@ -179,9 +194,15 @@ def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str
     return list(dict.fromkeys(out))
 
 
+def spec_files(repo: Repo) -> dict[str, Path]:
+    """Each document of the specification by its name, such as `modules/periods/closing`. The map is none of them."""
+    base = repo.root / SPEC
+    return {p.relative_to(base).with_suffix("").as_posix(): p for p in sorted(base.rglob("*.md")) if p != repo.root / MAP}
+
+
 def documents(repo: Repo) -> dict[str, str]:
     """The text of each document of the specification by its name, and the ADR that names the timers."""
-    docs = {p.stem: p.read_text(encoding="utf-8") for p in sorted((repo.root / "docs/spec").glob("*.md"))}
+    docs = {name: p.read_text(encoding="utf-8") for name, p in spec_files(repo).items()}
     for p in (repo.root / "docs/adr").glob("0008-*.md"):
         docs["adr-0008"] = p.read_text(encoding="utf-8")
     return docs
@@ -190,14 +211,17 @@ def documents(repo: Repo) -> dict[str, str]:
 def spec(repo: Repo) -> int:
     bad, defaults = [], {}
     found = decisions(repo.here(DECISIONS))
-    files = [p for d in ("docs/spec", "docs/adr") for p in sorted((repo.root / d).glob("*.md")) if p.name != "README.md"]
+    of_spec = {p: name for name, p in spec_files(repo).items()}
+    files = [*of_spec, *(p for p in sorted((repo.root / "docs/adr").glob("*.md")) if p.name != "README.md")]
     adrs = {m[1] for p in files if (m := re.match(r"(\d{4})-", p.name))}
     for p in files:
         name, text = p.relative_to(repo.root).as_posix(), p.read_text(encoding="utf-8")
         plain = without_code(text)
-        if name.startswith("docs/spec/"):
-            for i, where in resting(p.stem, text, found):
+        if p in of_spec:
+            for i, where in resting(of_spec[p], text, found):
                 defaults.setdefault(i, []).append(where)
+            if (n := len(text.split())) > WORDS:
+                bad.append(f"{name}: {n} words, at most {WORDS}: split it by topic")
             bad += [f"{name}: no line starts with '{w}'" for w in ("Summary:", "Read this when:") if not re.search(f"^{w} \\S", text, re.M)]
         elif not re.search(r"^Status: (Proposed|Accepted|Superseded by ADR-\d{4})\b", text, re.M):
             bad.append(f"{name}: needs a line 'Status: Proposed', 'Accepted' or 'Superseded by ADR-NNNN'")
@@ -213,6 +237,11 @@ def spec(repo: Repo) -> int:
             err = broken_link(repo, p.parent, p.name + target if own else target)
             if err:
                 bad.append(f"{name}: link {err}")
+    if (text := repo.here(MAP)) is not None:
+        linked = {t.partition("#")[0] for t in re.findall(r"\]\(([^)\s]+)\)", without_code(text))}
+        bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
+        bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
+                if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
     bad += spec_lists.problems(documents(repo))
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
@@ -286,7 +315,7 @@ def uncovered(repo: Repo, data: dict) -> list[str]:
     read = {r for f in features for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])]}
     known = set(demanded)
     for name, heading in spec_lists.headings(docs):
-        path = f"docs/spec/{name}.md"
+        path = f"{SPEC}/{name}.md"
         place = f"{path}#{next(iter(anchors('# ' + heading)))}"
         known |= {path, place}
         if place not in read and place not in out and path not in out:
@@ -504,7 +533,7 @@ def main(argv: list[str] | None = None) -> int:
             return ci(repo, a.link)
         if a.what == "github":
             bad = github(repo)
-            print("\n".join([*bad, "How to set it: docs/spec/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
+            print("\n".join([*bad, "How to set it: docs/spec/development/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/development/git-and-ci.md says")
             return 1 if bad else 0
         return stamp(repo, a.verify)
     except Broken as e:

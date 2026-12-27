@@ -62,7 +62,7 @@ class NightRun(unittest.TestCase):
             (self.bin / name).chmod((self.bin / name).stat().st_mode | stat.S_IXUSR)
         git(self.root.parent, "init", "-q", "-b", "main", str(self.root))
         write(self.root, {"docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/adr/0001-modules.md": ADR,
-                          "docs/spec/data-model.md": DOC, ".claude/models.toml": MODELS.replace("[stages]", "[stages]\nbacklog = {}"), ".gitignore": "runs/\n__pycache__/\n"})
+                          "docs/spec/system/data.md": DOC, ".claude/models.toml": MODELS.replace("[stages]", "[stages]\nbacklog = {}"), ".gitignore": "runs/\n__pycache__/\n"})
         self.features = [feature("F-001"), feature("F-002"), feature("F-003", module="journal", risk="high"), feature("F-004", depends_on=["F-001"])]
         self.plan = {"runs": {}}
 

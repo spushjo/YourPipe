@@ -5,11 +5,11 @@ paths:
 
 # Frontend rules
 
-Screens, texts and components are specified in `docs/spec/screens.md`, addresses, fetching, forms and failures in `docs/spec/frontend.md`, the public pages in `docs/spec/public-site.md`, the approved look in `docs/design/`, versions and folders in `docs/spec/architecture.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
+Pages, texts and components are specified in `docs/spec/interface/`, addresses, fetching, forms and failures there in `frontend.md`, the public pages in `docs/spec/public-site/`, the approved look in `docs/design/`, versions and folders in `docs/spec/development/repository.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
 
 ## What this is
 
-Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; `docs/spec/screens.md` names the few tasks that must work on a phone.
+Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; `docs/spec/interface/frame.md` names the few tasks that must work on a phone.
 
 ## Layers (Feature-Sliced Design)
 
@@ -32,7 +32,7 @@ No file is edited by every feature: routes, query keys and texts live with their
 - No `:deep()`, `:global()` or unscoped styles. A parent only places a child: margin, grid or flex placement, width, alignment. Anything else goes through the child's props.
 - Colours, sizes and motion come from `tokens.css`. No arbitrary values. A departure from DTF is recorded in `docs/design/` first. DTF's name, logo, illustrations, fonts and icon paths stay out.
 - Icons come from the sprite through `AppIcon`, never as paths in a template.
-- Server data only through TanStack Query; after a write, invalidate every key of the organisation (`docs/spec/frontend.md` says why). Never copy it into Pinia.
+- Server data only through TanStack Query; after a write, invalidate every key of the organisation (`docs/spec/interface/frontend.md` says why). Never copy it into Pinia.
 - Every response is parsed with its generated Zod schema in `client.ts`; a mismatch is a bug. Forms validate with the same schemas and show the server's field errors at the fields.
 - Quantities arrive as strings and stay strings until they are formatted. The interface never adds, averages or rounds a reported number: if a screen needs a total, the API returns it.
 - Every text is a key in the Russian file of its module, `{name}` for values, `|` for plurals with all three Russian forms. An error is shown by the text for its `code`.

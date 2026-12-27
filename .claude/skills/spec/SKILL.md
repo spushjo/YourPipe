@@ -27,13 +27,13 @@ If it names a decision or a topic, go to "When something changes" below. If a `s
 
 ## 1. With the owner
 
-Read [documents.md](documents.md), which lists the documents and what each must settle; everything in `docs/discovery/` except `sources/`; and `architecture.md` and `scenarios.md` in `docs/spec/`.
+Read [documents.md](documents.md), which lists the topics, their documents and what each topic must settle; everything in `docs/discovery/` except `sources/`; and `architecture.md` and `scenarios.md` in `docs/spec/system/`.
 
 1. Collect every question whose answer the documents need: the open decisions, and whatever else in `questions.md` or in the entries only the owner can know. Leave out what the files answer and what you may settle yourself (section 4).
 2. Ask, up to four at a time with AskUserQuestion, the most expensive wrong guess first. Give each what the real files show, with the number, the choices with their consequences, and the one you recommend. Where the customer or supplier has to answer, offer "your recommendation, until they do". Follow up a surprising answer before you go on.
-3. Record the answers on a branch `discover/<topic>`, in the format that `decisions.md` describes: `decided` where a person said so, `default` where the owner took your recommendation for now. A default's question stays in `questions.md`. The column Blocks names documents as `documents.md` does. Nothing becomes `default` without the owner's word. Open this pull request.
-4. On `spec/documents`, from `origin/main`, write `product.md` and open a draft pull request.
-5. Give the owner both links and ask two things: merge the decisions, and say whether `product.md` describes the product they want. End with `Status: WAITING`. This is the cheapest moment to find out that the product is misunderstood, so write no other document yet.
+3. Record the answers on a branch `discover/<topic>`, in the format that `decisions.md` describes: `decided` where a person said so, `default` where the owner took your recommendation for now. A default's question stays in `questions.md`. The column Blocks names topics as `documents.md` does. Nothing becomes `default` without the owner's word. Open this pull request.
+4. On `spec/documents`, from `origin/main`, write the three documents of `product` and open a draft pull request.
+5. Give the owner both links and ask two things: merge the decisions, and say whether `product/overview.md` and `capabilities.md` describe the product they want. End with `Status: WAITING`. This is the cheapest moment to find out that the product is misunderstood, so write no other document yet.
 
 If nothing was open, skip step 3.
 
@@ -43,7 +43,7 @@ Once the owner has answered, bring `origin/main` into your branch and run `pytho
 
 Then write the reference for every number the product reports: small Python scripts in `tools/reference/`, standard library only, that compute it from the files in `docs/discovery/sources/` and write `tools/reference/expected/*.json`. They are the answer key for every later test, so they must not share code with the product.
 
-Compare the result with the customer's own journal, cell by cell. Every difference must be explained by a finding in `evidence.md`. One you can't explain is either a mistake in your rule or something new about theirs; find out which before you go on, and add what is new with its file and cell. `periods.md` shows the comparison.
+Compare the result with the customer's own journal, cell by cell. Every difference must be explained by a finding in `evidence.md`. One you can't explain is either a mistake in your rule or something new about theirs; find out which before you go on, and add what is new with its file and cell. `modules/periods/comparison.md` shows the comparison.
 
 Add the scripts to `make verify` with a target `reference-check` that fails when the expected files are stale.
 
@@ -51,9 +51,9 @@ Add the scripts to `make verify` with a target `reference-check` that fails when
 
 In the order of `documents.md`, settling what each entry lists and what you find on the way. `.claude/rules/spec-writing.md` says how.
 
-- Commit after each document. Your context will be summarised on the way, and then the files are what you remember: before you use a rule from an earlier document, look it up there.
+- Commit after each topic, with its lines on the map, `docs/spec/README.md`. Your context will be summarised on the way, and then the files are what you remember: before you use a rule from an earlier document, look it up there.
 - When a later document shows that an earlier one is wrong or silent, correct the earlier one. Don't settle it in the later one.
-- Follow the journeys of `product.md` through each document you finish. A step that no document covers is a gap.
+- Follow `product/journeys.md` through each document you finish. A step that no document covers is a gap.
 
 ## 4. Decisions on the way
 
@@ -65,14 +65,14 @@ If you meet one of those after section 1, don't stop. Write everything that does
 
 Run `make spec-check`; it also finds a name that stands in one list and is missing in another. Then start the reviewers with file paths, without your reasoning, those of one round at the same time:
 
-1. **After `journals`,** before four documents are built on these. `spec-critic` on `data-model`, `metering` and `ingestion`; on `accounts`; on `periods` and `journals`. `domain-auditor` on `metering` and `ingestion`; on `periods`, `journals` and the reference scripts.
-2. **After the last document.** `spec-critic` on `contracts`, `api` and `data-model`; on `screens`, `frontend` and `public-site`; on `testing`, `operations` and `git-and-ci`; and once on the whole specification, by these words, so that it looks for what is `MISSING`: what falls between two documents, and what no document mentions.
+1. **After `journals`,** before the other topics are built on these. `spec-critic` on `system`, `metering` and `ingestion`; on `accounts`; on `periods` and `journals`. `domain-auditor` on `metering` and `ingestion`; on `periods`, `journals` and the reference scripts. Give the files of the folder.
+2. **After the last topic.** `spec-critic` on `system` and the `data.md` and `api.md` of the modules; on `interface` and `public-site`; on `development` and `operations`; and once on the whole specification, by these words, so that it looks for what is `MISSING`: what falls between two documents, and what no document mentions.
 
 Fix every `BLOCKING`, `CONFLICT`, `UNTESTABLE`, `MISSING`, `WRONG`, `SILENT` and `UNSOURCED` finding, then ask again, but only the reviewer that objected. One that passed is asked again only if a later fix changed a rule it had judged. A finding you believe is mistaken may stay if you can point to the line that settles it; say so in the pull request. After three rounds, go on and list what is still open.
 
 ## 6. Finish
 
-Run `make verify`, push and mark the pull request ready, or leave it a draft while something blocks. Nobody reads fifteen documents closely in one sitting, so the pull request says where to look:
+Run `make verify`, push and mark the pull request ready, or leave it a draft while something blocks. Nobody reads the whole specification closely in one sitting, so the pull request says where to look:
 
 - the five to ten choices you made yourself that would hurt most if they are wrong, each with a link to its heading;
 - what rests on a default, as `make spec-check` lists it, and who has to answer;

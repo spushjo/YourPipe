@@ -25,7 +25,7 @@ If there is none, ask what has to be settled and end with `Status: WAITING`.
 
 ## 1. Prepare
 
-Read `docs/spec/architecture.md`, `docs/spec/scenarios.md` and the ADRs the question touches; `docs/adr/README.md` says which decides what. If they already answer it, quote the line, change nothing and end with `Status: WAITING`. Otherwise branch `architecture/<topic>` from `origin/main`.
+Read `architecture.md` and `scenarios.md` in `docs/spec/system/` and the ADRs the question touches; `docs/adr/README.md` says which decides what. If they already answer it, quote the line, change nothing and end with `Status: WAITING`. Otherwise branch `architecture/<topic>` from `origin/main`.
 
 ## 2. Decide
 
@@ -39,7 +39,7 @@ Settle only what the question needs. An extension point without a scenario is sp
 ## 3. Write it down
 
 - A new ADR with the next number and `Status: Accepted`, since merging is the acceptance: the alternatives, what decided, and what would make you revisit it. Mark an ADR it replaces as superseded, and add a line to `docs/adr/README.md`.
-- `docs/spec/architecture.md`, where it no longer holds. A new name goes into `docs/discovery/glossary.md`.
+- `docs/spec/system/architecture.md`, where it no longer holds. A new name goes into `docs/discovery/glossary.md`.
 - `.claude/rules/backend.md` or `frontend.md`, if sessions have to build differently. Each stays under 60 lines: a new rule should replace one.
 
 ## 4. Review and finish
