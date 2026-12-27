@@ -61,6 +61,7 @@ HTML is sent with `Cache-Control: no-cache`, so that a new release is seen at on
 | `Cross-Origin-Opener-Policy` | `same-origin` |
 | `Server` | removed |
 
+- **Errors need them too.** Caddy leaves out on an answer from `handle_errors` what was set before: tried on 27 December 2026, our page for 404 came without a single one. So the headers are a snippet that is imported in both places, and a test asks a page, a file, a request, an unknown address and a program that is down.
 - Style attributes are allowed, because finished pages carry values in them ([ADR-0011](../adr/0011-public-pages-as-finished-html.md#measured)); inline scripts and style elements are not. A library that adds a style element at run time is given another part or none. Each journey fails if the browser reports a breach of the policy.
 - The page of the bank is opened as a page of its own and not in a frame, so the policy needs no exception for it.
 - A file that somebody uploaded, and a journal, come with `Content-Disposition: attachment` and their type; an unknown one as `application/octet-stream`. So nothing that was uploaded ever runs under our address.
