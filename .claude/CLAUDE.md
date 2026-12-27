@@ -22,7 +22,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 ## Commands
 
-- `make verify` is the gate before a pull request, and CI runs the same. It records a pass for the exact commit, and `/feature` can't report DONE without that record.
+- `make verify` is the gate before a pull request, and it records a pass for the exact commit. CI runs the same on Linux, and no stage can report DONE before it has passed on the commit you pushed. `docs/spec/git-and-ci.md` says what to do when a check is red or never ran, and when `main` has moved: merge it into your branch, don't rebase.
 - `.claude/models.toml` decides which model and effort each stage and reviewer uses. When you start one of the reviewers, don't choose a model for it; start any other agent with `model: sonnet`, and only when it saves this session a lot of reading.
 - `make help` lists every target. `make spec-check`, `make backlog-check` and `make slice-check` are the fast ones.
 - `python3 tools/kit/journal_check.py JOURNAL.xlsx [METER.csv]` finds the known kinds of mistakes in a journal.

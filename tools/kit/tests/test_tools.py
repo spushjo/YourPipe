@@ -379,6 +379,41 @@ class Stamp(Repo):
                 self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
 
 
+class Ci(unittest.TestCase):
+    """What a session is told about its pull request. The shapes are GitHub's, copied from pull requests 3 and 9."""
+    HEAD = "b5f7b715e1e9fa985385b48490253bf5a36035fa"
+    # Word for word what GitHub wrote on pull request 3, and on 231 jobs of WTrain.
+    NO_MONEY = "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+
+    def job(self, name="verify", conclusion="SUCCESS", status="COMPLETED"):
+        return {"__typename": "CheckRun", "name": name, "status": status, "conclusion": conclusion, "detailsUrl": "https://github.com/o/r/actions/runs/51/job/160"}
+
+    def problem(self, *jobs, notes=(), **over):
+        pull = {"url": "https://github.com/o/r/pull/9", "state": "OPEN", "headRefOid": self.HEAD, "mergeable": "MERGEABLE", "statusCheckRollup": list(jobs)}
+        return check.ci_problem(pull | over, self.HEAD, lambda job: list(notes))
+
+    def test_green_on_this_commit_passes(self):
+        self.assertIsNone(self.problem(self.job("e2e", "SKIPPED"), self.job()))
+        self.assertIsNone(self.problem(self.job(conclusion="FAILURE"), state="MERGED"))
+
+    def test_each_fault_names_the_next_step(self):
+        for words, why in {
+            "push your last commit": self.problem(self.job(), headRefOid="0" * 40),
+            "git merge origin/main": self.problem(self.job(), mergeable="CONFLICTING"),
+            "gh run view 51 --log-failed": self.problem(self.job("backend", "FAILURE"), self.job(conclusion="FAILURE"), notes=["Process completed with exit code 2."]),
+            "failed in backend": self.problem(self.job("backend", "CANCELLED"), self.job(conclusion=None, status="IN_PROGRESS")),
+            "--watch": self.problem(self.job("kit"), self.job(conclusion=None, status="IN_PROGRESS")),
+            "has not finished": self.problem(),
+        }.items():
+            with self.subTest(words):
+                self.assertIn(words, why or "")
+
+    def test_a_job_that_never_started_is_the_owners_to_solve(self):
+        why = self.problem(self.job(conclusion="FAILURE"), notes=[self.NO_MONEY])
+        self.assertIn("Needed from: owner", why)
+        self.assertNotIn("--log-failed", why)
+
+
 class GitHub(unittest.TestCase):
     RULES = json.loads((ROOT / ".github/main-ruleset.json").read_text(encoding="utf-8"))["rules"]
     OPEN = {"protected": False, "protection": {"enabled": False, "required_status_checks": {"checks": [], "contexts": []}}}  # this repository on 27 December 2026

@@ -8,6 +8,7 @@
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
+    python3 tools/kit/check.py ci PULL_REQUEST_LINK        whether CI passed on this commit, and what to do if it didn't
     python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/git-and-ci.md says
 
 Approved means merged: a stage counts only when its output is on main, and only a person merges.
@@ -358,6 +359,7 @@ def stamp(repo: Repo, verify: bool) -> int:
 # ---------------------------------------------------------------- GitHub: CI on a pull request, and the lock on main
 
 CHECK = "verify"  # the one check main requires, whatever jobs stand behind it
+NOT_STARTED = "was not started"  # GitHub's words when the account has no minutes or no valid payment; such a job "fails" in seconds
 
 
 def gh(repo: Repo, *args: str):
@@ -372,6 +374,41 @@ def gh(repo: Repo, *args: str):
     except ValueError:
         pass
     raise Broken(f"GitHub did not answer `gh {' '.join(args[:2])}`: {(r.stderr or r.stdout).strip()[-300:]}")
+
+
+def ci_problem(pull: dict, head: str, notes) -> str | None:
+    """Why this pull request is not ready to be handed over, with the next step, or None. `notes` fetches a job's messages."""
+    link = pull["url"]
+    if pull["state"] == "MERGED":
+        return None
+    if pull["headRefOid"] != head:
+        return f"the pull request holds {pull['headRefOid'][:8]} and you are on {head[:8]}: push your last commit, then wait for CI"
+    if pull["mergeable"] == "CONFLICTING":
+        return ("it conflicts with main, and GitHub runs no CI while it does: `git fetch origin`, `git merge origin/main`, "
+                "settle the conflict so that both changes keep their meaning, run `make verify` and push")
+    checks = [c for c in pull["statusCheckRollup"] or [] if c.get("__typename") == "CheckRun"]
+    failed = [c for c in checks if c["status"] == "COMPLETED" and c["conclusion"] not in ("SUCCESS", "SKIPPED", "NEUTRAL")]
+    if failed:
+        job = failed[0]["detailsUrl"].rstrip("/").rsplit("/", 1)[-1]
+        said = next((n for n in notes(job) if NOT_STARTED in n), None)
+        if said:
+            return (f"GitHub did not start CI: \"{said}\" Only the owner can change that. Running it again won't help. "
+                    "End with `Status: BLOCKED`, this message as evidence and `Needed from: owner`")
+        run = re.search(r"/runs/(\d+)", failed[0]["detailsUrl"])
+        return (f"CI failed in {', '.join(sorted({c['name'] for c in failed}))}: read it with `gh run view {run[1] if run else '<run>'} --log-failed`, "
+                "repair the cause, run `make verify` and push")
+    if not any(c["name"] == CHECK and c["status"] == "COMPLETED" for c in checks):
+        return f"CI has not finished: wait with `gh pr checks {link} --watch`"
+    return None
+
+
+def ci(repo: Repo, link: str) -> int:
+    head = (repo.git("rev-parse", "HEAD") or "").strip()
+    pull = gh(repo, "pr", "view", link, "--json", "url,state,headRefOid,mergeable,statusCheckRollup")
+    place = re.search(r"github\.com/([\w.-]+/[\w.-]+)/pull/", link)
+    problem = ci_problem(pull, head, lambda job: [n["message"] for n in gh(repo, "api", f"repos/{place[1] if place else '{owner}/{repo}'}/check-runs/{job}/annotations")])
+    print(problem or ("merged already" if pull["state"] == "MERGED" else f"CI passed on {head[:8]}"))
+    return 1 if problem else 0
 
 
 def github_problems(branch: dict, rules: list[dict], settings: dict, private: bool) -> list[str]:
@@ -412,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--branch")
     s = sub.add_parser("stamp")
     s.add_argument("--verify", action="store_true")
+    sub.add_parser("ci").add_argument("link")
     sub.add_parser("github")
     a = p.parse_args(argv)
     repo = Repo(a.repo)
@@ -424,6 +462,8 @@ def main(argv: list[str] | None = None) -> int:
             return backlog(repo, a.against, a.branch)
         if a.what == "protected":
             return protected(repo, a.against or repo.main_ref(), a.branch)
+        if a.what == "ci":
+            return ci(repo, a.link)
         if a.what == "github":
             bad = github(repo)
             print("\n".join([*bad, "How to set it: docs/setup/first-steps.md, step 3"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
