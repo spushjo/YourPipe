@@ -248,7 +248,7 @@ DTF was made for a site with posts. What it has is used as it is, in [its own si
 | Part of our screens | Made from |
 | --- | --- |
 | Frame | Header, SidebarNavigation, Search, PopoverMenu for the account and the organisation; on a phone TabBar |
-| Buttons, links | Button (`primary` once on a page, `minimal` for the others, `secondary` on coloured ground such as a strip, `negative` for what can't be undone), IconButton, LinkButton |
+| Buttons, links | Button (`primary` once on a page, `minimal` for the others, `secondary` on coloured ground such as a strip and on a grey box, where the grey one can't be seen, `negative` for what can't be undone), IconButton, LinkButton |
 | Forms | Field, Textarea, Select, Radio, Checkbox. A field for numbers is a Field that takes comma and point and shows its unit at the right |
 | Title of a page or a surface, tabs of groups and pages | Navbar: a strip with the title or Tabs at the left and the controls at the right, joined to what it belongs to |
 | Dialogs, side panel | Modal; the panel has Modal's surface without the darkened page |

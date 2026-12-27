@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798372220-676e`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798372697-90d1`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in [screens.md](../spec/screens.md) and [screens-texts.md](../spec/screens-texts.md). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -38,7 +38,7 @@ Measured in a browser on dtf.ru and in DTF's own render, then at 58 points on ou
 | **Head of a page** with facts, tabs or a button below or beside its title (a period, a building, the month, the files) | a surface of its own, title 20/26/500, text 15/22/400 |
 | **Title of a page that is a single surface** (the account, payments, forms) | a strip on top of it |
 | **Lines** | from edge to edge, only under strips, between the parts of a panel or form, and in tables, also where a phone shows a table as a list. Rows of any other list have none |
-| **Buttons** | on a page 34 high, 15/15/500; in a dialog and for signing in 48 high, 17/17/500. On a surface all but the main one are grey (`minimal`); the white one (`secondary`) stands only on coloured ground |
+| **Buttons** | on a page 34 high, 15/15/500; in a dialog and for signing in 48 high, 17/17/500. On a surface all but the main one are grey (`minimal`); the white one (`secondary`) stands only on coloured ground and on a grey box (`background-secondary`), where the grey one can't be seen |
 | **Settings** | one surface, its parts 32 apart; label 17/26/500, 8 below it a field of 390×44; sentences 17/26/400 |
 | **Field** | 44 high, corners 21, text 17/26/400; the small one, for filters, 36 high, corners 17, 15/22/400 |
 | **Checkbox, radio** | 18×18, text 16/24/400 beginning 26 from the left, rows of 32 |
@@ -151,7 +151,7 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Closing the organisation](screens/close-org.png) | one had to type « » | any quotation marks count ([accounts.md](../spec/accounts.md)) |
 | [A building on a phone](screens/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
-Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
+Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
 
