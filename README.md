@@ -2,7 +2,7 @@
 
 A web platform that turns meter archives into the monthly heat journal a building's managing company hands to its heat supplier. Claude Code and Claude Design specify, design and build it, mostly without anyone watching; you decide and merge.
 
-There is no product code yet. New here? [Set up once](docs/setup/first-steps.md). The architecture is settled; next comes `/spec`.
+`python3 tools/kit/check.py stage` shows which stage is next, and [Where progress stands](docs/spec/git-and-ci.md#where-progress-stands) how to see the rest.
 
 ## How work moves
 
@@ -18,7 +18,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
-`/spec` asks what is open itself; use `/discover` when the customer has answered something or sent new files. `docs/discovery/decisions.md` says which document waits for which decision. `python3 tools/kit/check.py stage` shows where you are.
+`/spec` asks what is open itself; use `/discover` when the customer has answered something or sent new files. `docs/discovery/decisions.md` says which document waits for which decision.
 
 ## Which model does what
 
@@ -43,6 +43,25 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 | `make github-check` | show whether GitHub protects `main` and keeps the repository private |
 | `make help` | list the rest |
 
+## A night without you
+
+Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/git-and-ci.md#what-github-enforces).
+
+```sh
+make night                                        # what would run, and whether it is safe
+python3 tools/kit/night_run.py                    # a night as .claude/models.toml sets it: one feature to begin with
+python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    # other limits for one night
+```
+
+- In the morning, `runs/<date and time>/report.md` says what to review, what is stuck and why, and what it cost.
+- Begin with one feature, then three. The limits, 10 dollars for a feature and 30 for a night, are guesses until `make usage` has a few to compare. On a subscription they only bound the usage.
+- Every session gets its own copy of the code, no two work in the same module, and the night ends after two failures in a row. For the first nights, use a machine that holds nothing else of value.
+- Keep merging by hand until about twenty normal-risk pull requests in a row needed no repair. Then you have grounds to let GitHub merge those. High-risk ones stay with you: reported numbers, isolation between organisations, access, money and stored data.
+
+## On another machine
+
+Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` needs the claude.ai account that can open the DTF design system. `make verify` should pass.
+
 ## Where things are
 
 | Path | Holds |
@@ -51,7 +70,7 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 | `docs/discovery/` | evidence from the customer's files, decisions, open questions, names |
 | `docs/spec/`, `docs/adr/`, `docs/design/` | specification, architecture decisions, approved screens; written by the stages |
 | `docs/backlog/` | the list of features and its format |
-| `docs/setup/` | first steps, how the prompts were made, what comes from WTrain |
+| `docs/setup/` | what comes from WTrain, until the first milestone is built |
 | `tools/kit/` | the checks, the night runner, the model settings tool |
 | `backend/`, `frontend/`, `deploy/`, `tests/` | the product, once it is being built |
 | `REVIEW.md` | what a code review must catch. Claude's review looks for it in the root only. |

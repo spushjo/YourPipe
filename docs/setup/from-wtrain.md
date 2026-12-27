@@ -1,5 +1,7 @@
 # What comes from WTrain, and what changes
 
+`/screens` and `/backlog` read this, and so do the first features. Once M0 is merged it has done its work, and `/retro` removes it with the lines that name it.
+
 Source: https://github.com/spushjo/WTrain at commit `7c264c8b29730dfbf0558f67934ac9550f19ae42` (25 December 2026). Claude Code sessions finished 37 of its 39 features in under two weeks, so its way of working is the starting point. The owner's rule for this project: change anything, if you can show that the change is better. Each change below has its proof or the reason it is needed.
 
 ## The backend: why it changes

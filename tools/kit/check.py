@@ -466,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
             return ci(repo, a.link)
         if a.what == "github":
             bad = github(repo)
-            print("\n".join([*bad, "How to set it: docs/setup/first-steps.md, step 3"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
+            print("\n".join([*bad, "How to set it: docs/spec/git-and-ci.md, What GitHub enforces"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
             return 1 if bad else 0
         return stamp(repo, a.verify)
     except Broken as e:
