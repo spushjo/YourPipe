@@ -9,11 +9,13 @@ What an action does is in the module's document, who may do it in [Roles](accoun
 
 | Part | Content |
 | --- | --- |
-| Top bar | name of the product, the organisation (a menu of all organisations of the user, with "Создать организацию" at its end), search, the bell with messages, the account menu. The search knows address, name, serial number of every building and metering point; it filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building |
+| Top bar | name of the product, the arrow back, the organisation (a menu of all organisations of the user, with "Создать организацию" at its end), at the right a button for the search, the bell with messages, the account menu |
 | Left column, 220 px | "Месяц", "Дома", "Файлы" with the number of those that wait, "Организация", and "Подписка" for whoever has one. For a platform administrator a second group: "Приборы", "Формы", "Оплаты", "Доступы" |
 | Middle | the page. Tables and forms use the whole width that is left, up to 1 600 px. DTF's reading column of 640 px is kept for the account; the pages for signing in have one surface of 400 px |
 | Strips under the top bar | one at a time, the most serious, in this order: "you look as support"; the organisation is closed; lapsed; overdue or without a subscription, for every member, with the day it lapses; access for support is open, for administrators; a new version ([texts](screens-texts.md#strips-and-notices)) |
 
+- **The search** is a button, as in DTF. It opens a field over the darkened page with the results below it; `/` and Ctrl+K open it too, Ctrl+K by the key's place, so that it works in the Russian layout. Up and down choose a result, Enter opens it, Esc, the cross and a click outside close the search and return the focus. It knows address, name and serial number of every building and metering point, filters in the browser what `GET /accounts/buildings` and `GET /metering/points` gave, and leads to the building.
+- **The arrow back** stands on every page that is no entry of the left column or, on a phone, of the bar at the bottom. It leads to the page one came from, with its scroll and its tab; if there is none, because a link was opened directly, to the entry of the left column the page belongs to, and from the account or an unknown address to the month (mine).
 - The organisation is part of the address (`/o/<id>/…`), so that a link opens the right one and two windows can show two.
 - What a role may not do is not shown. What it may do and can't now is shown inactive with the reason beside it, not only in a tooltip.
 - Moments are shown in the organisation's time zone, on the pages of the account in the browser's.
@@ -55,7 +57,7 @@ States: loading; no building yet ([first day](#the-first-day)); nothing in this 
 
 `/o/<id>/periods/<id>`. Journeys 1, 2 and 5; C-07 to C-16.
 
-1. **Head:** address, "Ноябрь 2026, 24.10–23.11", meter with model and number, state, and arrows to the period before and after.
+1. **Head:** address, "Ноябрь 2026, 24.10–23.11", meter with model and number, state, and arrows to the period before and after, inactive where there is none.
 2. **"Что мешает закрыть"**: every blocker with its days and a button that leads to its solution: name the cause, choose between two values, answer the check, enter the supplier's heat, go to the period before. "Выбрать" and "Проверить" open the first [day](#the-day) they are about, the others a dialog or the page before. Then what is only missing (contract data), as one line that can be opened. If nothing is left: "Всё готово. Можно закрыть." The main button "Закрыть период" is inactive until then.
 3. **The days,** the table below.
 4. **Totals:** opening and closing readings, the period, means "по 30 дням с показаниями", correction, supplier's heat, heat of the period and, under it, how much of it is estimated. The same order as on the form.
@@ -120,7 +122,7 @@ If a period has open corrections, its page opens with them: "Показания 
 
 `/o/<id>/files`, and one import at `/o/<id>/files/<id>`. Journeys 1 and 4; C-05, C-06.
 
-- **List:** file, when and by whom, building and meter if found, days, state, result in one line: "34 дня: 30 новых, 2 изменены, 2 без изменений". Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
+- **List:** file, when and by whom, building and meter if found, days, state, and the result, one line for each number: what needs a person first, with its sign, then "29 новых, 2 без изменений". Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
 - **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it. What needs a person comes first, in this order: a closed period whose figures changed, with "Посмотреть и закрыть заново", which opens the period; refused lines; days to check. A refused line names the column as the file does and underlines the part at fault. "Прочитать снова"; if a person chose the order of the dates, the other reading.
 - **One import, waiting:** the reason in one sentence, and the button that solves it ([texts](screens-texts.md#why-a-file-waits)): "Добавить прибор" with number and model filled in, "Исправить модель", choose between two readings of the dates, "Написать нам". Every waiting file also has "Прочитать снова" and "Файл не нужен". The first 20 rows of the file are shown, so that one sees what it is.
 - While it is read, the page says so and follows it. It can be left.
@@ -241,14 +243,14 @@ Motion shows where a part came from, that a click was taken, and what has just c
 
 ## DTF parts
 
-DTF was made for a site with posts. What it has is used as it is; what it lacks is made from its parts and recorded in [approved.md](../design/approved.md) first.
+DTF was made for a site with posts. What it has is used as it is, in [its own sizes](../design/approved.md#sizes-of-dtfs-parts); what it lacks is made from its parts and recorded in [approved.md](../design/approved.md#new-components) first.
 
 | Part of our screens | Made from |
 | --- | --- |
 | Frame | Header, SidebarNavigation, Search, PopoverMenu for the account and the organisation; on a phone TabBar |
-| Buttons, links | Button (`primary` once on a page, `secondary`, `minimal`, `negative` for what can't be undone), IconButton, LinkButton |
+| Buttons, links | Button (`primary` once on a page, `minimal` for the others, `secondary` on coloured ground such as a strip, `negative` for what can't be undone), IconButton, LinkButton |
 | Forms | Field, Textarea, Select, Radio, Checkbox. A field for numbers is a Field that takes comma and point and shows its unit at the right |
-| Tabs of groups and pages | Tabs in a Navbar |
+| Title of a page or a surface, tabs of groups and pages | Navbar: a strip with the title or Tabs at the left and the controls at the right, joined to what it belongs to |
 | Dialogs, side panel | Modal; the panel has Modal's surface without the darkened page |
 | Notices, strips | Alert; strips with `--theme-color-background-warning` |
 | Messages | the Bell of Header, and PopoverMenu |
@@ -268,7 +270,7 @@ From 360 px every page can be used: nothing overlaps, every action can be reache
 ## Keyboard and accessibility
 
 - WCAG 2.2, level AA. Every page is tested with axe, in both themes.
-- Everything works without a mouse. Tab goes from part to part; inside a table of days the arrows move, Home and End go to the ends of a row, Enter opens the day. The focus stays on the row, so that the arrows lead on through the days; Tab goes from it into the panel, where the arrows belong to the fields. Esc closes the day from both and returns the focus to the row of the day that was open last. Where the day is a dialog, the focus goes into it as into every dialog. `/` puts the focus into the search.
+- Everything works without a mouse. Tab goes from part to part; inside a table of days the arrows move, Home and End go to the ends of a row, Enter opens the day. The focus stays on the row, so that the arrows lead on through the days; Tab goes from it into the panel, where the arrows belong to the fields. Esc closes the day from both and returns the focus to the row of the day that was open last. Where the day is a dialog, the focus goes into it as into every dialog. `/` or Ctrl+K opens the [search](#the-frame).
 - One `h1`, which has the focus after each change of page; its text is also the title of the window: "Ноябрь 2026, ул. Барбюса, 18".
 - Table heads are real heads; a mark is text for a screen reader too. A change that happens by itself, such as "Файл принят", is announced politely.
 - Contrast of text 4.5 to 1, of signs and lines that mean something 3 to 1. No meaning by colour alone.

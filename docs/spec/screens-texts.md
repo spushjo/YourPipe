@@ -279,11 +279,15 @@ What the design added. Labels of one or two words are in the pictures of [approv
 | profile, choosing a column | Выбрано поле {field}. Щёлкните заголовок его столбца. Complete: Чтобы изменить поле, выберите его и щёлкните заголовок столбца. |
 | profile, under the sample | Строки 1–{n} из {m}, столбцов {k}. Таблица листается вбок. |
 | profile, a field without a column; before the trial | Не хватает: {field}. Без этого поля нельзя сделать журнал. / Заполните все поля и нажмите «Проверить на образце». Здесь появятся дни, значения и коды, как их прочитает платформа. |
+| profile, beside its buttons while they are inactive | Не хватает: {fields} |
+| form, beside its buttons while they are inactive | Сначала исправьте файл |
 | form, before the trial | Появятся здесь, когда форма пройдёт проверку: три выдуманных периода, каждый в PDF и Excel. |
 | form with a field nobody knows | Ячейка {cell}: неизвестное поле {name}. Исправьте файл и загрузите его ещё раз. |
 | trial of a form | Три выдуманных периода. Реальных данных здесь нет. |
 
 ## Empty pages
+
+The first sentence is the title and stands without its full stop, as in DTF; the rest stands below it.
 
 | Page | Text | Button |
 | --- | --- | --- |

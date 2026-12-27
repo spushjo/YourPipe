@@ -26,7 +26,7 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 
 | Name | What one sees | ms | Curve | For | From |
 | --- | --- | --- | --- | --- | --- |
-| `fade` | appears and disappears in its place | 200 / 150 | ease | content of a page or tab, the darkened page behind a dialog, a single row, the edge while files are dragged | DTF; leaving mine |
+| `fade` | appears and disappears in its place | 200 / 150 | ease | content of a page or tab, the darkened page behind a dialog or the search, a single row, the edge while files are dragged | DTF; leaving mine |
 | `menu` | grows from 96 % out of the corner beside its button, with a fade | 180 / 150 | Out | menus, selects, the calendar, the messages of the bell | DTF |
 | `dialog` | grows from 90 %, leaves towards 96 %, with a fade | 150 / 150 | ease | dialogs, from 640 px on | DTF, the width too; it has none for leaving, so that is mine |
 | `sheet` | comes up from the lower edge by its own height | 150 / 150 | ease | dialogs below 640 px, and with them [the day](screens.md#the-day) | DTF; leaving mine |
@@ -146,7 +146,7 @@ Rows that leave one by one under a dialog would be motion nobody can follow, and
 | The month: ticked rows | `bar` with the first tick; it leaves with the last one, also when a search or another group [removes the ticks](screens.md#the-month). The table's end gets room for it, so that it hides no row |
 | The month: a row changes its group while one looks | it stays where it is, with its new state, until the group is opened again or the page is loaded. The numbers in the tabs are right at once. A row must not run away from a pointer |
 | More rows at the end of a list | they are there with `fade`; the place one reads doesn't move |
-| Search and filters | the list changes without motion, at every letter |
+| Search and filters | the list changes without motion, at every letter. The field of the top bar is there at once, only the page behind it darkens |
 | A period: arrows | head and content with `shift`; the arrows stay under the pointer |
 | Correction of a closed period | "Было" and "Стало" stand still. No figure turns into the other |
 | The chart | there without motion, and it is never drawn point by point: a line that grows looks like heat that grows. Folding it is `unfold` |

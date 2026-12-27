@@ -1,14 +1,14 @@
 # Approved design
 
 Status: Approved
-Summary: the pictures of every screen, the parts we made because DTF has none, where to see the motion, and every place where we leave DTF, with the reason.
+Summary: the pictures of every screen, the sizes of DTF's parts, the parts we made because DTF has none, where to see the motion, and every place where we leave DTF, with the reason.
 Read this when: you build or change a page, need a component DTF doesn't have, or a reviewer asks whether a difference is meant.
 
 It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798369151-0016`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798372220-676e`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in [screens.md](../spec/screens.md) and [screens-texts.md](../spec/screens-texts.md). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -23,32 +23,61 @@ Days, readings, totals and dates of ул. Барбюса, 18 come from the sampl
 
 The month and the buildings show a company with 50 buildings, the organisation and the subscription one with 9. Each picture is right by itself; together they are not one customer.
 
+## Sizes of DTF's parts
+
+Measured in a browser on dtf.ru and in DTF's own render, then at 58 points on our boards: they are equal. Build from this table, not from the pictures by eye. The first boards were drawn by eye, and 25 of the first 50 points were off, most by a few pixels. "17/26/500" is size, line height and weight of the text; sizes are in px.
+
+| Part | Sizes |
+| --- | --- |
+| **Top bar** | 60 high. The name 20 from the left edge; the middle begins above the page, with the arrow back at 42×42, its sign 11×20. At the right search and bell at 40×40 with signs of 24, the account's picture at 40×40 with an arrow of 20, and 12 between them |
+| **Search** | opens over the darkened page: a field of 640×48, 6 from the top, corners 24, text 17/26/400; the results 10 below it, rows of 52 with corners of 18, the name 15/22/500, details 13/18/400 |
+| **Left column** | rows of 202×48 with corners of 24, sign 24, text 17/26/400; the title of a group 15/22/400 |
+| **Surface** | 20 inside at the sides, on a phone 16 and no corners; 8 between two surfaces. A part inside another keeps the edge of the whole |
+| **Strip on top of a surface** | 56 high, 20 at the sides, a line below it from edge to edge; at the left a title of 17/26/500 or tabs, at the right the controls. What it belongs to follows without a gap. Every surface with a title has one |
+| **Tabs** | 15/22/400, 16 apart, the line 3 high |
+| **Head of a page** with facts, tabs or a button below or beside its title (a period, a building, the month, the files) | a surface of its own, title 20/26/500, text 15/22/400 |
+| **Title of a page that is a single surface** (the account, payments, forms) | a strip on top of it |
+| **Lines** | from edge to edge, only under strips, between the parts of a panel or form, and in tables, also where a phone shows a table as a list. Rows of any other list have none |
+| **Buttons** | on a page 34 high, 15/15/500; in a dialog and for signing in 48 high, 17/17/500. On a surface all but the main one are grey (`minimal`); the white one (`secondary`) stands only on coloured ground |
+| **Settings** | one surface, its parts 32 apart; label 17/26/500, 8 below it a field of 390×44; sentences 17/26/400 |
+| **Field** | 44 high, corners 21, text 17/26/400; the small one, for filters, 36 high, corners 17, 15/22/400 |
+| **Checkbox, radio** | 18×18, text 16/24/400 beginning 26 from the left, rows of 32 |
+| **Menu of choices** | rows of 34 with corners of 18, 10 at the sides, 15/22/400 |
+| **Account menu** | 320 wide; the person's row 60 high with 18/24/500 and 15/22/400; rows of 48 with corners of 16, sign 24, 17/26/400 |
+| **Menu on a phone** | the same rows on a surface that reaches the lower edge, signs 24 from the edge, texts 60; the first row with a picture of 48 |
+| **Bell menu** | 375 wide, 8 below the bell, a strip with the title; while it is open the bell stands on `brand-background`, coloured and turned by 20° |
+| **Dialog** | 520 wide, head 72 high, title 18/24/500, cross 32×32 with a sign of 22 |
+| **Short notice** | 44 high, corners 22, 15/22/400, sign 24, cross 16 |
+| **Page with nothing on it** | sign 45, title 17/26/500, text 15/22/400, 50 above and below |
+| **More of a list** | 17/26/500 with a chevron |
+| **Bar at the bottom of a phone** | 50 high, 16 from the sides, 8 from the edge, signs 28, on DTF's glass |
+
 ## New components
 
 | Component | Made from |
 | --- | --- |
-| **Table** | surface `background-content`, lines `border`, text 15/22, heads 13/18 in `text-secondary`. A symbol of the form (Тш, V1, Q) stands above its explanation in 15/22 medium, as on the paper. The wide table of days runs to the edges of its surface, small tables keep 20 px. The line above the totals is `border-over-background`. Zeros in a table of counts are `text-secondary`, heat is medium everywhere. Rows are 34 to 37 px high, 52 px in the list of the month, whose rows can have two lines; the list of files has as many lines as a file has results. In a dialog a head is one line |
+| **Table** | surface `background-content`, lines `border`, text 15/22, heads 13/18 in `text-secondary`. A symbol of the form (Тш, V1, Q) stands above its explanation in 15/22 medium, as on the paper. Its lines run to the edges of the surface, the text keeps 20 px. The line above the totals is `border-over-background`. Zeros in a table of counts are `text-secondary`, heat is medium everywhere. Rows are 34 to 37 px high; in the list of the month 52 px with one line and more with two; the list of files has as many lines as a file has results, and all its cells begin at the top. In a dialog a head is one line |
 | **Table of days on a phone** | the same; date and mark share the first column, which stays. Heat comes first. The right edge fades where there is more |
-| **Mark of a day** | text 13/18 with an outline sign of 16 px. An estimated day is in italics on `background-secondary`, its mark a pill with a dashed line. A day that needs somebody has a line of 4 px at the left in the negative colour and, in the light theme, stands on `background-warning`; in the dark theme that is a neutral grey, so there is no fill. The open day is on `background-selected`, in the dark theme on `filter-field-background-selected`. A replaced value stands struck through in 13/16 below the new one |
+| **Mark of a day** | text 13/18 with an outline sign of 16 px. An estimated day is in italics on `background-secondary`, its mark a pill with a dashed line, also where the list of the month counts such days. A day that needs somebody has a line of 4 px at the left in the negative colour and, in the light theme, stands on `background-warning`; in the dark theme that is a neutral grey, so there is no fill. The open day is on `background-selected`, in the dark theme on `filter-field-background-selected`. A replaced value stands struck through in 13/16 below the new one |
 | **State of a thing** (открыт, принят, черновик) | 15/22 in `text-secondary` with an outline sign of 18 px, no surface. One that needs somebody is in `text-primary` with a red sign. In the list of the month it is as small as the marks, 13/18, and on a phone the marks are as large as the states, 15/22 |
-| **Attention block** | Alert's filled round sign at 24 px, a title of 18/24 medium, rows divided by `border`, a button of 42 px. "!" something changed, is missing or in the way, "x" unreadable, "?" somebody has to look; the green tick when nothing is in the way or something is done |
+| **Attention block** | a strip with Alert's filled round sign at 24 px, the title and a button of 34 px; below it rows without lines. "!" something changed, is missing or in the way, "x" unreadable, "?" somebody has to look; the green tick when nothing is in the way or something is done |
 | **Note inside a surface** | `background-secondary`, radius 16, Alert's round sign at 20 px |
-| **Panel beside the page** | 400 or 420 px on DTF's surface: the open day, what a payment costs, what a reset leads to, the fields of a profile. While a day is open the table keeps the date, the mark and five values; the panel has all eleven |
-| **Dialog** | Modal at 520 px; the two that hold a table have 760 px. Two buttons of 48 px side by side, on a phone one below the other |
+| **Panel beside the page** | 400 or 420 px on DTF's surface: the open day, what a payment costs, what a reset leads to, the fields of a profile. While a day is open the table keeps the date, the mark and five values, the panel has all eleven, and the totals are turned by 90°, as on a phone. Two values to choose from stand in boxes with an outline in `border` |
+| **Dialog** | Modal at 520 px; the two that hold a table have 760 px. Two buttons side by side in equal widths, on a phone one below the other |
 | **Line chart** | line of 2 px in `accent`; estimated days dashed with open dots; texts 13/18. Folded while a day is open or a correction is shown |
 | **Line of time** | bars in `accent` and `accent-subtle`, a gap is a dashed outline. On a phone the texts move into the list below, which has the same colours |
 | **Tabs with numbers** | DTF's Tabs, the number in 13/18 behind the word |
-| **File upload** | a dashed line in `text-secondary`, radius 20, one minimal Button. While files are dragged, the page's edge is 4 px of `accent` over `accent-tint` |
+| **File upload** | a dashed line in `text-secondary`, radius 20, one grey Button. While files are dragged, the page's edge is 4 px of `accent` over `accent-tint` |
 | **Date and calendar** | a Field, and round days of 40 px on PopoverMenu's surface; the chosen day is filled with `accent` |
 | **Bar for ticked rows, short notice** | PopoverMenu's surface and shadow; the notice has Alert's sign and a button to close or repeat |
 | **Strip under the top bar** | `background-warning` over the whole width, one line, one button on `background-content`. Alert's filled red sign where something is wrong, a neutral sign otherwise. In the dark theme what is wrong stands on `negative-subtle`. In a support session the strip and a frame round the page have a line in DTF's rating colour |
-| **Sentences on a page** | 15/22, the size DTF gives to details; in a dialog 17/26 as in Modal |
-| **Page for signing in** | one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width |
-| **More of a list** | DTF's "Показать ещё": `text-primary`, medium, with a chevron |
-| **Fields of a profile** | labels in 15/22 medium above the fields, hints in 13/18 below. The titles of columns in the sample are DTF's text links in 13/18, because a click puts them into a field; its numbers stand at the right and its last column fades where the table goes on |
+| **Sentences on a page** | 15/22, the size DTF gives to details; in settings and in a dialog 17/26 |
+| **Page for signing in** | DTF's dialog for signing in as a page: one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width; corners as a dialog, title 22/30/500 in the middle, labels above the fields as in our dialogs, fields and button of 48 px |
+| **Fields of a profile** | labels as in settings, hints in 13/18 below. The titles of columns in the sample are DTF's text links in 13/18, because a click puts them into a field; its numbers stand at the right and its last column fades where the table goes on |
+| **Message** | in the bell menu, on a phone a page: a sign for its kind, title 15/22, details 13/18. A new one has a medium title, a dot of 8 px in `accent` at the right and the word "новое" |
 | **Raw line of a file** | 13/18, because it is a quotation; the part at fault is medium with a line of 2 px below it |
-| **Numbers of an import** | 15/22 with the signs of the attention blocks, in their order; on a phone one number to a line |
-| **Steps, empty page, progress** | a round outline of 28 px with the number; a round sign of 56 px, one sentence, one button; a bar of 6 px in `accent` on `border` |
+| **Numbers of an import** | 15/22 with the signs of the attention blocks in outline, in their order; on the page of an import on a phone one number to a line |
+| **Steps, nothing there, progress** | a round outline of 28 px with the number; our own sign above DTF's title and text, and one button; a bar of 6 px in `accent` on `border` |
 
 ## Where we leave DTF
 
@@ -60,6 +89,7 @@ The month and the buildings show a company with 50 buildings, the organisation a
 | Text that DTF sets in `text-tertiary`, placeholders, outlines of checkboxes and radios: `text-secondary` | contrast |
 | An error under a field: text in `text-primary`, only the sign is red | contrast |
 | Dark theme: primary buttons and numbers in badges on `accent-strongest`; warning signs in the light theme's negative, `#f0303d`; links on a tinted surface in `text-primary`, underlined | contrast |
+| The chosen sign of the bar at the bottom of a phone in `accent`, not in DTF's brighter blue | contrast: the brighter one has 2.7 to 1 |
 | Links in tables are at least 24 px high | target size |
 | Numbers in badges instead of a dot | a dot says by its colour alone that something waits, and not how much |
 
@@ -68,7 +98,9 @@ The arrangement of the pages is decided in [screens.md](../spec/screens.md), not
 | What | Why |
 | --- | --- |
 | No right column, the page uses the whole width; only the account keeps 640 px | the table has 13 columns |
-| Organisation and search in the middle of the top bar; back and search at its sides on a phone | the same places with our content |
+| The organisation's menu in the middle of the top bar, beside the arrow back | DTF has nothing that belongs to several organisations |
+| The bell menu has no "⋯" | a message goes when its cause is gone, there is nothing to set |
+| Search has no row "Показать все результаты" | it leads straight to a building; there is no page of results |
 | On a phone the totals come before the days, the chart last | there one checks the state, one doesn't compare days |
 
 Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; every target is at least 24 px in both directions. Measured by a script on all boards, in both themes.
@@ -99,24 +131,27 @@ Where the motion leaves DTF:
 
 ## The review
 
-The studio's `design-reviewer` compared pictures with DTF's own at the same width: at most three rounds, and in each only what had failed or changed.
+The studio's `design-reviewer` compared pictures with DTF's own at the same width. The first version had three rounds, in each only what had failed or changed. It didn't notice the drift in sizes, because it judges pictures by eye. So all boards were measured and redrawn, and then it scored a selection twice more.
 
 | Pairs | First | Second | Third |
 | --- | --- | --- | --- |
 | Period and import, 4 | 0 pass | 2 of 4 | 1 of 2 |
 | All other screens and that import on a phone, 118 | 59 of 116 | 31 of 59, two of them new | 19 of 28 |
+| Redrawn to DTF's sizes, 22 of the 126 | 20 of 22 | 8 of 11, two of them new | |
 
-Nine pictures failed the third time as well. What was wrong is corrected, but **nobody has scored the corrected pictures:**
+These failed in their last round. What was wrong is corrected, but **nobody has scored the corrected pictures**, except the list of files, which has passed since:
 
 | Picture | What failed | Now |
 | --- | --- | --- |
 | [Files](screens/files.png), [phone](screens/files-phone.png), [dark](screens/files-dark.png) | a file with refused lines had nothing to press; on the phone all its data stood in one line | the name is a link, "Посмотреть" leads to the lines; house, days and date stand apart |
-| [Profile of a meter](screens/device-profile.png), [dark](screens/device-profile-dark.png), [tried](screens/device-profile-tried.png) | three columns of the sample were missing without a sign; the first day was a sentence | the table scrolls and says so; the first day is a table |
+| [Profile of a meter](screens/device-profile.png), [dark](screens/device-profile-dark.png), [tried](screens/device-profile-tried.png) | three columns of the sample were missing without a sign; the first day was a sentence. After the redrawing: two inactive buttons without a reason | the table scrolls and says so; the first day is a table; the reason stands beside the buttons |
+| [Messages](screens/messages.png), [dark](screens/messages-dark.png) | the open bell looked closed | it is lit and turned as in DTF |
+| [Adding a building](screens/building-add.png) | the example of an error had a letter that looks like a digit | "около 30 070" |
 | [Checking a payment](screens/pay-checking.png) | grey bars that looked like missing text | the form the result will have |
 | [Closing the organisation](screens/close-org.png) | one had to type « » | any quotation marks count ([accounts.md](../spec/accounts.md)) |
 | [A building on a phone](screens/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
-Corrections after a round also touched shared parts of pictures that had passed. Those were measured again and looked at, not scored again. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
+Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
 
