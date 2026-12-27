@@ -1,7 +1,7 @@
 # Screens
 
 Summary: the map of the interface, the monthly round with 50 or 300 buildings, each screen with purpose, content and states, the DTF parts it is made of, what works on a phone, and the rules for keyboard and accessibility.
-Read this when: you design or build a page, add a state to one, or decide where something is shown. The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md).
+Read this when: you design or build a page, add a state to one, or decide where something is shown. The Russian texts are in [screens-texts.md](screens-texts.md) and [screens-messages.md](screens-messages.md), what moves and how in [screens-motion.md](screens-motion.md).
 
 What an action does is in the module's document, who may do it in [Roles](accounts.md#roles). The look follows DTF (D-08, D-09); the approved pictures and every new component are in [approved.md](../design/approved.md). A choice without a source is mine. In quotes are the labels as the user reads them; longer texts have a key. A short label that stands in no document is taken from the picture.
 
@@ -44,8 +44,10 @@ Each period of the month is in the **first group that fits**. "Has ended" means 
 - **A row:** address and name; point, if there are several; days of the period; heat; missing, estimated, typed and suspicious days as numbers with a mark; the first thing to do, as a link that opens the right place; due day, with "просрочено" once it has passed and no journal was sent; state of the journal.
 - **The first thing to do** is "Загрузить архив" in the group `wait`, and otherwise the first blocker in the order of [Closing](periods.md#closing), those of `journals` last. `periods.not_over` is passed over, because nobody can do anything about it. For a closed period: "Закрыть заново", "Выбрать" for an offer, "Сделать журнал", "Отметить отправку".
 - **Above the table:** month with arrows, the groups as tabs with their numbers, search, supplier. The numbers are those of the whole month for this search and supplier, not of what is loaded. The table is sorted by due date, those without one last, then by address, and loads 50 more at its end.
-- **Uploading** works from here: files can be dropped anywhere on the page. A strip counts them: "Принято 12, ждут 2", each a link. Files that wait are not in a group, because most of them belong to no known meter; above the tabs stands "Файлы ждут решения: 2" as a link to them.
+- **Uploading** works from here: files can be dropped anywhere on the page, and on that of the [files](#files), nowhere else. A strip counts them: "Принято 12", "Ждут решения 2", "Читается 1", each a link. It stays until it is closed or one leaves the page. Files that wait are not in a group, because most of them belong to no known meter; above the tabs stands "Файлы ждут решения: 2" as a link to them.
 - Several rows can be ticked in `close` to close them one after another. Before that a dialog lists every building with heat, estimated and typed days, so that nobody closes 40 periods without having seen them. Each is closed by a request of its own with the figures the dialog showed (`fingerprint`); what fails stays, with its reason, and the others go on.
+  - A tick belongs to a row one can see: another month, group, search or supplier removes all ticks. Otherwise one would close what is no longer on the screen (mine).
+  - The browser sends the requests one after another. Closing can't be undone, so a slip must not decide which periods are closed: until the last answer, Esc and a click outside do nothing, the dialog's button for closing it is inactive, and the browser asks before the page is left. Whoever leaves all the same stops it after the request on its way; what wasn't reached stays open (mine). [Text](screens-texts.md#sentences-on-the-pages)
 
 States: loading; no building yet ([first day](#the-first-day)); nothing in this group; the month lies before the first period; error.
 
@@ -54,7 +56,7 @@ States: loading; no building yet ([first day](#the-first-day)); nothing in this 
 `/o/<id>/periods/<id>`. Journeys 1, 2 and 5; C-07 to C-16.
 
 1. **Head:** address, "Ноябрь 2026, 24.10–23.11", meter with model and number, state, and arrows to the period before and after.
-2. **"Что мешает закрыть"**: every blocker with its days and a button that leads to its solution: name the cause, choose between two values, answer the check, enter the supplier's heat, go to the period before. Then what is only missing (contract data), as one line that can be opened. If nothing is left: "Всё готово. Можно закрыть." The main button "Закрыть период" is inactive until then.
+2. **"Что мешает закрыть"**: every blocker with its days and a button that leads to its solution: name the cause, choose between two values, answer the check, enter the supplier's heat, go to the period before. "Выбрать" and "Проверить" open the first [day](#the-day) they are about, the others a dialog or the page before. Then what is only missing (contract data), as one line that can be opened. If nothing is left: "Всё готово. Можно закрыть." The main button "Закрыть период" is inactive until then.
 3. **The days,** the table below.
 4. **Totals:** opening and closing readings, the period, means "по 30 дням с показаниями", correction, supplier's heat, heat of the period and, under it, how much of it is estimated. The same order as on the form.
 5. **The journal,** once closed: state, "Скачать PDF", "Скачать Excel", "Отметить отправку", "Принят", "Возвращён", earlier journals and what changed between them. "Сделать журнал" if there is none, "Сделать журнал заново" if the newest is ready, failed or returned; the text beside it says whether the new one takes the place of the old or stands beside it.
@@ -91,7 +93,7 @@ Each mark is a word and a shape beside the date; colour only adds to it. A day c
 
 ### The day
 
-A panel of 400 px at the side; the table stays usable. While it is open, the table keeps date, mark, Тш, Тн, V1, dt and Q, and the panel shows all 11 values.
+A panel of 400 px at the side. It stays in view below the top bar while the page is scrolled, is at most as high as the window, and scrolls inside. The table stays usable, and the row one clicked [stays under the pointer](screens-motion.md#opening-a-day). While it is open, the table keeps date, mark, Тш, Тн, V1, dt and Q, and the panel shows all 11 values. Below 925 px there is no room beside the table: the day is a dialog there, on a phone one from the lower edge.
 
 - The values with their origin in one sentence: "Из файла «archive.csv», строка 26. Загружен 23.11.2026 в 14:05, И. Петрова", "Введено вручную …, причина …", or "Показаний нет. Повторены показания за 22.11.2026". The file name is a link to the import.
 - All earlier values, newest first, each with origin.
@@ -100,7 +102,7 @@ A panel of 400 px at the side; the table stays usable. While it is open, the tab
 - Two values: both side by side with the difference, also in a closed period, whose page then says so at its top; "Оставить введённое", "Взять из файла".
 - "Исправить вручную": six fields filled with what counts, and the reason.
 
-Arrow up and down go to the next day while the panel is open.
+Arrow up and down in the table go to the next day while the panel is open; in the panel two buttons do.
 
 ### Naming a cause
 
@@ -204,6 +206,8 @@ Beside it: "Пригласить коллег" and "30 дней бесплатн
 
 The kinds of messages, when they go out and to whom are in [accounts.md](accounts.md#what-people-are-told), the texts in [screens-messages.md](screens-messages.md#messages-and-mail). The bell shows a number and a list; each message leads to the page where something can be done. It disappears when the cause is gone, read or not.
 
+The numbers of the bell and beside "Файлы" are asked for with each change of page, after each action, and when the window comes to the front again; not on a timer (mine). A new version is noticed by [any answer](api.md#conventions), a closed or lapsed organisation by the first one that is refused.
+
 ## States of a page
 
 | State | Shown |
@@ -215,8 +219,25 @@ The kinds of messages, when they go out and to whom are in [accounts.md](account
 | Unavailable | what works and what doesn't at the moment, "Повторить" |
 | Old version | a strip: "Вышла новая версия", "Обновить страницу"; nothing that was typed is lost without a question |
 | Saving | the button works once and shows it; after success a short notice at the bottom, for 5 seconds |
+| Not saved | a refusal with a reason stands beside the field or in the dialog. Otherwise a notice with "Повторить", which stays until everything is saved ([rules](#what-is-not-saved-yet)) |
+
+### What is not saved yet
+
+The browser keeps a request that got no answer or an `internal` as long as the page of the product is open; sending it twice [does no harm](api.md#repeating-a-request) (my own choice, so that no change is lost without a word).
+
+- **No connection:** the request is sent again by itself as soon as there is one, and every 5 seconds until then. That is what "Введённое сохранится" promises.
+- **Any other failure** waits for "Повторить".
+- One notice stands for all of them, with the text of the newest; "Повторить" sends them in their order. It goes when the last one is saved, and has no button to close it: as long as it stands there, something is missing on the server.
+- Whoever saves the same thing again replaces the older request, so that it can't overwrite the newer value.
+- Leaving the product with such a request asks, as with a form that isn't saved.
+
+How one state follows another, and when a sign of waiting appears, is in [screens-motion.md](screens-motion.md#while-one-waits).
 
 A form keeps what was typed after an error, puts the text beside the field, and moves the focus to the first one. Whoever leaves with unsaved changes is asked.
+
+## Motion
+
+Motion shows where a part came from, that a click was taken, and what has just changed; the digits of a reported number never run. Times, curves and the order of steps are in [screens-motion.md](screens-motion.md). A page has none of its own.
 
 ## DTF parts
 
@@ -247,7 +268,7 @@ From 360 px every page can be used: nothing overlaps, every action can be reache
 ## Keyboard and accessibility
 
 - WCAG 2.2, level AA. Every page is tested with axe, in both themes.
-- Everything works without a mouse. Tab goes from part to part; inside a table of days the arrows move, Home and End go to the ends of a row, Enter opens the day, Esc closes it and returns the focus. `/` puts the focus into the search.
+- Everything works without a mouse. Tab goes from part to part; inside a table of days the arrows move, Home and End go to the ends of a row, Enter opens the day. The focus stays on the row, so that the arrows lead on through the days; Tab goes from it into the panel, where the arrows belong to the fields. Esc closes the day from both and returns the focus to the row of the day that was open last. Where the day is a dialog, the focus goes into it as into every dialog. `/` puts the focus into the search.
 - One `h1`, which has the focus after each change of page; its text is also the title of the window: "Ноябрь 2026, ул. Барбюса, 18".
 - Table heads are real heads; a mark is text for a screen reader too. A change that happens by itself, such as "Файл принят", is announced politely.
 - Contrast of text 4.5 to 1, of signs and lines that mean something 3 to 1. No meaning by colour alone.

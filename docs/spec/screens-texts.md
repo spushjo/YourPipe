@@ -258,7 +258,7 @@ What the design added. Labels of one or two words are in the pictures of [approv
 | taking a reset back | Прибор № {serial} снова станет работающим с {day}, периоды после {day} будут построены заново. Пропадут: {what}. |
 | moving a building's closing day | Сейчас периоды заканчиваются {n}-го. |
 | closing several periods, one failed | Не закрыт: {text of the code} |
-| … while it runs | Готово {n} из {m}. Журналы делаются, страницу можно не ждать. |
+| … while it runs; at its end | Готово {n} из {m}. Не уходите со страницы. / Готово {n} из {m}. Журналы делаются, ждать их не нужно. |
 | organisation, above "Подготовить выгрузку"; when it is ready | Архив со всеми показаниями, журналами и файлами. Когда он будет готов, мы напишем, и его можно будет скачать 7 дней. / Выгрузка от {date} готова, хранится до {date} |
 | organisation, above "Закрыть организацию" | Вернуть её будет нельзя. Данные можно будет смотреть и скачивать ещё 3 года. |
 | roles, under each in the invitation | administrator: Всё, и ещё дома, участники, поддержка, закрытие организации. Keeper: Файлы, показания, закрытие периодов, журналы. Viewer: Видит и скачивает, ничего не меняет |

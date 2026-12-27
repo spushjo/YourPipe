@@ -1,14 +1,14 @@
 # Approved design
 
 Status: Approved
-Summary: the pictures of every screen, the parts we made because DTF has none, and every place where we leave DTF, with the reason.
+Summary: the pictures of every screen, the parts we made because DTF has none, where to see the motion, and every place where we leave DTF, with the reason.
 Read this when: you build or change a page, need a component DTF doesn't have, or a reviewer asks whether a difference is meant.
 
 It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798363026-6e0d`, 126 boards on 9 pages |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798369151-0016`, 126 boards on 9 pages, and 6 on a tenth that [move](#motion) |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in [screens.md](../spec/screens.md) and [screens-texts.md](../spec/screens-texts.md). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -73,6 +73,30 @@ The arrangement of the pages is decided in [screens.md](../spec/screens.md), not
 
 Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; every target is at least 24 px in both directions. Measured by a script on all boards, in both themes.
 
+## Motion
+
+What moves, how fast and in which order is decided in [screens-motion.md](../spec/screens-motion.md). On the page [Motion](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-motion) of the design it can be played on the approved screens. Press the small triangle above a board, and the board reacts to clicks; then "Play" inside it runs the whole scene, "5× slower" shows how it is made, and most of what one would click there can be clicked. Nothing starts by itself. There are no pictures of these boards here, because a still picture shows nothing of them.
+
+| Board | Plays |
+| --- | --- |
+| [Opening a day](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionDay) | the row stays under the pointer, the panel comes, a value taken from the file is lit in both places, four days further by key, closing |
+| [The last obstacle, closing, the journal](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionClose) | the tick and the ring, the dialog, the journal being made and ready, the notice |
+| [Months, groups, closing several](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionMonth) | the arrows, the line of the tabs, the bar for ticked rows, six periods closed one after another, the rows that leave |
+| [Dropping files](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionFiles) | the edge, three new files from upload to result, the number beside "Файлы". A file of your own can be dragged over it; it goes nowhere |
+| [Every movement by its name](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionParts) | each entry of the table in the document by itself |
+| [On a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionPhone) | the bar at the bottom, a dialog from the lower edge |
+
+Made up for them: a check on 14 October as the last obstacle, three file names, the pauses of the server (0.9 s for closing, 2.4 s for the journal). The arrows of the month change only its name, and after "Взять из файла" the sentence about the correction keeps its old figure.
+
+Where the motion leaves DTF:
+
+| What | Why |
+| --- | --- |
+| Dialogs, sheets and faded parts also have a motion for leaving | DTF lets them vanish, and one doesn't see where one is again |
+| The panel, `move`, `digit`, `highlight`, `notice` | DTF has no table, no panel and no figure that changes in front of the reader; they follow Telegram and Google |
+| With less motion fades and colours stay; DTF switches everything off | they still say what has changed |
+| The bouncing sign and bar only on a phone, as in DTF; the ring only for a period that can be closed | a tool for work, not a feed |
+
 ## The review
 
 The studio's `design-reviewer` compared pictures with DTF's own at the same width: at most three rounds, and in each only what had failed or changed.
@@ -92,7 +116,9 @@ Nine pictures failed the third time as well. What was wrong is corrected, but **
 | [Closing the organisation](screens/close-org.png) | one had to type « » | any quotation marks count ([accounts.md](../spec/accounts.md)) |
 | [A building on a phone](screens/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
-Corrections after a round also touched shared parts of pictures that had passed. Those were measured again and looked at, not scored again.
+Corrections after a round also touched shared parts of pictures that had passed. Those were measured again and looked at, not scored again. [While they are closed](screens/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
+
+The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
 
 ## The pictures
 

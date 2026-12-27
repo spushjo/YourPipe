@@ -112,6 +112,18 @@ Nobody looks at the screen while it is built, so the proof has to be in the pull
 3. **By keyboard alone,** once for each page.
 4. **Pictures:** `make screens` runs the journeys at 1280 and, for the pages of [On a phone](screens.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one and looks at it before `design-reviewer` compares it with the approved picture.
 5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.
+6. **Motion,** where the page has any: see below.
+
+### Motion
+
+A still picture shows none of [screens-motion.md](screens-motion.md), so it is tested by what the browser reports. Journeys run with motion switched on, as most users have it; pictures are taken with Playwright's `animations: 'disabled'`, which puts every motion at its end.
+
+- **Names and times:** a story `Motion` shows each entry of [the table](screens-motion.md#the-motions). Its test reads the table from the document, plays each entry and compares duration and curve: of keyframes and of script by the name `getAnimations()` gives, of a transition by its property on the entry's part; of a loop the time of one round. The same story runs with `reducedMotion: 'reduce'`: then nothing changes place, size or turn, except `spin`. A time or a curve outside `tokens.css` fails the linters: Stylelint in styles, ESLint for Tailwind's `duration-` and `ease-` classes.
+- **The row stays:** the journey of C-07 opens and closes a day with the page scrolled to its middle; the row stands at the same pixel before and after. With the page at its very top, a `move` runs on the table whose first frame shows the row at its old place.
+- **Nobody waits:** the same journey opens a day and presses the arrow down five times without a pause; the day five rows further down is open. It closes a dialog that is still coming.
+- **Numbers don't run:** while a figure changes, its cell never holds a text other than the old and the new one.
+- **Several at once:** the journey of C-17 presses Esc while periods are being closed, and all ticked ones are closed; after a search no row is ticked.
+- **For the eye:** the session takes five pictures over the length of each motion of [opening a day](screens-motion.md#opening-a-day) and [from the last obstacle to the journal](screens-motion.md#from-the-last-obstacle-to-the-journal), and looks at them. The longest pause between two frames, at full speed and with the processor slowed down four times, is noted in the pull request that builds it, not tested in CI, because it depends on the machine.
 
 ## Which test holds each invariant
 
