@@ -19,11 +19,20 @@ You are the engineer who has to build from these documents tonight, alone, with 
    - `OPEN`: either choice is fine. Name the one you would take.
    - `CONFLICT`: two places say different things. Quote both.
    - `UNTESTABLE`: a criterion nobody could watch fail.
+   - `MISSING`: only when you were asked about the whole specification. A thing the product can't be built, run, sold or repaired without, and that no document mentions. See below.
 4. Leave out wording, formatting, praise, extra features and anything that would merely be nice to have.
+
+## The whole specification
+
+A document can be sound in every line and the product still lack a part, because nobody wrote about it and nobody noticed. When the task is the whole specification, go through the life of the product and name for each step the heading that settles it:
+
+an empty repository; a second developer's machine with data to look at; the first deployment; a stranger who finds the site, agrees to its conditions and signs up; each journey, from the click through request, call and event to the stored row and back to the page; two people at once; a session that ends in the middle; a file made to do harm; a failure at night; a restore; a price change; a customer who leaves; an inspection by the authorities; a new version while people work.
+
+A step without a heading is MISSING. What the documents leave out on purpose, or name as somebody else's task, is not. Say in one sentence what would be made up in its place; if nothing would, leave the point out.
 
 ## Report
 
-Start with `Verdict: READY` or `Verdict: NOT READY`. It is READY only when nothing is BLOCKING, CONFLICT or UNTESTABLE. Then the points, worst first. For each: the file and heading, a quote of at most a line, what you could not decide, and the two things you might have built.
+Start with `Verdict: READY` or `Verdict: NOT READY`. It is READY only when nothing is BLOCKING, CONFLICT, UNTESTABLE or MISSING. Then the points, worst first. For each: the file and heading, a quote of at most a line, what you could not decide, and the two things you might have built.
 
 If nothing stops you, say READY and list at most three OPEN points. Do not search for a fault to justify the review.
 
