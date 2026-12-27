@@ -9,8 +9,13 @@
    git remote add origin <address> && git push -u origin main
    ```
 
-2. Give the agents their own GitHub account with write access, and sign in with it on the machine they run on (`gh auth login`). In WTrain they used the owner's account, so GitHub could not require your approval.
-3. Protect `main` in the repository settings: pull requests only, one approval, the check `verify` required (GitHub offers it once the first pull request has run), no force pushes. The agents' account must not be an administrator. GitHub's free plan has offered this for public repositories only, so check that yours covers a private one. Don't skip it: in its automatic mode Claude Code may push to any branch, `main` included. The kit denies that, but only GitHub's lock can't be opened from inside a session, and unattended runs won't start without it. Claude's code review on GitHub also follows all of `REVIEW.md` only when the branch is protected.
+2. Check the plan of the GitHub account. A private repository can lock `main` only with GitHub Pro or higher, and the free plan's 2 000 minutes of CI a month ran out in WTrain within five days. If you like, give the agents an account of their own with write access, not an administrator, and sign in with it on the machine they run on (`gh auth login`). As long as they use yours, GitHub can't ask for your approval, because nobody may approve their own pull request.
+3. Lock `main`. Don't skip it: in its automatic mode Claude Code may push to any branch, `main` included. The kit denies that, but only GitHub's lock can't be opened by a slip inside a session. In the repository's settings:
+   - **Rules, Rulesets, New ruleset, Import a ruleset:** take `.github/main-ruleset.json`. It allows changes through pull requests only, requires the check `verify` on an up-to-date branch, and refuses forced pushes. If the agents have their own account, set the approvals to 1.
+   - **General, Pull Requests:** allow squash merging only, with "Pull request title and description" as the text, and switch on "Automatically delete head branches".
+   - Run `make github-check`. It has to find nothing. Unattended runs don't start before that, and Claude's code review on GitHub follows all of `REVIEW.md` only when the branch is protected.
+
+   [Git and CI](../spec/git-and-ci.md#what-github-enforces) says what each setting prevents.
 4. Install Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI. On Windows, use Git Bash.
 5. Open `claude` once in the folder and accept that you trust it. Until then it ignores the permissions this kit grants.
 6. Look through `.claude/models.toml`: which model does which work, and what a night may cost. If you change it, run `make models` and commit.
@@ -29,7 +34,7 @@ python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    
 
 In the morning, read `runs/<date and time>/report.md`: what to review, what is stuck and why, what it cost. Begin with one feature, then three. The cost of a feature is unknown until you have seen a few, so the limits in `models.toml` (10 dollars for a feature, 30 for a night) are guesses for you to correct with `make usage`. On a subscription they only bound the usage.
 
-The runner refuses to start when `main` is unprotected or the settings are invalid, gives every session its own copy of the code, never runs two in the same module, and stops after two failures in a row. For the first nights, use a machine or virtual machine that holds nothing else of value.
+The runner refuses to start when `make github-check` finds something or the settings are invalid, gives every session its own copy of the code, never runs two in the same module, and stops after two failures in a row. For the first nights, use a machine or virtual machine that holds nothing else of value.
 
 The specification is not written this way, because it begins with your answers. Start it with `make start RUN=spec`, answer its questions, merge the decisions, say whether its page on the product is right, and then leave it alone until the pull request is ready.
 

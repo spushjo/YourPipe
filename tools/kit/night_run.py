@@ -68,12 +68,9 @@ def preflight(features: bool) -> list[str]:
         bad.append("the GitHub CLI is not signed in: run `gh auth login`")
         return bad
     sh("git", "fetch", "--quiet", "origin")
-    rule = sh("gh", "api", "repos/{owner}/{repo}/branches/main", "--jq", ".protected").stdout.strip() == "true"
-    ruleset = sh("gh", "api", "repos/{owner}/{repo}/rules/branches/main", "--jq", 'any(.[]; .type == "pull_request")').stdout.strip() == "true"
-    if not (rule or ruleset):
-        bad.append("main is not protected on GitHub; an unattended agent could push to it")
     repo = check.Repo(str(ROOT))
     try:
+        bad += check.github(repo)
         if features:  # another stage checks its own gate when it starts
             bad += check.gate(repo, repo.main_ref(), "build")
     except check.Broken as e:

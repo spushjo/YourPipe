@@ -379,5 +379,25 @@ class Stamp(Repo):
                 self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
 
 
+class GitHub(unittest.TestCase):
+    RULES = json.loads((ROOT / ".github/main-ruleset.json").read_text(encoding="utf-8"))["rules"]
+    OPEN = {"protected": False, "protection": {"enabled": False, "required_status_checks": {"checks": [], "contexts": []}}}  # this repository on 27 December 2026
+    PRIVATE = {"visibility": "PRIVATE"}
+
+    def test_the_ruleset_we_ship_is_enough(self):
+        self.assertEqual(check.github_problems(self.OPEN, self.RULES, self.PRIVATE, True), [])
+
+    def test_the_older_protection_counts_too(self):
+        old = {"protected": True, "protection": {"required_status_checks": {"contexts": ["verify"]}}}
+        self.assertEqual(check.github_problems(old, [], self.PRIVATE, True), [])
+
+    def test_each_gap_is_named(self):
+        self.assertEqual(len(check.github_problems(self.OPEN, [], self.PRIVATE, True)), 2)
+        only_pulls = [r for r in self.RULES if r["type"] != "required_status_checks"]
+        self.assertIn("does not require the check", check.github_problems(self.OPEN, only_pulls, self.PRIVATE, True)[0])
+        self.assertIn("D-15", check.github_problems(self.OPEN, self.RULES, {"visibility": "PUBLIC"}, True)[0])
+        self.assertEqual(check.github_problems(self.OPEN, self.RULES, {"visibility": "PUBLIC"}, False), [])
+
+
 if __name__ == "__main__":
     unittest.main()

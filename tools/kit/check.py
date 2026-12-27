@@ -8,6 +8,7 @@
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
+    python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/git-and-ci.md says
 
 Approved means merged: a stage counts only when its output is on main, and only a person merges.
 Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
@@ -18,6 +19,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -353,6 +355,46 @@ def stamp(repo: Repo, verify: bool) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- GitHub: CI on a pull request, and the lock on main
+
+CHECK = "verify"  # the one check main requires, whatever jobs stand behind it
+
+
+def gh(repo: Repo, *args: str):
+    """What the GitHub CLI answers, read as JSON. It only ever reads."""
+    exe = shutil.which("gh")
+    if not exe:
+        raise Broken("the GitHub CLI (gh) is not installed")
+    r = subprocess.run([exe, *args], cwd=repo.root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        if r.returncode == 0:
+            return json.loads(r.stdout)
+    except ValueError:
+        pass
+    raise Broken(f"GitHub did not answer `gh {' '.join(args[:2])}`: {(r.stderr or r.stdout).strip()[-300:]}")
+
+
+def github_problems(branch: dict, rules: list[dict], settings: dict, private: bool) -> list[str]:
+    """What stands between main and an agent with write access. `private`: D-15 wants the repository private."""
+    classic = branch.get("protected") and branch.get("protection") or {}
+    required = set((classic.get("required_status_checks") or {}).get("contexts") or [])
+    required |= {c["context"] for r in rules if r["type"] == "required_status_checks" for c in r["parameters"]["required_status_checks"]}
+    bad = []
+    if not branch.get("protected") and not any(r["type"] == "pull_request" for r in rules):
+        bad.append("main is not protected on GitHub; an unattended agent could push to it")
+    if CHECK not in required:
+        bad.append(f"main does not require the check `{CHECK}`; a pull request can be merged while CI is red or never ran")
+    if private and settings.get("visibility") != "PRIVATE":
+        bad.append(f"the repository is {str(settings.get('visibility')).lower()}, and D-15 says it is private because it holds a customer's files")
+    return bad
+
+
+def github(repo: Repo) -> list[str]:
+    wanted = re.search(r"^\| D-15 \| The repository is private\b", repo.on(repo.main_ref(), DECISIONS) or "", re.M)
+    return github_problems(gh(repo, "api", "repos/{owner}/{repo}/branches/main"), gh(repo, "api", "repos/{owner}/{repo}/rules/branches/main"),
+                           gh(repo, "repo", "view", "--json", "visibility"), bool(wanted))
+
+
 def main(argv: list[str] | None = None) -> int:
     for s in (sys.stdout, sys.stderr):
         if hasattr(s, "reconfigure"):
@@ -370,6 +412,7 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--branch")
     s = sub.add_parser("stamp")
     s.add_argument("--verify", action="store_true")
+    sub.add_parser("github")
     a = p.parse_args(argv)
     repo = Repo(a.repo)
     try:
@@ -381,6 +424,10 @@ def main(argv: list[str] | None = None) -> int:
             return backlog(repo, a.against, a.branch)
         if a.what == "protected":
             return protected(repo, a.against or repo.main_ref(), a.branch)
+        if a.what == "github":
+            bad = github(repo)
+            print("\n".join([*bad, "How to set it: docs/setup/first-steps.md, step 3"]) if bad else "GitHub protects main as docs/spec/git-and-ci.md says")
+            return 1 if bad else 0
         return stamp(repo, a.verify)
     except Broken as e:
         print(f"check.py: {e}")

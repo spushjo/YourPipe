@@ -38,8 +38,13 @@ else:
 GH = r"""#!/usr/bin/env python3
 import json, os, sys
 plan = json.load(open(os.environ["FAKE_PLAN"]))
-if sys.argv[1] == "api":
-    print("true" if plan.get("ruleset" if "/rules/" in sys.argv[2] else "protected", "/rules/" not in sys.argv[2]) else "false")
+if sys.argv[1] == "api" and "/rules/" in sys.argv[2]:
+    print(json.dumps(plan.get("rules", [])))
+elif sys.argv[1] == "api":
+    on = plan.get("protected", True)
+    print(json.dumps({"protected": on, "protection": {"required_status_checks": {"contexts": plan.get("required", ["verify"]) if on else []}}}))
+elif sys.argv[1] == "repo":
+    print(json.dumps({"visibility": "PRIVATE"}))
 elif sys.argv[1] == "pr":
     print(json.dumps(plan.get("pulls", [])))
 """
@@ -84,7 +89,7 @@ class NightRun(unittest.TestCase):
         return [c["id"] for c in self.calls]
 
     def test_unsafe_conditions_start_nothing(self):
-        for change, words in (({"protected": False}, "not protected"), ({"bad_settings": True}, "invalid settings"), ({"version": "2.1.100"}, "older than")):
+        for change, words in (({"protected": False}, "not protected"), ({"required": []}, "does not require the check"), ({"bad_settings": True}, "invalid settings"), ({"version": "2.1.100"}, "older than")):
             with self.subTest(words):
                 self.plan = {"runs": {}} | change
                 r = self.night("--max", "3")
@@ -102,7 +107,7 @@ class NightRun(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
 
     def test_a_ruleset_counts_as_protection(self):
-        self.plan |= {"protected": False, "ruleset": True}
+        self.plan |= {"protected": False, "rules": json.loads((ROOT / ".github/main-ruleset.json").read_text(encoding="utf-8"))["rules"]}
         self.night("--max", "1")
         self.assertEqual(self.ids(), ["F-001"])
 
