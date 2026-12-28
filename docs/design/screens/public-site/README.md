@@ -1,6 +1,6 @@
 # Pictures: public pages
 
-What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798477486-def9` of the design. The two whole pages are nearly 4 000 pixels high: cut out the part you need, or the text can't be read.
+What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798478329-137b` of the design. The two whole pages are nearly 4 000 pixels high: cut out the part you need, or the text can't be read.
 
 The first page can be [played in the design](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-Home). "Play" in the dark bar switches the motion on where the computer has it switched off, and the design remembers it. The bar belongs to the design, not to the site. The key Escape leaves the playing there, so close the journal with its cross.
 

@@ -41,6 +41,7 @@ Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; 
 | --- | --- |
 | Dialogs, sheets and faded parts also have a motion for leaving | DTF lets them vanish, and one doesn't see where one is again |
 | The panel, `move`, `digit`, `highlight`, `notice` | DTF has no table, no panel and no figure that changes in front of the reader; they follow Telegram and Google |
+| Colours change in 150 ms, not in 100, and an entry of a menu is pressed for 150, not 140 | a shorter motion isn't recognised; with less motion DTF's times stay |
 | With less motion fades and colours stay; DTF switches everything off | they still say what has changed |
 | The bouncing sign and bar only on a phone, as in DTF; the ring only for a period that can be closed | a tool for work, not a feed |
 

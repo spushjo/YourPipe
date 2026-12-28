@@ -45,7 +45,7 @@ Button, RoundButton, IconButton, LinkButton, Field, Textarea, Checkbox, Radio, A
 ## How we know that they are the same
 
 - **Part against original.** DTF's bundle and the lifted parts run side by side through 81 cases: at rest, under the pointer, pressed, with the keyboard, while typing, opened, in both themes, at 360, 768, 1 000, 1 280 and 1 400 px. Compared are the elements, every computed style, every box, the picture pixel by pixel, and the motions. In 2 952 comparisons nothing differs. Pieces of a whole are compared with that whole.
-- **Board against parts.** On all 141 boards made of them, every part is compared with the same part standing alone, and no rule of a page touches one. The same check finds text that overflows, is cut off or lies on other text, contrast below 4.5 to 1, targets below 24 px and controls without a name.
+- **Board against parts.** On all 141 boards made of them, every part is compared with the same part standing alone, and no rule of a page touches one. The same check finds text that overflows, is cut off or lies on other text, contrast below 4.5 to 1, targets below 24 px, controls without a name and motions shorter than 150 ms.
 
 Not compared: Firefox and Safari, and DTF's parts that the product doesn't use.
 

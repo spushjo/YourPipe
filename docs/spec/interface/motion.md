@@ -13,7 +13,7 @@ Our users read long tables in the last days of a month. Motion may tell them thr
 
 1. **Nobody waits for motion.** The state changes at the click, the keyboard focus moves at the start, and clicks and keys are taken while something still moves.
 2. **The digits of a reported number never run.** Heat, volume, hours, temperatures, readings and money don't count up and don't roll: half-way through they would show a figure that no meter gave. A changed one is there at once and is lit ([`highlight`](#the-motions)). They may arrive with the part they stand in, a panel or a table, because then they are right from the first moment. Only counts of things roll: periods in a group, files, ticked rows.
-3. **Leaving is quicker than coming, small quicker than large.** What leaves needs no attention (Google). Nothing that one waits for takes longer than 250 ms.
+3. **Leaving is quicker than coming, small quicker than large.** What leaves needs no attention (Google). Nothing that one waits for takes longer than 250 ms, and nothing is shorter than 150: below that nobody recognises what moved, so a change takes 150 ms or happens at once (the owner, 28 December 2026). Shorter times stay only [with less motion](#with-less-motion).
 4. **Only what changes in front of the user moves.** What a page shows first comes as a whole, with one `fade`, and nothing in it moves by itself or one after another (Telegram). What arrived while the window was hidden is simply there. The moment of arrival counts, not that of the change: if one sees an old number after "Back" and the answer brings another, it changes before one's eyes and is lit.
 5. **One thing leads.** Of the parts that change at one click, one moves; the others only fade or change their colour. Two exceptions are written out below: [the last obstacle](motion-of-actions.md#the-last-obstacle) and [several periods at once](motion-of-actions.md#closing-several-periods).
 6. **A loop runs only while something is at work,** and stops with it.
@@ -39,8 +39,8 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 
 | Name | What one sees | ms | Curve | For | From |
 | --- | --- | --- | --- | --- | --- |
-| `tint` | a colour changes | 100 | linear | pointer over it, pressed, chosen, the border of a field, an inactive button that becomes active | DTF |
-| `press` | shrinks to 98 % and back | 140 | ease-out | an item of a menu | DTF |
+| `tint` | a colour changes | 150 | linear | pointer over it, pressed, chosen, the border of a field, an inactive button that becomes active | DTF, there 100 |
+| `press` | shrinks to 98 % and back | 150 | ease-out | an item of a menu | DTF, there 140 |
 | `turn` | the arrow turns by half | 180 | Out | beside everything that unfolds | DTF's time for the side column |
 | `line` | the line below the tabs slides to the chosen one and takes its width | 200 | ease | all tabs | DTF |
 | `shift` | the new content comes 24 px from the side one goes to, with a fade; the old is gone at once | 200 | Out | the arrows for the month, the period and the calendar's month | mine, after Google's pattern for neighbours |
@@ -102,12 +102,12 @@ The outline of the keyboard's focus appears at once: whoever goes through a page
 
 ## With less motion
 
-If the system asks for less motion, as Windows does when its animations are switched off, colours and fades stay, and what would glide, grow or turn is in its place at once. `highlight` stays. `skeleton` stands still. `spin` goes on, because a sign that stands still looks like work that has stopped. DTF switches everything off; Telegram keeps the fades, and here they still say what has changed.
+If the system asks for less motion, as Windows does when its animations are switched off, colours and fades stay, and what would glide, grow or turn is in its place at once. `tint` keeps DTF's 100 ms. `highlight` stays. `skeleton` stands still. `spin` goes on, because a sign that stands still looks like work that has stopped. DTF switches everything off; Telegram keeps the fades, and here they still say what has changed.
 
 ## How it is built
 
 - **No library.** CSS does all of it, with Vue's `<Transition>` and `<TransitionGroup>`; reka-ui sets `data-state` on its parts. Three things need script: `move` with the row that stays, `digit`, and the jump before a long ride. They stand in one file, use `element.animate` with the name of the motion as its `id`, and read there whether less motion is wanted.
-- **One place.** Times and curves are in `tokens.css`, under the names above: `--animate-<name>` and `--animate-<name>-out` for what runs as keyframes, `--transition-<name>` for what runs between two states. A component that needs another value needs another entry in [the table](#the-motions) first. WTrain's `tokens.css` already has `fade`, `dialog`, `sheet`, `skeleton`, `spin`, `tab` and `tab-bar` with these values; its `pop` and `draw` are others and are replaced.
+- **One place.** Times and curves are in `tokens.css`, under the names above: `--animate-<name>` and `--animate-<name>-out` for what runs as keyframes, `--transition-<name>` for what runs between two states. A component that needs another value needs another entry in [the table](#the-motions) first, of at least 150 ms. WTrain's `tokens.css` already has `fade`, `dialog`, `sheet`, `skeleton`, `spin`, `tab` and `tab-bar` with these values; its `pop` and `draw` are others and are replaced.
 - **Keyframes or transition.** reka-ui removes a menu or a dialog at once unless an animation with keyframes runs on it, and doesn't wait for a transition (`usePresence.ts` in 2.13.0). `panel`, `bar`, `unfold`, `notice`, `tint`, `turn`, `line` and `progress` are transitions, because only those can turn round half-way. All others in CSS are keyframes.
 - **What may be animated:** `translate`, `scale`, `rotate`, `opacity`, colours, and `filter` for the small signs of `swap`. `line` and `progress` move and scale their line, they don't change its width. Height only in `unfold`, which is for parts of a page such as a few lines, a form or the chart, never for a table. Never margins or columns: the browser would lay out 34 rows anew for every frame.
 - **Menus grow from their button** through `--reka-popper-transform-origin`.
