@@ -1,6 +1,6 @@
 # Pictures: public pages
 
-What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798454524-81e5` of the design. Most show a whole page and are several thousand pixels high: cut out the part you need, or the text can't be read.
+What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798454657-a68a` of the design. Most show a whole page and are several thousand pixels high: cut out the part you need, or the text can't be read.
 
 All of it can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above a board, then scroll. "Play" switches the motion on where the computer has it switched off, and the design remembers it. Dark bars above a page belong to the design, not to the site. The phone has two boards that scroll.
 
@@ -21,6 +21,7 @@ And what one sees only by using them:
 | [page-piles.png](page-piles.png) | scene 4 when the piles start to rise, after 0.3 and after 0.6 s |
 | [page-price.png](page-price.png) | scene 5 at rest, on the way from month to year, and from building to meter |
 | [page-sent.png](page-sent.png) | scene 3 with the edge at the right: the journal that was sent |
+| [page-phone-motion.png](page-phone-motion.png) | scene 1 on a phone: when the page opens, 0.9 s after its sheets came into view, and at the end |
 | [page-phone-states.png](page-phone-states.png) | on a phone: the menu, scene 2 before, after and with the added building, scene 3 with the edge at both ends, the price per year |
 | [guide-phone-moved.png](guide-phone-moved.png) | the form on a phone at rest, moved sideways, and with V2 pressed |
 

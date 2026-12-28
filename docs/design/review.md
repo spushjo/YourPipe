@@ -80,4 +80,6 @@ Measured by script on all of these pictures, in both themes: every text has at l
 
 What the reviewer left to taste: on a phone the picture of scene 1 begins below the first window; the pill "Черновик" is the only one of its kind; the settings on the guide's form are small, as on paper.
 
-**Not checked:** Safari and Firefox, real phones, a screen reader, and the motion at the new widths other than by playing it in Chrome's own frame of 390 px.
+The first page can be played at 1 280 px and on a board as large as a phone; the boards at the other widths are still pictures. On the phone scene 1 used to play while its sheets were still below the window. It now waits until they are seen, which a script tested in four windows.
+
+**Not checked:** Safari and Firefox, real phones, a screen reader, the motion at 768 and 1 920 px, and the limits for the weight and speed of a page, which only the built page can show.

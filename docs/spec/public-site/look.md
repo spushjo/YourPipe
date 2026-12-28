@@ -33,7 +33,7 @@ The sheet of scene 1 is the [printed form](../modules/journals/form.md#what-stan
 
 ## The other pages
 
-They use one scene of these at most and are otherwise made of text, tables and drawings of the form. What a part is about stands at the left in a third of the width, what it says at the right; so the headings alone tell the page. Text is at most 760 px wide, the larger sentence below a headline 940, so both have about 70 letters in a line. Every page ends as the first one does. `/vozmozhnosti/` follows one month along a line.
+They use one scene of these at most and are otherwise made of text, tables and drawings of the form. What a part is about stands at the left in a third of the width, what it says at the right. Text is at most 760 px wide, the larger sentence below a headline 940. Every page ends as the first one does. `/vozmozhnosti/` follows one month along a line.
 
 `/zhurnal-ucheta-tepla/` has the form on blue. A press on a column, on its head or on any of its cells, colours it and explains it in a strip above the form; its head is a button for the keyboard. The strip stays at the upper edge of the window as long as the form is in sight, because the form is taller than most windows, and it has one height for all sentences, so that nothing moves. At first М1 is chosen, where the form is wider than the window НС, because М1 isn't in sight there.
 
@@ -61,7 +61,7 @@ The owner found words on the first page that could not be read (28 December 2026
 
 The owner found the first version of the motion clunky and distracting (28 December 2026): sheets that turned, lines that flew in arcs, marks that were stamped, a heap that sorted itself. These rules come from that.
 
-1. **By itself only two things move, each once:** scene 1 when the page opens, and the piles of scene 4 when 35 % of them is first in view; piles that are in view when the page opens stand at once. Everything else answers the visitor.
+1. **By itself only two things move, each once:** scene 1 when the page opens, and the piles of scene 4 when 35 % of them is first in view; below 1 000 px scene 1 waits for that too, because its sheets lie below the words; piles that are in view when the page opens stand at once. Everything else answers the visitor.
 2. **Straight and flat.** Nothing turns, tumbles, bounces or grows beyond its size. A picked-up sheet straightens and stays under the hand.
 3. **Numbers and text stand still.** They are uncovered or fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for).
 4. **Two curves, and one for the switch.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for long ways and for what pushes other things; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for short answers. A switch and its ring have the curve of Google's Material for the same part, "Slide", `cubic-bezier(0.3, 0, 0, 1)`.

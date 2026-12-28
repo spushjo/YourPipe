@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798454524-81e5`: 131 boards on 9 pages, 6 on a tenth that [move](motion.md), and 24 on an eleventh with the [public pages](screens/public-site/README.md) |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798454657-a68a`: 131 boards on 9 pages, 6 on a tenth that [move](motion.md), and 24 on an eleventh with the [public pages](screens/public-site/README.md) |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
