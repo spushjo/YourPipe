@@ -37,7 +37,7 @@ One folder for each group of pages. Its list says which state each picture shows
 | [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [For platform administrators](../spec/interface/other-pages.md#for-platform-administrators) |
 | [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [The frame of the product](../spec/interface/frame.md) |
 
-The public pages have two [proposals for the first page](screens/public-site/README.md), of which the owner has still to choose. The other pages, the widths and the dark theme are drawn after that by `/screens public pages`.
+The public pages have [a first page](screens/public-site/README.md), put together from two proposals and not approved yet. The other pages, the widths and the dark theme are drawn after that by `/screens public pages`.
 
 ## What is made up in the pictures
 

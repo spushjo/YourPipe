@@ -26,3 +26,23 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
+
+## The first public page
+
+There is no DTF picture to compare with. The `design-reviewer` got every scene with its row in [Look of the public pages](../spec/public-site/look.md) and two screens of the product, and judged whether the scene says what its row says, looks like the same company, and is legible. A scene passes with 4 of 5 in every column.
+
+The page was put together from two proposals. After three rounds five of the seven scenes had passed in A and three in B; the owner then chose scene by scene. This is [the page that came of it](screens/public-site/page.png):
+
+| Scene | First round | Second round |
+| --- | --- | --- |
+| 1. File to journal | failed: the estimated days too small to see, the sheet unlike the form | pass |
+| 2. A heap of files | failed: six files drawn and seven counted, sheets covering each other's numbers, a button as heavy as the one for the trial | pass |
+| 3. The days came later | failed: "расчёт" beside figures that were real by then; nothing said that the edge can be moved | pass |
+| 4. All buildings | failed: a sentence that didn't fit the three groups | pass |
+| 5. Price | pass | not scored again, unchanged but for the ring |
+| 6. Trust | pass | pass |
+| 7. Questions, the end | pass | pass for the end; the questions are unchanged but for one word |
+
+After the second round four small things were corrected and **not scored again**: a button 3 px past the margin, a touched letter on a sheet, the pole of the flag, and the width of the mark in scene 3.
+
+What the reviewer still found and left to taste: scenes 3, 4 and the questions are centred while the others stand at the left; the grey ground of scene 2 runs into scene 3; the sheets of the urgent pile are larger than the others; the figures on the first sheet are small, about 9 px.

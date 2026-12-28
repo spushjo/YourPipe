@@ -65,6 +65,7 @@ The proxy leads from `/` to `/start` when the browser has the cookie `yp_in` ([w
 | `mean_with_zeros` | the mean supply temperature as it would be with the two empty rows counted as 0, beside the right one |
 | `point_61` | a period with two days that lost 10 hours each: the heat with both causes, and the correction |
 | `replacement` | a meter replaced on 12 November: two periods, the gap, both openings |
+| `street` | seven made-up buildings for scene 2: address, serial number, name of the file and the days in it. The seventh number belongs to no meter |
 | `month` | 120 made-up buildings for the scene of the heap, each with address and group, and the numbers of the groups |
 
 ### Prices on a page

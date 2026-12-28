@@ -1,17 +1,32 @@
 # Pictures: public pages
 
-Two proposals for the first page; **neither is chosen yet, so nothing may be built from them**. What stands on the page is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. Both show all seven scenes with the same texts and figures at 1 280 px in the light theme. They can be played on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public) of the design: press the small triangle above a board, then "Play the first scene", then scroll. The dark bar above each page belongs to the design, not to the site.
+The first page, put together from two proposals as the owner chose scene by scene. **It isn't approved yet, and nothing may be built from it:** the other widths, the dark theme and the other pages are still missing. What stands on the page is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts.
 
-These pictures are of version `1798382507-047c` of the design.
+It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play the first scene", then scroll. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798444674-6b98` of the design, at 1 280 px in the light theme.
 
-| Proposal | Pictures |
+| Picture | Shows |
 | --- | --- |
-| A, paper: the supplier's form as a sheet with the file lying under it, on pale blue | [the whole page](proposal-a.png), [the first scene at 0.3, 1.3, 2.5, 3.9 and 5 s](proposal-a-motion.png), what a [typed](proposal-a-typed.png) and a [repeated](proposal-a-repeated.png) value answer |
-| B, layers: a drawing in full blue, the file below, the journal above, a thread for each day | [the whole page](proposal-b.png), [the first scene at the same moments](proposal-b-motion.png), what a [typed](proposal-b-typed.png) and a [repeated](proposal-b-repeated.png) value answer |
+| [page.png](page.png) | the whole page at rest |
+| [page-motion.png](page-motion.png) | scene 1 at 0.3, 1.3, 2.5, 3.9 and 5 s |
+| [page-street.png](page-street.png) | scene 2 while the files fly, when all are thrown, and after "Добавить прибор" |
+| [page-sent.png](page-sent.png) | scene 3 with the edge at the right: the journal that was sent |
+
+## Where each scene comes from
+
+| Scene | From |
+| --- | --- |
+| 1. From the file to the journal | proposal B, blue with the headline in two lines; the sheet and the file are the paper of proposal A |
+| 2. A heap of files | new; it takes the place of "Ask any number", which the owner wanted in neither version |
+| 3. The meter's days came later | B |
+| 4. All buildings at once | B, with piles of paper in place of smooth blocks |
+| 5. What it costs | A |
+| 6. Whom one trusts | A, with a flag in place of the pin, so that the drawing says Russia and not only "a place" |
+| 7. Questions; the end | questions from B, the end from A |
 
 ## What is made up
 
 - The month, 24.10 to 23.11.2026: organisation, building, serial number, person, file and all readings. The totals, masses and estimated days were computed from them with the project's own rules, `tools/reference/rules.py`. Below the first scene stands "Данные выдуманы".
+- The seven houses of scene 2 with their serial numbers, files and numbers of days.
 - 120 buildings, of which 9 need a decision, 26 wait for readings and 85 are ready.
 - 500 ₽ a month and 5 000 ₽ a year for a building, 300 ₽ and 3 000 ₽ for a meter, as on the pictures of the [subscription](../subscription/README.md). Neither is a decision about the price.
 - The seller, its numbers, address and telephone in the foot are placeholders.
