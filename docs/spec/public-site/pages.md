@@ -61,13 +61,13 @@ The proxy leads from `/` to `/start` when the browser has the cookie `yp_in` ([w
 | In `site.json` | Holds |
 | --- | --- |
 | `building` | ООО «Образец», ул. Садовая, 12, Эльф-03 № 00012345, "Ввод 1", the keeper "О. Белова". All made up |
-| `november` | 24 October to 23 November 2026 with closing day 23: 31 days, of which the last two are estimated and one is typed with the reason "показания с табло"; totals, means, closing readings; the line of the file for each day |
+| `november` | 24 October to 23 November 2026 with closing day 23: 31 days, of which the last two are estimated and one is typed with the reason "по табло прибора"; totals, means, closing readings; the line of the file for each day |
 | `november_corrected` | the same after the two real days came, with the differences: both days, heat, volume, mass, closing reading |
 | `mean_with_zeros` | the mean supply temperature as it would be with the two empty rows counted as 0, beside the right one |
 | `point_61` | a period with two days that lost 10 hours each: the heat with both causes, and the correction |
 | `replacement` | a meter replaced on 12 November: two periods, the gap, both openings |
-| `street` | seven made-up buildings for scene 2: address, serial number, name of the file and the days in it. The seventh number belongs to no meter |
-| `month` | 120 made-up buildings for the scene of the heap, each with address and group, and the numbers of the groups |
+| `company` | the six made-up buildings of scene 1 with address, serial number, heat and estimated days, and the wrong day of the first with its neighbours; for step 1 of scene 2 five files with their names and days, the fifth with a number that belongs to no meter; for step 2 the three rows that can't be read, before and after |
+| `groups` | the three groups of 120 made-up buildings for scene 3 with their numbers, and three addresses of each |
 
 ### Prices on a page
 
@@ -95,8 +95,8 @@ No service of others counts our visitors in the first version: it would need a c
 | Addresses | the `Caddyfile`, the router and the tables here and in [Addresses](../interface/frontend.md#addresses) name the same |
 | Way in | with the cookie `/` leads to `/start`; after signing out it doesn't; from an article to a finished sign-up, whose count then names the article |
 | Weight and speed | the [table of limits](look.md#how-heavy-it-may-be), for each page |
-| Look | pictures at 360, 768, 1 280 and 1 920 px in both themes, compared by `design-reviewer` with the approved ones; five pictures over the length of each scene, looked at by the session |
-| Reach | axe in both themes; scenes 2 and 3 by keyboard; with less motion |
+| Look | pictures at 360, 768, 1 280 and 1 920 px in both themes, compared by `design-reviewer` with the approved ones; every state one can press on the first page, looked at by the session |
+| Reach | axe in both themes; scenes 1, 2, 3 and 5 by keyboard, the panel and the dialog with Escape; with less motion |
 | Figures | every number with a unit in the finished HTML is either [marked and equal to its source](#where-the-figures-come-from) or on the short list of terms; any other fails |
 | Prices | with a script, while the answer waits, after it failed, and without a script: [what stands there](#prices-on-a-page) |
 

@@ -38,13 +38,12 @@ Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; 
 
 ## The public pages
 
-They have to look like the same company, not like the same screen: they are read once, by somebody who doesn't know the product.
+They look like the product, because whoever signs up comes from one into the other. What differs:
 
 | What | Why |
 | --- | --- |
-| Headlines up to 88 px and texts of 20 px, larger than any of DTF's | one sentence has to be read from far, not a table |
-| Full grounds in `accent` and `brand-header`; the button on blue is white | the blue of the product is what one remembers. White on `accent` has 5.9 to 1, on the dark theme's `accent-strongest` 5.6 |
-| Sheets with square corners | they are paper; everything one can press is round as in DTF |
-| Links in a text have the colour of the text and a line below | blue ones can't be read on the blue ground, and one page would have two kinds |
-| Paper is white in the dark theme too, a little dimmer | it shows what is printed |
-| Buttons of 44, 56 and 64 px | they are pressed by thumbs, by people who are here for the first time |
+| Headlines of 58 px on the first window and 36 px over a part, larger than any of DTF's | one sentence has to be read before anything else on the page |
+| `brand-header` behind the whole first window and behind the end, not only the bar | it is the light blue of the product's bar, and it lifts the window of the product from the page |
+| Corners of 32 px on the window of the product and on the end | the surfaces inside have 24, and the space between them is 8 to 12 |
+| Buttons for the trial are 48 px high, those inside the pictures 34 as in the product | one action has to be heavier than all others |
+| The sheet of the journal is white in the dark theme too | it shows what is printed |

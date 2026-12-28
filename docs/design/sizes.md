@@ -32,32 +32,22 @@ Measured in a browser on dtf.ru and in DTF's own render, then at 58 points on ou
 
 ## The public pages
 
-DTF has no such pages, so these are our own sizes, measured on our boards. The content is 1 360 px wide at most, with 40 px at the sides, on a phone 16.
+DTF has no such pages, so these are our own sizes, measured on our board at 1 280 px. The content is 1 200 px wide at most, with 40 px at the sides. Everything not named here has the size it has in the product.
 
-| Part | 1 280 px | 768 px | 360 px |
-| --- | --- | --- | --- |
-| **Head** | 76 high | the same | 64 high |
-| **Its button** | 44 high, 17/17/500 | the same | 40 high, 15/17/500 |
-| **Its links** | 44 high, 17/26, corners 22 | in the menu, whose button is 44×44 | the same |
-| **Name** | 22/28/700 | the same | the same |
-| **Headline of the first page** | 88/86/500 | 71/69 | 48/47 |
-| **Headline of prices** | 112 | 77 | 61 |
-| **Headline of other pages** | 72/72/500 | 61/61 | 38/40 |
-| **Heading of a scene** | 72/74/500 | 57/59 | 40/41 |
-| **Heading of a part** | 40/46/500 | the same | 30/35 |
-| **Sentence below a headline** | 20/30, on other pages 28/40 | the same | 17/26, 21/30 |
-| **Text** | 20/30, 760 wide at most | the same | 17/26 |
-| **Main button** | 64 high, 20/20/500, corners 32 | the same | 56 high, the whole width |
-| **Lighter button** | 56 high | the same | the same |
-| **Switch of two** | 56 high, halves of 122×48, 20/24/500 | the same | the same |
-| **Field** | 150×72, 32/24/500, corners 24 | the same | the same |
-| **Card of scene 3** | corners 32 | 32 | 24 |
-| **Sheet with a file** | 134×166 | the same | 102×126 |
-| **Question** | 80 high, 24/32/500, corners 24 | the same | 68 high, 18/24, corners 20 |
-| **Last heading** | 88/86/500 | 58/57 | 43/42 |
-| **Links at the foot** | 15/22, 32 high | the same | 36 high |
-| **Form of the guide** | 1 200 wide, rows of 24, 13/18 | 1 184 wide, moves | the same |
-| **Strip with the explanation** | 122 high, name 28/34/500, text 20/28 | 158 high | 186 high, 24/30, 17/25 |
-| **Rows of an article's table** | 44 high, 19/24 | 16 | 14 |
-| **Term as a line** | bars of 64 | the same | 52 |
-| **Headings of a legal text** | 28/36/500; contents 17/24, 36 high | the same | 24/30; 44 high |
+| Part | 1 280 px | Between 1 000 and 1 200 px |
+| --- | --- | --- |
+| **Bar** | 60 high; links 42 high, 15/22/500, corners 21 | the same |
+| **Headline of the first page** | 58/62/500 | 50/54; in a window lower than 640 px 46/50 |
+| **Sentence beside it** | 19/28 | 17/26 |
+| **Button for the trial** | 48 high, corners 24; in the bar 34 high | the same |
+| **Window of the product** | corners 32, left column 210 wide | 176 |
+| **Row of its table** | 58 high | the same |
+| **Panel of a day** | 344 wide, 8 beside the table | 328 |
+| **Heading of a part** | 36/42/500, 72 above, 28 below | the same |
+| **Step** | 56 high, number 28, name 17/24/500, sentence 17/26 | sentence 15/22 |
+| **Surface of a step** | at least 470 high, padding 28 | the same |
+| **Card** | padding 28, title 22/28/500, text 17/26 | the same |
+| **Group that opens** | 72 high, 19/26, number 28/34/500 | the same |
+| **Sum of the price** | 36/42/500 | the same |
+| **Question** | 64 high, 19/26/500 | the same |
+| **End** | padding 48, headline 36/42/500 | the same |

@@ -31,21 +31,18 @@ Read this when: you need a component DTF doesn't have, or are about to make one.
 
 ## On the public pages only
 
-They use DTF's colours, its text face and its buttons, and the parts below. What each says is in [Look of the public pages](../spec/public-site/look.md), its sizes in [Sizes](sizes.md#the-public-pages).
+A public page is made of the parts above. The bar, the page of the month, the panel of a day, tables, marks, the drop field, a raw line of a file, charts, radios, fields, islands and buttons are the product's own. What each part says is in [Look of the public pages](../spec/public-site/look.md), its sizes in [Sizes](sizes.md#the-public-pages). Added are:
 
 | Component | Made from |
 | --- | --- |
-| **Head** | the name in 22/28/700, DTF's text links, its round Button. It isn't a bar and doesn't stay: the page is read, not worked in |
-| **Menu of the head** | PopoverMenu's surface with rows of 48 px, the button at the end. The sign of three lines becomes a cross. A `<details>`, so it opens without a script |
-| **Sheet of paper** | white, square, with a shadow. The journal, its clips, the file, the price list and the examples are all this one part; the journal and its clips also have the lines and the face of the printed form |
-| **Switch of two** | a field in `background` with two halves of equal width, the chosen one filled with `accent`, which slides |
-| **Ring round a price** | an uneven line in `accent`, as if drawn by hand, round the figure alone |
-| **Edge one can move** | a line in `accent` with a round handle, on a phone at its lower end so that no thumb covers the figures; underneath is an `<input type="range">` |
-| **Street** | houses in `brand-header`, in the product's blues once their file has come; the missing one is a dashed outline |
-| **Facts with a drawing** | drawings of our own in the same blues with black lines; title 26/32/500, a sentence below |
-| **Question** | a Surface in `background`, the whole row is the button; the height of the answer moves |
-| **Form with explained columns** | the sheet of paper; the head of each column is a button. The chosen column is on `brand-header`, its head on `accent`, also in the dark theme, because the paper stays light. The explanation is a strip on the blue ground that stays at the upper edge |
-| **Clip of the form** | two or three rows of the sheet, with the ring round what the check found |
-| **Term as a line** | bars in `brand-header` and `accent` with four ticks; on a phone the ticks stand below each other |
-| **Row of a page** | what it is about at the left in a third of the width, what it says at the right |
-| **Page of a legal text** | the same row; the contents at the left stay while one reads. "Черновик" is a pill in `text-primary`, because nobody may take the draft for the text that counts |
+| **Bar of the site** | the product's bar in `brand-header`, 60 high. In place of search and avatar it has DTF's text links, "Войти" and the primary button of 34 px. It stays while one scrolls. Below 1 000 px the links lie in a PopoverMenu behind a round Button, a `<details>` that opens without a script |
+| **Window of the product** | the ground of the product with corners of 32 and `shadow-floating`, in it the left column and the page of the month. The six rows, the header and the panel are the product's, with nothing smaller |
+| **Steps one can choose** | the product's left column with the round numbers of the steps. The chosen one is a surface with its sentence below, the number filled with `accent`; the surface beside it shows this step |
+| **Small sheet** | the printed journal, whole and scaled to its field, on `brand-header`. It is a button that opens the dialog |
+| **Cut-out of the sheet** | paper with corners of 16 and a shadow over the lower corner of the small sheet: three days and the total, 15/22, with the lines and marks of the printed form |
+| **Journal to read** | DTF's Modal as large as the window allows, with the header of an island; the sheet is as wide as the dialog, at least 768 px |
+| **Group that opens** | a row of 72 px with the sign of the state, a name and a number of 28/34; the buildings below it are uncovered. One at a time |
+| **Fact** | an icon of 28 px in `accent` above a title and a sentence; four in one surface with lines between them |
+| **Number with a slider** | the product's field, under it a line of 4 px with a round handle of 24 in `accent` |
+| **Question** | a row of a surface, 64 high, with the chevron; the whole row is the button |
+| **Switch of the theme** | two words on `button-minimal-hover`, the chosen one on `background-content` with a line round it |
