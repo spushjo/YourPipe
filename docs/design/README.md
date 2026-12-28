@@ -8,14 +8,14 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798458868-24d4`: 131 boards on 9 pages, 6 on a tenth that [move](motion.md), and 2 on an eleventh with the [first public page](screens/public-site/README.md). The last page, "Public pages, the rejected look", is not approved |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798477486-def9`: 131 boards on 9 pages, 6 on another that [move](motion.md), 2 with the [first public page](screens/public-site/README.md) and 2 with [all parts](parts.md). The last page, "Public pages, the rejected look", is not approved |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
 
 | You want to | Read |
 | --- | --- |
-| build or change a page | its [pictures](#pictures) and [Sizes of DTF's parts](sizes.md) |
+| build or change a page | its [pictures](#pictures), [DTF's parts, taken apart](parts.md) and [their sizes](sizes.md) |
 | use or make a component DTF doesn't have | [New components](components.md) |
 | know whether a difference from DTF is meant | [Where we leave DTF](departures.md) |
 | see how something moves | [Motion to play](motion.md) |

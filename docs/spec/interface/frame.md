@@ -61,7 +61,7 @@ Motion shows where a part came from, that a click was taken, and what has just c
 
 ## DTF parts
 
-DTF was made for a site with posts. What it has is used as it is, in [its own sizes](../../design/sizes.md); what it lacks is made from its parts and recorded in [New components](../../design/components.md) first.
+DTF was made for a site with posts. What it has is used as it is, [taken from its files](../../design/parts.md) in [its own sizes](../../design/sizes.md); what it lacks is made from its parts and recorded in [New components](../../design/components.md) first.
 
 | Part of our screens | Made from |
 | --- | --- |

@@ -1,7 +1,32 @@
 # The review
 
-Summary: what `design-reviewer` scored, what failed in its last round, and which pictures nobody has scored since they were corrected.
+Summary: how the screens were checked: the parts and boards by script, the earlier pictures by `design-reviewer`, and what nobody has checked.
 Read this when: you doubt a picture, or review the screens again.
+
+## All screens made of DTF's own parts
+
+On 28 December 2026 the owner saw that some components had drifted from DTF. All 139 boards of the product and of the first public page were built again from parts taken out of DTF's files, and every picture here was rendered again. [DTF's parts, taken apart](parts.md#how-we-know-that-they-are-the-same) says how the parts and the boards are compared.
+
+- **Used by hand,** by a script that presses, types and drags: the boards that move, 43 checks, and the first public page, 299 checks at 1 280, 1 097, 768 and 390 px, with and without motion. The last run found nothing. The page and one board that moves were also played in Chrome on the owner's computer.
+- **Every text against its earlier version,** by a script on all 139 boards, 23 000 texts: its words, place, size, weight and colour. It found what the eye had passed over: the roles were gone from the organisation's menu, the chosen row from the search, and the button of the search, the cross of a notice and two links had no name for a screen reader. All of it is back, and the check of the boards now refuses a control without a name.
+- **Looked at** beside the picture it replaces: about half of the boards, of every kind.
+- **No reviewer has scored the rebuilt pictures,** because the owner wants none. The scores below are those of the pictures before.
+
+What one can see of it, all of it now as in DTF; no text and no figure has changed:
+
+| Where | Before | Now |
+| --- | --- | --- |
+| Name of the organisation in the top bar | 17/26/500 | 15/22/400 |
+| Title that stands alone above a page: files, the organisation, houses while there are none | a surface of 74 with 20/26/500 | a strip of 56 with 17/26/500 |
+| "Показать ещё" | black, medium | a blue link |
+| Numbers behind the names of tabs | medium | regular |
+| Search | began where the arrow back stands | begins behind it |
+| Menu of a period, menu of organisations | a line before the last entry | none |
+| Account menu | "как в системе" at the right | below "Оформление" |
+| Notice of two lines | sign and link in its middle | at its first line |
+| Phone, a strip with buttons | the buttons below the title | one short button beside it, several at the end of the surface |
+
+## The rounds of the reviewer
 
 The studio's `design-reviewer` compared pictures with DTF's own at the same width. The first version had three rounds, in each only what had failed or changed. It didn't notice the drift in sizes, because it judges pictures by eye. So all boards were measured and redrawn, and then it scored a selection twice more.
 

@@ -21,7 +21,7 @@ Read this when: you need a component DTF doesn't have, or are about to make one.
 | **Bar for ticked rows, short notice** | PopoverMenu's surface and shadow; the notice has Alert's sign and a button to close or repeat |
 | **Strip under the top bar** | `background-warning` over the whole width, one line, one button on `background-content`. Alert's filled red sign where something is wrong, a neutral sign otherwise. In the dark theme what is wrong stands on `negative-subtle`. In a support session the strip and a frame round the page have a line in DTF's rating colour |
 | **Sentences on a page** | 15/22, the size DTF gives to details; in settings and in a dialog 17/26 |
-| **Page for signing in** | DTF's dialog for signing in as a page: one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width; corners as a dialog, title 22/30/500 in the middle, labels above the fields as in our dialogs, fields and button of 48 px |
+| **Page for signing in** | DTF's dialog for signing in as a page: one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width; corners as a dialog, title 22/30/500 in the middle, labels above the fields as in our dialogs, a field of 50 px, DTF's largest, and a button of 48 |
 | **Box for the consent** | DTF's Checkbox with its text in 17/26, the link in it as in any text. The error stands below as under a field. The sentence on the policy is a hint, 13/18 |
 | **Fields of a profile** | labels as in settings, hints in 13/18 below. The titles of columns in the sample are DTF's text links in 13/18, because a click puts them into a field; its numbers stand at the right and its last column fades where the table goes on |
 | **Message** | in the bell menu, on a phone a page: a sign for its kind, title 15/22, details 13/18. A new one has a medium title, a dot of 8 px in `accent` at the right and the word "новое" |
@@ -35,7 +35,7 @@ A public page is made of the parts above. The bar, the page of the month, the pa
 
 | Component | Made from |
 | --- | --- |
-| **Bar of the site** | the product's bar in `brand-header`, 60 high. In place of search and avatar it has DTF's text links, "Войти" and the primary button of 34 px. It stays while one scrolls. Below 1 000 px the links lie in a PopoverMenu behind a round Button, a `<details>` that opens without a script |
+| **Bar of the site** | the product's bar in `brand-header`, 60 high. In place of search and avatar it has DTF's transparent Buttons, "Войти" and the primary button, all of 34 px. It stays while one scrolls. Below 925 px the links lie in a PopoverMenu behind a round Button; on the site that is a `<details>` that opens without a script |
 | **Window of the product** | the ground of the product with corners of 32 and `shadow-floating`, in it the left column and the page of the month. The six rows, the header and the panel are the product's, with nothing smaller |
 | **Steps one can choose** | the product's left column with the round numbers of the steps. The chosen one is a surface with its sentence below, the number filled with `accent`; the surface beside it shows this step |
 | **Small sheet** | the printed journal, whole and scaled to its field, on `brand-header`. It is a button that opens the dialog |
