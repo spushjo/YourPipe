@@ -1,6 +1,6 @@
 # Look of the public pages
 
-Summary: what has to impress, the first page scene by scene, what moves on it and how, how far motion and pictures may go, and how heavy a page may be.
+Summary: what has to impress, the first page scene by scene, the other pages, narrow windows and the dark theme, what moves, how far that may go, and how heavy a page may be.
 Read this when: you draw a public page in `/screens`, or build one.
 
 Whom the pages have to convince is in [Public pages](pages.md#whom-it-has-to-convince). All of this is my own choice.
@@ -31,7 +31,22 @@ The sheet of scene 1 is the [printed form](../modules/journals/form.md#what-stan
 
 "Бросить все" is a lighter button than "Попробовать бесплатно", because [no other has the same weight](pages.md#whom-it-has-to-convince).
 
-Other pages use one scene of these at most and are otherwise made of text, tables and drawings of the form. `/vozmozhnosti/` follows one month along a line; `/zhurnal-ucheta-tepla/` has the form with every column explained at a touch.
+## The other pages
+
+They use one scene of these at most and are otherwise made of text, tables and drawings of the form. What a part is about stands at the left in a third of the width, what it says at the right; so the headings alone tell the page. Text is at most 760 px wide, the larger sentence below a headline 940, so both have about 70 letters in a line. Every page ends as the first one does. `/vozmozhnosti/` follows one month along a line.
+
+`/zhurnal-ucheta-tepla/` has the form on blue. A press on a column, on its head or on any of its cells, colours it and explains it in a strip above the form; its head is a button for the keyboard. The strip stays at the upper edge of the window as long as the form is in sight, because the form is taller than most windows, and it has one height for all sentences, so that nothing moves. At first М1 is chosen, where the form is wider than the window НС, because М1 isn't in sight there.
+
+## Narrow windows
+
+- **Below 1 000 px** a scene is one column, the words above their picture. The houses of scene 2 have their serial numbers below them, and one line below the street gives address, number and days of the house found last.
+- **Below 600 px** the journal of scene 1 has five columns (day, НС, V1, t1, heat), and the file lies above it, so that its name and first lines are seen. The six sheets lie in two rows, and a house carries the last four digits of its number. Scene 3 shows V1 and the heat.
+- **The form of the guide isn't made smaller than 1 184 px** below 1 000 px. One moves it sideways, and the dates stay in sight, in the readings and in the days.
+- **From 1 440 px on** only the grounds grow; the content keeps 1 360 px.
+
+## The dark theme
+
+Paper stays paper, a little dimmer (`#e6eaee`): it is a picture of what is printed. Everything else follows DTF's dark colours: the blue ground is `accent-strongest`, the light blue one `brand-header`. What changed in scene 3 stands on a darker field, not on a white one, which would outshine the headline. The houses are dark, and the windows of a house whose file has come are lit.
 
 ## Words that can always be read
 
@@ -39,7 +54,7 @@ The owner found words on the first page that could not be read (28 December 2026
 
 - **Contrast holds in every state:** at rest, under the pointer, pressed, with the keyboard on it, chosen. A link keeps its colour; under the pointer the field behind it gets darker on blue. The blue that DTF gives to a link under the pointer isn't used on these pages.
 - **No word crosses an edge:** a sheet, a neighbour's field or the edge of scene 3. The words come first, and the sheets get what is left of the window. In scene 1 the words have 515 px at the left, and the sheets shrink in a window narrower than 1 141 px. Below 1 200 px "Как проходит месяц" stands under the button.
-- **What is large shrinks with the window:** the headlines of scene 1 and of the end are 6.875 % of its width, at most 88 px; the figures of scene 3 are 2.05 %, at most 26 px, and the two labels above them 1.72 %, at most 22 px. How the page looks below 1 000 px is still to be drawn.
+- **What is large shrinks with the window:** the headlines of scene 1 and of the end are 6.875 % of its width, at most 88 px; the figures of scene 3 are 2.05 %, at most 26 px, and the two labels above them 1.72 %, at most 22 px.
 - **It is measured on the picture, not in the styles:** make the words invisible, photograph the page, and take the contrast of each word with what lies behind it, at several widths and in every state. A check that reads the styles doesn't see that a sheet lies there.
 
 ## What moves on the first page
@@ -60,9 +75,10 @@ The owner found the first version of the motion clunky and distracting (28 Decem
 | `site-lift` | a sheet rises by 4 px under the pointer; picked up, it straightens | 200 | Out | scene 2 |
 | `site-throw` | the sheet goes straight to its house, down to 30 % of its size, and fades over the last third | 520; with "Бросить все" the next one starts 70 later | Even | scene 2 |
 | `site-build` | the house fills from the ground up; it starts at 60 % of `site-throw`, so that both are one movement. "Ещё раз" empties it in 300 | 700 | Out | scene 2 |
-| `site-note` | what is new at its place fades in: a tick with its days, a sentence, a button or its other label, sheets that are back, the sum and its label after a switch. The old is gone at once, so that no sum stands beside another choice than its own; while one types, the sum changes without motion | 200, the tick after 250; a tick or a sentence leaves in 120 | ease | scenes 2, 5 |
+| `site-note` | what is new at its place fades in: a tick with its days, a sentence, a button or its other label, sheets that are back, the sum and its label after a switch, what a column of the form holds. The old is gone at once, so that no sum stands beside another choice than its own; while one types, the sum changes without motion | 200, the tick after 250; a tick or a sentence leaves in 120 | ease | scenes 2, 5; the form of the guide |
 | `site-switch` | the blue field slides behind the words to the chosen side; the words stand still, and their colour changes in 150. In step with it the ring goes from price to price. Pressed again half-way, both turn round from where they are | 250 | Slide | scene 5; the switch for the theme in the foot |
 | `site-open` | the answer is uncovered from above and pushes what is below it; its words stand still and fade in, in 280, out in 160. The arrow turns in the same time. Pressed again half-way, it turns round from where it is | 300 / 240 | Even | scene 7 |
+| `site-menu` | the menu comes down by 8 px and fades in; it goes at once, by Esc, a press outside it or a choice | 200 | Out | the head below 925 px |
 | `site-edge` | the edge goes on to one of its two places when it is let go or a key is pressed; pressed far from it, it comes to the hand in 180 on Out | 420 | Even | scene 3 |
 | `site-pile` | the piles rise from the floor to their height | 1 000 | Even | scene 4 |
 

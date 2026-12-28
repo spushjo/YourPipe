@@ -29,3 +29,35 @@ Measured in a browser on dtf.ru and in DTF's own render, then at 58 points on ou
 | **Page with nothing on it** | sign 45, title 17/26/500, text 15/22/400, 50 above and below |
 | **More of a list** | 17/26/500 with a chevron |
 | **Bar at the bottom of a phone** | 50 high, 16 from the sides, 8 from the edge, signs 28, on DTF's glass |
+
+## The public pages
+
+DTF has no such pages, so these are our own sizes, measured on our boards. The content is 1 360 px wide at most, with 40 px at the sides, on a phone 16.
+
+| Part | 1 280 px | 768 px | 360 px |
+| --- | --- | --- | --- |
+| **Head** | 76 high | the same | 64 high |
+| **Its button** | 44 high, 17/17/500 | the same | 40 high, 15/17/500 |
+| **Its links** | 44 high, 17/26, corners 22 | in the menu, whose button is 44×44 | the same |
+| **Name** | 22/28/700 | the same | the same |
+| **Headline of the first page** | 88/86/500 | 71/69 | 48/47 |
+| **Headline of prices** | 112 | 77 | 61 |
+| **Headline of other pages** | 72/72/500 | 61/61 | 38/40 |
+| **Heading of a scene** | 72/74/500 | 57/59 | 40/41 |
+| **Heading of a part** | 40/46/500 | the same | 30/35 |
+| **Sentence below a headline** | 20/30, on other pages 28/40 | the same | 17/26, 21/30 |
+| **Text** | 20/30, 760 wide at most | the same | 17/26 |
+| **Main button** | 64 high, 20/20/500, corners 32 | the same | 56 high, the whole width |
+| **Lighter button** | 56 high | the same | the same |
+| **Switch of two** | 56 high, halves of 122×48, 20/24/500 | the same | the same |
+| **Field** | 150×72, 32/24/500, corners 24 | the same | the same |
+| **Card of scene 3** | corners 32 | 32 | 24 |
+| **Sheet with a file** | 134×166 | the same | 102×126 |
+| **Question** | 80 high, 24/32/500, corners 24 | the same | 68 high, 18/24, corners 20 |
+| **Last heading** | 88/86/500 | 58/57 | 43/42 |
+| **Links at the foot** | 15/22, 32 high | the same | 36 high |
+| **Form of the guide** | 1 200 wide, rows of 24, 13/18 | 1 184 wide, moves | the same |
+| **Strip with the explanation** | 122 high, name 28/34/500, text 20/28 | 158 high | 186 high, 24/30, 17/25 |
+| **Rows of an article's table** | 44 high, 19/24 | 16 | 14 |
+| **Term as a line** | bars of 64 | the same | 52 |
+| **Headings of a legal text** | 28/36/500; contents 17/24, 36 high | the same | 24/30; 44 high |

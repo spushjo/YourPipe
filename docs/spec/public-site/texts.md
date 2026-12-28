@@ -17,7 +17,7 @@ They speak [as the interface does](../interface/texts.md#how-it-speaks): "вы",
 | 2, headline | Бросайте файлы кучей |
 | 2, sentence | Каждый файл сам найдёт свой дом: по номеру прибора внутри, а не по названию. |
 | 2, button; when none is left | Бросить все; Ещё раз |
-| 2, below a house; once its file has come | {address}, № {serial}; {n} день \| {n} дня \| {n} дней |
+| 2, below a house; once its file has come | {address}, № {serial}; {n} день \| {n} дня \| {n} дней. [In a narrow window](look.md#narrow-windows) № {serial} or its last four digits, and the rest for the last house only |
 | 2, below the outline; its button; once it is a house | Нет в списке; Добавить прибор; Новый дом |
 | 2, when all are thrown; after the button | Пять файлов нашли свой дом. Шестой ждёт: такого прибора в списке нет, и платформа спрашивает, а не угадывает; Все шесть файлов на своих местах |
 | 2, a file of one's own | Здесь файл не читается. Загрузите его в пробном периоде: 30 дней бесплатно |
@@ -57,16 +57,17 @@ The first answer follows the list of models: when a profile is published with th
 | --- | --- |
 | headline | Цены |
 | switches | За дом, За прибор; На месяц, На год |
-| in the table | {amount} ₽ за дом в месяц (and the same for the other three) |
+| in the table | {amount} ₽ за дом в месяц (and the same for the other three). On a phone only the amount: the heads of row and column say the rest |
 | a price that isn't set | Напишите нам, и мы назовём цену |
 | no prices came, or no script | Сейчас цены не видны. Обновите страницу или напишите нам: {support_email} |
 | trial | Первые 30 дней бесплатно: один дом, без карты |
-| what counts | Считаются дома или вводы, которые сейчас в работе. То, что в архиве, не считается. Замена прибора на том же вводе ничего не стоит. |
-| included | В каждую подписку входит всё: любое число сотрудников до 200, загрузка архивов, журналы, исправления, полная выгрузка. |
-| adding | Добавить дом можно в любой день: заплатите только за оставшиеся дни срока. |
-| renewing | Подписка на карту продлевается сама: галочка стоит с самого начала. Её можно снять при оплате или позже, в любой момент до списания. За три дня мы пришлём сумму и дату. |
-| paying | Картой на сайте или по счёту от организации. Чек придёт на почту. |
-| refund | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
+| Что считается | Считаются дома или вводы, которые сейчас в работе. То, что в архиве, не считается. Замена прибора на том же вводе ничего не стоит. |
+| Что входит | В каждую подписку входит всё: любое число сотрудников до 200, загрузка архивов, журналы, исправления, полная выгрузка. |
+| Как проходит срок подписки, a drawing of the term | При оплате картой. Дома, которые вы оплатили сразу; Добавленный дом. Начало срока; Добавили дом: Оплата за оставшиеся дни; За три дня: Письмо: сумма и дата; Конец срока: Продление |
+| Добавить дом | Добавить дом можно в любой день: заплатите только за оставшиеся дни срока. |
+| Продление | Подписка на карту продлевается сама: галочка стоит с самого начала. Её можно снять при оплате или позже, в любой момент до списания. За три дня мы пришлём сумму и дату. |
+| Оплата | Картой на сайте или по счёту от организации. Чек придёт на почту. |
+| Возврат | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
 
 Sources: D-05, D-23, D-26 to D-28, D-36 to D-38 and [Subscription](../modules/accounts/subscription.md). "Included" is C-01 to C-21.
 
@@ -106,10 +107,10 @@ How the archive is taken out of the device is not known to us. The page says it 
 
 | Part | Says | From |
 | --- | --- | --- |
-| Форма целиком | the made-up month in the form, with each column explained at a touch | [What stands in each cell](../modules/journals/form.md#what-stands-in-each-cell) |
-| Столбцы | what each is, its unit, where it comes from; the ones that usually stay empty | [glossary](../../discovery/glossary.md) |
+| Форма целиком | the made-up month in the whole form: head, settings of the meter, readings, days, signatures, the box of point 61. Each column is explained at a touch: "Нажмите на столбец, чтобы узнать, что в нём.", and where the form is wider than the window "Форму можно двигать вбок." The slips of the pen that the printed form keeps are corrected here, because a visitor would take them for ours | [What stands in each cell](../modules/journals/form.md#what-stands-in-each-cell) |
+| Столбцы | what each is, its unit, and its name in the archive of the Эльф-03, or "Считается", or for НС "Нет в архиве"; which totals are means; the ones that usually stay empty, by name only until a supplier says what they are | [glossary](../../discovery/glossary.md) |
 | Показания на начало и конец | opening plus the days is closing, and the next month begins there | I-04 |
-| Где чаще всего ошибаются | the five mistakes, one sentence and a link each: copied days, empty rows in means, hours lost shown as 0, m³ as tonnes, rounded readings. "Чаще всего" is not claimed: it says "Что стоит проверить" | E-01, E-03, E-05, E-06, E-08 |
+| Где чаще всего ошибаются | the five mistakes, each with a clip of the form, at most two sentences and a link: copied days, empty rows in means, hours lost shown as 0, m³ as tonnes, rounded readings. "Чаще всего" is not claimed: it says "Что стоит проверить" | E-01, E-03, E-05, E-06, E-08 |
 
 ### `/spravka/`
 
@@ -123,7 +124,11 @@ Each article: the answer in its first paragraph, then an example in figures, the
 | Средняя температура | Среднюю температуру считают по-разному. Мы берём простую среднюю за дни, в которые прибор работал и есть показания. Пустая строка, посчитанная как ноль, занижает среднюю при любом способе. | the example with and without empty rows; how to write the formula in Excel (`СРЗНАЧЕСЛИ`) | [Totals, means and the carry-over](../modules/periods/calculation.md#totals-means-and-the-carry-over), D-34, E-03. The article says that this is our rule until a supplier confirms it, that point 20 of the methodology weights by mass, and that one should ask the supplier which mean they expect (Q-21) |
 | Замена или сброс прибора | Запишите последний полный день старого прибора и показания нового на начало. Дни между ними не считаются. | the example; two journals in one month; the tonnes begin at 0 | [A meter that is replaced or reset](../modules/periods/closing.md#a-meter-that-is-replaced-or-reset), D-35 |
 
-At the end of every article: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."
+The first article has the parts "Почему их нет", "Как рассчитать", "Если просто скопировать строки", "Что делает платформа"; the others are divided in the same way. At the end of every article "Читайте также" with three links, and before it: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."
+
+### Legal texts
+
+"Публичная оферта", "Политика обработки персональных данных", "Согласие на обработку персональных данных". Below the headline "Редакция от {date}", before it "Черновик" as long as the lawyer's text is missing; then "Содержание", the numbered text, and "Прежние редакции" with a link to each. Without an earlier one that part is missing.
 
 ### `/kontakty/` and 404
 

@@ -47,7 +47,8 @@ The proxy leads from `/` to `/start` when the browser has the cookie `yp_in` ([w
 
 ### Every page has
 
-- **Head:** name of the product, "Возможности", "Цены", "Приборы", "Справка", at the right "Войти" and "Попробовать бесплатно". Below 925 px a menu.
+- **Head:** name of the product, "Возможности", "Цены", "Приборы", "Справка", at the right "Войти" and "Попробовать бесплатно". Below 925 px the links are in a menu; on a phone "Войти" is there too, and the button says "Попробовать", because the whole label doesn't fit beside the name.
+- **End:** the last part of the first page, the same everywhere: "Сделайте следующий журнал здесь" with the button.
 - **Foot:** all pages, the seller's name with INN and OGRN, email and telephone, the three legal texts, and the year.
 - The theme follows the system, with a switch in the foot. Both are drawn.
 

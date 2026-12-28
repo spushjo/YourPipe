@@ -1,19 +1,32 @@
 # Pictures: public pages
 
-The first page, put together from two proposals as the owner chose scene by scene. **It isn't approved yet, and nothing may be built from it:** the other widths, the dark theme and the other pages are still missing. What stands on the page is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts.
+What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798454524-81e5` of the design. Most show a whole page and are several thousand pixels high: cut out the part you need, or the text can't be read.
 
-It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play", then scroll. The design remembers "Play" for the next time. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798448659-2b53` of the design, at 1 280 px in the light theme.
+All of it can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above a board, then scroll. "Play" switches the motion on where the computer has it switched off, and the design remembers it. Dark bars above a page belong to the design, not to the site. The phone has two boards that scroll.
+
+| Page | 1 280 px | 1 280 px, dark | 360 px | Others |
+| --- | --- | --- | --- | --- |
+| First page | [light](page.png) | [dark](page-dark.png) | [light](page-phone.png), [dark](page-phone-dark.png) | 768 px [light](page-tablet.png), [dark](page-tablet-dark.png); 1 920 px [light](page-wide.png), [dark](page-wide-dark.png) |
+| Prices | [light](prices.png) | [dark](prices-dark.png) | [light](prices-phone.png) | |
+| An article, "Нет показаний" | [light](article.png) | [dark](article-dark.png) | [light](article-phone.png) | |
+| The guide to the journal | [light](guide.png) | [dark](guide-dark.png) | [light](guide-phone.png) | |
+| A legal text, the offer | [light](offer.png) | [dark](offer-dark.png) | [light](offer-phone.png) | |
+
+And what one sees only by using them:
 
 | Picture | Shows |
 | --- | --- |
-| [page.png](page.png) | the whole page at rest |
 | [page-motion.png](page-motion.png) | scene 1 at 0.3, 0.8, 1.2, 1.95 and 2.8 s |
 | [page-street.png](page-street.png) | scene 2 while the files are on their way, when all are thrown, and after "Добавить прибор" |
 | [page-piles.png](page-piles.png) | scene 4 when the piles start to rise, after 0.3 and after 0.6 s |
 | [page-price.png](page-price.png) | scene 5 at rest, on the way from month to year, and from building to meter |
 | [page-sent.png](page-sent.png) | scene 3 with the edge at the right: the journal that was sent |
+| [page-phone-states.png](page-phone-states.png) | on a phone: the menu, scene 2 before, after and with the added building, scene 3 with the edge at both ends, the price per year |
+| [guide-phone-moved.png](guide-phone-moved.png) | the form on a phone at rest, moved sideways, and with V2 pressed |
 
 ## Where each scene comes from
+
+The first page was put together from two proposals as the owner chose. The proposals still stand on the same page of the design.
 
 | Scene | From |
 | --- | --- |
@@ -29,8 +42,9 @@ What moves was made anew after the owner had played the page. Times and curves a
 
 ## What is made up
 
-- The month, 24.10 to 23.11.2026: organisation, building, serial number, person, file and all readings. The totals, masses and estimated days were computed from them with the project's own rules, `tools/reference/rules.py`. Below the first scene stands "Данные выдуманы".
+- The month, 24.10 to 23.11.2026: organisation, building, serial number, person, telephone, file and all readings, also on the form of the guide and in the article. The totals, masses and estimated days were computed from them with the project's own rules, `tools/reference/rules.py`. Beside each stands "Данные выдуманы".
 - The seven houses of scene 2 with their serial numbers, files and numbers of days.
 - 120 buildings, of which 9 need a decision, 26 wait for readings and 85 are ready.
 - 500 ₽ a month and 5 000 ₽ a year for a building, 300 ₽ and 3 000 ₽ for a meter, as on the pictures of the [subscription](../subscription/README.md). Neither is a decision about the price.
 - The seller, its numbers, address and telephone in the foot are placeholders.
+- The words of the offer and its dates, 28.12.2026 and 01.12.2026. It says "Черновик": a lawyer writes the text that counts.

@@ -19,7 +19,7 @@ The arrangement of the pages is decided in the documents of the [interface](../s
 
 | What | Why |
 | --- | --- |
-| No right column, the page uses the whole width; only the account keeps 640 px | the table has 13 columns |
+| No right column, the page uses the whole width; only the account and `/start` keep 640 px | the table has 13 columns; these two have a form at most |
 | The organisation's menu in the middle of the top bar, beside the arrow back | DTF has nothing that belongs to several organisations |
 | The bell menu has no "⋯" | a message goes when its cause is gone, there is nothing to set |
 | Search has no row "Показать все результаты" | it leads straight to a building; there is no page of results |
@@ -35,3 +35,16 @@ Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; 
 | The panel, `move`, `digit`, `highlight`, `notice` | DTF has no table, no panel and no figure that changes in front of the reader; they follow Telegram and Google |
 | With less motion fades and colours stay; DTF switches everything off | they still say what has changed |
 | The bouncing sign and bar only on a phone, as in DTF; the ring only for a period that can be closed | a tool for work, not a feed |
+
+## The public pages
+
+They have to look like the same company, not like the same screen: they are read once, by somebody who doesn't know the product.
+
+| What | Why |
+| --- | --- |
+| Headlines up to 88 px and texts of 20 px, larger than any of DTF's | one sentence has to be read from far, not a table |
+| Full grounds in `accent` and `brand-header`; the button on blue is white | the blue of the product is what one remembers. White on `accent` has 5.9 to 1, on the dark theme's `accent-strongest` 5.6 |
+| Sheets with square corners | they are paper; everything one can press is round as in DTF |
+| Links in a text have the colour of the text and a line below | blue ones can't be read on the blue ground, and one page would have two kinds |
+| Paper is white in the dark theme too, a little dimmer | it shows what is printed |
+| Buttons of 44, 56 and 64 px | they are pressed by thumbs, by people who are here for the first time |

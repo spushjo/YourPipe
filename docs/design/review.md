@@ -50,3 +50,34 @@ The reviewer judges stills. The motion was made anew after its last round, becau
 The owner then found words that could not be read, which neither the reviewer nor the check had seen: both had looked at the page at rest and at 1 280 px. The check now photographs what lies behind every word except those on the two tilted journals, from 1 000 to 1 920 px, and measures all 41 links and buttons at rest, under the pointer and pressed. It found 14 faults of contrast on blue, words under the sheet of scene 1 at 1 024 and 1 097 px, and in a narrow window a cut label and a covered digit in scene 3. None is left. The rules are in [Words that can always be read](../spec/public-site/look.md#words-that-can-always-be-read).
 
 What the reviewer still found and left to taste: scenes 3, 4 and the questions are centred while the others stand at the left; the grey ground of scene 2 runs into scene 3; the sheets of the urgent pile are larger than the others; the figures on the first sheet are small, about 9 px.
+
+## The public pages at all widths, and what changed with them
+
+The same reviewer, in two sessions of its own, scored the first page at 360, 768 and 1 920 px and in the dark theme, the four other pages at 1 280 px, dark and at 360 px, and the changed parts of signing up, an invitation, paying and `/start`. Three rounds at most, in each only what had failed or changed.
+
+| Pictures | First | Second | Third |
+| --- | --- | --- | --- |
+| [First page](screens/public-site/README.md), other widths and dark | scenes 4 to 7 pass; 1 and 2 failed on phone and tablet, 3 in the dark theme | pass | |
+| Prices, article, guide, offer, 12 pictures | 0 of 12 | 12 of 12 | the guide again, 3 of 3, because its arrangement changed |
+| Signing up (3), invitation, paying (3), adding buildings, `/start` (3) | 11 of 11 | 9 of 9 that had changed | |
+
+What had failed:
+
+| Where | What | Now |
+| --- | --- | --- |
+| Scene 1 on a phone | the file could not be seen behind the journal | it lies above, with its name and first lines |
+| Scene 2 on phone and tablet | nothing tied a file to its house | every house has its number below it |
+| Scene 3, dark | the changed figures stood in white boxes and outshone the headline | on a darker field, with white text |
+| All other pages | they ended in a blue strip of their own | they end as the first page does |
+| The guide | a wrong mean in the totals, НС said to come from the archive, half of the form missing | the whole form, checked against [the printed form](../spec/modules/journals/form.md) |
+| The offer | houses bought for the next term seemed to work at once | they work from its first day |
+
+**Not scored again** after their last round, but measured and looked at: in the prices the heading of the drawing; in the offer point 4.2, which the reviewer read and found right; in the guide the dates of the readings, which now stay in sight as those of the days do.
+
+The reviewer didn't see two faults, because it looks at stills. Both showed when the guide was used in Chrome: the first line of the form's head stuck and covered the next one when the form was moved sideways, and the explanation of a column had left the window by the time one pressed it. The explanation is now a strip that stays; a script pressed every column in three rows at nine window sizes, from 360 to 1 920 px wide and down to 441 px high, and it was in sight each time.
+
+Measured by script on all of these pictures, in both themes: every text has at least 4.5 to 1 against what lies behind it, none is cut off or crosses an edge, and no page is wider than its window.
+
+What the reviewer left to taste: on a phone the picture of scene 1 begins below the first window; the pill "Черновик" is the only one of its kind; the settings on the guide's form are small, as on paper.
+
+**Not checked:** Safari and Firefox, real phones, a screen reader, and the motion at the new widths other than by playing it in Chrome's own frame of 390 px.
