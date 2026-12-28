@@ -39,7 +39,8 @@ Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; 
 
 | What | Why |
 | --- | --- |
-| Dialogs, sheets and faded parts also have a motion for leaving | DTF lets them vanish, and one doesn't see where one is again |
+| Everything that comes with a motion also leaves with one: dialogs, sheets, the search and its results, a notice, the tick of a box, the cross in a field, the text of an error | DTF lets them vanish, and one doesn't see where one is again (the owner, 28 December 2026) |
+| Every colour under the pointer, pressed or chosen, changes with `tint` | in DTF only its fields do that, everything else jumps (the owner, the same day) |
 | The panel, `move`, `digit`, `highlight`, `notice` | DTF has no table, no panel and no figure that changes in front of the reader; they follow Telegram and Google |
 | Colours change in 150 ms, not in 100, and an entry of a menu is pressed for 150, not 140 | a shorter motion isn't recognised; with less motion DTF's times stay |
 | With less motion fades and colours stay; DTF switches everything off | they still say what has changed |

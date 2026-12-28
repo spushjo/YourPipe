@@ -85,16 +85,17 @@ The owner found an early version of the motion clunky and distracting (28 Decemb
 
 | Name | What one sees | ms | Curve | Where |
 | --- | --- | --- | --- | --- |
-| `site-read` | the rows say "читается", then one after another what was found | starts after 900; 170 from row to row, each fades in in 200 | ease | scene 1; the files of step 1, 150 apart |
-| `site-panel` | the surface of the table becomes narrower from the right while its text stays, and the panel of the day fades in beside it; when it closes, it fades out and the surface grows back | 220, the panel 200 after 60 / 150 | `cubic-bezier(0.4, 0, 0.2, 1)`, the panel ease | scene 1 |
+| `site-read` | the rows say "читается", then one after another what was found | starts after 900; 170 from row to row, each changes with `site-note` | | scene 1; the files of step 1, 150 apart |
+| `site-panel` | the surface of the table becomes narrower from the right while its text stays, and the panel of the day fades in beside it; when it closes, it fades out, the surface grows back, and the covered columns fade in | 220, the panel 200 after 60 / 150, the columns 150 after 100 | `cubic-bezier(0.4, 0, 0.2, 1)`, the panel ease | scene 1 |
 | `site-point` | the points of a chart move up or down to their new value, and the line follows | 320, in step 4 300 | ease-in-out | the panel of scene 1, step 4 |
-| `site-close` | the rows get "журнал готов" one after another | 150 from row to row, each fades in in 200 | ease | scene 1 |
+| `site-close` | the rows get "журнал готов" one after another | 150 from row to row, each changes with `site-note` | | scene 1 |
 | `site-step` | the sentence of the step is uncovered and pushes what is below it; the surfaces at the right fade into each other | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scene 2 |
 | `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | the same | scenes 3, 6 |
-| `site-dialog` | the journal and the dark ground behind it fade in | 200 | ease | scene 1, step 3 |
-| `site-note` | a new sentence or sum fades in at its place; the old one is gone at once | 200 | ease | scenes 1, 2, 3, 5 |
+| `site-dialog` | the journal and the dark ground behind it fade in and out | 200 / 150 | ease | scene 1, step 3 |
+| `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2 |
+| `site-sum` | a new sum fades in; the old one is gone at once, so that two sums never lie on each other | 200 | ease | scenes 2, 5 |
 
-A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../interface/motion.md#the-motions).
+A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../interface/motion.md#the-motions). At once change only the theme and the label of a button.
 
 How it is built:
 

@@ -5,7 +5,7 @@ Read this when: you build anything that appears, leaves, changes its state or it
 
 Every motion here can be [played](../../design/motion.md) on the page Motion of the design; if a demonstration and this text differ, the text counts. Actions in which several parts move one after another are in [Motion of whole actions](motion-of-actions.md).
 
-Values come from three products that were measured on 27 December 2026. **DTF** (D-08): its styles and the running site. **Telegram:** the source of its two web versions, `telegram-tt` at `205684bc64` and `tweb` at `d738cc3564`. **Google:** the published rules of Material 3 and the running Flights. DTF's value is taken wherever DTF has the part. It has no table, no panel and almost no motion for leaving; there the others decide. "Mine" is a choice without a source.
+Values come from three products, measured on 27 December 2026. **DTF** (D-08): its styles and the running site. **Telegram:** the source of its two web versions, `telegram-tt` at `205684bc64` and `tweb` at `d738cc3564`. **Google:** the published rules of Material 3 and the running Flights. DTF's value is taken wherever DTF has the part. It has no table, no panel and almost no motion for leaving; there the others decide. "Mine" is a choice without a source.
 
 ## What motion is for
 
@@ -13,7 +13,7 @@ Our users read long tables in the last days of a month. Motion may tell them thr
 
 1. **Nobody waits for motion.** The state changes at the click, the keyboard focus moves at the start, and clicks and keys are taken while something still moves.
 2. **The digits of a reported number never run.** Heat, volume, hours, temperatures, readings and money don't count up and don't roll: half-way through they would show a figure that no meter gave. A changed one is there at once and is lit ([`highlight`](#the-motions)). They may arrive with the part they stand in, a panel or a table, because then they are right from the first moment. Only counts of things roll: periods in a group, files, ticked rows.
-3. **Leaving is quicker than coming, small quicker than large.** What leaves needs no attention (Google). Nothing that one waits for takes longer than 250 ms, and nothing is shorter than 150: below that nobody recognises what moved, so a change takes 150 ms or happens at once (the owner, 28 December 2026). Shorter times stay only [with less motion](#with-less-motion).
+3. **Leaving is quicker than coming, small quicker than large.** What leaves needs no attention (Google). Nothing that one waits for takes longer than 250 ms, and nothing is shorter than 150: below that nobody recognises what moved (the owner, 28 December 2026). Shorter times stay only [with less motion](#with-less-motion). What comes with a motion also leaves with one, and every colour under the pointer has its `tint` (the owner, the same day). At once change only reported numbers, the theme, a list one filters, [the next day](motion-of-actions.md#opening-a-day) in an open panel, and what one presses again before it has settled.
 4. **Only what changes in front of the user moves.** What a page shows first comes as a whole, with one `fade`, and nothing in it moves by itself or one after another (Telegram). What arrived while the window was hidden is simply there. The moment of arrival counts, not that of the change: if one sees an old number after "Back" and the answer brings another, it changes before one's eyes and is lit.
 5. **One thing leads.** Of the parts that change at one click, one moves; the others only fade or change their colour. Two exceptions are written out below: [the last obstacle](motion-of-actions.md#the-last-obstacle) and [several periods at once](motion-of-actions.md#closing-several-periods).
 6. **A loop runs only while something is at work,** and stops with it.
@@ -26,7 +26,8 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 
 | Name | What one sees | ms | Curve | For | From |
 | --- | --- | --- | --- | --- | --- |
-| `fade` | appears and disappears in its place | 200 / 150 | ease | content of a page or tab, the darkened page behind a dialog or the search, a single row, the edge while files are dragged | DTF; leaving mine |
+| `fade` | appears and disappears in its place | 200 / 150 | ease | a page that loads, the darkened page behind a dialog or the search, a single row, the edge while files are dragged | DTF; leaving mine |
+| `replace` | the old one fades out where it stood, the new one fades in at its place; together 250 | 150 after 100 / 150 | ease | what gives way to something else: a page, a group, a table, a sentence | mine |
 | `menu` | grows from 96 % out of the corner beside its button, with a fade | 180 / 150 | Out | menus, selects, the calendar, the messages of the bell | DTF |
 | `dialog` | grows from 90 %, leaves towards 96 %, with a fade | 150 / 150 | ease | dialogs, from 640 px on | DTF, the width too; it has none for leaving, so that is mine |
 | `sheet` | comes up from the lower edge by its own height | 150 / 150 | ease | dialogs below 640 px, and with them [the day](period.md#the-day) | DTF; leaving mine |
@@ -39,11 +40,11 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 
 | Name | What one sees | ms | Curve | For | From |
 | --- | --- | --- | --- | --- | --- |
-| `tint` | a colour changes | 150 | linear | pointer over it, pressed, chosen, the border of a field, an inactive button that becomes active | DTF, there 100 |
+| `tint` | a colour changes | 150 | linear | pointer over it, pressed, chosen, the border of a field, an inactive button that becomes active | DTF's fields, there 100; its other parts change at once |
 | `press` | shrinks to 98 % and back | 150 | ease-out | an item of a menu | DTF, there 140 |
 | `turn` | the arrow turns by half | 180 | Out | beside everything that unfolds | DTF's time for the side column |
 | `line` | the line below the tabs slides to the chosen one and takes its width | 200 | ease | all tabs | DTF |
-| `shift` | the new content comes 24 px from the side one goes to, with a fade; the old is gone at once | 200 | Out | the arrows for the month, the period and the calendar's month | mine, after Google's pattern for neighbours |
+| `shift` | as `replace`, but the new content comes 24 px from the side one goes to | 150 after 100 / 150 | Out / ease | the arrows for the month, the period and the calendar's month | mine, after Google's pattern for neighbours |
 | `move` | a part glides from its old place to its new one | 200 | Out | rows after one has gone or come between them | Telegram's list of chats |
 | `swap` | the old sign shrinks to a quarter and blurs by 2 px, the new one grows in the same place | 250 | ease-in-out | a sign of state: waits, runs, done, failed | DTF's icons |
 | `draw` | the line of a tick is drawn from its beginning | 400 | Out | the tick of something done, together with `swap` | mine |
@@ -67,9 +68,9 @@ The outline of the keyboard's focus appears at once: whoever goes through a page
 ## While one waits
 
 - **A button** that sends something takes no second click. After 300 ms without an answer it also looks inactive and shows `spin` in place of its label, with the same width. Quicker answers show no sign of waiting; there is no minimum time (mine).
-- **A page** shows its outline after 300 ms, with `fade`, then `skeleton`. The content takes its place with `fade`. If the answer comes earlier, there is no outline, only the content with `fade`. The outline has the heights of the real rows, so nothing jumps.
+- **A page** shows its outline after 300 ms, with `fade`, then `skeleton`. The content takes its place with `replace`. If the answer comes earlier, there is no outline, only the content with `fade`. The outline has the heights of the real rows, so nothing jumps.
 - **The same page again.** What the browser still has is there at once, also after "Back" and at the old place of the scroll, while it is fetched again without any sign. Numbers that differ in the answer are lit.
-- **Another month, group or period:** no figure ever stands under a name it doesn't belong to. The old content is gone at the click. What the browser knows by then, the month's name or a page it has loaded before, comes with `shift` or `fade`; the rest keeps its room and comes like a new page, the head of a period included. A period's neighbours are fetched when the pointer or the focus reaches their arrow, so that they are mostly there (mine).
+- **Another month, group or period:** no figure ever stands under a name it doesn't belong to. The old content leaves at the click, its name with it. What the browser knows by then, the month's name or a page it has loaded before, comes with `shift` or `replace`; the rest keeps its room and comes like a new page, the head of a period included. A period's neighbours are fetched when the pointer or the focus reaches their arrow, so that they are mostly there (mine).
 - **A figure the server works out for a choice** (the amount to pay, "Добавится 8,82 Гкал") must never stand beside another choice than its own. It leaves with `fade` as soon as the choice changes, its room stays, and the new one comes with `fade`. The button that would act on it is inactive meanwhile (mine). What the browser can add up itself, such as the heat of the ticked rows, changes at the click, without motion.
 - **Work that takes seconds** (a file being read, a journal being made) has `spin` beside its word. The word changes with the state, so the sign alone never has to be understood.
 
@@ -102,7 +103,7 @@ The outline of the keyboard's focus appears at once: whoever goes through a page
 
 ## With less motion
 
-If the system asks for less motion, as Windows does when its animations are switched off, colours and fades stay, and what would glide, grow or turn is in its place at once. `tint` keeps DTF's 100 ms. `highlight` stays. `skeleton` stands still. `spin` goes on, because a sign that stands still looks like work that has stopped. DTF switches everything off; Telegram keeps the fades, and here they still say what has changed.
+If the system asks for less motion, as Windows does when its animations are switched off, colours and fades stay, and what would glide, grow or turn is in its place at once. `tint` keeps DTF's 100 ms, `shift` becomes `replace`. `highlight` stays. `skeleton` stands still. `spin` goes on, because a sign that stands still looks like work that has stopped. DTF switches everything off; Telegram keeps the fades, and here they still say what has changed.
 
 ## How it is built
 
@@ -110,10 +111,9 @@ If the system asks for less motion, as Windows does when its animations are swit
 - **One place.** Times and curves are in `tokens.css`, under the names above: `--animate-<name>` and `--animate-<name>-out` for what runs as keyframes, `--transition-<name>` for what runs between two states. A component that needs another value needs another entry in [the table](#the-motions) first, of at least 150 ms. WTrain's `tokens.css` already has `fade`, `dialog`, `sheet`, `skeleton`, `spin`, `tab` and `tab-bar` with these values; its `pop` and `draw` are others and are replaced.
 - **Keyframes or transition.** reka-ui removes a menu or a dialog at once unless an animation with keyframes runs on it, and doesn't wait for a transition (`usePresence.ts` in 2.13.0). `panel`, `bar`, `unfold`, `notice`, `tint`, `turn`, `line` and `progress` are transitions, because only those can turn round half-way. All others in CSS are keyframes.
 - **What may be animated:** `translate`, `scale`, `rotate`, `opacity`, colours, and `filter` for the small signs of `swap`. `line` and `progress` move and scale their line, they don't change its width. Height only in `unfold`, which is for parts of a page such as a few lines, a form or the chart, never for a table. Never margins or columns: the browser would lay out 34 rows anew for every frame.
+- **`replace` and `shift`** keep the old part in the page until it has faded, `position: absolute` where it stood and `inert`. The new one has its room, the focus and the clicks from the start.
 - **Menus grow from their button** through `--reka-popper-transform-origin`.
 - **Less motion** is one `@media (prefers-reduced-motion: reduce)` in `tokens.css`, which defines the keyframes and transitions anew, and one question in the file with the script. Components don't ask for it.
 - **The browser's view transitions** are not used, although DTF has them for the steps in a dialog: while one runs, the page takes no clicks, and that breaks principle 1.
 
-On the design's demonstration, a period of 28 days in the same browser engine, opening a day never held up a frame for more than 17 ms, and on a processor slowed down four times for 50 ms. With the page scrolled by 200, 420 and 900 px, the clicked row stood at the same pixel before and after opening and closing.
-
-How it is tested is in [Motion](../development/testing.md#motion).
+What was measured on the demonstration is in [Motion to play](../../design/motion.md#measured), how it is tested in [Motion](../development/testing.md#motion).

@@ -15,3 +15,7 @@ What moves, how fast and in which order is decided in [Motion](../spec/interface
 | [On a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionPhone) | the bar at the bottom, a dialog from the lower edge |
 
 Made up for them: a check on 14 October as the last obstacle, three file names, the pauses of the server (0.9 s for closing, 2.4 s for the journal). The arrows of the month change only its name, and after "Взять из файла" the sentence about the correction keeps its old figure.
+
+## Measured
+
+On 28 December 2026 in Chromium, on the board of the day, a period of 28 days: opening and closing a day never held up a frame for more than 17 ms, and on a processor slowed down four times for 50 ms. With the page scrolled by 200, 420 and 900 px, the clicked row stood at the same pixel before and after.
