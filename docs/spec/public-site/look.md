@@ -1,22 +1,22 @@
 # Look of the public pages
 
-Summary: what has to impress, the first page scene by scene, how far motion and pictures may go, and how heavy a page may be.
+Summary: what has to impress, the first page scene by scene, what moves on it and how, how far motion and pictures may go, and how heavy a page may be.
 Read this when: you draw a public page in `/screens`, or build one.
 
 Whom the pages have to convince is in [Public pages](pages.md#whom-it-has-to-convince). All of this is my own choice.
 
 ## What has to impress
 
-The look grows out of the product's: DTF's colours, type and calm surfaces (D-08), and none of DTF's name, logo or illustrations (D-09). What is new is scale: type up to 88 px, one idea to a screen, and one strong picture that moves because it explains something. The subject itself is the show: **a file of raw lines becomes a signed sheet, and a heap of files finds its buildings by itself.** `/screens` draws it, and the owner approves the pictures and the motion before anything is built.
+The look grows out of the product's: DTF's colours, type and calm surfaces (D-08), and none of DTF's name, logo or illustrations (D-09). What is new is scale: type up to 88 px, one idea to a screen, and one strong picture that explains something. Motion is calm: it is there so that one understands, not so that one notices it. The subject itself is the show: **a file of raw lines becomes a signed sheet, and a heap of files finds its buildings by itself.** `/screens` draws it, and the owner approves the pictures and the motion before anything is built.
 
 ## The first page, scene by scene
 
 | Scene | What one sees | What it says | Shows |
 | --- | --- | --- | --- |
-| 1. From the file to the journal | the whole window. On blue the headline in two lines, below it at the left one sentence and the button. At the right lines of a meter's file fly one after another into the rows of the journal, a real sheet that lies slightly turned in space. Two rows at the end get no line: they fill in grey italics, and the mark "расчёт" is set on them | the whole product in five seconds | C-05, C-10, C-13 |
-| 2. A heap of files | a street of seven houses. One is in full colour with lit windows, five are pale, of the seventh there is only a dashed outline. Above them lie six files as sheets, named as people name them ("Новый файл.xls", "1.csv"), each with the serial number that is inside. One picks a sheet up and drops it anywhere: it flies to the house with that number, and the house fills with colour from the ground up. The sheet whose number no meter has goes to the outline, which asks | one uploads everything at once and sorts nothing, and what isn't known is asked, not guessed | C-05, C-06 |
+| 1. From the file to the journal | the whole window. On blue the headline in two lines, below it at the left one sentence and the button. At the right a journal, a real sheet that lies slightly turned in space, and behind it the printed lines of a meter's file. Both lie still. A band of light goes down the lines of the file and, in step with it, down the rows of the journal, which are filled behind it. Two days at the end have no line in the file: they appear after the others, in grey italics with the mark "расчёт". The totals follow, last the signature | the whole product in three seconds | C-05, C-10, C-13 |
+| 2. A heap of files | a street of seven houses. One is in full colour with lit windows, five are pale, of the seventh there is only a dashed outline. Above them lie six files as sheets, named as people name them ("Новый файл.xls", "1.csv"), each with the serial number that is inside. One picks a sheet up and drops it anywhere: it goes straight to the house with that number, and the house fills with colour from the ground up. The sheet whose number no meter has goes to the outline, which asks | one uploads everything at once and sorts nothing, and what isn't known is asked, not guessed | C-05, C-06 |
 | 3. The meter's days came later | the two estimated days beside the real ones, with a handle to drag between the sent journal and the corrected one; the figures that change are marked | what happens in the month after, which Excel hides | C-15 |
-| 4. All buildings at once | some hundred small sheets lie in a heap and sort themselves into three piles, "Нужно решение", "Ждут показаний", "Готово", as high as their numbers | it works for 5 buildings and for 300 | C-17 |
+| 4. All buildings at once | three piles of sheets, "Нужно решение", "Ждут показаний", "Готово", as high as their numbers. When one first sees them, they rise together from the floor; the numbers stand still | it works for 5 buildings and for 300 | C-17 |
 | 5. What it costs | the prices as they are set, buildings and meters, month and year, and a field for the number of buildings with the sum | no "ask us" | C-20 |
 | 6. Whom one trusts | four facts with their reasons: data in Russia, what was sent never changes, everything can be downloaded at any time, who sells it | the [fears of those who come](pages.md#whom-it-has-to-convince) | C-21 |
 | 7. Questions, and the button | five questions that open; the headline of the end | | C-01 |
@@ -33,12 +33,41 @@ The sheet of scene 1 is the [printed form](../modules/journals/form.md#what-stan
 
 Other pages use one scene of these at most and are otherwise made of text, tables and drawings of the form. `/vozmozhnosti/` follows one month along a line; `/zhurnal-ucheta-tepla/` has the form with every column explained at a touch.
 
+## What moves on the first page
+
+The owner found the first version of the motion clunky and distracting (28 December 2026): sheets that turned, lines that flew in arcs, marks that were stamped, a heap that sorted itself. These rules come from that.
+
+1. **By itself only two things move, each once:** scene 1 when the page opens, and the piles of scene 4 when 35 % of them is first in view; piles that are in view when the page opens stand at once. Everything else answers the visitor.
+2. **Straight and flat.** Nothing turns, tumbles, bounces or grows beyond its size. A picked-up sheet straightens and stays under the hand.
+3. **Numbers and text stand still.** They are uncovered or fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for).
+4. **Two curves.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for what travels from one place to another; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for what answers where it is.
+
+| Name | What one sees | ms | Curve | Where |
+| --- | --- | --- | --- | --- |
+| `site-fill` | the band of light goes from the first to the last line of the file and of the journal, the rows are filled behind it | 1 500, after 300 | Even | scene 1 |
+| `site-rest` | the two estimated days, then the totals with the closing reading, fade in | 300 each, at 1 800 and 2 000 | ease | scene 1 |
+| `site-sign` | the signature is drawn from left to right | 600, at 2 200 | Even | scene 1 |
+| `site-lift` | a sheet rises by 4 px under the pointer; picked up, it straightens | 200 | Out | scene 2 |
+| `site-throw` | the sheet goes straight to its house, down to 30 % of its size, and fades over the last third | 520; with "Бросить все" the next one starts 70 later | Even | scene 2 |
+| `site-build` | the house fills from the ground up; it starts at 60 % of `site-throw`, so that both are one movement. "Ещё раз" empties it in 300 | 700 | Out | scene 2 |
+| `site-note` | a tick with its days, a sentence, a button, an opened answer, the ring round a price, sheets that are back: they fade in | 200, the tick after 250 | ease | scenes 2, 5, 7 |
+| `site-edge` | the edge goes on to one of its two places when it is let go or a key is pressed; pressed far from it, it comes to the hand in 180 on Out | 420 | Even | scene 3 |
+| `site-pile` | the piles rise from the floor to their height | 1 000 | Even | scene 4 |
+
+The arrow of a question is `turn`, and a colour that changes `tint`, under the pointer and behind the number a sheet is looking for; both are from [the product](../interface/motion.md#the-motions).
+
+How it is built:
+
+- Only `transform`, `opacity` and `clip-path` are animated, and the colours of `tint`.
+- **Parts that have to stay together are one part, or get their place in the same step.** Chrome runs `transform` on another clock than `clip-path`: in the first try the uppermost sheet had arrived while its pile was still being uncovered. So a pile is one element that rises behind a fixed `clip-path`; the cover of the journal slides down with the band on it, and the empty lines on it slide back by the same amount; and the script sets the edge of scene 3 and the journal behind it in one step for each frame.
+- The band enters and leaves behind the edge of its frame instead of fading in and out.
+- The empty lines are cells of a table like the real one. Lines painted as a gradient were uneven on a screen scaled to 125 %.
+
 ## How far it may go
 
 - **Everything in it is drawn by the browser:** HTML, SVG, CSS and at most one small script. No video, no pictures of people or buildings from a stock, no library for motion or 3D, nothing from another site.
 - The sheet is real text in a real table, so that it stays sharp, can be read aloud and is found by a search.
-- Motion runs over `transform`, `opacity` and `clip-path` only. Where it follows scrolling, it uses the browser's own scroll timelines (`animation-timeline`), in `@supports`; a browser without them shows the end state. The page is never held or moved against the hand that scrolls.
-- The rules of [Motion](../interface/motion.md) are for the working pages. What a public page moves has names, times and curves of its own in the same tokens file, under `site-`, and `/screens` writes them into this document.
+- The page is never held or moved against the hand that scrolls, and nothing is bound to scrolling. What moves is in [What moves on the first page](#what-moves-on-the-first-page).
 - **With less motion** (`prefers-reduced-motion`) every scene shows its end state at once, and scenes 2 and 3 can still be used.
 - Scene 2 and 3 work by keyboard and by touch, and say aloud what they show.
 

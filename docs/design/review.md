@@ -45,4 +45,6 @@ The page was put together from two proposals. After three rounds five of the sev
 
 After the second round four small things were corrected and **not scored again**: a button 3 px past the margin, a touched letter on a sheet, the pole of the flag, and the width of the mark in scene 3.
 
+The reviewer judges stills. The motion was made anew after its last round, because the owner found it clunky; at rest the page is the same, and the motion was checked by playing it in Chrome.
+
 What the reviewer still found and left to taste: scenes 3, 4 and the questions are centred while the others stand at the left; the grey ground of scene 2 runs into scene 3; the sheets of the urgent pile are larger than the others; the figures on the first sheet are small, about 9 px.
