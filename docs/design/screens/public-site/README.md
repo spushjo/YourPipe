@@ -2,7 +2,7 @@
 
 The first page, put together from two proposals as the owner chose scene by scene. **It isn't approved yet, and nothing may be built from it:** the other widths, the dark theme and the other pages are still missing. What stands on the page is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts.
 
-It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play", then scroll. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798446266-2943` of the design, at 1 280 px in the light theme.
+It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play", then scroll. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798447209-6282` of the design, at 1 280 px in the light theme.
 
 | Picture | Shows |
 | --- | --- |
@@ -10,6 +10,7 @@ It can be played in the design, on the page [Public pages](https://claude.ai/art
 | [page-motion.png](page-motion.png) | scene 1 at 0.3, 0.8, 1.2, 1.95 and 2.8 s |
 | [page-street.png](page-street.png) | scene 2 while the files are on their way, when all are thrown, and after "Добавить прибор" |
 | [page-piles.png](page-piles.png) | scene 4 when the piles start to rise, after 0.3 and after 0.6 s |
+| [page-price.png](page-price.png) | scene 5 at rest, on the way from month to year, and from building to meter |
 | [page-sent.png](page-sent.png) | scene 3 with the edge at the right: the journal that was sent |
 
 ## Where each scene comes from

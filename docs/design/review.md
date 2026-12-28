@@ -39,7 +39,7 @@ The page was put together from two proposals. After three rounds five of the sev
 | 2. A heap of files | failed: six files drawn and seven counted, sheets covering each other's numbers, a button as heavy as the one for the trial | pass |
 | 3. The days came later | failed: "расчёт" beside figures that were real by then; nothing said that the edge can be moved | pass |
 | 4. All buildings | failed: a sentence that didn't fit the three groups | pass |
-| 5. Price | pass | not scored again, unchanged but for the ring |
+| 5. Price | pass | not scored again; since then the switches have sides of equal width, the ring is larger, and a sum from a million on is set smaller so that it stays on the slip |
 | 6. Trust | pass | pass |
 | 7. Questions, the end | pass | pass for the end; the questions are unchanged but for one word |
 

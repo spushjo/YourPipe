@@ -40,7 +40,8 @@ The owner found the first version of the motion clunky and distracting (28 Decem
 1. **By itself only two things move, each once:** scene 1 when the page opens, and the piles of scene 4 when 35 % of them is first in view; piles that are in view when the page opens stand at once. Everything else answers the visitor.
 2. **Straight and flat.** Nothing turns, tumbles, bounces or grows beyond its size. A picked-up sheet straightens and stays under the hand.
 3. **Numbers and text stand still.** They are uncovered or fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for).
-4. **Two curves.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for what travels from one place to another; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for what answers where it is.
+4. **Two curves.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for long ways and for what pushes other things; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for short answers.
+5. **Nothing changes in one jump, and nothing beside it moves.** What a switch or a button changes keeps its room: both sides of a switch are equally wide, and a button is as wide as its longest label.
 
 | Name | What one sees | ms | Curve | Where |
 | --- | --- | --- | --- | --- |
@@ -50,15 +51,19 @@ The owner found the first version of the motion clunky and distracting (28 Decem
 | `site-lift` | a sheet rises by 4 px under the pointer; picked up, it straightens | 200 | Out | scene 2 |
 | `site-throw` | the sheet goes straight to its house, down to 30 % of its size, and fades over the last third | 520; with "Бросить все" the next one starts 70 later | Even | scene 2 |
 | `site-build` | the house fills from the ground up; it starts at 60 % of `site-throw`, so that both are one movement. "Ещё раз" empties it in 300 | 700 | Out | scene 2 |
-| `site-note` | a tick with its days, a sentence, a button, an opened answer, the ring round a price, sheets that are back: they fade in | 200, the tick after 250 | ease | scenes 2, 5, 7 |
+| `site-note` | what is new at its place fades in: a tick with its days, a sentence, a button or its other label, sheets that are back, the sum and its label after a switch. The old is gone at once, so that no sum stands beside another choice than its own; while one types, the sum changes without motion | 200, the tick after 250; a tick or a sentence leaves in 120 | ease | scenes 2, 5 |
+| `site-switch` | the blue field slides to the chosen side, and each word changes its colour where the field passes; in step with it the ring goes from price to price | 280 | Out | scene 5; the switch for the theme in the foot |
+| `site-open` | the answer is uncovered from above and pushes what is below it; its words stand still and fade in, in 280, out in 160. The arrow turns in the same time. Pressed again half-way, it turns round from where it is | 300 / 240 | Even | scene 7 |
 | `site-edge` | the edge goes on to one of its two places when it is let go or a key is pressed; pressed far from it, it comes to the hand in 180 on Out | 420 | Even | scene 3 |
 | `site-pile` | the piles rise from the floor to their height | 1 000 | Even | scene 4 |
 
-The arrow of a question is `turn`, and a colour that changes `tint`, under the pointer and behind the number a sheet is looking for; both are from [the product](../interface/motion.md#the-motions).
+A colour that changes, under the pointer or behind the number a sheet is looking for, is `tint` from [the product](../interface/motion.md#the-motions).
 
 How it is built:
 
-- Only `transform`, `opacity` and `clip-path` are animated, and the colours of `tint`.
+- Only `transform`, `opacity` and `clip-path` are animated, the colours of `tint`, and one height, that of an answer.
+- **An answer** is a `<details>`, so that it works without script and is found by the browser's search. Its `::details-content` is a grid whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. `content-visibility` changes with `allow-discrete`, and `@starting-style` gives the words their start. Measured: 0.2 ms of layout a frame, 0.6 ms on a processor four times slower. A browser without `::details-content` opens the answer at once.
+- **A switch** has the same two words twice: black as buttons, and white on blue in a window over them, hidden from screen readers. The window slides by its own width and the words in it slide back by as much. The chosen side is read from `aria-pressed` with `:has()`.
 - **Parts that have to stay together are one part, or get their place in the same step.** Chrome runs `transform` on another clock than `clip-path`: in the first try the uppermost sheet had arrived while its pile was still being uncovered. So a pile is one element that rises behind a fixed `clip-path`; the cover of the journal slides down with the band on it, and the empty lines on it slide back by the same amount; and the script sets the edge of scene 3 and the journal behind it in one step for each frame.
 - The band enters and leaves behind the edge of its frame instead of fading in and out.
 - The empty lines are cells of a table like the real one. Lines painted as a gradient were uneven on a screen scaled to 125 %.
