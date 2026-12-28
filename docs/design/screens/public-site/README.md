@@ -2,7 +2,7 @@
 
 The first page, put together from two proposals as the owner chose scene by scene. **It isn't approved yet, and nothing may be built from it:** the other widths, the dark theme and the other pages are still missing. What stands on the page is specified in [Look of the public pages](../../../spec/public-site/look.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts.
 
-It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play", then scroll. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798447209-6282` of the design, at 1 280 px in the light theme.
+It can be played in the design, on the page [Public pages](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-public): press the small triangle above the board "First page, as chosen", then "Play", then scroll. The design remembers "Play" for the next time. The dark bar above the page belongs to the design, not to the site. The two proposals stand beside it. These pictures are of version `1798448659-2b53` of the design, at 1 280 px in the light theme.
 
 | Picture | Shows |
 | --- | --- |

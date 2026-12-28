@@ -33,6 +33,15 @@ The sheet of scene 1 is the [printed form](../modules/journals/form.md#what-stan
 
 Other pages use one scene of these at most and are otherwise made of text, tables and drawings of the form. `/vozmozhnosti/` follows one month along a line; `/zhurnal-ucheta-tepla/` has the form with every column explained at a touch.
 
+## Words that can always be read
+
+The owner found words on the first page that could not be read (28 December 2026): links that turned blue on blue under the pointer, and a headline that ran over the sheet in a window narrower than the one it was drawn for.
+
+- **Contrast holds in every state:** at rest, under the pointer, pressed, with the keyboard on it, chosen. A link keeps its colour; under the pointer the field behind it gets darker on blue. The blue that DTF gives to a link under the pointer isn't used on these pages.
+- **No word crosses an edge:** a sheet, a neighbour's field or the edge of scene 3. The words come first, and the sheets get what is left of the window. In scene 1 the words have 515 px at the left, and the sheets shrink in a window narrower than 1 141 px. Below 1 200 px "Как проходит месяц" stands under the button.
+- **What is large shrinks with the window:** the headlines of scene 1 and of the end are 6.875 % of its width, at most 88 px; the figures of scene 3 are 2.05 %, at most 26 px, and the two labels above them 1.72 %, at most 22 px. How the page looks below 1 000 px is still to be drawn.
+- **It is measured on the picture, not in the styles:** make the words invisible, photograph the page, and take the contrast of each word with what lies behind it, at several widths and in every state. A check that reads the styles doesn't see that a sheet lies there.
+
 ## What moves on the first page
 
 The owner found the first version of the motion clunky and distracting (28 December 2026): sheets that turned, lines that flew in arcs, marks that were stamped, a heap that sorted itself. These rules come from that.
@@ -40,7 +49,7 @@ The owner found the first version of the motion clunky and distracting (28 Decem
 1. **By itself only two things move, each once:** scene 1 when the page opens, and the piles of scene 4 when 35 % of them is first in view; piles that are in view when the page opens stand at once. Everything else answers the visitor.
 2. **Straight and flat.** Nothing turns, tumbles, bounces or grows beyond its size. A picked-up sheet straightens and stays under the hand.
 3. **Numbers and text stand still.** They are uncovered or fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for).
-4. **Two curves.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for long ways and for what pushes other things; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for short answers.
+4. **Two curves, and one for the switch.** "Even", `cubic-bezier(0.45, 0.05, 0.25, 1)`, for long ways and for what pushes other things; "Out", `cubic-bezier(0.22, 1, 0.36, 1)`, the curve of the product, for short answers. A switch and its ring have the curve of Google's Material for the same part, "Slide", `cubic-bezier(0.3, 0, 0, 1)`.
 5. **Nothing changes in one jump, and nothing beside it moves.** What a switch or a button changes keeps its room: both sides of a switch are equally wide, and a button is as wide as its longest label.
 
 | Name | What one sees | ms | Curve | Where |
@@ -52,7 +61,7 @@ The owner found the first version of the motion clunky and distracting (28 Decem
 | `site-throw` | the sheet goes straight to its house, down to 30 % of its size, and fades over the last third | 520; with "Бросить все" the next one starts 70 later | Even | scene 2 |
 | `site-build` | the house fills from the ground up; it starts at 60 % of `site-throw`, so that both are one movement. "Ещё раз" empties it in 300 | 700 | Out | scene 2 |
 | `site-note` | what is new at its place fades in: a tick with its days, a sentence, a button or its other label, sheets that are back, the sum and its label after a switch. The old is gone at once, so that no sum stands beside another choice than its own; while one types, the sum changes without motion | 200, the tick after 250; a tick or a sentence leaves in 120 | ease | scenes 2, 5 |
-| `site-switch` | the blue field slides to the chosen side, and each word changes its colour where the field passes; in step with it the ring goes from price to price | 280 | Out | scene 5; the switch for the theme in the foot |
+| `site-switch` | the blue field slides behind the words to the chosen side; the words stand still, and their colour changes in 150. In step with it the ring goes from price to price. Pressed again half-way, both turn round from where they are | 250 | Slide | scene 5; the switch for the theme in the foot |
 | `site-open` | the answer is uncovered from above and pushes what is below it; its words stand still and fade in, in 280, out in 160. The arrow turns in the same time. Pressed again half-way, it turns round from where it is | 300 / 240 | Even | scene 7 |
 | `site-edge` | the edge goes on to one of its two places when it is let go or a key is pressed; pressed far from it, it comes to the hand in 180 on Out | 420 | Even | scene 3 |
 | `site-pile` | the piles rise from the floor to their height | 1 000 | Even | scene 4 |
@@ -63,7 +72,8 @@ How it is built:
 
 - Only `transform`, `opacity` and `clip-path` are animated, the colours of `tint`, and one height, that of an answer.
 - **An answer** is a `<details>`, so that it works without script and is found by the browser's search. Its `::details-content` is a grid whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. `content-visibility` changes with `allow-discrete`, and `@starting-style` gives the words their start. Measured: 0.2 ms of layout a frame, 0.6 ms on a processor four times slower. A browser without `::details-content` opens the answer at once.
-- **A switch** has the same two words twice: black as buttons, and white on blue in a window over them, hidden from screen readers. The window slides by its own width and the words in it slide back by as much. The chosen side is read from `aria-pressed` with `:has()`.
+- **A switch** is two buttons, equally wide, and one empty blue field behind them, hidden from screen readers. The field slides by its own width, so only `transform` moves and nothing has to be measured; the chosen side is read from `aria-pressed` with `:has()`. Google's [tabs](https://github.com/material-components/material-web/blob/main/tabs/internal/tab.ts) move their one indicator in the same way, with this time and curve. The first try had the words a second time in a window that slid over them, and looked unsteady.
+- **The ring** has one size, 132 by 52 px, and lies on the middle of the chosen price. The script takes that place from the table itself and takes it again, without motion, when the table gets another size. The prices stand in the middle of their columns, "за дом в месяц" on one line below, outside the ring.
 - **Parts that have to stay together are one part, or get their place in the same step.** Chrome runs `transform` on another clock than `clip-path`: in the first try the uppermost sheet had arrived while its pile was still being uncovered. So a pile is one element that rises behind a fixed `clip-path`; the cover of the journal slides down with the band on it, and the empty lines on it slide back by the same amount; and the script sets the edge of scene 3 and the journal behind it in one step for each frame.
 - The band enters and leaves behind the edge of its frame instead of fading in and out.
 - The empty lines are cells of a table like the real one. Lines painted as a gradient were uneven on a screen scaled to 125 %.
