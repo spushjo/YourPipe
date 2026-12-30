@@ -141,13 +141,13 @@ D-20, a default until a supplier answers Q-07 and Q-08: people sign and deliver 
 
 ## The pages
 
-The approved pictures show look and parts. Where they show repeated days, 48,19 Gcal, or October corrected for an estimate, this text counts.
+The approved pictures show look and parts; where one differs, this text counts.
 
 ### The period
 
 **Job:** see whether the month is finished, what is missing, and whether the figures can be right; then close it. The product opens on the earliest period that needs something.
 
-**Must be visible** in the first screen, 1100 by 530 pixels in the owner's browser: address, days, state, the period's heat, and the next thing to do. In the pictures [neither day nor total stands there](../research/working-pages.md#seeing-what-needs-me), so the chart starts folded. Then what keeps the period open, the days as on the form with a word for each mark, the line for October under the sum, the totals, the journal.
+**Must be visible** in the first screen, 1100 by 530 pixels in the owner's browser: address, days, state, the period's heat, and the next thing to do. The chart starts folded, [so that it doesn't push the days away](../research/working-pages.md#seeing-what-needs-me). Then what keeps the period open, the days as on the form with a word for each mark, the line for October under the sum, the totals, the journal.
 
 Beside the heat stands the heat per day, and that of [the same period last year](../research/readings-quality.md#our-checks-tried-on-real-days), or without one of the period before. It is no alarm: the season alone moves it by more.
 
@@ -160,7 +160,7 @@ November 3.00 Gcal a day, October 2.67: +13 %.
 - within ten seconds the keeper says what is still missing, and how much of the heat is estimated;
 - one planted error is [found within a minute](../research/working-pages.md#checking-a-table-of-numbers).
 
-**Pictures:** [open](../design/screens/period/period.png), [closing](../design/screens/period/period-close.png), [closed](../design/screens/period/period-closed.png), [with something open](../design/screens/period/period-blocked.png).
+**Pictures:** [open](../design/screens/period/period.png), [closing](../design/screens/period/period-close.png), [closed](../design/screens/period/period-closed.png), [with something open](../design/screens/period/period-blocked.png), [November with the line for October](../design/screens/period/period-november.png), [where that line comes from](../design/screens/period/period-line.png).
 
 ### A day
 
@@ -170,7 +170,7 @@ November 3.00 Gcal a day, October 2.67: +13 %.
 
 **Good when** of ten slips planted by dictation nine are noticed before the day is saved. The checks alone [stop about half](../discovery/evidence.md#candidates-for-further-checks).
 
-**Pictures:** [beside the table](../design/screens/period/period-day.png), [an estimate](../design/screens/period/day-estimate.png), [typing](../design/screens/period/day-entry.png), [a check asks](../design/screens/period/day-check.png).
+**Pictures:** [beside the table](../design/screens/period/period-day.png), [an estimate](../design/screens/period/day-estimate.png), [typing](../design/screens/period/day-entry.png), [a check asks](../design/screens/period/day-check.png), [in a closed period](../design/screens/period/day-closed.png).
 
 ### What a file has done
 
@@ -180,7 +180,7 @@ November 3.00 Gcal a day, October 2.67: +13 %.
 
 **Good when** the keeper, having uploaded November's file, says from this page that 23 November is missing and that October needs nothing from them.
 
-**Pictures:** [read](../design/screens/files/import.png), [day or month first](../design/screens/files/import-dates.png), [unknown meter](../design/screens/files/import-meter.png).
+**Pictures:** [read](../design/screens/files/import.png), [damaged](../design/screens/files/import-lines.png), [day or month first](../design/screens/files/import-dates.png), [unknown meter](../design/screens/files/import-meter.png).
 
 ### A closed period that needs correcting
 
@@ -188,7 +188,7 @@ November 3.00 Gcal a day, October 2.67: +13 %.
 
 **Good when** the keeper answers "why is it more?" from the first screen, and the supplier from the second sheet.
 
-**Picture:** [readings changed after closing](../design/screens/period/period-correction.png). Try it with the made-up case [above](#readings-that-arrive-after-sending). The line of D-41 has no picture yet.
+**Pictures:** [readings changed after sending](../design/screens/period/period-correction.png), with the made-up case [above](#readings-that-arrive-after-sending); [not sent yet](../design/screens/period/period-remake.png).
 
 ## The order of building
 
