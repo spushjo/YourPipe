@@ -23,11 +23,15 @@ The request, empty for the whole backlog: $ARGUMENTS
 
 ## Cut
 
-Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`. The specification and the design together nearly fill your context, so don't read them all before you write, or you will write from a summary:
+Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`. If a `backlog/` branch with an open draft exists, continue there: its description and commits say what is done and what comes next.
 
-1. Read the map, `docs/spec/README.md`, then `product/`, `system/`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and which module each needs, and cut M0.
-2. Take one module at a time, those first that others build on: read its folder and the pages of `interface/` that show it, write its features while the text is in front of you, and commit. Then `operations/`, the rest of `development/` and `interface/`, and `public-site/` in the same way.
-3. `make backlog-check` lists what no feature covers yet. Trust that list over your memory, and open the document again for each entry.
+The specification and the design together nearly fill a context, so the work takes several short sessions, each with only its own part in view:
+
+1. **First session.** Read the map, `docs/spec/README.md`, then `product/`, `system/`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and cut M0. Open a draft pull request whose description holds the milestones, the order of the parts below, the gaps found so far, and which part is next.
+2. **Each further session,** one or two parts: the modules, those first that others build on, each with the pages of `interface/` that show it; then `operations/` with the rest of `development/` and `interface/`; then `public-site/`. Read the part, write its features while the text is in front of you, commit, push, and bring the description up to date.
+3. **Last session.** `make backlog-check` lists what no feature covers. Trust that list over your memory, open the document again for each entry, and go on to [Check](#check).
+
+End each session but the last with `Status: WAITING` and the line to type: `/clear`, then `/backlog`. In an unattended run, go straight on to the next part.
 
 - A feature is a slice someone can see working, from the database to the screen or the API, that fits one session and about 600 changed lines without generated files.
 - It changes one module. When a user's step needs two modules, the first feature adds the contract and the second uses it.
@@ -56,4 +60,4 @@ A sentence written into a feature is built at night by a session that takes it f
 
 ## Finish
 
-Run `make verify`, push and open the pull request with the milestones in a table (goal, features, what the owner will be able to do), what you left out and why, and what you settled on the way. Merging it opens the way for unattended runs. End with `Status: DONE`, `PARTIAL` or `BLOCKED`.
+Run `make verify`, push and mark the pull request ready, with the milestones in a table (goal, features, what the owner will be able to do), what you left out and why, and what you settled on the way. Merging it opens the way for unattended runs. End with `Status: DONE`, `PARTIAL` or `BLOCKED`.

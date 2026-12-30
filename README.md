@@ -14,7 +14,7 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
 | `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
 | `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
-| `/backlog` | Cuts the specification into features that can be built in parallel. | no | the order, and what was left out |
+| `/backlog` | Cuts the specification into features that can be built in parallel, a few modules in each session. | to type `/clear` and `/backlog` again until it says DONE | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 

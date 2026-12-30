@@ -194,11 +194,13 @@ def cost(model: str, u: dict) -> list[float]:
     return [x / 1e6 for x in (u.get("input_tokens", 0) * p[0], written, u.get("cache_read_input_tokens", 0) * p[3], u.get("output_tokens", 0) * p[4])]
 
 
-def talk(path: Path, since: str) -> tuple[str, dict[str, tuple[str, dict]]]:
-    """The stage a session was opened with, and its answers by id: each is written down once for every block it has."""
-    stage, answers = "other", {}
+def talk(path: Path, since: str) -> tuple[str, dict[str, tuple[str, dict]], int]:
+    """The stage a session was opened with, its answers by id, because each is written down once for every block it has,
+    and how often its context was full and had to be summarised."""
+    stage, answers, full = "other", {}, 0
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
+            full += '"subtype":"compact_boundary"' in line  # quoted inside a message, it would have backslashes
             if stage == "other" and (m := re.search(r"<command-name>/([\w-]+)", line)) and (ROOT / ".claude/skills" / m[1]).is_dir():
                 stage = f"/{m[1]}"
             if '"usage"' not in line or '"assistant"' not in line:  # the rest is large: pictures, files that were read
@@ -210,19 +212,20 @@ def talk(path: Path, since: str) -> tuple[str, dict[str, tuple[str, dict]]]:
             said = d.get("message") or {}
             if d.get("type") == "assistant" and said.get("usage") and d.get("timestamp", "") >= since:
                 answers[said["id"]] = said["model"], said["usage"]
-    return stage, answers
+    return stage, answers, full
 
 
 def sessions(folder: Path, since: str) -> None:
     """What the sessions a person started cost, by stage, from the transcripts Claude Code keeps on this machine for 30 days."""
-    rows, parts, unknown = collections.defaultdict(lambda: [0, 0, 0.0, 0.0]), [0.0] * 4, set()
+    rows, parts, unknown = collections.defaultdict(lambda: [0, 0, 0.0, 0.0, 0]), [0.0] * 4, set()
     for path in sorted(folder.glob("*.jsonl")):
-        stage, answers = talk(path, since)
+        stage, answers, full = talk(path, since)
         if not answers:
             continue
         row = rows[stage]
         row[0] += 1
         row[1] += len(answers)
+        row[4] += full
         agents = [a for p in path.with_suffix("").glob("subagents/**/*.jsonl") for a in talk(p, since)[1].values()]
         for column, found in ((2, answers.values()), (3, agents)):
             for model, u in found:
@@ -236,10 +239,11 @@ def sessions(folder: Path, since: str) -> None:
     if not rows:
         return
     print(f"sessions you started: about ${sum(r[2] + r[3] for r in rows.values()):.2f} at list prices. On a subscription, use it only to compare\n")
-    print(f"{'work':24}{'sessions':>9}{'answers':>9}{'$ itself':>10}{'$ agents':>10}")
-    for stage, (n, answers, own, agents) in sorted(rows.items(), key=lambda r: -r[1][2] - r[1][3]):
-        print(f"{stage:24}{n:9}{answers:9}{own:10.2f}{agents:10.2f}")
-    print(f"\nthe sessions themselves: written to the cache ${parts[1]:.2f}, read from it ${parts[2]:.2f}, answers and thinking ${parts[3]:.2f}")
+    print(f"{'work':24}{'sessions':>9}{'answers':>9}{'summarised':>12}{'$ itself':>10}{'$ agents':>10}")
+    for stage, (n, answers, own, agents, full) in sorted(rows.items(), key=lambda r: -r[1][2] - r[1][3]):
+        print(f"{stage:24}{n:9}{answers:9}{full:12}{own:10.2f}{agents:10.2f}")
+    print("\nsummarised: how often the context was full. Work that has it often is too large for one session")
+    print(f"the sessions themselves: written to the cache ${parts[1]:.2f}, read from it ${parts[2]:.2f}, answers and thinking ${parts[3]:.2f}")
     if unknown := unknown - {"<synthetic>"}:
         print(f"not counted, because tools/kit/models.py has no price for them: {', '.join(sorted(unknown))}")
     print()

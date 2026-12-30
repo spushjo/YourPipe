@@ -117,10 +117,11 @@ class Models(unittest.TestCase):
         talk.write_text("\n".join([
             '{"type": "user", "message": {"content": "<command-name>/effort</command-name>"}}', '{"type": "user", "message": {"content": "<command-name>/spec</command-name>"}}',
             first, first,  # one answer is written once for each of its blocks
+            '{"type":"system","subtype":"compact_boundary"}', r'{"type":"user","message":{"content":"it said \"subtype\":\"compact_boundary\""}}',
             answer("b", "claude-opus-5-6", cache_creation={"ephemeral_1h_input_tokens": 1_000_000}), answer("c", "claude-new-9", output_tokens=5)]), encoding="utf-8")
         helper.write_text(answer("d", "claude-sonnet-5-6", output_tokens=300_000), encoding="utf-8")
         out = said(models.usage, self.root / "none.jsonl", 30, self.root / "talks")[1]
-        self.assertRegex(out, r"/spec +1 +3 +11\.00 +3\.00")
+        self.assertRegex(out, r"/spec +1 +3 +1 +11\.00 +3\.00")
         self.assertIn("written to the cache $8.00, read from it $1.00, answers and thinking $2.00", out)
         self.assertIn("claude-new-9", out)  # named, because its price is unknown
 
