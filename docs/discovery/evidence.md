@@ -65,13 +65,40 @@ Periods mostly end on the 23rd, twice on the 22nd. Both Octobers are split in tw
 - Between 9 and 11 November 2026 the daily volume falls from 247.0 to 75.6 m³ while heat stays near 3 Gcal: a real change of mode. A check that rejects sudden jumps would reject good data.
 - It covers the next period, 24 October to 23 November 2026, except its last day.
 
+## When the archive was exported
+
+The last day the meter was read for, in the ten sheets with copied days. It is always between the 19th and the 22nd, one to four days before the period ends.
+
+| Sheet | Last real day | Copied days |
+| --- | --- | --- |
+| `10.25 2` | 21.10.2025 | 2 |
+| `11.25` | 19.11.2025 | 4 |
+| `12.25` | 21.12.2025 | 2 |
+| `01.26` | 20.01.2026 | 3 |
+| `02.26` | 22.02.2026 | 1 |
+| `03.26` | 22.03.2026 | 1 |
+| `07.26` | 21.07.2026 | 1 |
+| `08.26` | 22.08.2026 | 1 |
+| `09.26` | 21.09.2026 | 2 |
+| `10.26 2` | 21.10.2026 | 2 |
+
+`10.25`, `06.26` and `10.26` have none.
+
+## Lost hours by status code
+
+- 34 of the 313 real days lost hours. `Tпод_Тобр` stands on 24 of them, `Vпод_min` and `Vобр_min` together on 14. No code names a fault or a loss of power.
+- The formula of point 61 applied to every lost hour gives 9.17 Gcal over the 13 sheets: 8.82 in June, 0.35 in the others. The 24 days that lost up to one hour make about 0.23 Gcal of it.
+- June lost 27.5 % of its hours (184.48 of 672).
+- The difference t1 − t2 is below 3 °C on 20 real days: 7 in `06.26` (the idle ones), 7 in `07.26`, 3 in `08.26` and 3 in `10.26`.
+- At both split Octobers the daily heat about doubles within two days, from 1.38 to 2.79 Gcal in 2025 and from 1.19 to 3.07 in 2026. On 14 and 15 October 2025 the volume falls from 318.4 to 137 m³ a day while heat stays above 3 Gcal, like the change of November 2026.
+
 ## June 2026, the hardest sheet
 
 From 26 May to 1 June the meter reports 0 hours, no flow, and 18 to 20 °C in both pipes; on 2 June it worked 7.52 hours. Either the supply was off, or the meter was not yet in the pipe. It follows the gap of E-07. Whether 184.48 hours call for a correction depends on which it was, and the journal does not say.
 
 ## The rules behind the form
 
-The methodology is order 99/пр of the Ministry of Construction, 17 March 2014, issued under government decree 1034 of 18 November 2013. Read on 26 December 2026 in a [public copy](https://files.stroyinf.ru/Data2/1/4293768/4293768408.htm) in which the formulas are images; check the current official text before a rule rests on it.
+The methodology is order 99/пр of the Ministry of Construction, 17 March 2014, issued under government decree 1034 of 18 November 2013. Read on 26 December 2026 in a [public copy](https://files.stroyinf.ru/Data2/1/4293768/4293768408.htm) in which the formulas are images. On 30 December 2026 ConsultantPlus showed no amendment of it. The decree has changed: the [copy](https://files.stroyinf.ru/Data2/1/4293776/4293776970.htm) we first used is the edition of 23.02.2019, the current one is of 25.11.2021 and sends managing companies to housing law in point 111. What follows from that is in [the research](../research/metering-rules.md).
 
 - Point 22: mass is volume times density at the measured temperature.
 - Point 56 lists the abnormal situations; point 59 sums their hours.
