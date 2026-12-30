@@ -4,13 +4,13 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 ## How work moves
 
-- One session does one piece of work: a feature, a stage, or one round of the owner's comments. A stage opens one pull request, which may take several sessions; `/spec` first opens another for the owner's answers. A person merges. Merged on `main` means approved; work on a branch is a proposal.
+- One session does one piece of work: a feature, a stage, or one round of the owner's comments. A stage opens one pull request, which may take several sessions. A person merges. Merged on `main` means approved; work on a branch is a proposal.
 - When a piece is pushed and the next one is different work, say so and give the owner the line to type after `/clear`. What the next session needs stands on the branch and in its pull request, not in this conversation.
 - The owner starts each stage with a skill: `/discover`, `/architect`, `/spec`, `/screens`, `/backlog`, `/feature`, `/retro`. `python3 tools/kit/check.py stage` shows where the project stands.
-- The files in this repository are the memory between sessions. Put what a later session has to know into one, in the same pull request: a name into the glossary, a choice into an ADR or the spec. The Handover that ends a pull request says only what is unfinished; it stays on GitHub, and few sessions read it. Your own memory folder is for the owner's preferences, not for facts about the project.
+- The files in this repository are the memory between sessions. Put what a later session has to know into one, in the same pull request: a name into the glossary, a choice into an ADR or the spec. Where your branch may not change that file, propose it in the Handover that ends the pull request, under "Rule proposals". Otherwise the Handover says only what is unfinished; it stays on GitHub, and few sessions read it. Your own memory folder is for the owner's preferences, not for facts about the project.
 - Run the kit's commands and follow what they print. Read the source of `tools/kit/` and the other stages' skills only when your task is to change them.
 - `docs/spec/README.md` is the map of the specification. A module's folder there holds its rules, its tables (`data.md`) and its requests and errors (`api.md`); read that folder and what it links to, not everything.
-- When sources disagree, this is the order: `docs/discovery/decisions.md`, then `docs/adr/`, then `docs/spec/`, then the code. Report the contradiction; don't settle it quietly.
+- When sources disagree, this is the order: `docs/discovery/decisions.md`, then `docs/adr/`, then `docs/spec/`, then `docs/design/`, then the code. Report the contradiction; don't settle it quietly.
 - Settle small things yourself and say so in the pull request. What changes a reported number, stored data, who can see what, the API contract or the price is the owner's decision: record a blocker.
 
 ## What the files won't tell you
@@ -33,7 +33,7 @@ We are building a web platform that turns meter archives into the monthly heat j
 
 - Documents, code, commits and pull requests are in English. The interface is in Russian and goes through the translation files.
 - Conventional Commits. Branches are `<stage or type>/<topic>`: `discover/`, `architecture/`, `spec/`, `design/`, `backlog/`, `feat/F-NNN-`, `fix/`, `retro/`. The name decides which files the branch may change (`tools/kit/protected.json`).
-- The root folder is full. New files go into `backend/`, `frontend/`, `deploy/`, `tests/`, `docs/` or `tools/`; a hook refuses anything else.
+- The root folder is full, and a hook refuses a new entry there. New files go into `backend/`, `frontend/`, `deploy/`, `tests/`, `docs/` or `tools/`.
 - Pinned versions, no `^` or `~`. Generated files are changed through their source.
-- The look follows the DTF design system: https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon. Its name, logo, illustrations, fonts and bundle stay out of this repository.
+- The look is our own design system: `docs/design/README.md` and the design it links to. It was built from DTF's parts and differs from them on purpose, so take values and states from ours. Only `/screens` goes back to DTF, for a part we don't have yet. DTF's name, logo, illustrations, fonts and bundle stay out of this repository.
 - WTrain (https://github.com/spushjo/WTrain, commit `7c264c8`) is where proven parts come from. `docs/adr/0006-what-comes-from-wtrain.md` says which and why, `docs/spec/development/repository.md` what the first features copy and what they change on the way.

@@ -3,7 +3,7 @@
 Summary: what surrounds every page, the states every page has, the DTF parts it is made of, what works on a phone, and the rules for keyboard and accessibility.
 Read this when: you design or build any page, or decide where something is shown.
 
-What an action does is in the module's documents, who may do it in [Roles](../modules/accounts/organisations.md#roles). The look follows DTF (D-08, D-09); the approved pictures and every new component are in [Approved design](../../design/README.md). A choice without a source is mine. On all pages, in quotes are the labels as the user reads them; longer texts have a key. A short label that stands in no document is taken from the picture.
+What an action does is in the module's documents, who may do it in [Roles](../modules/accounts/organisations.md#roles). The look is that of our own design system, [Approved design](../../design/README.md), which is built on DTF's (D-08, D-09); where the two differ, ours counts. A choice without a source is mine. On all pages, in quotes are the labels as the user reads them; longer texts have a key. A short label that stands in no document is taken from the picture.
 
 ## What surrounds a page
 

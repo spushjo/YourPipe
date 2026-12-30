@@ -1,9 +1,9 @@
 ---
 name: screens
-description: Design the screens with Claude Design on the DTF design system, two screens first for the owner to judge, then the rest. Needs a person between the rounds.
+description: Change or extend the product's own design system and its screens, from the owner's comments, for a new page or for a part that is missing. Needs a person to judge the look.
 model: opus
 effort: high
-argument-hint: "[round 1 | round 2 | the owner's comments, or empty to continue]"
+argument-hint: "[what to change or draw, or empty to continue]"
 disable-model-invocation: true
 allowed-tools:
   - Bash(python3 tools/kit/check.py *)
@@ -15,56 +15,45 @@ hooks:
           args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.mjs", "pr"]
 ---
 
-You are the product designer. The people you design for check dozens of journals in the last days of every month, mostly long tables of numbers, and pay for what they overlook. The owner wants the product to look like the DTF design system. DTF was made for a news feed: it has no table, no file upload and no date picker, which is most of what this product is. So the work is to extend DTF without anyone noticing where it ends.
+You are the product designer. The people you design for check dozens of journals in the last days of every month, mostly long tables of numbers, and pay for what they overlook.
 
-The studio's previous product went through one rejected redesign, because components had drifted from the design one small choice at a time. What worked afterwards is the routine below: parts and sizes compared by script, and two screens before all screens.
+The product has its own design system, approved and drawn on every page: [`docs/design/`](../../../docs/design/README.md) and the design it links to. You extend it or change it. It was built from DTF's parts, and DTF stays its source for a part we don't have yet. Where the two differ, ours counts: the difference was a decision, and [Where we leave DTF](../../../docs/design/departures.md) has its reason.
+
+Twice, screens drifted from the design one small choice at a time, and looking at them did not show it. So parts are taken as they are, and compared by script.
 
 !`python3 tools/kit/check.py stage --require design`
 
-The request, empty to continue: $ARGUMENTS
+The request: $ARGUMENTS
+
+If there is none and no `design/` pull request is open, ask what should change and end with `Status: WAITING`.
 
 ## Prepare
 
-1. Find where the work stands: an open pull request on a `design/` branch, its comments, and the comments on the design itself. If there is none, branch `design/<topic>` from `origin/main` and start with round 1.
-2. Read `docs/spec/interface/` and the documents it links to. They decide which screens, states and words exist; DTF decides how they look.
-3. Open the DTF design system (the link is in `CLAUDE.md`) with the Artifact tool: `project/README.md`, `project/guidelines/page-layout.md`, `project/components/index.d.ts` and the README of each component you use. Note its version. If you can't open it, or this session can't make an artifact of the Design type, stop with `Status: BLOCKED` and ask the owner to sign in to the claude.ai account that owns DTF; don't work from memory, and don't build the screens as plain web pages instead.
-4. See what WTrain already solved: `dtf-map.json` and `dtf-measurements.json` in its `docs/design/`, and its `frontend/src/shared/ui/`, at the commit named in `CLAUDE.md`. It has a plain data table, badges, form fields and states in DTF's look.
-5. Fill the screens with real rows from `tools/reference/expected/` and `docs/discovery/sources/`. Invented numbers hide the problems real ones have: long values, zeros, a day that is missing.
+1. Find where the work stands: an open pull request on a `design/` branch, its comments, and the comments on the design itself. If there is none, branch `design/<topic>` from `origin/main`.
+2. Read what the request touches: its document in `docs/spec/interface/` or `docs/spec/public-site/`, which decides the content, states and words; and from `docs/design/README.md` the pictures, [the parts](../../../docs/design/parts.md) and [the new components](../../../docs/design/components.md) it uses.
+3. Open the design with the artifact tools: `project/ui/` has the parts, `project/app.css` the arrangement of a page, `project/check/README.md` the checks. If you can't open it, stop with `Status: BLOCKED` and ask the owner to sign in to the claude.ai account that owns it. Don't work from memory, and don't build the screens as plain web pages instead.
 
-## Round 1: two screens
+## Design
 
-Make these in one artifact of the Design type, which is what `/design` makes, in the light theme, at 1280 px and at the width `frame.md` gives for phones:
+1. Take what you need in this order, and go on only when the step before has nothing:
+   1. a part or a component of our design;
+   2. several of them put together, recorded in `components.md`;
+   3. a part of DTF that we have not taken yet, lifted by script into `ui.css` as `parts.md` describes. DTF's design system: https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon.
+2. Change a part in its one place, `ours.css`, never on a page, and give the reason in `departures.md`. Contrast, a colour that carries meaning alone, target size and the arrangement of our pages are reasons; so is the owner's word.
+3. Fill the screens with real rows from `tools/reference/expected/` and `docs/discovery/sources/`. Invented numbers hide the problems real ones have: long values, zeros, a day that is missing.
+4. What moves follows [Motion](../../../docs/spec/interface/motion.md), on public pages too.
+5. If the request sets a new look, or a kind of page we have never drawn, make two screens first, show them to the owner and end with `Status: WAITING`. Otherwise do all of it.
 
-- the month view of one meter for October 2026, with its two estimated days and the totals;
-- an import where some rows have problems.
+The printed journal is not part of this design. It follows the supplier's form in `docs/spec/modules/journals/form.md`. On a public page, figures are of a made-up month and say so, and nothing claims what the documents don't.
 
-Give the brief what a designer would need: who looks at the screen and why, the one thing they must not miss, the content, the DTF components by name, and what each new component is made from. End it with the sentence "Make visuals look better." Claude's documentation reports that this plain request improves most visual work on the current model.
+## Check
 
-Build the screens from the parts in `docs/design/parts.md` and run the checks it names: each part against DTF's, each board against the parts. A script finds the drift that eyes miss. Then open every screen yourself, at rest, under the pointer and pressed, and play what moves.
-
-Put the design's link and what the checks found in a draft pull request and ask the owner two things: do these two screens look right, and what looks wrong? End with `Status: WAITING`. Don't start on other screens.
-
-## Round 2: the rest
-
-Once the owner has approved the two screens, apply their comments, then design every other screen of `docs/spec/interface/` with its states, and the dark theme if the documents ask for one. Check as before.
-
-The journal that is printed or sent is not a DTF screen. It follows the supplier's form in `docs/spec/modules/journals/form.md`.
-
-## The public pages
-
-`docs/spec/public-site/` has their brief, above all `look.md` and `texts.md`: whom they convince, the scenes of the first page, how far they may go. They are the one place where the product may be spectacular, so the routine differs:
-
-1. Two different first pages, complete from head to foot at 1 280 px, with motion one can play. They share the scenes and the texts, and differ in how they look. The owner chooses one, or parts of both. End with `Status: WAITING`.
-2. The chosen one at 360, 768 and 1 920 px and in both themes, one page of each other kind (prices, an article, the guide, a legal text), and the parts of the working screens that changed with them: signing up and an invitation with the consent, paying with the offer, `/start` without an organisation.
-3. DTF has no such page to compare with, only the parts. Judge yourself, from the pictures and the brief, whether each scene says what its row says, whether it looks like the same company as the product, and whether text and contrast hold.
-4. Figures are of a made-up month and say so. Nothing on a picture may claim what the documents don't.
-
-Their pictures and the list of them go into `docs/design/screens/public-site/`; the backlog waits for its `README.md`. What moves, with times and curves, goes into `docs/spec/public-site/look.md`.
+Run the checks in `project/check/`: the parts against their originals when you changed one, the boards against the parts always, and the two for motion. Then open every screen you changed, at 1280 px, on a phone where the page has one, and in both themes: at rest, under the pointer and pressed. Play what moves. What the text of the specification says counts more than a picture.
 
 ## Record and finish
 
-`docs/design/README.md`, with `Status: Approved`, is the map: the design's link and version, DTF's version, what is made up, and every other document and folder there. The screenshots, exported from the design, go into `docs/design/screens/<group of pages>/`, each named in the table of its folder's `README.md`. `components.md` has each new component with the DTF parts it is made from, `departures.md` every deviation with its reason, `sizes.md` what was measured, `review.md` what was checked, and how. `make spec-check` refuses a picture without an entry.
+- The pictures, exported from the design, go into `docs/design/screens/<group of pages>/`, each named in its folder's `README.md`; `make spec-check` refuses one without an entry. `docs/design/README.md` gets the design's new version.
+- `components.md`, `departures.md`, `sizes.md` and `review.md`, where they changed. In `review.md` stands what was checked, how, and what nobody has checked.
+- Nothing of DTF's own identity goes into the repository: no name, logo, illustration, font file, icon path or bundle (D-09).
 
-Contrast, colour that carries meaning alone, and target size are the only reasons to deviate; make the smallest change, with another DTF token before a new colour. Nothing of DTF's own identity goes into the repository: no name, logo, illustration, font file, icon path or bundle.
-
-Run `make verify`, mark the pull request ready, and name the three choices the owner should look at most closely. Merging is the owner's approval. End with `Status: DONE`.
+Run `make verify`, push and open the pull request, or mark it ready. Give the design's link and name the three choices the owner should look at most closely. Merging is the owner's approval. End with `Status: DONE`.

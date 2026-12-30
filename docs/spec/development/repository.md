@@ -56,7 +56,7 @@ WTrain is the studio's earlier product, https://github.com/spushjo/WTrain. Every
 | --- | --- | --- |
 | `Makefile`, `.github/workflows/`, `.golangci.yml`, `frontend/.husky/` | targets, jobs, linters, commit hooks | what belongs to the Go program goes into `backend/`, Docker and installation into `deploy/`. The new targets join `verify` beside the kit's own, which `check.py stamp` insists on. The jobs are those of [Git and CI](git-and-ci.md). Claude Code protects `.husky` like `.claude/`, so this feature is built with a person present |
 | `tools/openapigen/`, `internal/web/routes.go` | the generator and the idea of declared routes | routes are declared in each module and joined at start-up |
-| `frontend/` configuration, `src/shared/`, `src/widgets/app-shell/`, `src/features/switch-theme/` | the 24 components of the kit, the API client, formatting, the frame | texts in Russian; no outbox; the table needs fixed headers, wide layouts and marks for days |
+| `frontend/` configuration, `src/shared/`, `src/widgets/app-shell/`, `src/features/switch-theme/` | the 24 components of the kit, the API client, formatting, the frame | texts in Russian; no outbox; the table needs fixed headers, wide layouts and marks for days. Behaviour and structure are WTrain's, the look is ours: values and states of each component come from [our design's parts](../../design/parts.md) |
 | `docs/design/`, `tools/dtfmeasure/` | the map of DTF's parts and the measuring script | measured on DTF's version `1798130632-5d3d`; ours is the newer one in [Approved design](../../design/README.md), and where the two differ [its sizes](../../design/sizes.md) count |
 
 ## Pinned versions

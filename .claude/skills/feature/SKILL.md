@@ -56,7 +56,7 @@ When the spec leaves something open, settle it yourself if either answer is safe
 ## 3. Prove it
 
 1. Decide which tests stay: those whose loss would let real harm through unnoticed. One to three new ones are usual. Prove each by breaking the code and watching it fail. Name in the pull request any criterion no test guards.
-2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside the approved screens. For a normal-risk feature nobody repeats this after you, so walk through every criterion.
+2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside its approved pictures in `docs/design/screens/`. For a normal-risk feature nobody repeats this after you, so walk through every criterion.
 3. Commit, then have others check, all at the same time:
    - always `/code-review medium`, or `/code-review high` for a high-risk feature. Name the level: without one it repeats whatever was last typed on this machine;
    - `acceptance-checker` for a high-risk feature. It also compares the reported numbers;
