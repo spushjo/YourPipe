@@ -92,6 +92,23 @@ The last day the meter was read for, in the ten sheets with copied days. It is a
 - The difference t1 − t2 is below 3 °C on 20 real days: 7 in `06.26` (the idle ones), 7 in `07.26`, 3 in `08.26` and 3 in `10.26`.
 - At both split Octobers the daily heat about doubles within two days, from 1.38 to 2.79 Gcal in 2025 and from 1.19 to 3.07 in 2026. On 14 and 15 October 2025 the volume falls from 318.4 to 137 m³ a day while heat stays above 3 Gcal, like the change of November 2026.
 
+## Three ways to estimate the last days
+
+The test of `estimate_error.json` with a third way added on 30 December 2026: hide the last real days of each sheet, estimate their heat, compare. Sum of the errors without their signs, divided by the real heat; 13 sheets, 12 for four days.
+
+| Hidden days | Repeat the last days (D-16) | Mean of the last full days | Mean of the period |
+| --- | --- | --- | --- |
+| 1 | 8.6 % | 9.1 % | 15.7 % |
+| 2 | 9.5 % | 9.6 % | 14.3 % |
+| 3 | 8.6 % | 8.3 % | 13.0 % |
+| 4 | 6.9 % | 7.3 % | 12.7 % |
+
+"Last full days" goes back over days with 24 hours of work until 68 hours are collected, which is three days: heat ÷ hours × 24. This is how [ЛЭРС УЧЁТ](https://docs.lers.ru/manual/reporting/templates/system-report-examples/measurepoint-parameters-sheet/calc-average-values.html) does it. For 22 and 23 October 2026 it gives 5.51 Gcal, repeating 5.69, the meter 5.59.
+
+## The balance of the two pipes
+
+Supply mass minus return mass, divided by supply mass, on real days with flow. It lies between −1.31 and 0.32 % on the 306 days of the journal, between −0.80 and 0.70 % on the 34 of the export, and between −0.45 and 0.08 % over a period. A limit of 2 % would never have been reached.
+
 ## June 2026, the hardest sheet
 
 From 26 May to 1 June the meter reports 0 hours, no flow, and 18 to 20 °C in both pipes; on 2 June it worked 7.52 hours. Either the supply was off, or the meter was not yet in the pipe. It follows the gap of E-07. Whether 184.48 hours call for a correction depends on which it was, and the journal does not say.
