@@ -238,6 +238,7 @@ On 30 December 2026, in writing, through the owner. Nobody has watched them work
 - October is split because heating starts and the tariff changes.
 - The company hands its journals to the supplier by a set schedule: on paper all at once, by email singly and all together.
 - From 26 May to 1 June 2026 the heat was probably off: a meter that doesn't work leaves no rows at all. For the 63 days of E-07 the owner says that the meter was out for repair.
+- A building has to be able to move between organisations: a service company assigns buildings to different legal entities.
 - Whether hot water is drawn from the heating depends on when the house was built.
 
 ## What we do not know

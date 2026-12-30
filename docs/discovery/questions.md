@@ -28,6 +28,7 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 ## Customers and money
 
 - **Q-37 (D-28). What are the other prices?** 150 ₽ per building and month is set. Still open: a year per building, and a month and a year per meter. We suggest ten months' price for a year. For the owner, before launch.
+- **Q-40 (D-29). Two edges of moving a building.** May it move in the middle of a period, and who corrects a journal that the old organisation sent, if the supplier returns it after the move? We suggest: only at the end of a period, which a person may move or split (D-17), and the new organisation corrects, because the old one only reads. For the owner, before `access` is written.
 - **Q-12. May the supplier's inspector have a login?** D-22 names three roles and none for the supplier. Until someone answers: no login of their own.
 
 ## Files that would settle more than any answer
