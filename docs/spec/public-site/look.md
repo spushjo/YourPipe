@@ -21,7 +21,7 @@ DTF's name, logo and illustrations stay out (D-09).
 | Scene | What one sees | What it says | Shows |
 | --- | --- | --- | --- |
 | 1. A month that works | on light blue, which goes on from the bar, the headline in two lines, beside it one sentence and the button. Below them the page of the month of a made-up company, with the product's left column and six buildings | the whole product in one look, and one may touch it | C-05, C-07, C-08, C-10, C-13, C-17 |
-| 2. How a month goes | at the left four steps with numbers, like the product's left column; the open one has its sentence. At the right a white surface with this step's piece of the product | what one does, and what the platform does | C-05, C-06, C-07, C-10, C-13 to C-15 |
+| 2. How a month goes | at the left one white card with four numbered steps, a line between them; the open one has its sentence and a blue number. At the right a second card of the same height with this step's piece of the product | what one does, and what the platform does | C-05, C-06, C-07, C-10, C-13 to C-15 |
 | 3. Three cards | 120 buildings in three groups with their numbers, the group that needs a decision open; one number with where it came from and who changed it; the letter before the due date | it works for 5 buildings and for 300; a number can be followed; no date is missed | C-16, C-17, C-19 |
 | 4. Whom one trusts | four facts, each with an icon in the product's manner | the [fears of those who come](pages.md#whom-it-has-to-convince) | C-21 |
 | 5. What it costs | the islands of the paying page: what is counted, how many, for how long. Beside them the sum | no "ask us" | C-20 |
@@ -81,7 +81,7 @@ The owner found an early version of the motion clunky and distracting (28 Decemb
 2. **Everything else answers a press**, and only what was asked for changes.
 3. **Straight, short and flat.** Nothing turns, bounces or flies.
 4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for). The label of a button changes without motion.
-5. **What changes keeps its room:** the button of scene 1 is as wide as its longest label, the surface of scene 2 as high as its highest step, and the table keeps its columns while the panel stands beside it.
+5. **What changes keeps its room:** the button of scene 1 is as wide as its longest label, both cards of scene 2 as high as the highest step, whichever is open, and the table keeps its columns while the panel stands beside it.
 
 | Name | What one sees | ms | Curve | Where |
 | --- | --- | --- | --- | --- |
@@ -89,8 +89,8 @@ The owner found an early version of the motion clunky and distracting (28 Decemb
 | `site-panel` | the surface of the table becomes narrower from the right while its text stays, and the panel of the day fades in beside it; when it closes, it fades out, the surface grows back, and the covered columns fade in | 220, the panel 200 after 60 / 150, the columns 150 after 100 | `cubic-bezier(0.4, 0, 0.2, 1)`, the panel ease | scene 1 |
 | `site-point` | the points of a chart move up or down to their new value, and the line follows | 320, in step 4 300 | ease-in-out | the panel of scene 1, step 4 |
 | `site-close` | the rows get "журнал готов" one after another | 150 from row to row, each changes with `site-note` | | scene 1 |
-| `site-step` | the sentence of the step is uncovered and pushes what is below it; the surfaces at the right fade into each other | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scene 2 |
-| `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | the same | scenes 3, 6 |
+| `site-step` | the room of the open step passes to the pressed one, so that only the titles between them move, and the two cards never change. The old sentence fades out, the new one in; the number turns blue; at the right the content changes as in `site-note` | 250, the sentence 150 / 200 after 50 | `cubic-bezier(0.4, 0, 0.2, 1)`, the sentence ease | scene 2 |
+| `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scenes 3, 6 |
 | `site-dialog` | the journal and the dark ground behind it fade in and out | 200 / 150 | ease | scene 1, step 3 |
 | `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2 |
 | `site-sum` | a new sum fades in; the old one is gone at once, so that two sums never lie on each other | 200 | ease | scenes 2, 5 |
@@ -99,7 +99,8 @@ A colour that changes, under the pointer or on what is chosen, is `tint` from [t
 
 How it is built:
 
-- **An answer, a group and the sentence of a step** are grids whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. An answer is a `<details>`, so that it works without script and is found by the browser's search. A browser without `::details-content` opens it at once.
+- **The four steps** are one grid with a row for each title and each sentence. The rows of the sentences are `0fr`, that of the open step is `1fr`, and one transition of `grid-template-rows` moves them all. Two transitions, one that closes and one that opens, would let the card grow and shrink on the way. The white ground belongs to the card, not to the open step: an earlier version gave each step its own, which came apart while it opened, and the owner refused it (30 December 2026). Material's expansion panel, Google's page for Chrome and Telegram's web client do the same: the ground stays, only the height and the text change.
+- **An answer and a group** are grids whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. An answer is a `<details>`, so that it works without script and is found by the browser's search. A browser without `::details-content` opens it at once.
 - **The surface of the table** is cut from the right with `clip-path`, so that nothing in it is laid out anew; what lies under the panel can't be reached by keyboard.
 - **The journal** stands in the HTML once, in a `<dialog>`; the script puts a copy into step 3 and scales both to their field with `zoom`.
 - **Every state of a row of scene 1 is in the HTML**, and an attribute of the row says which one is shown. What stands there without script is the month after its archives were read.
