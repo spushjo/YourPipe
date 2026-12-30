@@ -196,5 +196,15 @@ def codes(c: dict) -> str:
     return f"Of {k['days']} days with real readings in the 13 sheets {k['with_lost_hours']} have lost hours, and only {k['above_one_hour']} of them more than one hour."
 
 
+def screen(c: dict) -> str:
+    s = c["screen"]
+    code = lambda x: f"`{x}`" if x else "nothing"  # noqa: E731
+    taken = [[code(r["typed"]), n(r["value"]).replace(".", ",") if r["value"] else "asks"] for r in s["typed_numbers"]]
+    taken += [[code(r["typed"]), date(r["day"]) if r["day"] else "asks"] for r in s["typed_days"]]
+    written = [[r["value"] or "none", r["shown"] or "no figure but a word, for a day `нет данных`"] for r in s["shown_numbers"]]
+    written += [[f"{r['first_day']} to {r['last_day']}", r["shown"]] for r in s["shown_periods"]]
+    return table(["Typed", "Is"], taken) + "\n\n" + table(["Stored", "Is shown as"], written)
+
+
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "limit-15-days": limit, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes}
+          "limit-15-days": limit, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "screen": screen}

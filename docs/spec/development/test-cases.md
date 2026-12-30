@@ -27,6 +27,7 @@ Choices without a source are mine.
 | `june_heat_off.json`, `june_meter_failed.json`, `june_corrected.json`, `exactly_15_days.json`, `over_15_days.json`, `failed_15_days.json`, `failed_16_days.json` | further periods, day by day |
 | `form_*.json` | what stands in the cells and on the second sheet ([which journal](../printed-journal.md#the-form)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
+| `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
 | `water.json` | the made-up water meter of S-10 |
 
 ### A reference file against the program
@@ -67,7 +68,8 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | All 13 periods | `journals.json`, every value of every day |
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
-| A water meter with running totals | `water.json` |
+| A water meter with running totals | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
+| `water.json` |
 | The closing day changes from 23 to 28 while nothing is closed and October is split | the [example](../modules/periods/dates.md#making-periods-anew): the first part keeps its id, the second is void, its messages are gone, and no mail goes twice for the same day |
 | The page offers a consent or offer that was replaced meanwhile | `accounts.text_changed`, nothing stored, and the right version after the second try |
 | `SIGN_UP` holds addresses | another address gets `accounts.not_open` and no mail, an invited one gets in; with `open` and a draft in production the program doesn't start |

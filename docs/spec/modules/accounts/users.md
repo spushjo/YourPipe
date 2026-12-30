@@ -44,6 +44,12 @@ A session is 32 random bytes in the cookie `yp_session` (`HttpOnly`, `Secure`, `
 
 Memberships are read with every request and never cached. So whoever is removed is out with their next click (C-02).
 
+## After signing in
+
+- One lands on the address one wanted; else in the organisation used last in this browser, or the first by name that isn't closed, on its month. A platform administrator without an organisation lands on the device profiles, anybody else without one on the [first steps](../../interface/month.md#the-first-day).
+- The wanted address travels as `next` and counts only if it begins with a single `/`. Otherwise a link to us could lead people to another site.
+- Opening a mailed link uses nothing up, because mail programs open links by themselves; only the button on its page does.
+
 ## Removing an account
 
 A person removes their own account with their password. It is refused with `accounts.last_administrator` while they are the only administrator of an active organisation: they name another one or close it first. Then:

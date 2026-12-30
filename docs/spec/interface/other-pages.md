@@ -3,7 +3,7 @@
 Summary: files, buildings and meters, the organisation, the subscription, signing in, the pages for platform administrators, and where smaller actions are.
 Read this when: you design or build one of these pages, or look for the place of an action.
 
-What surrounds every page is in [The frame](frame.md).
+What holds on every page is in [Working pages](../working-pages.md).
 
 ## Files
 

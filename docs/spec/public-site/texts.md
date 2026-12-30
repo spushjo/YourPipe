@@ -3,7 +3,7 @@
 Summary: every sentence of the first page and of the prices, and for the other pages their headings with what each part has to say and where it comes from.
 Read this when: you write or change a public page, or check whether a claim on one may be made.
 
-They speak [as the interface does](../interface/texts.md#how-it-speaks): "вы", short sentences, no exclamation marks. Wording is my own choice and the owner's to change; a claim about the product or the law is not wording and needs its source. `{product}` is the name of the product, `{…}` other values that come from the server or from `expected/site.json`.
+They speak [as the product does](../working-pages.md#how-it-speaks): "вы", short sentences, no exclamation marks. Wording is my own choice and the owner's to change; a claim about the product or the law is not wording and needs its source. `{product}` is the name of the product, `{…}` other values that come from the server or from `expected/site.json`.
 
 ## The first page
 

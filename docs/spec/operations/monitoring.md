@@ -15,7 +15,7 @@ A rule without a source is my own choice.
 | An event is parked | at once | `server -parked` names it and the log its error; repair, then `server -retry` |
 | The oldest waiting event is old | 10 minutes | is a consumer hanging, or `pdf` down? restart that service |
 | A journal is being made | 15 minutes | as above |
-| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, or the interface reported [a failure of its own](../interface/frontend.md#when-the-interface-itself-fails), which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
+| An import or a journal failed by our fault (`ingestion.failed`, `failed`), or a request was answered with `platform.internal`, or the interface reported [a failure of its own](../system/api.md#requests), which the program counts by hour and code in the table `failure` of `platform`, with the number of the newest request | at once, once an hour for the same code | the log of this request or event; people were told that we see it |
 | Mail waits | 1 hour | the mail service; nothing is lost |
 | A payment has no final answer | 24 hours | look it up at the bank; a platform administrator [settles it](../modules/accounts/payment.md#by-card) as paid or failed. Until then nothing else is charged for this customer |
 | In production the last backup, the last piece of the log | older than 26 hours, than 15 minutes, or never made. `server -check` writes something itself every 5 minutes, so there is always a new piece | before anything else: space, network, keys of the storage |

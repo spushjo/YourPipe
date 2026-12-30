@@ -3,7 +3,7 @@
 Summary: which messages the product sends by itself, when, to whom, until when they stay, and their Russian texts.
 Read this when: you tell somebody something, or add a kind of message or mail.
 
-All wording is my own choice; [how the interface speaks](../../interface/texts.md#how-it-speaks) holds here too.
+All wording is my own choice; [how the product speaks](../../working-pages.md#how-it-speaks) holds here too.
 
 ## What people are told
 

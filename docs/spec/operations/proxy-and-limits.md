@@ -14,7 +14,7 @@ A rule without a source is my own choice.
 | `/internal/*` | 404 |
 | `/healthz`, `/api/*` | the program; 503 with the [usual body](../system/architecture.md#taking-a-module-out) while it is down |
 | `/` with the cookie `yp_in` and without `?site` | 302 to `/start`; `/` always has `Vary: Cookie` and is never cached |
-| an address of the [app](../interface/frontend.md#addresses) | `app.html` with `X-Robots-Tag: noindex` |
+| an address of the [app](../working-pages.md#addresses) | `app.html` with `X-Robots-Tag: noindex` |
 | `/assets/*` | a file with a hash in its name, `Cache-Control: public, max-age=31536000, immutable`; 404 if there is none, never `app.html` |
 | any other | the file of a [public page](../public-site/pages.md#pages), or the page for 404 with the status 404 |
 

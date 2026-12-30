@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from read import Reading, archive, excel_day, export, number, workbook
 from rules import DAY_HOURS, QUANTITIES, D, Period, density, full, mass, normal, period, rounded, settle
+from screen import screen
 
 NAMES = {"v1": "supply_volume", "v2": "return_volume", "m1": "supply_mass", "m2": "return_mass", "heat": "heat", "hours": "hours_worked"}
 DAY1 = dt.timedelta(days=1)
@@ -254,7 +255,7 @@ def all_cases() -> dict[str, object]:
         "over_15_days": period_json(many), "exactly_15_days": period_json(some),
         "failed_15_days": period_json(failing(15)), "failed_16_days": period_json(failing(16)),
         "density": [{"temperature": t, "density": text(density(D(t)))} for t in ("0", "20", "50", "65.54", "75.45", "90", "105.41", "150")],
-        "estimate_error": estimate_error(), "heat_check": heat_check(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(),
+        "estimate_error": estimate_error(), "heat_check": heat_check(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(), "screen": screen(),
     }
 
 

@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Four are written. The ones in folders still hold what the other nine areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Five are written. The ones in folders still hold what the other eight areas need, and shrink with each.
 
 ## The problem
 
@@ -45,7 +45,7 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. | **written** |
 | **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. | **written** |
 | `access` | Who may see and do what, signing in, support's access and its trace. Before a second organisation has data here. | [Users](modules/accounts/users.md) · [Organisations, members, buildings](modules/accounts/organisations.md) · [Record of changes](modules/accounts/record-of-changes.md) |
-| `working-pages` | What holds on every page for signed-in people: how it speaks, what is never lost, keyboard, phone, motion. | [Interface](#interface) |
+| **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. | **written** |
 | `hard-months` | The meter stood still, was replaced or reset, or was missing for more than 15 days. A period that is moved or split. | [Lost hours, the supplier's heat](modules/periods/calculation.md) · [First and last day](modules/periods/dates.md) · [Replaced meters, more reasons to correct](modules/periods/closing.md) |
 | `new-meter` | A second meter model or journal form without a release; meters read by hand; open systems. | [Files](modules/ingestion/files.md) · [Device profiles](modules/ingestion/device-profiles.md) · [Journal templates](modules/journals/templates.md) · [Quantities](system/data.md) |
 | `many-buildings` | The round of someone with 50 buildings: what needs them first, many files at once, what the product tells them unasked. | [The month](interface/month.md) · [Messages and mail](modules/accounts/messages.md) |
@@ -96,15 +96,12 @@ What holds for the whole program, and how its parts work together. The tables an
 
 ## Interface
 
-The working pages, for people who are signed in.
+What the pages of the areas still to come show. What holds on all of them is in [Working pages](working-pages.md).
 
 | Document | Settles |
 | --- | --- |
-| [The frame of the product](interface/frame.md) | what surrounds every page, its states, the DTF parts, phone, keyboard |
 | [The month](interface/month.md) · [The other pages](interface/other-pages.md) | what each page shows; those of one period are in [A month](month.md#the-pages) |
-| [Texts](interface/texts.md) | how the interface speaks, and its sentences |
-| [How the interface works](interface/frontend.md) | addresses, fetching, forms, failures, weight |
-| [Motion](interface/motion.md) · [Motion of whole actions](interface/motion-of-actions.md) | what moves, how fast and in which order |
+| [Texts](interface/texts.md) | strips, consent and offer, hints beside fields, dialogs before what can't be undone |
 
 ## Public site
 

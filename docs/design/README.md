@@ -11,7 +11,7 @@ It is approved once the pull request that brought it is merged.
 | Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798628573-a97a`: 131 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
 | Built from | DTF's parts, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6`. Where ours differs, ours counts |
 
-What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
+What a page has to achieve is in the [specification](../spec/README.md#the-areas): what holds on all of them in [Working pages](../spec/working-pages.md), the rest in the area of the page. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
 
 | You want to | Read |
 | --- | --- |
@@ -35,7 +35,7 @@ One folder for each group of pages. Its list says which state each picture shows
 | [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Subscription](../spec/interface/other-pages.md#subscription) |
 | [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Account and signing in](../spec/interface/other-pages.md#account-and-signing-in) |
 | [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [For platform administrators](../spec/interface/other-pages.md#for-platform-administrators) |
-| [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [The frame of the product](../spec/interface/frame.md) |
+| [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [Working pages](../spec/working-pages.md) |
 | [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Look of the public pages](../spec/public-site/look.md) |
 
 Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site/inner-pages.md#what-stands-where).

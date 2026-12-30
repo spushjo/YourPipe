@@ -210,6 +210,82 @@ For us: loading, error and empty are drawn apart, and the first day has its step
 Do: one sentence for each group: "Показания есть у всех домов" and "Ещё ни один журнал не отправлен" mean opposite things. And when everything is done, say so for the month, with the date by which it had to be.
 Confidence: high.
 
+## Typing without losing it
+
+Added on 30 December 2026 for the area `working-pages`, like the four sections after it.
+
+**A session that ends must not cost what was typed, and the browser's warning is no protection.**
+Source: WCAG 2.2, [2.2.5 Re-authenticating](https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating.html), level AAA; MDN, [beforeunload](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event); GOV.UK, [error message](https://design-system.service.gov.uk/components/error-message/).
+What it says: after signing in again one goes on without loss; one of the examples signs in beside the open page. The question "leave the page?" is not reliably asked, least of all on a phone, where one changes to another app and closes the browser from there. Its text can't be chosen. GOV.UK keeps right and wrong answers in the form after an error.
+For us: the old text kept what was typed in the page and not in the browser's storage, for the sake of shared computers, and relied on that question. Both together mean that a closed window loses the form.
+Do: keep it so at a desk, but make what is saved in one go small: a day, a meter, a part of a building. Settle it anew if readings are ever typed at the meter, on a phone without a connection.
+Confidence: high for the sources. That computers are shared is a guess.
+
+**The old text sent every failed request again by itself, also closing a period.**
+Source: our own reading of the documents about the frame and the interface.
+What it says: any request without an answer is repeated every five seconds as long as the page is open. The rules against repeats make that harmless for the data.
+For us: not for the person. Who saw closing fail, found a wrong day and is correcting it, has the period closed by the page a minute later.
+Do: repeat by itself only what saves typed values. After closing, marking or paying, look first what is true, and let the person press again.
+Confidence: high that it can happen; how often is unknown.
+
+**Dates copied from the meter's file turn round.**
+Source: our sample; GOV.UK, [dates](https://design-system.service.gov.uk/patterns/dates/) and [text input](https://design-system.service.gov.uk/components/text-input/).
+What it says: the export writes `11/5/2026` for 5 November. GOV.UK wants a date to be typed, a calendar only beside it, and advises against the browser's own number field, which changes a value by accident and doesn't say what is wrong.
+For us: whoever copies that date into a field that takes the day first gets 11 May, without a word.
+Do: ask about a date with slashes. Take numbers as text, with comma or point.
+Confidence: high for the file; nobody has been seen copying it.
+
+## Keyboard
+
+**A table one works in is one stop of the Tab key, and then the arrows count.**
+Source: W3C, [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/); WCAG 2.2, [2.4.11](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum), level AA.
+What it says: in a plain table every row that can be opened is a stop of its own. In a grid only one is, and arrows, Home and End move inside. The program has to manage the focus itself. What has the focus must not be hidden entirely by something the page lays over it.
+For us: 31 days would be 31 stops before the totals. Our table keeps its head in view, which is just the kind of part that covers a row.
+Do: one stop, arrows inside, and scroll so far that the head leaves the row free.
+Confidence: high.
+
+For typing we found practice and no study: in Excel, Enter goes on to the next cell, and people who type from paper look at the paper. That a form should do the same, instead of sending, is our judgement.
+
+## On a phone and magnified
+
+**Level AA asks for 320 pixels; our pages promised 360.**
+Source: WCAG 2.2, [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow); NN/g, [Mobile tables](https://www.nngroup.com/articles/mobile-tables/), 2017.
+What it says: at a width of 320 pixels nothing may be lost and nothing may need scrolling in two directions, data tables excepted. That is also a window of 1 280 pixels at 400 %. NN/g wants the first column and the head to stay in view, and says to show that there is more at the side.
+For us: the old text promised level AA and, elsewhere, 360 pixels. Both can't be right.
+Do: 320. The approved pictures for 360 stay good.
+Confidence: high.
+
+## Movement and messages
+
+**Between 100 and 400 milliseconds, and the more often, the shorter.**
+Source: NN/g, [animation duration](https://www.nngroup.com/articles/animation-duration/); Microsoft, [timing in Windows](https://learn.microsoft.com/en-us/windows/apps/design/motion/timing-and-easing); WCAG 2.2, [2.3.3](https://www.w3.org/TR/WCAG22/#animation-from-interactions), level AAA.
+What it says: NN/g gives rules of thumb, not measurements: about 100 for a tick, 200 to 300 for a dialog, leaving quicker than coming, and what comes often must be short. Windows uses 83, 167 and 250. Motion one can do without must be possible to switch off.
+For us: the owner's limit of 150 and our 250 lie inside this range. Nothing speaks against them, and nothing proves them.
+Do: keep them.
+Confidence: medium.
+
+**An error that fades after five seconds is missed.**
+Source: NN/g, [Indicators, validations, and notifications](https://www.nngroup.com/articles/indicators-validations-notifications/), 2024.
+What it says: an error about a field stays until it is corrected, a message that needs an action until somebody closes it. Only what needs nothing may fade. One person waited five minutes for a page, because the error had gone after five seconds.
+For us: it agrees with [what we found](#coming-back-after-an-interruption) about messages that vanish.
+Do: let no error go by itself.
+Confidence: high.
+
+## Browsers and windows
+
+**Six browsers cover 99 % of desks in Russia, and most windows are larger than the owner's.**
+Source: StatCounter for November 2026: [browsers](https://gs.statcounter.com/browser-market-share/desktop/russian-federation), [versions of Windows](https://gs.statcounter.com/os-version-market-share/windows/desktop/russian-federation), [screens](https://gs.statcounter.com/screen-resolution-stats/desktop/russian-federation).
+What it says: Chrome 46 %, Yandex Browser 32, Edge 7, Opera 7, Firefox 5, Safari 2. Windows 10 has 51 % and 11 has 47, Windows 7 only 1.5. The commonest screen is 1920 by 1080 with 36 %; 1366 by 768 has 7.
+For us: Opera was missing in the old list. Offices of managing companies may well have older computers than the average.
+Do: support the last two years of these six, and say so to anybody with an older one. Test in Yandex Browser too. Keep the owner's small window as the measure: what fits there fits everywhere.
+Confidence: high for the figures, which count visits to websites, low that they fit our users.
+
+**The law on Russian in public information changes nothing here.**
+Source: [168-FZ, article 1](https://www.consultant.ru/document/cons_doc_LAW_508347/3d0cac60971a511280cbba229d9b6329c07731f7/), in force since 1 March 2026.
+What it says: information for an unlimited number of consumers has to be in Russian; signs and boards are named, a program or a website is not. Some advisers think that websites are meant too.
+For us: the pages behind the sign-in are in Russian anyway. For the public pages it belongs on the lawyer's list.
+Confidence: medium; we read a summary of the article, not a court's view.
+
 ## How we would see in use that it works
 
 The trial app of step 5 can be measured with the sample file, copied to 50 made-up buildings. Plant what a real month has: 3 files that end early, 2 unknown meters, 5 days to check, 38 corrections, 3 odd months.
@@ -233,6 +309,7 @@ The limits are our own proposals, apart from the four minutes. In the real produ
 - The work ends with closing. Printing, signing and marking come after it, for each building.
 - A keeper sees 13 columns and 31 days on a screen of 1 280 px and more. The owner's window shows neither days nor totals at first.
 - A typed value is right if it passes the checks.
+- What a keeper does on a phone: look, upload, mark as sent. Nobody has been watched.
 
 ## Looked for and not found
 
@@ -254,3 +331,5 @@ The limits are our own proposals, apart from the four minutes. In the real produ
 1. Do you print and hand over journals one by one or all of a supplier together? Who signs, and how many at a time?
 2. How large is your screen, and what else is open beside it?
 3. Who else works on the journals, and how do you tell each other what is still missing?
+4. Does anybody write down readings at the meter, on what, and is there a connection?
+5. Do several people use one computer?

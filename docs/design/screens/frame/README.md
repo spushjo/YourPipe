@@ -1,6 +1,6 @@
 # Pictures: frame, messages, states
 
-What stands on them is specified in [The frame of the product](../../../spec/interface/frame.md); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Working pages](../../../spec/working-pages.md); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

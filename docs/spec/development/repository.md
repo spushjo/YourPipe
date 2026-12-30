@@ -16,7 +16,7 @@ Read this when: you create a file, add a target, or change how the platform is b
 | `backend/internal/modules/<name>/` | the modules |
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
-| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [How the interface works](../interface/frontend.md) says how it works |
+| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [Working pages](../working-pages.md) says what holds on every page |
 | `frontend/src/site/` | the [public pages](../public-site/pages.md), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
@@ -44,7 +44,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `test-fe` * | every story in a browser, with accessibility checks |
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
-| `build` *, `e2e` * | both images, and fails when a page is [too heavy](../interface/frontend.md#browsers-and-weight); the journeys against them |
+| `build` *, `e2e` * | both images, and fails when a page is [too heavy](../working-pages.md#speed-and-browsers); the journeys against them |
 | `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 

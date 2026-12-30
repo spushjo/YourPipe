@@ -211,7 +211,7 @@ Each part ends with something one can see and a file in `tools/reference/expecte
 | Several buildings or files at once, reminders | `many-buildings` |
 | Adding the building and the meter, verification dates (D-46), contract data, old journals | `first-day` |
 | XLS and XLSX, other models, open systems, meters read by hand, the second form | `new-meter` |
-| Keyboard, phone, a lost connection | `working-pages` |
+| Keyboard, phone, a lost connection | [Working pages](working-pages.md) |
 
 ## Not known
 
