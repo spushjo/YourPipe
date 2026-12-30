@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -98,7 +97,7 @@ def main() -> int:
                 bad.append(f"{g.relative_to(ROOT).as_posix()}: type should be one of {', '.join(sorted(GRADERS))}")
 
     asked = "not installed, skipped"
-    if exe := shutil.which("claude"):
+    if exe := models.find_claude():
         asked = "agrees"
         r = subprocess.run([exe, "plugin", "validate", "--strict", str(claude)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode and not harmless(r.stdout):

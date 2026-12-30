@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -104,6 +105,35 @@ class Models(unittest.TestCase):
         self.assertIn("2 night runs", out)
         self.assertRegex(out, r"sonnet +medium +2 +1 +10\.00")
         self.assertRegex(out, r"claude-opus-5-6 +\$ +2\.00 +25 %")
+
+    def test_usage_counts_the_sessions_a_person_started(self):
+        def answer(i, model, **tokens):
+            return json.dumps({"type": "assistant", "timestamp": dt.datetime.now().isoformat(), "message": {"id": i, "model": model, "usage": tokens}})
+
+        talk = self.root / "talks/one.jsonl"
+        helper = self.root / "talks/one/subagents/agent-1.jsonl"
+        helper.parent.mkdir(parents=True)
+        first = answer("a", "claude-opus-5-6", output_tokens=100_000, cache_read_input_tokens=5_000_000)
+        talk.write_text("\n".join([
+            '{"type": "user", "message": {"content": "<command-name>/effort</command-name>"}}', '{"type": "user", "message": {"content": "<command-name>/spec</command-name>"}}',
+            first, first,  # one answer is written once for each of its blocks
+            answer("b", "claude-opus-5-6", cache_creation={"ephemeral_1h_input_tokens": 1_000_000}), answer("c", "claude-new-9", output_tokens=5)]), encoding="utf-8")
+        helper.write_text(answer("d", "claude-sonnet-5-6", output_tokens=300_000), encoding="utf-8")
+        out = said(models.usage, self.root / "none.jsonl", 30, self.root / "talks")[1]
+        self.assertRegex(out, r"/spec +1 +3 +11\.00 +3\.00")
+        self.assertIn("written to the cache $8.00, read from it $1.00, answers and thinking $2.00", out)
+        self.assertIn("claude-new-9", out)  # named, because its price is unknown
+
+    def test_claude_is_found_inside_the_editor(self):
+        exe = self.root / ".vscode-oss/extensions/anthropic.claude-code-2.1.358-win32-x64/resources/native-binary/claude.exe"
+        for p in (exe, Path(str(exe).replace("2.1.358", "2.1.99"))):
+            p.parent.mkdir(parents=True)
+            p.write_text("", encoding="utf-8")
+        with mock.patch("shutil.which", return_value=None):
+            self.assertEqual(models.find_claude(self.root), str(exe))
+            self.assertIsNone(models.find_claude(self.root / "nobody"))
+        with mock.patch("shutil.which", return_value="/bin/claude"):
+            self.assertEqual(models.find_claude(self.root), "/bin/claude")
 
 
 if __name__ == "__main__":

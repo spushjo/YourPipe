@@ -48,7 +48,7 @@ ENV = {
 
 
 def sh(*cmd: str, **kw) -> subprocess.CompletedProcess:
-    exe = shutil.which(cmd[0])
+    exe = models.find_claude() if cmd[0] == "claude" else shutil.which(cmd[0])
     if not exe:
         return subprocess.CompletedProcess(cmd, 127, "", f"{cmd[0]} is not installed")
     return subprocess.run([exe, *cmd[1:]], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
