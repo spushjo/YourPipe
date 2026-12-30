@@ -1,0 +1,15 @@
+# The trial of the pilot specification: docker compose -f deploy/trial/compose.yaml up --build
+name: yourpipe-trial
+services:
+  db:
+    image: postgres:18.7-trixie
+    environment: { POSTGRES_USER: yp, POSTGRES_PASSWORD: yp, POSTGRES_DB: yp }
+    ports: ["127.0.0.1:5433:5432"]
+  pdf:
+    image: gotenberg/gotenberg:9.8.0-libreoffice
+    ports: ["127.0.0.1:3011:3000"]
+  app:
+    build: { context: ../.., dockerfile: deploy/trial/Dockerfile }
+    environment: { DB: "postgres://yp:yp@db:5432/yp", PDF_URL: "http://pdf:3000", ADDR: "0.0.0.0:8090", STATIC: /web }
+    ports: ["127.0.0.1:8090:8090"]
+    depends_on: [db, pdf]
