@@ -5,11 +5,11 @@ paths:
 
 # Frontend rules
 
-Pages, texts and components are specified in `docs/spec/interface/`, addresses, fetching, forms and failures there in `frontend.md`, the public pages in `docs/spec/public-site/`, the approved look in `docs/design/` (its `README.md` is the map), versions and folders in `docs/spec/development/repository.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
+What a page has to achieve is in the specification (its map is `docs/spec/README.md`), the approved look in `docs/design/` (its `README.md` is the map), versions and folders in `docs/spec/development/repository.md`. These rules come from WTrain; `docs/adr/0006-what-comes-from-wtrain.md` says what changed and why.
 
 ## What this is
 
-Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. The public pages in `src/site/` are a second entry that imports only `shared` and is built to finished HTML (ADR-0011). In the app: TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; `docs/spec/interface/frame.md` names the few tasks that must work on a phone.
+Vue 3.5, TypeScript 6.0 (strict) and Vite 8: one single-page app, built to files that the proxy serves. The public pages in `src/site/` are a second entry that imports only `shared` and is built to finished HTML (ADR-0011). In the app: TanStack Query for server state, Pinia only for client state, Reka UI for accessible primitives, vue-i18n for every text. `@` stands for `src/`. People work with it at a desk, on 1280 px and wider, in long tables; the specification names the few tasks that must work on a phone, under "On a phone".
 
 ## Layers (Feature-Sliced Design)
 
@@ -32,7 +32,7 @@ No file is edited by every feature: routes, query keys and texts live with their
 - No `:deep()`, `:global()` or unscoped styles. A parent only places a child: margin, grid or flex placement, width, alignment. Anything else goes through the child's props.
 - The look comes from our own design. Take a part's values and every state from `ui.css` and `ours.css` in the design's files, which `docs/design/parts.md` explains and the artifact tools read, and a component of ours from `components.md` there; not from a picture, DTF's site or the component copied from WTrain. In the code they become tokens in `tokens.css`; no arbitrary values. A part that neither has is put together from those that exist and recorded in `components.md`. DTF's name, logo, illustrations, fonts and icon paths stay out.
 - Icons come from the sprite through `AppIcon`, never as paths in a template.
-- Server data only through TanStack Query; after a write, invalidate every key of the organisation (`docs/spec/interface/frontend.md` says why). Never copy it into Pinia.
+- Server data only through TanStack Query; after a write, invalidate every key of the organisation, because one change reaches several modules. Never copy it into Pinia.
 - Every response is parsed with its generated Zod schema in `client.ts`; a mismatch is a bug. Forms validate with the same schemas and show the server's field errors at the fields.
 - Quantities arrive as strings and stay strings until they are formatted. The interface never adds, averages or rounds a reported number: if a screen needs a total, the API returns it.
 - Every text is a key in the Russian file of its module, `{name}` for values, `|` for plurals with all three Russian forms. An error is shown by the text for its `code`.

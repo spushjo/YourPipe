@@ -27,11 +27,16 @@ from pathlib import Path
 
 import spec_lists
 
-# In writing order, as .claude/skills/spec/documents.md describes them.
-# A topic is a folder of docs/spec, and what a decision can block; docs/spec/README.md is the map of all documents.
-DOCS = {
+# The specification is being rebuilt: docs/research/spec-method.md says why, and what changes here when it is finished.
+# A document directly in docs/spec is new. These are the areas it needs, in building order, as .claude/skills/spec/documents.md describes them.
+AREAS = ["month", "numbers", "printed-journal", "invariants", "access", "working-pages", "hard-months", "many-buildings", "first-day", "new-meter",
+         "paying-and-leaving", "public-site", "operations"]
+# What stays in its folder: the skills, the rules and this script name these documents.
+KEPT = ["system/architecture", *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
+# The other documents in folders, by topic, are from before the rebuild. One goes when an area replaces it; none is added.
+OLD = {
     "product": ["product/overview", "product/journeys", "product/capabilities"],
-    "system": [f"system/{d}" for d in ("architecture", "scenarios", "data", "states-and-invariants", "storage", "api", "events")],
+    "system": [f"system/{d}" for d in ("scenarios", "data", "states-and-invariants", "storage", "api", "events")],
     "accounts": [f"modules/accounts/{d}" for d in ("users", "organisations", "subscription", "payment", "messages", "record-of-changes", "full-download", "data", "api")],
     "metering": [f"modules/metering/{d}" for d in ("meters", "readings", "data", "api")],
     "ingestion": [f"modules/ingestion/{d}" for d in ("files", "device-profiles", "data", "api")],
@@ -39,7 +44,6 @@ DOCS = {
     "journals": [f"modules/journals/{d}" for d in ("making-and-sending", "form", "templates", "data", "api")],
     "interface": [f"interface/{d}" for d in ("frame", "month", "period", "other-pages", "texts", "frontend", "motion", "motion-of-actions")],
     "public-site": [f"public-site/{d}" for d in ("pages", "look", "inner-pages", "practices", "search", "texts")],
-    "development": [f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci")],
     "operations": [f"operations/{d}" for d in ("environments", "releasing", "proxy-and-limits", "data-and-backups", "monitoring", "settings")],
 }
 SPEC = "docs/spec"
@@ -52,14 +56,15 @@ STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
     "spec": [f"{SPEC}/system/architecture.md"],
-    "design": [f"{SPEC}/{d}.md" for d in DOCS["interface"]],
-    "backlog": [MAP, *[f"{SPEC}/{d}.md" for files in DOCS.values() for d in files], DESIGN_MAP],
+    "design": [MAP],
+    "backlog": [MAP, *[f"{SPEC}/{d}.md" for d in [*AREAS, *KEPT]], DESIGN_MAP],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
+TOPICS = list(dict.fromkeys([*AREAS, *OLD, "development"]))  # what a decision can block besides a stage
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
         "check.py backlog", "slice_check.py imports", "slice_check.py tables"]
@@ -108,8 +113,8 @@ def decisions(text: str | None) -> dict[str, dict]:
             raise Broken(f"{DECISIONS}: can't read this row (ID | Decision | {', '.join(sorted(STATUSES))} | Blocks | Source): {line[:100]}")
         blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
         for b in blocks:
-            if b not in STAGES and b not in DOCS:
-                raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a spec document")
+            if b not in STAGES and b not in TOPICS:
+                raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor an area or topic of the spec")
         rows[cells[0]] = {"text": cells[1], "status": cells[2], "blocks": blocks}
     if not rows:
         raise Broken(f"{DECISIONS} has no decision rows")
@@ -120,10 +125,14 @@ def closed_by(stage: str, found: dict[str, dict], doc: str | None = None) -> lis
     """Open decisions that keep a stage shut: those of this stage, of an earlier one, or of the document at hand ("all" for every one)."""
     upto = set(STAGES[: STAGES.index(stage) + 1])
     if stage in ("backlog", "build") or doc == "all":
-        upto |= set(DOCS)
+        upto |= set(TOPICS)
     elif doc:
         upto.add(doc)
     return [f"{i}: {d['text']}" for i, d in found.items() if d["status"] == "open" and upto & set(d["blocks"])]
+
+
+def left_from_before(repo: Repo, ref: str) -> list[str]:
+    return [d for files in OLD.values() for d in files if repo.on(ref, f"{SPEC}/{d}.md") is not None]
 
 
 def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
@@ -133,6 +142,8 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
     if stage == "backlog" and repo.on(ref, PUBLIC_PICTURES) is None:
         missing.append(f"{PUBLIC_PICTURES} is not on {ref}, so the public pages have no pictures; run /screens public pages")
+    if stage == "backlog" and (old := left_from_before(repo, ref)):
+        missing.append(f"the rebuild of the specification is not finished: {len(old)} documents from before it are still on {ref}, {old[0]} the first")
     return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
 
 
@@ -154,8 +165,9 @@ def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     for s in STAGES:
         shut = gate(repo, ref, s)
         print(f"{'open  ' if not shut else 'closed'} {s}" + (f": {shut[0]}" + (f" (and {len(shut) - 1} more)" if len(shut) > 1 else "") if shut else ""))
-    written = [topic for topic, files in DOCS.items() if all(repo.on(ref, f"{SPEC}/{d}.md") is not None for d in files)]
-    print(f"complete on {ref}, of the specification: {', '.join(written) or 'nothing'}")
+    written = [a for a in AREAS if repo.on(ref, f"{SPEC}/{a}.md") is not None]
+    print(f"areas of the new specification on {ref}: {', '.join(written) or 'none'} ({len(written)} of {len(AREAS)}); "
+          f"documents from before the rebuild: {len(left_from_before(repo, ref))}")
     return 0
 
 
@@ -264,7 +276,9 @@ def spec(repo: Repo) -> int:
         bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
         bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
                 if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
-    bad += spec_lists.problems(documents(repo)) + design(repo)
+    if all("/" in name for name in of_spec.values()):  # the lists are whole only until the first area takes a part of them away
+        bad += spec_lists.problems(documents(repo))
+    bad += design(repo)
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
         print("Rests on a default, to be rewritten if the answer changes:")
@@ -530,7 +544,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="what", required=True)
     s = sub.add_parser("stage")
     s.add_argument("--require", choices=STAGES)
-    s.add_argument("--doc", choices=[*DOCS, "all"])
+    s.add_argument("--doc", choices=[*TOPICS, "all"])
     sub.add_parser("spec")
     for name in ("backlog", "protected"):
         s = sub.add_parser(name)

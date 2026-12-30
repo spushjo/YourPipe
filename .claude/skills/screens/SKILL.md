@@ -30,7 +30,7 @@ If there is none and no `design/` pull request is open, ask what should change a
 ## Prepare
 
 1. Find where the work stands: an open pull request on a `design/` branch, its comments, and the comments on the design itself. If there is none, branch `design/<topic>` from `origin/main`.
-2. Read what the request touches: its document in `docs/spec/interface/` or `docs/spec/public-site/`, which decides the content, states and words; and from `docs/design/README.md` the pictures, [the parts](../../../docs/design/parts.md) and [the new components](../../../docs/design/components.md) it uses.
+2. Read what the request touches: its document on the map `docs/spec/README.md`, which decides whose job the page does, what must be visible and how one sees that it is good; and from `docs/design/README.md` the pictures, [the parts](../../../docs/design/parts.md) and [the new components](../../../docs/design/components.md) it uses.
 3. Open the design with the artifact tools: `project/ui/` has the parts, `project/app.css` the arrangement of a page, `project/check/README.md` the checks. If you can't open it, stop with `Status: BLOCKED` and ask the owner to sign in to the claude.ai account that owns it. Don't work from memory, and don't build the screens as plain web pages instead.
 
 ## Design
@@ -41,10 +41,10 @@ If there is none and no `design/` pull request is open, ask what should change a
    3. a part of DTF that we have not taken yet, lifted by script into `ui.css` as `parts.md` describes. DTF's design system: https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon.
 2. Change a part in its one place, `ours.css`, never on a page, and give the reason in `departures.md`. Contrast, a colour that carries meaning alone, target size and the arrangement of our pages are reasons; so is the owner's word.
 3. Fill the screens with real rows from `tools/reference/expected/` and `docs/discovery/sources/`. Invented numbers hide the problems real ones have: long values, zeros, a day that is missing.
-4. What moves follows [Motion](../../../docs/spec/interface/motion.md), on public pages too.
+4. What moves follows what the specification says about motion, on public pages too; the map names the document.
 5. If the request sets a new look, or a kind of page we have never drawn, make two screens first, show them to the owner and end with `Status: WAITING`. Otherwise do all of it.
 
-The printed journal is not part of this design. It follows the supplier's form in `docs/spec/modules/journals/form.md`. On a public page, figures are of a made-up month and say so, and nothing claims what the documents don't.
+The printed journal is not part of this design. It follows the supplier's form, as the specification gives it cell by cell. On a public page, figures are of a made-up month and say so, and nothing claims what the documents don't.
 
 ## Check
 

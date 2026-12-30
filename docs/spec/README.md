@@ -15,6 +15,12 @@ What the product does and how it is built, in eight folders. Start with the ques
 
 Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures, sizes and components in [docs/design](../design/README.md).
 
+## New areas
+
+This specification is being rebuilt from documents by module into areas by what a user gets done. [Its method](../research/spec-method.md) says why and in which order. A document directly in this folder is new and counts over one in a folder.
+
+Written so far: none.
+
 ## Product
 
 | Document | Settles |
