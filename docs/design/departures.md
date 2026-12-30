@@ -31,6 +31,8 @@ The arrangement of the pages is decided in the documents of the [interface](../s
 | Search has no row "Показать все результаты" | it leads straight to a building; there is no page of results |
 | On a phone the top bar has one row, not two | the second holds the sections of DTF's feed |
 | A strip with a title and nothing below it has its lower corners too | in DTF something always follows it |
+| On the page of a period the days come before the chart, which starts folded | the days are what the blockers above speak of, and in a window of 530 px the chart hid them |
+| The search opens with Ctrl+K, not with "/" | a shortcut of one character [breaks rule 2.1.4](../research/working-pages.md#seeing-what-needs-me) |
 | On a phone the totals come before the days, the chart last | there one checks the state, one doesn't compare days |
 
 Every text has at least 4.5 to 1 and every sign 3 to 1, inactive buttons aside; every target is at least 24 px in both directions. Measured by a script on all boards, in both themes.

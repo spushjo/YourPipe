@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798628573-a97a`: 131 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798660716-00db`: 151 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
 | Built from | DTF's parts, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6`. Where ours differs, ours counts |
 
 What a page has to achieve is in the [specification](../spec/README.md#the-areas): what holds on all of them in [Working pages](../spec/working-pages.md), the rest in the area of the page. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -28,8 +28,8 @@ One folder for each group of pages. Its list says which state each picture shows
 | Pictures | Show | Specified in |
 | --- | --- | --- |
 | [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [The month](../spec/interface/month.md) |
-| [A period](screens/period/README.md) | the days, one day, closing, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
-| [Files](screens/files/README.md) | the list, an import and what it waits for | [Files](../spec/interface/other-pages.md#files) |
+| [A period](screens/period/README.md) | the days, one day, closing, the line for the month before, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
+| [Files](screens/files/README.md) | what a file has done and what it waits for, the list | [What a file has done](../spec/month.md#what-a-file-has-done), [Files](../spec/interface/other-pages.md#files) |
 | [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/interface/other-pages.md#buildings-and-meters) |
 | [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Organisation](../spec/interface/other-pages.md#organisation) |
 | [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Subscription](../spec/interface/other-pages.md#subscription) |
@@ -42,9 +42,12 @@ Of the public pages one of each kind is drawn. The others are built [from the sa
 
 ## What is made up in the pictures
 
-Days, readings, totals and dates of ул. Барбюса, 18 come from the sample files; the closed October, June and the correction are the reference results. Made up are:
+Days, readings, totals and dates of ул. Барбюса, 18 come from the sample files; October, November and June are the reference results. No figure of theirs was typed: a script put them into the boards. Made up are:
 
-- three damaged cells and the heat of 33,90 Gcal on 8 November in the import, because the sample has no refused line;
+- November [with something in the way](screens/period/period-blocked.png): the heat of 33,90 Gcal on 8 November, V1 of 285,80 typed for the 3rd, and October's corrected journal that nobody has marked as sent;
+- the correction of October, 48,00 to 48,07 Gcal. It is the made-up case of [the specification](../spec/month.md#readings-that-arrive-after-sending), with 2,79 Gcal on the 21st;
+- what is typed on [the panels of a day](screens/period/README.md#a-day), and the slip in one of them;
+- the damaged file, the one with commas and the hourly one, because the samples are clean;
 - all other addresses (their heat is that of other months of the sample), organisations, suppliers, people, mail addresses, file names, the serial numbers other than 19503113;
 - the price of a meter, 300 ₽ a month and 3 000 ₽ a year. The price of a building is the example of the specification. Neither is a decision about the price.
 

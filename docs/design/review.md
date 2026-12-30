@@ -27,6 +27,23 @@ What one can see of it, all of it now as in DTF; no text and no figure has chang
 | Notice of two lines | sign and link in its middle | at its first line |
 | Phone, a strip with buttons | the buttons below the title | one short button beside it, several at the end of the surface |
 
+## The month, redrawn from its specification
+
+On 30 December 2026 the period, a day, what a file has done and a correction were drawn again after [the month](../spec/month.md#the-pages): 45 boards new or rebuilt, 36 more with new figures or with the new page behind a dialog, and the boards that move. **No reviewer has scored them,** because the owner wants none.
+
+- **Figures come from the reference results by script,** none is typed. [What is made up](README.md#what-is-made-up-in-the-pictures) is listed.
+- **All 177 boards that stand still against the parts,** 1 280 and 360 px wide, the changed ones also at 1 100: only the lines that the check expects. At 320 px the old picture of [June](screens/period/period-causes.png) is 17 px too wide; it is redrawn with `hard-months`.
+- **Under the pointer and pressed,** every kind of element on all 183 boards: nothing changes or vanishes without a motion.
+- **The first screen** at 1 100 by 530 px shows address, days, state, heat and the next thing to do, on all states of the period. Measured by script.
+- **Played in a window of Chromium,** and by script with less motion: opening a day, taking the value from the file, closing, the line for October, unfolding the chart. That showed that Escape no longer closed a day after its button had gone; it does now.
+- **Looked at,** each at its own size: all boards of these four pages, light, dark and on a phone.
+
+**Not checked:** the times under "Good when" with a real keeper, Google Chrome (it isn't installed on this computer), Safari and Firefox, a screen reader, and typing a day by keyboard alone, which only the built page can show.
+
+**Not drawn:** a period that is still running, the dialog that closes November, and a period whose earlier one is still open. They use the same parts.
+
+**The pictures** of these boards were taken at four times their size and scaled down, because Windows on this computer draws letters without smoothing now. The other pictures are the earlier ones. Letters may look slightly lighter.
+
 ## The rounds of the reviewer
 
 The studio's `design-reviewer` compared pictures with DTF's own at the same width. The first version had three rounds, in each only what had failed or changed. It didn't notice the drift in sizes, because it judges pictures by eye. So all boards were measured and redrawn, and then it scored a selection twice more.

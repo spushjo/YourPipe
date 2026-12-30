@@ -1,10 +1,14 @@
 # Pictures: files
 
-What stands on them is specified in [Files](../../../spec/interface/other-pages.md#files); if the two differ, the text counts.
+What a file has done is specified in [The month](../../../spec/month.md#what-a-file-has-done), the list in [Files](../../../spec/interface/other-pages.md#files); if a picture differs, the text counts.
 
 | Screen or state | Pictures |
 | --- | --- |
-| Import, accepted | [computer](import.png), [phone](import-phone.png), [computer, dark](import-dark.png) |
+| November's file, as the sample has it | [computer](import.png), [phone](import-phone.png), [computer, dark](import-dark.png) |
+| October's file: most of its days belong to no period | [computer](import-october.png) |
+| A damaged file: a period to correct, refused lines, a day to check | [computer](import-lines.png), [phone](import-lines-phone.png), [computer, dark](import-lines-dark.png) |
+| Read only on a guess, such as a comma that cut numbers in two | [computer](import-guess.png) |
+| Refused: an hourly archive | [computer](import-hourly.png) |
 | Files | [computer](files.png), [phone](files-phone.png), [computer, dark](files-dark.png) |
 | No files yet | [computer](files-empty.png) |
 | Unknown meter | [computer](import-meter.png), [computer, dark](import-meter-dark.png) |

@@ -7,14 +7,14 @@ What motion is for, and what must never move, is in [Working pages](../spec/work
 
 | Board | Plays |
 | --- | --- |
-| [Opening a day](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionDay) | the row stays under the pointer, the panel comes, a value taken from the file is lit in both places, four days further by key, closing |
+| [Opening a day](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionDay) | on November: the row stays under the pointer, the panel comes, a value taken from the file is lit in the day, the sum and the heat, four days further by key, the line for October opens in the same panel, closing |
 | [The last obstacle, closing, the journal](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionClose) | the tick and the ring, the dialog, the journal being made and ready, the notice |
 | [Months, groups, closing several](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionMonth) | the arrows, the line of the tabs, the bar for ticked rows, six periods closed one after another, the rows that leave |
 | [Dropping files](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionFiles) | the edge, three new files from upload to result, the number beside "Файлы". A file of your own can be dragged over it; it goes nowhere |
 | [Every movement by its name](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionParts) | each entry of [the table](#the-motions) by itself |
 | [On a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionPhone) | the bar at the bottom, a dialog from the lower edge |
 
-Made up for them: a check on 14 October as the last obstacle, three file names, the pauses of the server (0.9 s for closing, 2.4 s for the journal). The arrows of the month change only its name, and after "Взять из файла" the sentence about the correction keeps its old figure.
+Made up for them: a check on 14 October as the last obstacle, V1 of 285,80 typed for 3 November, three file names, the pauses of the server (0.9 s for closing, 2.4 s for the journal). The arrows of the month change only its name.
 
 ## The motions
 
@@ -52,6 +52,10 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 
 At once change only reported numbers, which `highlight` then lights, the theme, a list one filters, the next day in an open panel, and what one presses again before it has settled.
 
+## Where the focus goes
+
+Into the panel when a day opens, and back to its row when it closes. What one pressed may be gone by then: after "Взять из файла" its button is, and Escape still has to close the day.
+
 ## Measured
 
-On 28 December 2026 in Chromium, on the board of the day, a period of 28 days: opening and closing a day never held up a frame for more than 17 ms, and on a processor slowed down four times for 50 ms. With the page scrolled by 200, 420 and 900 px, the clicked row stood at the same pixel before and after.
+On 28 December 2026 in Chromium, on the board of the day, a period of 28 days: opening and closing a day never held up a frame for more than 17 ms, and on a processor slowed down four times for 50 ms. With the page scrolled by 200, 420 and 900 px, the clicked row stood at the same pixel before and after. On 30 December the same held for November, 31 days, in a Chromium window of 1 100 by 530: opening and closing dropped no frame, closing a period dropped two, the longest 49 ms.
