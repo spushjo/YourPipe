@@ -87,6 +87,23 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | - | The pages for whoever isn't signed in | public site |
 | - | Programs that play the mail server and the bank for tests and the test server | stand-ins |
 
+## From the research
+
+Proposals from [the research on metering rules](../research/metering-rules.md), until the specification settles them.
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Общедомовой прибор учёта, ОДПУ | The meter, or all meters together, that measure a whole building's heat | building meter |
+| Поверка | The official test that a device measures correctly; valid until a date, after which the device counts as failed | verification (`verified_on`, `verified_until`) |
+| Межповерочный интервал | How long a verification of a device model is valid | verification interval |
+| Пломба | What shows that nobody has opened the device | seal |
+| Акт ввода в эксплуатацию, акт допуска | The paper from which on a unit's readings count | act of admission |
+| Акт периодической проверки | The paper of the check before a heating season or after a repair | act of the yearly check |
+| Нештатная ситуация, НС | Operation outside what the meter may measure, or none; `НС` on the form is its code | abnormal situation |
+| Срок снятия показаний | The days on which housing law has the building meter read, the 23rd to the 25th | reading window |
+| Норматив потребления | The heat per square metre that is billed when no meter counts | norm |
+| Досчёт | Heat some suppliers add for the days from the reading to the end of the month | top-up |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |
