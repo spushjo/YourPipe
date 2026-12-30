@@ -81,7 +81,7 @@ The owner found an early version clunky and distracting (28 December 2026). Henc
 1. **By itself only one thing moves, once:** the archives of scene 1 are read when the page opens. Nothing is bound to scrolling, and nothing appears because one scrolls.
 2. **Everything else answers a press**, and only what was asked for changes.
 3. **Straight, short and flat.** Nothing turns, bounces or flies.
-4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [Motion](../interface/motion.md#what-motion-is-for). The label of a button changes without motion.
+4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [the product](../working-pages.md#motion). The label of a button changes without motion.
 5. **What changes keeps its room:** the button of scene 1 is as wide as its longest label, both cards of scene 2 as high as the highest step, whichever is open, and the table keeps its columns while the panel stands beside it.
 
 | Name | What one sees | ms | Curve | Where |
@@ -96,7 +96,7 @@ The owner found an early version clunky and distracting (28 December 2026). Henc
 | `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2; the explanation of a column |
 | `site-sum` | a new sum fades in; the old one is gone at once, so that two sums never lie on each other | 200 | ease | scenes 2, 5 |
 
-A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../interface/motion.md#the-motions). At once change only the theme and the label of a button. A link inside a page scrolls there with the browser's own smooth scrolling.
+A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../../design/motion.md#the-motions). At once change only the theme and the label of a button. A link inside a page scrolls there with the browser's own smooth scrolling.
 
 How it is built:
 

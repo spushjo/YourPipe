@@ -92,7 +92,7 @@ No service of others counts our visitors in the first version: it would need a c
 | The page without a script | a journey with scripts switched off opens every address of the table: `h1`, text of each section, links and form of the end state are there |
 | Head and marks | for each page: title and description within their lengths and not twice, canonical address, JSON-LD that names nothing that isn't on the page, a picture that exists |
 | Links | every link inside the site leads to a page; every page of the sitemap is linked from another; no page is left out of either |
-| Addresses | the `Caddyfile`, the router and the tables here and in [Addresses](../interface/frontend.md#addresses) name the same |
+| Addresses | the `Caddyfile`, the router and the tables here and in [Addresses](../working-pages.md#addresses) name the same |
 | Way in | with the cookie `/` leads to `/start`; after signing out it doesn't; from an article to a finished sign-up, whose count then names the article |
 | Weight and speed | the [table of limits](look.md#how-heavy-it-may-be), for each page |
 | Look | pictures at 360, 768, 1 280 and 1 920 px in both themes, and every state one can press on the first page, opened by the session beside the approved ones |

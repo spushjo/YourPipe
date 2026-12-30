@@ -41,7 +41,7 @@ A code without a module's name in a table belongs to the module of the table: `p
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `POST /platform/browser-failures` | – | `kind` (`script`, `answer`, `chunk`), `place`: file and line in our bundle, `route`: the pattern of the address, `version`; noted in `failure` as `browser.<kind>` ([what the interface sends](../interface/frontend.md#when-the-interface-itself-fails)); always 200 | |
+| `POST /platform/browser-failures` | – | `kind` (`script`, `answer`, `chunk`), `place`: file and line in our bundle, `route`: the pattern of the address, `version`; noted in `failure` as `browser.<kind>`; never the text of the error, which can quote what somebody typed; always 200 | |
 
 `platform/web` answers it itself. `/healthz` stands outside `/api/` ([Releasing a version](../operations/releasing.md#releasing-a-version)).
 

@@ -39,7 +39,7 @@ On 27 December 2026, on the laptop of the first measurements, with the pinned ve
 
 - A new text on a public page needs a release. Releases are cheap, and texts are reviewed like code.
 - The prices are not in the first answer. A search engine that runs no script sees "Цены" and no numbers.
-- A new address of the app has to be added to the `Caddyfile` too. A test compares it with the router and the table in [Addresses](../spec/interface/frontend.md#addresses).
+- A new address of the app has to be added to the `Caddyfile` too. A test compares it with the router and the table in [Addresses](../spec/working-pages.md#addresses).
 - The build has two entries and the tests one more kind: what stands in the HTML before any script ran.
 
 ## What would make us think again

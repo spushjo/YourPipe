@@ -162,6 +162,6 @@ Two later steps are possible, and neither is prepared further than this:
 - Addresses, and why they keep the module's name: [API](api.md).
 - What the subscription counts and what its limit stops: [Subscription](../modules/accounts/subscription.md). Which facts are recorded: [What is recorded](../modules/accounts/record-of-changes.md#what-is-recorded).
 - Deployment: [Releasing](../operations/releasing.md). Backups, and how long done events are kept: [Data, backups and mail](../operations/data-and-backups.md).
-- Which event carries what: [Events and operations](events.md). Keys, locks and shapes: [Storage](storage.md). How the interface works: [How the interface works](../interface/frontend.md).
+- Which event carries what: [Events and operations](events.md). Keys, locks and shapes: [Storage](storage.md). What holds on every page: [Working pages](../working-pages.md).
 - Which test proves what, and where expected numbers come from: [Test cases](../development/test-cases.md).
 - Branches, pull requests, which CI job runs which target, and what GitHub enforces: [Git and CI](../development/git-and-ci.md).
