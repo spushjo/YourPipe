@@ -1,10 +1,10 @@
 # Pictures: public pages
 
-What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md), [The pages behind the first](../../../spec/public-site/inner-pages.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798627948-c103` of the design. Whole pages are 2 200 to 9 700 pixels high: cut out the part you need, or the text can't be read.
+What stands on them is specified in [Look of the public pages](../../../spec/public-site/look.md), [The pages behind the first](../../../spec/public-site/inner-pages.md) and [Texts of the public pages](../../../spec/public-site/texts.md); if a picture differs, the text counts. They are of version `1798628573-a97a` of the design. Whole pages are 2 200 to 9 700 pixels high: cut out the part you need, or the text can't be read.
 
 All can be played in the design: the [first page](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-Home), [prices](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PagePrices), [an article](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageArticle), [the guide](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageGuide), [a legal text](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageLegal), and the first page [on a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-HomePhone). "Play" in the dark bar switches the motion on where the computer has it switched off, and the design remembers it. The bar belongs to the design, not to the site. The key Escape leaves the playing there, so close the journal with its cross.
 
-The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1 280. An earlier look of all of them was refused on 28 December 2026; it stands in the design on a page of its own, "Public pages, the rejected look", and nothing may be built from it.
+The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1 280. An earlier look of all of them was refused on 28 December 2026 and is no longer in the design; its last version there is `1798627948-c103`.
 
 | Picture | Shows |
 | --- | --- |
