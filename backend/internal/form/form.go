@@ -265,7 +265,7 @@ func Workbook(in Input) ([]byte, []string, error) {
 		v, has := values[at]
 		switch {
 		case has && v.num != nil:
-			k.format = "0.00"
+			k.format = "[$-419]0.00" // Russian: a comma, also where the PDF is made
 			must(f.SetCellDefault(formSheet, at, v.num.String()))
 		case has && v.date != "":
 			k.format = "DD.MM.YYYY"
