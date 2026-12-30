@@ -12,13 +12,13 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
-| `/spec` | Asks you everything that is still open and shows you one page on the product. Then it writes all documents in the same session and has them reviewed. Numbers are computed from your real files first. Run it again with a decision, such as `/spec D-16`, when an answer changes. | at the start | the page on the product, and the points the pull request names |
-| `/screens` | Designs two screens on DTF, waits for you, then designs the rest. | between the rounds | whether the two screens look right |
+| `/spec` | Changes the finished specification where a decision, such as `/spec D-16`, or a gap touches it, and has it reviewed. Numbers are computed from your real files first. | no | the points the pull request names |
+| `/screens` | Changes or extends the product's own design: your comments, a new page, a part that is missing. | to say what looks wrong | whether it looks right |
 | `/backlog` | Cuts the specification into features that can be built in parallel, a few modules in each session. | to type `/clear` and `/backlog` again until it says DONE | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
-`/spec` asks what is open itself; use `/discover` when the customer has answered something or sent new files. `docs/discovery/decisions.md` says which document waits for which decision.
+An answer always goes through `/discover` first, whether it is yours or the customer's; `/spec` then carries it into the documents. `docs/discovery/decisions.md` says which document waits for which decision.
 
 ## Which model does what
 
@@ -60,7 +60,7 @@ python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    
 
 ## On another machine
 
-Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` needs the claude.ai account that can open the DTF design system. The account's connectors, such as Google Drive and Figma, are off in this repository (`disableClaudeAiConnectors` in `.claude/settings.json`): no session has used one, and an unattended one has no business in your Drive. `make verify` should pass.
+Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` and features with a page need the claude.ai account that can open [the product's design](docs/design/README.md). The account's connectors, such as Google Drive and Figma, are off in this repository (`disableClaudeAiConnectors` in `.claude/settings.json`): no session has used one, and an unattended one has no business in your Drive. `make verify` should pass.
 
 ## Where things are
 

@@ -264,7 +264,7 @@ class Stage(Repo):
         entries = (ROOT / ".claude/skills/spec/documents.md").read_text(encoding="utf-8")
         topics = re.findall(r"^## (.+)\n\nDocuments: (.+?)\.", entries, re.M)
         self.assertEqual([(t, re.findall(r"`([^`]+)`", names)) for t, names in topics], [(t, [d.split("/")[-1] for d in files]) for t, files in check.DOCS.items()])
-        self.assertEqual({d for files in check.DOCS.values() for d in files} - set(check.spec_files(check.Repo(ROOT))), set())
+        self.assertEqual({d for files in check.DOCS.values() for d in files}, set(check.spec_files(check.Repo(ROOT))))
         modules = (ROOT / "docs/spec/system/architecture.md").read_text(encoding="utf-8").split("## Modules", 1)[1].split("\n## ", 1)[0]
         self.assertLessEqual(set(re.findall(r"^\| `([a-z]+)` \|", modules, re.M)), set(check.DOCS))
 

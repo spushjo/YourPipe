@@ -38,7 +38,7 @@ DOCS = {
     "periods": [f"modules/periods/{d}" for d in ("dates", "calculation", "closing", "comparison", "data", "api")],
     "journals": [f"modules/journals/{d}" for d in ("making-and-sending", "form", "templates", "data", "api")],
     "interface": [f"interface/{d}" for d in ("frame", "month", "period", "other-pages", "texts", "frontend", "motion", "motion-of-actions")],
-    "public-site": [f"public-site/{d}" for d in ("pages", "look", "search", "texts")],
+    "public-site": [f"public-site/{d}" for d in ("pages", "look", "inner-pages", "practices", "search", "texts")],
     "development": [f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci")],
     "operations": [f"operations/{d}" for d in ("environments", "releasing", "proxy-and-limits", "data-and-backups", "monitoring", "settings")],
 }
