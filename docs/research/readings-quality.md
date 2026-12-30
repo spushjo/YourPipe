@@ -246,7 +246,7 @@ Do: read `supply_mass` and `return_mass` as quantities and accept either volume 
 Confidence: high for what the reports show. They are printouts, though: we haven't seen a real Excel export of any of these models.
 
 **A meter that stood still would be estimated.**
-Source: the November report; [Files](../spec/modules/ingestion/files.md#lines).
+Source: the November report; [Files](../spec/month.md#reading-the-file).
 What it says: 12 of its 29 days are `----` with 0 hours worked and 24 without counting. The 13th carries a broken sensor's −144.3 °C.
 For us: we refuse a line without values and treat its day as missing, so D-16 repeats a normal day: heat for days on which the meter says it didn't work. The keeper is asked for no cause. With 15 such days of 29 the file would wait as `mostly_bad`, as if the profile were wrong.
 Do: a line with 0 hours worked is a reading of 0 hours, whatever else is empty. It leads to the question for the cause (D-18). Don't count such lines as bad.

@@ -1,21 +1,25 @@
 [
  {
   "hidden_days": 1,
+  "three_days_percent": "9",
   "repeat_percent": "8.6",
   "mean_percent": "15.7"
  },
  {
   "hidden_days": 2,
+  "three_days_percent": "9.6",
   "repeat_percent": "9.5",
   "mean_percent": "14.3"
  },
  {
   "hidden_days": 3,
+  "three_days_percent": "8.3",
   "repeat_percent": "8.6",
   "mean_percent": "13"
  },
  {
   "hidden_days": 4,
+  "three_days_percent": "7.3",
   "repeat_percent": "6.9",
   "mean_percent": "12.7"
  }

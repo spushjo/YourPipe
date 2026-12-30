@@ -1,7 +1,7 @@
 # Device profiles
 
-Summary: what a device profile describes, the complete one of the Эльф-03, how a platform administrator makes and tries one, its versions, and what a polling driver will deliver later.
-Read this when: you change what a profile can say, add a meter model, or work on the pages where profiles are made.
+Summary: what a device profile describes, how a platform administrator makes and tries one, its versions, and what a polling driver will deliver later. The columns of the Эльф-03 are in [Reading the file](../../month.md#reading-the-file).
+Read this when: you write `new-meter`.
 
 A rule without a source is my own choice.
 
@@ -16,7 +16,7 @@ A profile is data (ADR-0004). It describes a table with one row per day and says
 | `sheet` | workbooks only | number from 1, or a name |
 | `serial_number` | where the device's number is | `row` and `column` from 1, or `file_name: true`; and `after`, `before`: the texts around it. An empty `before` means up to the end |
 | `header_row` | the row with the column titles, from 1 | 1 to 50 |
-| `day` | the column of the date | `title`; `patterns`, a list; `day_shift`, 0 or −1 ([what a day is](../../system/data.md#what-a-day-is)) |
+| `day` | the column of the date | `title`; `patterns`, a list; `day_shift`, 0 or −1 ([what a day is](../../numbers.md#what-a-day-is)) |
 | `columns[]` | one for each quantity | `title`; `quantity` from the [list](../../system/data.md#quantities); `unit` |
 | `status` | the column with status codes | `title`; `separator`; `codes[]`, each with `code`, `text` in Russian and `normal`. Empty pieces and codes marked `normal` are not stored; the others are, also unknown ones |
 | `decimal_signs` | how decimals are written in texts | `.`, `,` or both. A number with both signs in it is invalid. Spaces inside a number are ignored |
@@ -29,44 +29,6 @@ A profile is data (ADR-0004). It describes a table with one row per day and says
 - A profile for **heat** must have the seven values that the form and the rules need: `heat`, `supply_volume`, `return_volume`, `supply_temperature`, `return_temperature`, `hours_worked` and the day. Volumes, heat and hours may be running totals instead (`…_total`). Without one of them it can't be published: `ingestion.profile_incomplete` with the name. A model that doesn't report hours can't be used in the first version, because nobody could tell a day without heat from a day without a meter.
 - One file is the archive of one device. A file with several devices, or with one row per hour, can't be described and waits.
 - What is beyond this is a reader or a driver, and needs a developer: another kind of file, quantities spread over several sheets, one column per day.
-
-## The profile of the Эльф-03
-
-Ships with the program as version 1 of "Посуточный архив", published (D-21). It is written after the sample file and the archive pasted into the journal.
-
-```json
-{
-  "formats": ["csv", "xlsx", "xls"],
-  "separators": [",", ";", "\t"],
-  "sheet": 1,
-  "serial_number": {"row": 1, "column": 1, "after": "Эльф (", "before": ")"},
-  "header_row": 2,
-  "day": {"title": "Дата", "patterns": ["M/D/YYYY H:mm", "M/D/YYYY", "D/M/YYYY H:mm", "D/M/YYYY", "DD.MM.YYYY H:mm:ss", "DD.MM.YYYY H:mm", "DD.MM.YYYY"], "day_shift": 0},
-  "columns": [
-    {"title": "Наработка", "quantity": "hours_worked", "unit": "h"},
-    {"title": "Q1_под", "quantity": "heat", "unit": "Gcal"},
-    {"title": "V1_под", "quantity": "supply_volume", "unit": "m3"},
-    {"title": "V1_обр", "quantity": "return_volume", "unit": "m3"},
-    {"title": "T1_под", "quantity": "supply_temperature", "unit": "C"},
-    {"title": "T1_обр", "quantity": "return_temperature", "unit": "C"}
-  ],
-  "status": {"title": "Причина ненаработки", "separator": ";", "codes": [
-    {"code": "Ok", "text": "Работал нормально", "normal": true},
-    {"code": "Vпод_min", "text": "Расход в подаче ниже минимума", "normal": false},
-    {"code": "Vобр_min", "text": "Расход в обратке ниже минимума", "normal": false},
-    {"code": "Tпод_Тобр", "text": "Мала разность температур или обратка теплее подачи", "normal": false}
-  ]},
-  "decimal_signs": [".", ","],
-  "no_value": ["", "-"],
-  "skip_rows": ["Итого", "Среднее"]
-}
-```
-
-The columns `Причина ненаработки_2`, `Наработка_2` and `Vc` are not read: nobody knows what they measure (Q-15). They stay in the stored file. The texts of the codes are to be confirmed, as the glossary says; they are shown and decide nothing. The day-first patterns with a slash are there although the sample has none, so that a file from a computer with other settings is [recognised or asked about](files.md#dates-in-either-order) and never read with day and month exchanged.
-
-<!-- BEGIN GENERATED: elf-import -->
-Result: 34 readings, 20.10.2026 to 22.11.2026, heat 100.80 Gcal, supply 7 167.20 m³, return 7 107.00 m³, 815.88 hours. Line 3 is 20.10.2026: 2.88 Gcal, 296 and 294.6 m³, 75.45 and 65.54 °C, 24 hours.
-<!-- END GENERATED -->
 
 ## The meaning of a status code
 

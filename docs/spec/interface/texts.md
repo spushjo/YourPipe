@@ -3,7 +3,7 @@
 Summary: how the interface speaks, and its Russian texts on the page: states, strips, sentences, empty pages, hints, and what follows from an action that can't be undone.
 Read this when: you add a state or a dialog, or need the exact words of one.
 
-Elsewhere stand: the text of an error code in the `api.md` of its module, a label on the page beside it in the documents of this folder, [messages and mail](../modules/accounts/messages.md#texts), [the record of changes](../modules/accounts/record-of-changes.md#sentences), [the printed form](../modules/journals/form.md#the-second-sheet).
+Elsewhere stand: the text of an error code in the `api.md` of its module, a label on the page beside it in the documents of this folder, [messages and mail](../modules/accounts/messages.md#texts), [the record of changes](../modules/accounts/record-of-changes.md#sentences), [the printed form](../printed-journal.md#the-second-sheet).
 
 The texts live in `frontend/src/shared/i18n/ru/<module>.json`, a code under its own name; `make gen-check` fails if a code has none. Mails are texts of `accounts`, in `backend/internal/modules/accounts/mail/`. All wording is my own choice.
 
@@ -28,7 +28,7 @@ The texts live in `frontend/src/shared/i18n/ru/<module>.json`, a code under its 
 | a payment | "проверяем", "оплачен", "не прошёл: {reason}", "отменён", "отозван" |
 | a building, point, meter | "в архиве", "только просмотр: сверх оплаченного", "работает с {day}", "работал {from} – {to}", "перерыв {from} – {to}, {n} дней" |
 
-Under the headings of the [table of days](period.md#the-table-of-days): Тш "работал, ч", Тн "потеряно, ч", V1 "подача, м³", V2 "обратка, м³", М1 "подача, т", М2 "обратка, т", V1−V2 "разность, м³", t1 "подача, °C", t2 "обратка, °C", dt "разность, °C", Q "тепло, Гкал".
+Under the headings of the [table of days](../month.md#the-period): Тш "работал, ч", Тн "потеряно, ч", V1 "подача, м³", V2 "обратка, м³", М1 "подача, т", М2 "обратка, т", V1−V2 "разность, м³", t1 "подача, °C", t2 "обратка, °C", dt "разность, °C", Q "тепло, Гкал".
 
 ## Strips and notices
 
@@ -69,14 +69,11 @@ What the design added. Labels of one or two words are in the [approved pictures]
 | --- | --- |
 | period, nothing in the way | Title: Всё готово. Можно закрыть. Below: Закрытию ничего не мешает. Посмотрите, с чем уйдёт журнал: |
 | … for a viewer and for support, who have no button | Title: Всё готово к закрытию. Below: Период закрывает администратор или тот, кто ведёт журналы. С чем уйдёт журнал: |
-| … estimated days | {days} показаний нет, повторены {repeated}. В тепле за период это {estimated} из {heat} Гкал. |
 | … empty contract data, open and in the dialog | Останутся пустыми: {fields}. |
 | … with blockers | Для журнала не хватает: {fields}. Закрытию это не мешает. |
 | totals before a cause is named | "зависит от причины" for the correction, "пока без корректировки" under the heat |
 | journal, being made | Это займёт несколько секунд. Страницу можно закрыть. |
 | … older than the readings | Он устарел: после закрытия показания изменились. |
-| … that a corrected one will follow | Тепло за период: {was} → {now} Гкал. Журнал, переданный {day}, остаётся. Новый будет исправленным, № {n}. |
-| … and what that does to later periods, one of the two | {period} ещё открыт: его показания на начало изменятся сами. Других исправленных журналов не понадобится. / Исправленные журналы понадобятся и за {periods}. |
 | … failed | Ошибка на нашей стороне. Цифры периода сохранены. |
 | … missing | Период закрыт, а журнал не сделан. |
 | … marked today | Отметку поставили сегодня, её ещё можно снять. |
@@ -87,7 +84,6 @@ What the design added. Labels of one or two words are in the [approved pictures]
 | split a period | Получатся два периода, у каждого свой журнал: |
 | a file is read | Обычно это несколько секунд. Страницу можно закрыть, файл прочитается сам. |
 | a file with refused lines | За эти дни показаний нет. Загрузите исправленный файл или введите значения вручную, иначе они войдут в журнал как расчёт. |
-| a file changed a closed period | За {days} вместо расчёта пришли показания. Тепло за период: {was} → {now} Гкал. Поставщику нужен исправленный журнал. |
 | a file of an unknown meter | Добавьте прибор, и файл прочитается сам. Модель и номер уже заполнены. |
 | a file with one line whose date can be read both ways | В файле одна строка, в ней написано «{text}». |
 | entering a day by hand, a cell of the file is unreadable | В файле за этот день не читается {column}: «{text}». Остальные значения взяты из него. |
@@ -159,7 +155,6 @@ The first sentence is the title and stands without its full stop, as in DTF; the
 
 | Action | Text of the dialog | Button |
 | --- | --- | --- |
-| Close a period | После закрытия цифры не меняются. Если показания изменятся, понадобится исправленный журнал. | "Закрыть и сделать журнал" |
 | Mark as sent | Период: {period}. Журнал передан поставщику {day}. Снять отметку можно только сегодня, потом журнал останется таким навсегда. | "Отметить" |
 | Make a journal again | {not sent: Новый журнал заменит прежний, который ещё не передан.}{sent: Журнал, переданный {day}, остаётся. Новый будет исправленным, № {n}.} | "Сделать заново", or "Закрыть заново" |
 | Archive a building or point | Он уйдёт из обзора и перестанет считаться в подписке. Показания и журналы останутся. Вернуть можно, если в подписке есть место. | "В архив" |

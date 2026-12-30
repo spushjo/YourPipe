@@ -9,7 +9,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from cases import all_cases, failing, history, june, june_corrected, missing, october
+from cases import all_cases, failing, history, june, june_corrected, missing, november, october, other_file
 from compare import codes_without_mark, compare, prove
 from form import form
 from read import ROOT
@@ -21,13 +21,14 @@ BLOCK = re.compile(r"(<!-- BEGIN GENERATED: ([a-z0-9-]+) -->\n).*?(<!-- END GENE
 
 def main(check: bool) -> int:
     cases = all_cases() | {"comparison": {"sheets": compare(), "codes": codes_without_mark()}}
-    first, corrected, november = october()
+    first, corrected = october()[0], october(other_file())[1]
+    start = {"opening": "последний журнал в Excel"}
     document = "расчёт № 7 от 30.10.2026"  # made up, like every text a person types in these forms
     split = ((dt.date(2026, 10, 6), "начало отопления"),)
     shorter = replace(first, last=dt.date(2026, 10, 20), days=first.days[:15])  # the meter turned out to have ended on the 20th
     about_june = {"moved": (dt.date(2026, 6, 23), "по просьбе поставщика"), "opening": "табло прибора"}
-    cases |= {"form_october": form(first, splits=split), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), splits=split), "form_november": form(november),
-              "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), splits=split),
+    cases |= {"form_october": form(first, **start), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start), "form_november": form(november(first)),
+              "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_june": form(june("meter_failed"), **about_june),
               "form_june_corrected": form(june_corrected(), dt.date(2026, 7, 6), replaces=(june("heat_off"), 1, dt.date(2026, 6, 23)), **about_june),
               "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document, splits=split), "form_failed_16_days": form(failing(16), document=document, splits=split)}

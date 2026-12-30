@@ -19,8 +19,11 @@ def day(p: dict, iso: str) -> dict:
 
 
 def estimates(p: dict) -> str:
-    found = [f"{d['day'][8:]}.{d['day'][5:7]} from {d['copied_from'][8:]}.{d['copied_from'][5:7]}" for d in p["days"] if d["source"] == "estimate"]
-    return ", ".join(found) or "none"
+    found = [d for d in p["days"] if d["source"] == "estimate"]
+    if not found:
+        return "none"
+    a, b, sources = date(found[0]["day"])[:5], date(found[-1]["day"])[:5], ", ".join(date(x)[:5] for x in found[0]["estimated_from"])
+    return f"{a if a == b else f'{a} to {b}'} from {sources}"
 
 
 def date(iso: str) -> str:
@@ -58,25 +61,63 @@ def comparison(c: dict) -> str:
     return table(["Sheet", "Cells", "Same", "Different", *kinds], rows)
 
 
+def start(c: dict) -> str:
+    o = c["october"]["opening"]
+    return f"heat {n(o['heat'])} Gcal, supply {n(o['supply_volume'])} m³, return {n(o['return_volume'])} m³, {n(o['hours_worked'])} hours, masses 0"
+
+
+def difference(x: str, places: int = 2) -> str:
+    return ("+" if D(x) > 0 else "−" if D(x) < 0 else "") + n(str(abs(D(x))), places)
+
+
 def october(c: dict) -> str:
-    first, new = c["journals"]["10.26 2"], c["october_corrected"]
-    rows = []
-    for iso in ("2026-10-22", "2026-10-23"):
-        a, b = day(first, iso), day(new, iso)
-        rows.append([date(iso), f"{a['supply_volume']} m³, {a['heat']} Gcal, estimated from {date(a['copied_from'])}", f"{b['supply_volume']} m³, {b['heat']} Gcal, read"])
-    for label, key, unit in (("Supply volume, period", "supply_volume", "m³"), ("Supply mass, period", "supply_mass", "t"), ("Heat, period", "heat", "Gcal")):
-        rows.append([label, f"{n(first['totals'][key])} {unit}", f"{n(new['totals'][key])} {unit}"])
-    rows.append(["Closing heat reading", n(first["closing"]["heat"], 3), n(new["closing"]["heat"], 3)])
-    for label, key in (("Mean t1", "supply_temperature"), ("Mean t2", "return_temperature")):
-        rows.append([f"{label}, days with readings", f"{n(first['means'][key])} °C over 16 days", f"{n(new['means'][key])} °C over 18 days"])
-    return table(["October 2026, 6 to 23", "First journal", "Corrected journal"], rows)
+    p, gap = c["october"], c["october_gap_inside"]
+    rows = [[f"{date(d)[:5]} read", *(n(day(p, d)[k]) for k in ("heat", "supply_volume", "supply_mass", "supply_temperature"))] for d in day(p, "2026-10-22")["estimated_from"]]
+    est = day(p, "2026-10-22")
+    rows.append(["**22.10 and 23.10, each: the mean**", *(f"**{n(est[k])}**" for k in ("heat", "supply_volume", "supply_mass", "supply_temperature"))])
+    inside, real = day(gap, "2026-10-12"), [day(p, f"2026-10-{x}")["heat"] for x in (12, 13)]
+    return (table(["October 2026", "Heat, Gcal", "Supply, m³", "Supply, t", "t1, °C"], rows)
+            + f"\n\nSixteen days read give {n(str(D(p['totals']['heat']) - 2 * D(est['heat'])))} Gcal, the period {n(p['totals']['heat'])}. If 12 and 13 October were missing as well, each would be {n(inside['heat'])}, the mean of the 11th and the 14th; the meter read {n(real[0])} and {n(real[1])}.")
 
 
-def november(c: dict) -> str:
+def settled(c: dict) -> str:
+    s = c["november"]["settlements"][0]
+    keys = [("heat", "Heat, Gcal"), ("supply_volume", "Supply, m³"), ("return_volume", "Return, m³"), ("supply_mass", "Supply, t"), ("return_mass", "Return, t")]
     p = c["november"]
-    d = p["days"][-1]
-    return (f"November runs from {date(p['first_day'])} to {date(p['last_day'])}. It opens with the corrected {n(p['opening']['heat'], 3)} Gcal. The file has 30 of its 31 days; {date(d['day'])} repeats {date(d['copied_from'])} "
-            f"({d['heat']} Gcal, {d['supply_volume']} m³). Heat of the period {n(p['totals']['heat'])} Gcal, closing reading {n(p['closing']['heat'], 3)}, mean t1 {n(p['means']['supply_temperature'])} °C and t2 {n(p['means']['return_temperature'])} °C.")
+    return table(["22 and 23 October 2026", *(label for _, label in keys)], [
+        ["estimated, in October's journal", *(n(s["estimated"][k]) for k, _ in keys)], ["measured, from November's file", *(n(s["measured"][k]) for k, _ in keys)],
+        ["difference, in November's journal", *(difference(s["difference"][k]) for k, _ in keys)], ["November's own 31 days", *(n(p["totals"][k]) for k, _ in keys)],
+        ["**November in all**", *(f"**{n(str(D(p['totals'][k]) + D(s['difference'][k])))}**" for k, _ in keys)]])
+
+
+def per_day(c: dict) -> str:
+    each = lambda p: D(p["totals"]["heat"]) / len(p["days"])  # noqa: E731
+    a, b = each(c["october"]), each(c["november"])
+    return f"November {n(str(b))} Gcal a day, October {n(str(a))}: +{n(str((b / a - 1) * 100), 0)} %."
+
+
+def three_ways(c: dict) -> str:
+    rows = []
+    for label, a, b in (("October was sent with the estimate", "october", "november"), ("October was closed, not sent, and closed anew", "october_remade", "november_after_remade"), ("Made up: the file also has 2.79 instead of 2.81 on 21 October, so October is corrected", "october_corrected", "november_after_corrected")):
+        o, p = c[a], c[b]
+        s = p["settlements"]
+        rows.append([label, n(o["period_heat"]), n(o["closing"]["heat"]), difference(s[0]["difference"]["heat"]) if s else "no line", n(p["period_heat"]), n(p["closing"]["heat"]), n(str(D(o["period_heat"]) + D(p["period_heat"])))])
+    return table(["Case", "October, Gcal", "closes at", "Line in November", "November, Gcal", "closes at", "Both months"], rows)
+
+
+def journey(c: dict) -> str:
+    """The two months of the first journey, from what was read to what the next month opens with."""
+    o, p = c["october"], c["november"]
+    estimated = lambda x: [d for d in x["days"] if d["source"] == "estimate"]  # noqa: E731
+    heat = lambda days: sum((D(d["heat"]) for d in days), D(0))  # noqa: E731
+    lost = [d for d in p["days"] if D(d["hours_lost"] or 0) > 0]
+    rows = [["Days", *(f"{date(x['first_day'])} to {date(x['last_day'])}, {len(x['days'])} days" for x in (o, p))],
+            ["Read", *(f"{n(str(D(x['totals']['heat']) - heat(estimated(x))))} Gcal over {len(x['days']) - len(estimated(x))} days" for x in (o, p))],
+            ["Estimated", *(f"{n(str(heat(estimated(x))))} Gcal, " + (f"{len(estimated(x))} days" if len(estimated(x)) > 1 else f"the {estimated(x)[0]['day'][8:]}rd") for x in (o, p))],
+            ["Line for the month before", "none", f"{difference(p['settlements'][0]['difference']['heat'])} Gcal"],
+            ["**On the journal**", *(f"**{n(x['period_heat'])} Gcal**" for x in (o, p))],
+            ["The next month opens at", *(f"{n(x['closing']['heat'])} Gcal" for x in (o, p))]]
+    return table(["", "October 2026", "November 2026"], rows) + f"\n\nLost hours: {', '.join(n(x['hours_lost']) + ' on ' + date(x['day']) for x in lost)}, below the hour that asks for a cause."
 
 
 def june(c: dict) -> str:
@@ -92,10 +133,10 @@ def june(c: dict) -> str:
 def limit(c: dict) -> str:
     many, some = c["over_15_days"], c["exactly_15_days"]
     a, b = c["failed_15_days"], c["failed_16_days"]
-    copies = [d["copied_from"] for d in some["days"] if d["source"] == "estimate"]
+    sources = next(d["estimated_from"] for d in some["days"] if d["source"] == "estimate")
     lost = lambda p: n(str(sum(D(d["hours_lost"]) for d in p["days"] if d.get("cause") == "meter_failed")))  # noqa: E731
     return table(["October 2026, 6 to 23", "15 days missing (from 9 October)", "16 days missing (from 8 October)"], [
-        ["Missing days", f"estimated from the {len(set(copies))} normal days there are since {date(min(copies))}; the last, {date(some['last_day'])}, starts over with {date(copies[-1])}", "left empty; none is estimated"],
+        ["Missing days", f"each the mean of {date(sources[0])[:5]}, {date(sources[1])[:5]} and {date(sources[2])}", "left empty; none is estimated"],
         ["Heat measured and estimated, Gcal", n(some["totals"]["heat"]), n(many["totals"]["heat"])],
         ["Closing heat reading", n(some["closing"]["heat"], 3), n(many["closing"]["heat"], 3)],
         ["Heat of the period, Gcal", n(some["period_heat"]), f"{n(many['period_heat'])}, typed from the supplier's document (made-up figure)"]]) + "\n\n" + table(["Made up: every day has readings, and on the last days the meter failed for 12 of 24 hours", "15 such days", "16 such days"], [
@@ -104,7 +145,7 @@ def limit(c: dict) -> str:
 
 
 def estimate_error(c: dict) -> str:
-    return table(["Last days hidden", "Error of repeating the last days", "Error of using the period's mean"], [[r["hidden_days"], f"{n(r['repeat_percent'], 1)} %", f"{n(r['mean_percent'], 1)} %"] for r in c["estimate_error"]])
+    return table(["Last days hidden", "The mean of the last three full days", "Repeating the last days", "The mean of the period"], [[r["hidden_days"], f"{n(r['three_days_percent'], 1)} %", f"{n(r['repeat_percent'], 1)} %", f"{n(r['mean_percent'], 1)} %"] for r in c["estimate_error"]])
 
 
 def heat_check(c: dict) -> str:
@@ -114,12 +155,12 @@ def heat_check(c: dict) -> str:
     s = h["sizes"]
     return (f"Over {len(h['days'])} days with readings and heat the largest difference is {a['difference'].lstrip('-')} Gcal ({date(a['day'])}: meter {a['meter']}, computed {a['computed']}) and the largest share {b['percent'].lstrip('-')} % ({date(b['day'])}: {b['meter']} against {b['computed']}). "
             + " ".join(f"On {date(d['day'])} it is {d['difference'].lstrip('-')} Gcal ({d['meter']} against {d['computed']})." for d in nov)
-            + f"\n\nThe return volume is above the supply volume on {s['return_above']} of {s['rows']} days, by {n(s['return_above_percent'])} % at most; the supply volume is above the return volume by {n(s['supply_above_percent'])} % at most.\n\n"
+            + f"\n\nMore mass came back than went in on {s['return_above']} of {s['flowing']} days with flow, by {n(s['return_above_percent'])} % at most, and less by {n(s['supply_above_percent'])} % at most: `mass_balance` asks on {s['balance_asks']} days and notes {s['balance_notes']}.\n\n"
             + table(["If a profile", f"`heat_mismatch` asks on, of {s['warm']} days", "Then"], [
                 ["is right", s["asks_as_it_is"], ""],
                 ["takes GJ for Gcal", s["asks_gigajoules"], f"21 October 2026 would be {s['gigajoules_example']} against {s['computed_example']}"],
                 ["exchanges t1 and t2", s["asks_temperatures_exchanged"], ""],
-                ["exchanges V1 and V2", s["asks_volumes_exchanged"], f"`return_above_supply` asks on {s['back_volumes_exchanged']}"]]))
+                ["exchanges V1 and V2", s["asks_volumes_exchanged"], "on the other days nothing notices, `mass_balance` neither: whoever makes a profile has to look at the titles"]]))
 
 
 def elf_import(c: dict) -> str:
@@ -149,5 +190,5 @@ def codes(c: dict) -> str:
     return f"Of {k['days']} days with real readings in the 13 sheets {k['with_lost_hours']} have lost hours, and only {k['above_one_hour']} of them more than one hour."
 
 
-BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "october": october, "november": november, "june": june,
+BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "june": june,
           "limit-15-days": limit, "estimate-error": estimate_error, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes}

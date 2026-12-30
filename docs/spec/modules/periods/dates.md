@@ -21,7 +21,7 @@ Each period belongs to one **closing date**, such as 23 October 2026, and ends o
 
 ## Making periods anew
 
-A new closing day, a corrected opening day, a replacement and its undoing change periods that exist. Only open ones; a closed one is touched by a person's [correction](closing.md#changes-after-closing) alone.
+A new closing day, a corrected opening day, a replacement and its undoing change periods that exist. Only open ones; a closed one is touched by a person's [correction](../../month.md#readings-that-arrive-after-sending) alone.
 
 1. From the first day concerned on, the periods are computed as if none were there, without moved ends and splits.
 2. A computed period that begins on the same day as an existing one of the same meter **is that one**: the row keeps its id and gets the new last day, closing date and month. So its page, its messages and a mail that went out stay its own.

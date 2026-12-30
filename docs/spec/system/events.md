@@ -3,7 +3,7 @@
 Summary: every event with its fields, publisher and consumers, every consumer with what it does and in which order, and how to read the operations of the modules.
 Read this when: you publish or consume an event, add an operation, or need to know what happens in the other modules after yours has changed something.
 
-How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.md) and [the path of an event](architecture.md#the-path-of-an-event). The operations are in the `api.md` of the module that offers them. Where no source is named the choice is mine.
+How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.md) and [the path of an event](architecture.md#the-path-of-an-event). The operations of `accounts` are in its `api.md`; the others are written with the code that offers them. Where no source is named the choice is mine. Events and consumers are a proposal for whoever builds [the month](../month.md), whose rules count: a real reading in place of an estimate is settled by a line in the next journal and finds no correction (D-41).
 
 ## How to read the tables
 
@@ -19,8 +19,8 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 | Module | Offers | Asked by |
 | --- | --- | --- |
 | `accounts` | [who is asking, buildings, whether something may be changed, units, names, messages, the full download](../modules/accounts/api.md#operations-for-other-modules) | all |
-| `metering` | [meters, checks, accepting readings, the days of a point, replacing a meter](../modules/metering/api.md#operations-for-other-modules) | `ingestion`, `periods` |
-| `periods` | [closing, statements, the overview of a month, points](../modules/periods/api.md#operations-for-other-modules) | `journals` |
+| `metering` | meters, checks, accepting readings, the days of a point, replacing a meter | `ingestion`, `periods` |
+| `periods` | closing, statements, the overview of a month, points | `journals` |
 
 `ingestion` and `journals` offer nothing to others.
 
@@ -44,7 +44,7 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 | `ingestion.import_received.v1` | `import_id` | a file was uploaded, taken up again, or is to be read again | `ingestion.import` |
 | `periods.period_closed.v1` | `period_id`, `statement_id`, `version` | a period was closed, for the first time or again | `periods.settle`, `periods.remind` |
 | `periods.periods_changed.v1` | `removed`, `moved`: ids of periods | open periods were made void, or got another last day: by a new closing day, a changed meter or opening day, a moved end or a split | `periods.remind`, `journals.notices` |
-| `periods.correction_found.v1` | `period_id` | a closed period differs from what holds now, and didn't before | `journals.notices` |
+| `periods.correction_found.v1` | `period_id` | a closed period [needs a corrected journal](../month.md#readings-that-arrive-after-sending), and didn't before | `journals.notices` |
 | `periods.correction_settled.v1` | `period_id` | such a period differs no more: it was closed again, or the change was undone | `journals.notices` |
 | `journals.journal_requested.v1` | `journal_id`, `period_id` | a journal was ordered | `journals.make`, `journals.notices` |
 | `journals.journal_marked.v1` | `journal_id`, `period_id` | a person set or took back a mark: sent, accepted, returned | `journals.notices`, `journals.measure` |
@@ -64,10 +64,10 @@ Within one consumer, the events of an organisation are handled one after another
 | `accounts.export`, `metering.export`, `ingestion.export`, `periods.export`, `journals.export` | hands over the files of its module for the [full download](../modules/accounts/full-download.md#how-it-is-made) | files by export and path |
 | `ingestion.import` | on `import_received`: [reads the file](../modules/ingestion/files.md#how-a-file-finds-its-profile-and-its-meter). On `meter_added`, `meter_changed`, `meter_replaced`, `point_restored`, `building_restored`, `units_changed`: publishes `import_received` for each waiting import that this may help, found by [reason and serial number](#which-waiting-files-an-event-takes-up). On `meter_changed` with `files_removed`: also for each accepted import of this device. On `organisation_closed`: drops what waits | the import's new state, only while it is still the one that was read |
 | `periods.begin` | makes the [periods that should exist](../modules/periods/dates.md#closing-day-and-periods): on `day_started` for all points of the organisation, otherwise for the points concerned. Does nothing for a closed organisation | periods by meter and first day |
-| `periods.settle` | compares closed periods with what holds now ([rule](../modules/periods/closing.md#changes-after-closing)): on `period_closed` this one and the next of the same meter; otherwise those from the first day concerned on | corrections by statement, kind, day and `key`; `outdated_since` |
+| `periods.settle` | compares closed periods with what holds now ([rule](../month.md#readings-that-arrive-after-sending)): on `period_closed` this one and the next of the same meter; otherwise those from the first day concerned on | corrections by statement, kind, day and `key`; `outdated_since` |
 | `periods.remind` | on `day_started`: a message `readings_missing` for each period of an active point that ended before this day, at most 31 days ago, is open and has no reading at all. On `periods_changed`: clears those of all periods named, because their day is the last day; one that is due again comes the next morning. On `readings_accepted`, `period_closed`, `building_archived`, `point_archived`: clears those whose cause is gone | messages by kind, period and last day |
 | `periods.measure`, `journals.measure` | the [measures of success](../operations/monitoring.md#measures-of-success) | rows by organisation, month, name and period |
-| `journals.make` | [makes both files](../modules/journals/making-and-sending.md#closing-a-period-and-making-its-journal) | files by journal and format, and the mark `ready` or `failed`, only while the journal has no mark |
+| `journals.make` | [makes both files](../month.md#closing) | files by journal and format, and the mark `ready` or `failed`, only while the journal has no mark |
 | `journals.notices` | on `day_started`: the [reminder before the due day](../modules/accounts/messages.md#the-reminder-before-the-due-day). On `correction_found`: a message, with a mail the next morning if a journal of the period was sent and that mark was not taken back. On `journal_marked`: a message for `returned`, except to whoever marked it; clears `journals_due` once the newest journal is sent, and `journal_returned` once it is not returned any more. On `journal_requested`: clears `journal_returned`. On `correction_settled`: clears `correction_found`. On `building_archived`, `point_archived`: clears `journals_due` of these places; on `periods_changed`: of the periods that were removed | messages by kind, period and day |
 
 - A consumer that is told of its last attempt (`Delivery.Last`) writes the failure where a person looks for it: `ingestion.import` and `journals.make` into their record, the five for the full download into the export. For the others the event is [parked](../operations/monitoring.md#what-wakes-a-person-up), and nothing else waits for it.

@@ -25,4 +25,4 @@ This replaces that half-sentence of ADR-0007; the rest of it stands.
 
 - `ingestion.import` listens to both events.
 - Files that were accepted under the wrong number belong to another device. `metering` takes their days away with the correction, and `ingestion` reads them again. Closed periods get corrections by this, which is right: their journals showed another building's heat.
-- A journal keeps the number that was printed on it ([what a journal freezes](../spec/modules/journals/making-and-sending.md#closing-a-period-and-making-its-journal)).
+- A journal keeps the number that was printed on it ([what a journal freezes](../spec/month.md#closing)).

@@ -111,7 +111,7 @@ What it says:
 - Линкор names too large a difference between the pipes, above 2 %; an expired verification of a single pressure sensor; an electronic file in an outdated format; and coming late. It takes the 2 % from decree 1034, which we didn't check.
 - The resident heard that the supplier only looks whether the difference between the pipes is 0.4 to 0.5 %.
 
-For us: people check sums and the balance of the pipes first. Our sums hold, because mass is rounded for each day ([Units](../spec/system/data.md#units-precision-and-rounding)). We don't check the balance. On the sample it would never cry wolf: by mass it stays within 1.4 % on all 306 days with flow, and within 0.8 % on the 34 of the export.
+For us: people check sums and the balance of the pipes first. Our sums hold, because mass is rounded for each day ([Units](../spec/numbers.md#units-and-rounding)). We don't check the balance. On the sample it would never cry wolf: by mass it stays within 1.4 % on all 306 days with flow, and within 0.8 % on the 34 of the export.
 Do: add a note when a day's or a period's mass differs by more than 2 % between the pipes, and show the per cent on the page. A day above it asks for a look and doesn't stop closing. When a journal is marked as returned, offer these reasons to choose from; that also answers Q-08 over time.
 Confidence: medium. Three voices, two of them from Moscow or unknown places, and Линкор sells the remedy.
 

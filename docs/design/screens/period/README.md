@@ -1,6 +1,6 @@
 # Pictures: a period
 
-What stands on them is specified in [A period](../../../spec/interface/period.md); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [A period](../../../spec/month.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

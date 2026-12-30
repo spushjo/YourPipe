@@ -289,7 +289,7 @@
   },
   "10.25 2": {
    "compared": 321,
-   "same": 250,
+   "same": 234,
    "differences": [
     {
      "cell": "U11",
@@ -310,7 +310,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "180072.2",
+     "platform": "180071.76",
      "findings": [
       "E-06"
      ]
@@ -318,7 +318,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "6030.9",
+     "platform": "6030.46",
      "findings": [
       "E-06"
      ]
@@ -334,7 +334,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "178578.8",
+     "platform": "178578.4",
      "findings": [
       "E-06"
      ]
@@ -342,7 +342,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "5998.6",
+     "platform": "5998.2",
      "findings": [
       "E-06"
      ]
@@ -358,7 +358,7 @@
     {
      "cell": "F10",
      "journal": "180072.2",
-     "platform": "8074.83",
+     "platform": "8074.42",
      "findings": [
       "E-06"
      ]
@@ -366,7 +366,7 @@
     {
      "cell": "F11",
      "journal": "6030.9",
-     "platform": "5876.23",
+     "platform": "5875.82",
      "findings": [
       "E-06"
      ]
@@ -382,7 +382,7 @@
     {
      "cell": "G10",
      "journal": "178578.8",
-     "platform": "8088.73",
+     "platform": "8088.35",
      "findings": [
       "E-06"
      ]
@@ -390,9 +390,25 @@
     {
      "cell": "G11",
      "journal": "5998.6",
-     "platform": "5884.36",
+     "platform": "5883.98",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "3196.61",
+     "platform": "3196.63",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "69.45",
+     "platform": "69.47",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -764,41 +780,149 @@
      ]
     },
     {
+     "cell": "I37",
+     "journal": "112.8",
+     "platform": "114.13",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J37",
+     "journal": "111.2",
+     "platform": "112.5",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K37",
      "journal": "112.8",
-     "platform": "109.83",
+     "platform": "111.14",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L37",
      "journal": "111.2",
-     "platform": "109.79",
+     "platform": "111.07",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T37",
+     "journal": "2.79",
+     "platform": "2.81",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M37",
+     "journal": "1.6",
+     "platform": "1.63",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N37",
+     "journal": "76.97",
+     "platform": "76.79",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O37",
+     "journal": "51.65",
+     "platform": "51.55",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P37",
+     "journal": "25.32",
+     "platform": "25.24",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I38",
+     "journal": "115.9",
+     "platform": "114.13",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J38",
+     "journal": "114.2",
+     "platform": "112.5",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K38",
      "journal": "115.9",
-     "platform": "112.86",
+     "platform": "111.14",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L38",
      "journal": "114.2",
-     "platform": "112.73",
+     "platform": "111.07",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "M38",
+     "journal": "1.7",
+     "platform": "1.63",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N38",
+     "journal": "76.76",
+     "platform": "76.79",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O38",
+     "journal": "51.89",
+     "platform": "51.55",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P38",
+     "journal": "24.87",
+     "platform": "25.24",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "6030.9",
+     "platform": "6030.46",
      "findings": [
       "E-06"
      ]
@@ -806,7 +930,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "5998.6",
+     "platform": "5998.2",
      "findings": [
       "E-06"
      ]
@@ -814,7 +938,7 @@
     {
      "cell": "K49",
      "journal": "6030.9",
-     "platform": "5876.23",
+     "platform": "5875.82",
      "findings": [
       "E-06"
      ]
@@ -822,9 +946,17 @@
     {
      "cell": "L49",
      "journal": "5998.6",
-     "platform": "5884.36",
+     "platform": "5883.98",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "69.45",
+     "platform": "69.47",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -868,7 +1000,7 @@
   },
   "11.25": {
    "compared": 405,
-   "same": 320,
+   "same": 288,
    "differences": [
     {
      "cell": "U11",
@@ -881,7 +1013,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "180072.2",
+     "platform": "180071.76",
      "findings": [
       "E-06"
      ]
@@ -889,7 +1021,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "183882.8",
+     "platform": "183893.14",
      "findings": [
       "E-06"
      ]
@@ -897,7 +1029,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "3810.6",
+     "platform": "3821.38",
      "findings": [
       "E-06"
      ]
@@ -905,7 +1037,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "178578.8",
+     "platform": "178578.4",
      "findings": [
       "E-06"
      ]
@@ -913,7 +1045,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "182328.3",
+     "platform": "182338.62",
      "findings": [
       "E-06"
      ]
@@ -921,7 +1053,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "3749.5",
+     "platform": "3760.22",
      "findings": [
       "E-06"
      ]
@@ -929,7 +1061,7 @@
     {
      "cell": "F9",
      "journal": "180072.2",
-     "platform": "8074.83",
+     "platform": "8074.42",
      "findings": [
       "E-06"
      ]
@@ -937,7 +1069,7 @@
     {
      "cell": "F10",
      "journal": "183882.8",
-     "platform": "11778.64",
+     "platform": "11788.66",
      "findings": [
       "E-06"
      ]
@@ -945,7 +1077,7 @@
     {
      "cell": "F11",
      "journal": "3810.6",
-     "platform": "3703.81",
+     "platform": "3714.24",
      "findings": [
       "E-06"
      ]
@@ -953,7 +1085,7 @@
     {
      "cell": "G9",
      "journal": "178578.8",
-     "platform": "8088.73",
+     "platform": "8088.35",
      "findings": [
       "E-06"
      ]
@@ -961,7 +1093,7 @@
     {
      "cell": "G10",
      "journal": "182328.3",
-     "platform": "11790.06",
+     "platform": "11800.19",
      "findings": [
       "E-06"
      ]
@@ -969,9 +1101,33 @@
     {
      "cell": "G11",
      "journal": "3749.5",
-     "platform": "3701.33",
+     "platform": "3711.84",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "3196.61",
+     "platform": "3196.63",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "3299.72",
+     "platform": "3299.86",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "103.11",
+     "platform": "103.23",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -1423,73 +1579,305 @@
      ]
     },
     {
+     "cell": "I42",
+     "journal": "115.7",
+     "platform": "126.47",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J42",
+     "journal": "113.6",
+     "platform": "124.33",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K42",
      "journal": "115.7",
-     "platform": "112.34",
+     "platform": "122.78",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L42",
      "journal": "113.6",
-     "platform": "112.24",
+     "platform": "122.74",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T42",
+     "journal": "3.52",
+     "platform": "3.64",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M42",
+     "journal": "2.1",
+     "platform": "2.14",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N42",
+     "journal": "81.31",
+     "platform": "81.49",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O42",
+     "journal": "50.05",
+     "platform": "51.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P42",
+     "journal": "31.26",
+     "platform": "29.72",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I43",
+     "journal": "128.2",
+     "platform": "126.47",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J43",
+     "journal": "126",
+     "platform": "124.33",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K43",
      "journal": "128.2",
-     "platform": "124.44",
+     "platform": "122.78",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L43",
      "journal": "126",
-     "platform": "124.37",
+     "platform": "122.74",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T43",
+     "journal": "3.7",
+     "platform": "3.64",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M43",
+     "journal": "2.2",
+     "platform": "2.14",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N43",
+     "journal": "81.76",
+     "platform": "81.49",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O43",
+     "journal": "52.07",
+     "platform": "51.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P43",
+     "journal": "29.69",
+     "platform": "29.72",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I44",
+     "journal": "138.8",
+     "platform": "126.47",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J44",
+     "journal": "136.6",
+     "platform": "124.33",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K44",
      "journal": "138.8",
-     "platform": "134.81",
+     "platform": "122.78",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L44",
      "journal": "136.6",
-     "platform": "134.77",
+     "platform": "122.74",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T44",
+     "journal": "3.76",
+     "platform": "3.64",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M44",
+     "journal": "2.2",
+     "platform": "2.14",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N44",
+     "journal": "80.92",
+     "platform": "81.49",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O44",
+     "journal": "53.11",
+     "platform": "51.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P44",
+     "journal": "27.81",
+     "platform": "29.72",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I45",
+     "journal": "112.4",
+     "platform": "126.47",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J45",
+     "journal": "110.4",
+     "platform": "124.33",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K45",
      "journal": "112.4",
-     "platform": "109.1",
+     "platform": "122.78",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L45",
      "journal": "110.4",
-     "platform": "109.07",
+     "platform": "122.74",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T45",
+     "journal": "3.46",
+     "platform": "3.64",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M45",
+     "journal": "2",
+     "platform": "2.14",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N45",
+     "journal": "81.8",
+     "platform": "81.49",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O45",
+     "journal": "50.14",
+     "platform": "51.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P45",
+     "journal": "31.66",
+     "platform": "29.72",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "3810.6",
+     "platform": "3821.38",
      "findings": [
       "E-06"
      ]
@@ -1497,7 +1885,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "3749.5",
+     "platform": "3760.22",
      "findings": [
       "E-06"
      ]
@@ -1505,7 +1893,7 @@
     {
      "cell": "K49",
      "journal": "3810.6",
-     "platform": "3703.81",
+     "platform": "3714.24",
      "findings": [
       "E-06"
      ]
@@ -1513,9 +1901,17 @@
     {
      "cell": "L49",
      "journal": "3749.5",
-     "platform": "3701.33",
+     "platform": "3711.84",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "103.11",
+     "platform": "103.23",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -1559,7 +1955,7 @@
   },
   "12.25": {
    "compared": 393,
-   "same": 309,
+   "same": 291,
    "differences": [
     {
      "cell": "B9",
@@ -1580,7 +1976,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "183882.8",
+     "platform": "183893.14",
      "findings": [
       "E-06"
      ]
@@ -1588,7 +1984,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "188118.8",
+     "platform": "188096.98",
      "findings": [
       "E-06"
      ]
@@ -1596,7 +1992,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "4236",
+     "platform": "4203.84",
      "findings": [
       "E-06"
      ]
@@ -1604,7 +2000,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "182328.3",
+     "platform": "182338.62",
      "findings": [
       "E-06"
      ]
@@ -1612,7 +2008,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "186481.8",
+     "platform": "186460.46",
      "findings": [
       "E-06"
      ]
@@ -1620,7 +2016,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "4153.5",
+     "platform": "4121.84",
      "findings": [
       "E-06"
      ]
@@ -1628,7 +2024,7 @@
     {
      "cell": "F9",
      "journal": "183882.8",
-     "platform": "11778.64",
+     "platform": "11788.66",
      "findings": [
       "E-06"
      ]
@@ -1636,7 +2032,7 @@
     {
      "cell": "F10",
      "journal": "188118.8",
-     "platform": "15877.41",
+     "platform": "15856.5",
      "findings": [
       "E-06"
      ]
@@ -1644,7 +2040,7 @@
     {
      "cell": "F11",
      "journal": "4236",
-     "platform": "4098.77",
+     "platform": "4067.84",
      "findings": [
       "E-06"
      ]
@@ -1652,7 +2048,7 @@
     {
      "cell": "G9",
      "journal": "182328.3",
-     "platform": "11790.06",
+     "platform": "11800.19",
      "findings": [
       "E-06"
      ]
@@ -1660,7 +2056,7 @@
     {
      "cell": "G10",
      "journal": "186481.8",
-     "platform": "15885.59",
+     "platform": "15864.78",
      "findings": [
       "E-06"
      ]
@@ -1668,9 +2064,33 @@
     {
      "cell": "G11",
      "journal": "4153.5",
-     "platform": "4095.53",
+     "platform": "4064.59",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "3299.72",
+     "platform": "3299.86",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "3432.05",
+     "platform": "3431.5",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "132.33",
+     "platform": "131.64",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -2138,41 +2558,157 @@
      ]
     },
     {
+     "cell": "I43",
+     "journal": "179.3",
+     "platform": "154.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J43",
+     "journal": "175.4",
+     "platform": "151.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K43",
      "journal": "179.3",
-     "platform": "172.64",
+     "platform": "148.99",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L43",
      "journal": "175.4",
-     "platform": "172.5",
+     "platform": "148.83",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T43",
+     "journal": "5.9",
+     "platform": "5.46",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M43",
+     "journal": "3.9",
+     "platform": "3.6",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N43",
+     "journal": "93.58",
+     "platform": "93.8",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O43",
+     "journal": "59.53",
+     "platform": "56.87",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P43",
+     "journal": "34.05",
+     "platform": "36.93",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I44",
+     "journal": "162.4",
+     "platform": "154.77",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J44",
+     "journal": "158.6",
+     "platform": "151.17",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K44",
      "journal": "162.4",
-     "platform": "156.27",
+     "platform": "148.99",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L44",
      "journal": "158.6",
-     "platform": "156.1",
+     "platform": "148.83",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T44",
+     "journal": "5.71",
+     "platform": "5.46",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M44",
+     "journal": "3.8",
+     "platform": "3.6",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N44",
+     "journal": "94.45",
+     "platform": "93.8",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O44",
+     "journal": "57.99",
+     "platform": "56.87",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P44",
+     "journal": "36.46",
+     "platform": "36.93",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "4236",
+     "platform": "4203.84",
      "findings": [
       "E-06"
      ]
@@ -2180,7 +2716,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "4153.5",
+     "platform": "4121.84",
      "findings": [
       "E-06"
      ]
@@ -2188,7 +2724,7 @@
     {
      "cell": "K49",
      "journal": "4236",
-     "platform": "4098.77",
+     "platform": "4067.84",
      "findings": [
       "E-06"
      ]
@@ -2196,9 +2732,17 @@
     {
      "cell": "L49",
      "journal": "4153.5",
-     "platform": "4095.53",
+     "platform": "4064.59",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "132.33",
+     "platform": "131.64",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -2242,7 +2786,7 @@
   },
   "01.26": {
    "compared": 405,
-   "same": 317,
+   "same": 292,
    "differences": [
     {
      "cell": "U11",
@@ -2255,7 +2799,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "188118.8",
+     "platform": "188096.98",
      "findings": [
       "E-06"
      ]
@@ -2263,7 +2807,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "192391.2",
+     "platform": "192369.39",
      "findings": [
       "E-06"
      ]
@@ -2271,7 +2815,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "4272.4",
+     "platform": "4272.41",
      "findings": [
       "E-06"
      ]
@@ -2279,7 +2823,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "186481.8",
+     "platform": "186460.46",
      "findings": [
       "E-06"
      ]
@@ -2287,7 +2831,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "190644.6",
+     "platform": "190623.25",
      "findings": [
       "E-06"
      ]
@@ -2295,7 +2839,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "4162.8",
+     "platform": "4162.79",
      "findings": [
       "E-06"
      ]
@@ -2303,7 +2847,7 @@
     {
      "cell": "F9",
      "journal": "188118.8",
-     "platform": "15877.41",
+     "platform": "15856.5",
      "findings": [
       "E-06"
      ]
@@ -2311,7 +2855,7 @@
     {
      "cell": "F10",
      "journal": "192391.2",
-     "platform": "19979.5",
+     "platform": "19958.58",
      "findings": [
       "E-06"
      ]
@@ -2319,7 +2863,7 @@
     {
      "cell": "F11",
      "journal": "4272.4",
-     "platform": "4102.09",
+     "platform": "4102.08",
      "findings": [
       "E-06"
      ]
@@ -2327,7 +2871,7 @@
     {
      "cell": "G9",
      "journal": "186481.8",
-     "platform": "15885.59",
+     "platform": "15864.78",
      "findings": [
       "E-06"
      ]
@@ -2335,7 +2879,7 @@
     {
      "cell": "G10",
      "journal": "190644.6",
-     "platform": "19985.9",
+     "platform": "19965.09",
      "findings": [
       "E-06"
      ]
@@ -2346,6 +2890,30 @@
      "platform": "4100.31",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "3432.05",
+     "platform": "3431.5",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "3601.37",
+     "platform": "3600.81",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "169.32",
+     "platform": "169.31",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -2829,51 +3397,225 @@
      ]
     },
     {
+     "cell": "I43",
+     "journal": "119.7",
+     "platform": "120.57",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J43",
+     "journal": "116.1",
+     "platform": "117.03",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K43",
      "journal": "119.7",
-     "platform": "114.6",
+     "platform": "115.44",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L43",
      "journal": "116.1",
-     "platform": "114.62",
+     "platform": "115.48",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T43",
+     "journal": "5.7",
+     "platform": "5.59",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M43",
+     "journal": "3.6",
+     "platform": "3.54",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N43",
+     "journal": "101.37",
+     "platform": "101.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O43",
+     "journal": "51.8",
+     "platform": "52.87",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P43",
+     "journal": "49.57",
+     "platform": "48.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I44",
+     "journal": "115.9",
+     "platform": "120.57",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J44",
+     "journal": "112.5",
+     "platform": "117.03",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K44",
      "journal": "115.9",
-     "platform": "110.96",
+     "platform": "115.44",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L44",
      "journal": "112.5",
-     "platform": "111.02",
+     "platform": "115.48",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T44",
+     "journal": "5.42",
+     "platform": "5.59",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M44",
+     "journal": "3.4",
+     "platform": "3.54",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N44",
+     "journal": "101.31",
+     "platform": "101.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O44",
+     "journal": "52.65",
+     "platform": "52.87",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P44",
+     "journal": "48.66",
+     "platform": "48.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I45",
+     "journal": "126.1",
+     "platform": "120.57",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J45",
+     "journal": "122.5",
+     "platform": "117.03",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K45",
      "journal": "126.1",
-     "platform": "120.77",
+     "platform": "115.44",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L45",
      "journal": "122.5",
-     "platform": "120.8",
+     "platform": "115.48",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T45",
+     "journal": "5.66",
+     "platform": "5.59",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M45",
+     "journal": "3.6",
+     "platform": "3.54",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N45",
+     "journal": "100.84",
+     "platform": "101.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O45",
+     "journal": "54.15",
+     "platform": "52.87",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P45",
+     "journal": "46.69",
+     "platform": "48.3",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -2887,7 +3629,7 @@
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "4272.4",
+     "platform": "4272.41",
      "findings": [
       "E-06"
      ]
@@ -2895,7 +3637,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "4162.8",
+     "platform": "4162.79",
      "findings": [
       "E-06"
      ]
@@ -2903,7 +3645,7 @@
     {
      "cell": "K49",
      "journal": "4272.4",
-     "platform": "4102.09",
+     "platform": "4102.08",
      "findings": [
       "E-06"
      ]
@@ -2914,6 +3656,14 @@
      "platform": "4100.31",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "169.32",
+     "platform": "169.31",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -2956,7 +3706,7 @@
   },
   "02.26": {
    "compared": 405,
-   "same": 308,
+   "same": 307,
    "differences": [
     {
      "cell": "B10",
@@ -2977,7 +3727,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "192391.2",
+     "platform": "192369.39",
      "findings": [
       "E-06"
      ]
@@ -2985,7 +3735,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "196692.3",
+     "platform": "196660.06",
      "findings": [
       "E-06"
      ]
@@ -2993,7 +3743,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "4301.1",
+     "platform": "4290.67",
      "findings": [
       "E-06"
      ]
@@ -3001,7 +3751,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "190644.6",
+     "platform": "190623.25",
      "findings": [
       "E-06"
      ]
@@ -3009,7 +3759,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "194842.2",
+     "platform": "194810.48",
      "findings": [
       "E-06"
      ]
@@ -3017,7 +3767,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "4197.6",
+     "platform": "4187.23",
      "findings": [
       "E-06"
      ]
@@ -3025,7 +3775,7 @@
     {
      "cell": "F9",
      "journal": "192391.2",
-     "platform": "19979.5",
+     "platform": "19958.58",
      "findings": [
       "E-06"
      ]
@@ -3033,7 +3783,7 @@
     {
      "cell": "F10",
      "journal": "196679.1",
-     "platform": "24119.9",
+     "platform": "24088.87",
      "findings": [
       "E-06"
      ]
@@ -3041,7 +3791,7 @@
     {
      "cell": "F11",
      "journal": "4287.9",
-     "platform": "4140.4",
+     "platform": "4130.29",
      "findings": [
       "E-06"
      ]
@@ -3049,7 +3799,7 @@
     {
      "cell": "G9",
      "journal": "190644.6",
-     "platform": "19985.9",
+     "platform": "19965.09",
      "findings": [
       "E-06"
      ]
@@ -3057,7 +3807,7 @@
     {
      "cell": "G10",
      "journal": "194829.1",
-     "platform": "24123.37",
+     "platform": "24092.42",
      "findings": [
       "E-06"
      ]
@@ -3065,15 +3815,23 @@
     {
      "cell": "G11",
      "journal": "4184.5",
-     "platform": "4137.47",
+     "platform": "4127.33",
      "findings": [
       "E-06"
      ]
     },
     {
+     "cell": "P9",
+     "journal": "3601.37",
+     "platform": "3600.81",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "P10",
      "journal": "3762.46",
-     "platform": "3762.57",
+     "platform": "3761.88",
      "findings": [
       "E-01"
      ]
@@ -3081,7 +3839,7 @@
     {
      "cell": "P11",
      "journal": "161.09",
-     "platform": "161.2",
+     "platform": "161.07",
      "findings": [
       "E-01"
      ]
@@ -3593,7 +4351,7 @@
     {
      "cell": "I45",
      "journal": "141.9",
-     "platform": "155.1",
+     "platform": "144.67",
      "findings": [
       "E-01"
      ]
@@ -3601,7 +4359,7 @@
     {
      "cell": "J45",
      "journal": "138.9",
-     "platform": "152",
+     "platform": "141.63",
      "findings": [
       "E-01"
      ]
@@ -3609,23 +4367,25 @@
     {
      "cell": "K45",
      "journal": "141.9",
-     "platform": "149.73",
+     "platform": "139.62",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L45",
      "journal": "138.9",
-     "platform": "149.72",
+     "platform": "139.58",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "T45",
      "journal": "4.91",
-     "platform": "5.02",
+     "platform": "4.89",
      "findings": [
       "E-01"
      ]
@@ -3633,7 +4393,7 @@
     {
      "cell": "M45",
      "journal": "3",
-     "platform": "3.1",
+     "platform": "3.04",
      "findings": [
       "E-01"
      ]
@@ -3641,7 +4401,7 @@
     {
      "cell": "N45",
      "journal": "90.39",
-     "platform": "89.89",
+     "platform": "90.35",
      "findings": [
       "E-01"
      ]
@@ -3649,7 +4409,7 @@
     {
      "cell": "O45",
      "journal": "54.63",
-     "platform": "56.47",
+     "platform": "55.37",
      "findings": [
       "E-01"
      ]
@@ -3657,7 +4417,7 @@
     {
      "cell": "P45",
      "journal": "35.76",
-     "platform": "33.42",
+     "platform": "34.98",
      "findings": [
       "E-01"
      ]
@@ -3665,7 +4425,7 @@
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "4301.1",
+     "platform": "4290.67",
      "findings": [
       "E-06"
      ]
@@ -3673,7 +4433,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "4197.6",
+     "platform": "4187.23",
      "findings": [
       "E-06"
      ]
@@ -3681,7 +4441,7 @@
     {
      "cell": "K49",
      "journal": "4287.9",
-     "platform": "4140.4",
+     "platform": "4130.29",
      "findings": [
       "E-06"
      ]
@@ -3689,7 +4449,7 @@
     {
      "cell": "L49",
      "journal": "4184.5",
-     "platform": "4137.47",
+     "platform": "4127.33",
      "findings": [
       "E-06"
      ]
@@ -3697,7 +4457,7 @@
     {
      "cell": "T49",
      "journal": "161.09",
-     "platform": "161.2",
+     "platform": "161.07",
      "findings": [
       "E-01"
      ]
@@ -3742,7 +4502,7 @@
   },
   "03.26": {
    "compared": 369,
-   "same": 288,
+   "same": 279,
    "differences": [
     {
      "cell": "U11",
@@ -3755,7 +4515,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "196692.3",
+     "platform": "196660.06",
      "findings": [
       "E-06"
      ]
@@ -3763,7 +4523,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "200267.7",
+     "platform": "200229.49",
      "findings": [
       "E-06"
      ]
@@ -3771,7 +4531,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "3575.4",
+     "platform": "3569.43",
      "findings": [
       "E-06"
      ]
@@ -3779,7 +4539,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "194842.2",
+     "platform": "194810.48",
      "findings": [
       "E-06"
      ]
@@ -3787,7 +4547,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "198341",
+     "platform": "198303.35",
      "findings": [
       "E-06"
      ]
@@ -3795,7 +4555,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "3498.8",
+     "platform": "3492.87",
      "findings": [
       "E-06"
      ]
@@ -3803,7 +4563,7 @@
     {
      "cell": "F9",
      "journal": "196679.1",
-     "platform": "24119.9",
+     "platform": "24088.87",
      "findings": [
       "E-06"
      ]
@@ -3811,7 +4571,7 @@
     {
      "cell": "F10",
      "journal": "200254.5",
-     "platform": "27570.49",
+     "platform": "27533.6",
      "findings": [
       "E-06"
      ]
@@ -3819,7 +4579,7 @@
     {
      "cell": "F11",
      "journal": "3575.4",
-     "platform": "3450.59",
+     "platform": "3444.73",
      "findings": [
       "E-06"
      ]
@@ -3827,7 +4587,7 @@
     {
      "cell": "G9",
      "journal": "194829.1",
-     "platform": "24123.37",
+     "platform": "24092.42",
      "findings": [
       "E-06"
      ]
@@ -3835,7 +4595,7 @@
     {
      "cell": "G10",
      "journal": "198327.9",
-     "platform": "27575.5",
+     "platform": "27538.69",
      "findings": [
       "E-06"
      ]
@@ -3843,7 +4603,7 @@
     {
      "cell": "G11",
      "journal": "3498.8",
-     "platform": "3452.13",
+     "platform": "3446.27",
      "findings": [
       "E-06"
      ]
@@ -3851,7 +4611,7 @@
     {
      "cell": "P9",
      "journal": "3762.46",
-     "platform": "3762.57",
+     "platform": "3761.88",
      "findings": [
       "E-01"
      ]
@@ -3859,7 +4619,15 @@
     {
      "cell": "P10",
      "journal": "3891.23",
-     "platform": "3891.34",
+     "platform": "3890.58",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "128.77",
+     "platform": "128.7",
      "findings": [
       "E-01"
      ]
@@ -4313,25 +5081,83 @@
      ]
     },
     {
+     "cell": "I42",
+     "journal": "125.9",
+     "platform": "119.93",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J42",
+     "journal": "123.9",
+     "platform": "117.97",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K42",
      "journal": "125.9",
-     "platform": "122.43",
+     "platform": "116.57",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L42",
      "journal": "123.9",
-     "platform": "122.4",
+     "platform": "116.54",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T42",
+     "journal": "3.51",
+     "platform": "3.44",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M42",
+     "journal": "2",
+     "platform": "1.96",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N42",
+     "journal": "79.02",
+     "platform": "79.76",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O42",
+     "journal": "50.37",
+     "platform": "50.26",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P42",
+     "journal": "28.65",
+     "platform": "29.5",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "3575.4",
+     "platform": "3569.43",
      "findings": [
       "E-06"
      ]
@@ -4339,7 +5165,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "3498.8",
+     "platform": "3492.87",
      "findings": [
       "E-06"
      ]
@@ -4347,7 +5173,7 @@
     {
      "cell": "K49",
      "journal": "3575.4",
-     "platform": "3450.59",
+     "platform": "3444.73",
      "findings": [
       "E-06"
      ]
@@ -4355,9 +5181,17 @@
     {
      "cell": "L49",
      "journal": "3498.8",
-     "platform": "3452.13",
+     "platform": "3446.27",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "128.77",
+     "platform": "128.7",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -4988,7 +5822,7 @@
   },
   "07.26": {
    "compared": 393,
-   "same": 301,
+   "same": 292,
    "differences": [
     {
      "cell": "U11",
@@ -5009,7 +5843,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "13423.99",
+     "platform": "13434.29",
      "findings": [
       "E-06"
      ]
@@ -5017,7 +5851,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "7752",
+     "platform": "7762.3",
      "findings": [
       "E-06"
      ]
@@ -5033,7 +5867,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "13430.12",
+     "platform": "13440.42",
      "findings": [
       "E-06"
      ]
@@ -5041,7 +5875,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "7752",
+     "platform": "7762.3",
      "findings": [
       "E-06"
      ]
@@ -5057,7 +5891,7 @@
     {
      "cell": "F10",
      "journal": "13424",
-     "platform": "12589.75",
+     "platform": "12599.63",
      "findings": [
       "E-06"
      ]
@@ -5065,7 +5899,7 @@
     {
      "cell": "F11",
      "journal": "7752",
-     "platform": "7565.8",
+     "platform": "7575.68",
      "findings": [
       "E-06"
      ]
@@ -5081,7 +5915,7 @@
     {
      "cell": "G10",
      "journal": "13430.12",
-     "platform": "12628.43",
+     "platform": "12638.35",
      "findings": [
       "E-06"
      ]
@@ -5089,9 +5923,26 @@
     {
      "cell": "G11",
      "journal": "7752",
-     "platform": "7581.89",
+     "platform": "7591.81",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "68.25",
+     "platform": "68.31",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "27.4",
+     "platform": "27.46",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -5639,19 +6490,69 @@
      ]
     },
     {
+     "cell": "I44",
+     "journal": "252.5",
+     "platform": "262.8",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J44",
+     "journal": "252",
+     "platform": "262.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K44",
      "journal": "252.5",
-     "platform": "246.53",
+     "platform": "256.41",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L44",
      "journal": "252",
-     "platform": "246.49",
+     "platform": "256.41",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T44",
+     "journal": "0.77",
+     "platform": "0.83",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N44",
+     "journal": "72.43",
+     "platform": "73.57",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O44",
+     "journal": "69.33",
+     "platform": "70.36",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P44",
+     "journal": "3.1",
+     "platform": "3.21",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -5665,7 +6566,7 @@
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "7752",
+     "platform": "7762.3",
      "findings": [
       "E-06"
      ]
@@ -5673,7 +6574,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "7752",
+     "platform": "7762.3",
      "findings": [
       "E-06"
      ]
@@ -5681,7 +6582,7 @@
     {
      "cell": "K49",
      "journal": "7752",
-     "platform": "7565.8",
+     "platform": "7575.68",
      "findings": [
       "E-06"
      ]
@@ -5689,9 +6590,17 @@
     {
      "cell": "L49",
      "journal": "7752",
-     "platform": "7581.89",
+     "platform": "7591.81",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "27.4",
+     "platform": "27.46",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -5734,7 +6643,7 @@
   },
   "08.26": {
    "compared": 417,
-   "same": 320,
+   "same": 309,
    "differences": [
     {
      "cell": "B9",
@@ -5755,7 +6664,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "13423.99",
+     "platform": "13434.29",
      "findings": [
       "E-06"
      ]
@@ -5763,7 +6672,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "19722.19",
+     "platform": "19740.92",
      "findings": [
       "E-06"
      ]
@@ -5771,7 +6680,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "6298.2",
+     "platform": "6306.63",
      "findings": [
       "E-06"
      ]
@@ -5779,7 +6688,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "13430.12",
+     "platform": "13440.42",
      "findings": [
       "E-06"
      ]
@@ -5787,7 +6696,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "19719.22",
+     "platform": "19738.15",
      "findings": [
       "E-06"
      ]
@@ -5795,7 +6704,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "6289.1",
+     "platform": "6297.73",
      "findings": [
       "E-06"
      ]
@@ -5803,7 +6712,7 @@
     {
      "cell": "F9",
      "journal": "13424",
-     "platform": "12589.75",
+     "platform": "12599.63",
      "findings": [
       "E-06"
      ]
@@ -5811,7 +6720,7 @@
     {
      "cell": "F10",
      "journal": "19722.2",
-     "platform": "18718.13",
+     "platform": "18736.29",
      "findings": [
       "E-06"
      ]
@@ -5819,7 +6728,7 @@
     {
      "cell": "F11",
      "journal": "6298.2",
-     "platform": "6128.38",
+     "platform": "6136.66",
      "findings": [
       "E-06"
      ]
@@ -5827,7 +6736,7 @@
     {
      "cell": "G9",
      "journal": "13430.12",
-     "platform": "12628.43",
+     "platform": "12638.35",
      "findings": [
       "E-06"
      ]
@@ -5835,7 +6744,7 @@
     {
      "cell": "G10",
      "journal": "19719.22",
-     "platform": "18764.88",
+     "platform": "18783.29",
      "findings": [
       "E-06"
      ]
@@ -5843,9 +6752,35 @@
     {
      "cell": "G11",
      "journal": "6289.1",
-     "platform": "6136.45",
+     "platform": "6144.94",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "68.25",
+     "platform": "68.31",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "96.76",
+     "platform": "96.85",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "28.51",
+     "platform": "28.54",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -6433,19 +7368,77 @@
      ]
     },
     {
+     "cell": "I46",
+     "journal": "60.7",
+     "platform": "69.13",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J46",
+     "journal": "60.2",
+     "platform": "68.83",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K46",
      "journal": "60.7",
-     "platform": "59.27",
+     "platform": "67.55",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L46",
      "journal": "60.2",
-     "platform": "59.26",
+     "platform": "67.75",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T46",
+     "journal": "0.86",
+     "platform": "0.89",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M46",
+     "journal": "0.5",
+     "platform": "0.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N46",
+     "journal": "72.19",
+     "platform": "71.32",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O46",
+     "journal": "57.71",
+     "platform": "58.05",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P46",
+     "journal": "14.48",
+     "platform": "13.27",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -6459,7 +7452,7 @@
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "6298.2",
+     "platform": "6306.63",
      "findings": [
       "E-06"
      ]
@@ -6467,7 +7460,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "6289.1",
+     "platform": "6297.73",
      "findings": [
       "E-06"
      ]
@@ -6475,7 +7468,7 @@
     {
      "cell": "K49",
      "journal": "6298.2",
-     "platform": "6128.38",
+     "platform": "6136.66",
      "findings": [
       "E-06"
      ]
@@ -6483,9 +7476,17 @@
     {
      "cell": "L49",
      "journal": "6289.1",
-     "platform": "6136.45",
+     "platform": "6144.94",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "28.51",
+     "platform": "28.54",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -6517,7 +7518,7 @@
   },
   "09.26": {
    "compared": 405,
-   "same": 320,
+   "same": 303,
    "differences": [
     {
      "cell": "U11",
@@ -6530,7 +7531,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "19722.19",
+     "platform": "19740.92",
      "findings": [
       "E-06"
      ]
@@ -6538,7 +7539,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "25709.89",
+     "platform": "25749.58",
      "findings": [
       "E-06"
      ]
@@ -6546,7 +7547,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "5987.7",
+     "platform": "6008.66",
      "findings": [
       "E-06"
      ]
@@ -6554,7 +7555,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "19719.22",
+     "platform": "19738.15",
      "findings": [
       "E-06"
      ]
@@ -6562,7 +7563,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "25695.82",
+     "platform": "25735.79",
      "findings": [
       "E-06"
      ]
@@ -6570,7 +7571,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "5976.6",
+     "platform": "5997.64",
      "findings": [
       "E-06"
      ]
@@ -6578,7 +7579,7 @@
     {
      "cell": "F9",
      "journal": "19722.2",
-     "platform": "18718.13",
+     "platform": "18736.29",
      "findings": [
       "E-06"
      ]
@@ -6586,7 +7587,7 @@
     {
      "cell": "F10",
      "journal": "25709.9",
-     "platform": "24569.65",
+     "platform": "24608.3",
      "findings": [
       "E-06"
      ]
@@ -6594,7 +7595,7 @@
     {
      "cell": "F11",
      "journal": "5987.7",
-     "platform": "5851.52",
+     "platform": "5872.01",
      "findings": [
       "E-06"
      ]
@@ -6602,7 +7603,7 @@
     {
      "cell": "G9",
      "journal": "19719.22",
-     "platform": "18764.88",
+     "platform": "18783.29",
      "findings": [
       "E-06"
      ]
@@ -6610,7 +7611,7 @@
     {
      "cell": "G10",
      "journal": "25695.82",
-     "platform": "24624.71",
+     "platform": "24663.66",
      "findings": [
       "E-06"
      ]
@@ -6618,9 +7619,35 @@
     {
      "cell": "G11",
      "journal": "5976.6",
-     "platform": "5859.83",
+     "platform": "5880.37",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "96.76",
+     "platform": "96.85",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "130.72",
+     "platform": "130.76",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "33.96",
+     "platform": "33.91",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -7104,41 +8131,149 @@
      ]
     },
     {
+     "cell": "I44",
+     "journal": "272.6",
+     "platform": "255.13",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J44",
+     "journal": "271.9",
+     "platform": "254.47",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K44",
      "journal": "272.6",
-     "platform": "266.35",
+     "platform": "249.29",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L44",
      "journal": "271.9",
-     "platform": "266.37",
+     "platform": "249.31",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T44",
+     "journal": "1.24",
+     "platform": "1.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M44",
+     "journal": "0.7",
+     "platform": "0.66",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N44",
+     "journal": "71.23",
+     "platform": "71.15",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O44",
+     "journal": "66.64",
+     "platform": "66.45",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P44",
+     "journal": "4.59",
+     "platform": "4.7",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I45",
+     "journal": "216.7",
+     "platform": "255.13",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J45",
+     "journal": "216",
+     "platform": "254.47",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K45",
      "journal": "216.7",
-     "platform": "211.74",
+     "platform": "249.29",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L45",
      "journal": "216",
-     "platform": "211.71",
+     "platform": "249.31",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T45",
+     "journal": "1.15",
+     "platform": "1.17",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M45",
+     "journal": "0.7",
+     "platform": "0.66",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O45",
+     "journal": "65.75",
+     "platform": "66.45",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P45",
+     "journal": "5.4",
+     "platform": "4.7",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "5987.7",
+     "platform": "6008.66",
      "findings": [
       "E-06"
      ]
@@ -7146,7 +8281,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "5976.6",
+     "platform": "5997.64",
      "findings": [
       "E-06"
      ]
@@ -7154,7 +8289,7 @@
     {
      "cell": "K49",
      "journal": "5987.7",
-     "platform": "5851.52",
+     "platform": "5872.01",
      "findings": [
       "E-06"
      ]
@@ -7162,9 +8297,17 @@
     {
      "cell": "L49",
      "journal": "5976.6",
-     "platform": "5859.83",
+     "platform": "5880.37",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "33.96",
+     "platform": "33.91",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -7208,7 +8351,7 @@
   },
   "10.26": {
    "compared": 177,
-   "same": 123,
+   "same": 121,
    "differences": [
     {
      "cell": "U11",
@@ -7221,7 +8364,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "25709.89",
+     "platform": "25749.58",
      "findings": [
       "E-06"
      ]
@@ -7229,7 +8372,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "30087.49",
+     "platform": "30127.18",
      "findings": [
       "E-06"
      ]
@@ -7245,7 +8388,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "25695.82",
+     "platform": "25735.79",
      "findings": [
       "E-06"
      ]
@@ -7253,7 +8396,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "30079.62",
+     "platform": "30119.59",
      "findings": [
       "E-06"
      ]
@@ -7269,7 +8412,7 @@
     {
      "cell": "F9",
      "journal": "25709.9",
-     "platform": "24569.65",
+     "platform": "24608.3",
      "findings": [
       "E-06"
      ]
@@ -7277,7 +8420,7 @@
     {
      "cell": "F10",
      "journal": "30087.5",
-     "platform": "28835.54",
+     "platform": "28874.19",
      "findings": [
       "E-06"
      ]
@@ -7293,7 +8436,7 @@
     {
      "cell": "G9",
      "journal": "25695.82",
-     "platform": "24624.71",
+     "platform": "24663.66",
      "findings": [
       "E-06"
      ]
@@ -7301,7 +8444,7 @@
     {
      "cell": "G10",
      "journal": "30079.62",
-     "platform": "28905.87",
+     "platform": "28944.82",
      "findings": [
       "E-06"
      ]
@@ -7312,6 +8455,24 @@
      "platform": "4281.16",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "130.72",
+     "platform": "130.76",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "146.22",
+     "platform": "146.26",
+     "findings": [
+      "E-01",
+      "E-08"
      ]
     },
     {
@@ -7647,7 +8808,7 @@
   },
   "10.26 2": {
    "compared": 249,
-   "same": 190,
+   "same": 173,
    "differences": [
     {
      "cell": "U11",
@@ -7660,7 +8821,7 @@
     {
      "cell": "D9",
      "journal": null,
-     "platform": "30087.49",
+     "platform": "30127.18",
      "findings": [
       "E-06"
      ]
@@ -7668,7 +8829,7 @@
     {
      "cell": "D10",
      "journal": null,
-     "platform": "35583.89",
+     "platform": "35624.94",
      "findings": [
       "E-06"
      ]
@@ -7676,7 +8837,7 @@
     {
      "cell": "D11",
      "journal": "0",
-     "platform": "5496.4",
+     "platform": "5497.76",
      "findings": [
       "E-06"
      ]
@@ -7684,7 +8845,7 @@
     {
      "cell": "E9",
      "journal": null,
-     "platform": "30079.62",
+     "platform": "30119.59",
      "findings": [
       "E-06"
      ]
@@ -7692,7 +8853,7 @@
     {
      "cell": "E10",
      "journal": null,
-     "platform": "35560.82",
+     "platform": "35602.35",
      "findings": [
       "E-06"
      ]
@@ -7700,7 +8861,7 @@
     {
      "cell": "E11",
      "journal": "0",
-     "platform": "5481.2",
+     "platform": "5482.76",
      "findings": [
       "E-06"
      ]
@@ -7708,7 +8869,7 @@
     {
      "cell": "F9",
      "journal": "30087.5",
-     "platform": "28835.54",
+     "platform": "28874.19",
      "findings": [
       "E-06"
      ]
@@ -7716,7 +8877,7 @@
     {
      "cell": "F10",
      "journal": "35583.9",
-     "platform": "34190.67",
+     "platform": "34230.68",
      "findings": [
       "E-06"
      ]
@@ -7724,7 +8885,7 @@
     {
      "cell": "F11",
      "journal": "5496.4",
-     "platform": "5355.13",
+     "platform": "5356.49",
      "findings": [
       "E-06"
      ]
@@ -7732,7 +8893,7 @@
     {
      "cell": "G9",
      "journal": "30079.62",
-     "platform": "28905.87",
+     "platform": "28944.82",
      "findings": [
       "E-06"
      ]
@@ -7740,7 +8901,7 @@
     {
      "cell": "G10",
      "journal": "35560.82",
-     "platform": "34274.55",
+     "platform": "34314.95",
      "findings": [
       "E-06"
      ]
@@ -7748,9 +8909,35 @@
     {
      "cell": "G11",
      "journal": "5481.2",
-     "platform": "5368.68",
+     "platform": "5370.13",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "P9",
+     "journal": "146.22",
+     "platform": "146.26",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P10",
+     "journal": "194.41",
+     "platform": "194.26",
+     "findings": [
+      "E-01",
+      "E-08"
+     ]
+    },
+    {
+     "cell": "P11",
+     "journal": "48.19",
+     "platform": "48",
+     "findings": [
+      "E-01"
      ]
     },
     {
@@ -8026,41 +9213,149 @@
      ]
     },
     {
+     "cell": "I31",
+     "journal": "296",
+     "platform": "294.83",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J31",
+     "journal": "294.6",
+     "platform": "293.63",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
      "cell": "K31",
      "journal": "296",
-     "platform": "288.48",
+     "platform": "287.27",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L31",
      "journal": "294.6",
-     "platform": "288.78",
+     "platform": "287.71",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T31",
+     "journal": "2.88",
+     "platform": "2.75",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "M31",
+     "journal": "1.4",
+     "platform": "1.2",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N31",
+     "journal": "75.45",
+     "platform": "75.84",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O31",
+     "journal": "65.54",
+     "platform": "66.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P31",
+     "journal": "9.91",
+     "platform": "9.54",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "I32",
+     "journal": "292.3",
+     "platform": "294.83",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "J32",
+     "journal": "291.1",
+     "platform": "293.63",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "K32",
      "journal": "292.3",
-     "platform": "284.7",
+     "platform": "287.27",
      "findings": [
+      "E-01",
       "E-06"
      ]
     },
     {
      "cell": "L32",
      "journal": "291.1",
-     "platform": "285.19",
+     "platform": "287.71",
      "findings": [
+      "E-01",
       "E-06"
+     ]
+    },
+    {
+     "cell": "T32",
+     "journal": "2.81",
+     "platform": "2.75",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "N32",
+     "journal": "76.39",
+     "platform": "75.84",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "O32",
+     "journal": "66.57",
+     "platform": "66.3",
+     "findings": [
+      "E-01"
+     ]
+    },
+    {
+     "cell": "P32",
+     "journal": "9.82",
+     "platform": "9.54",
+     "findings": [
+      "E-01"
      ]
     },
     {
      "cell": "I49",
      "journal": "0",
-     "platform": "5496.4",
+     "platform": "5497.76",
      "findings": [
       "E-06"
      ]
@@ -8068,7 +9363,7 @@
     {
      "cell": "J49",
      "journal": "0",
-     "platform": "5481.2",
+     "platform": "5482.76",
      "findings": [
       "E-06"
      ]
@@ -8076,7 +9371,7 @@
     {
      "cell": "K49",
      "journal": "5496.4",
-     "platform": "5355.13",
+     "platform": "5356.49",
      "findings": [
       "E-06"
      ]
@@ -8084,9 +9379,17 @@
     {
      "cell": "L49",
      "journal": "5481.2",
-     "platform": "5368.68",
+     "platform": "5370.13",
      "findings": [
       "E-06"
+     ]
+    },
+    {
+     "cell": "T49",
+     "journal": "48.19",
+     "platform": "48",
+     "findings": [
+      "E-01"
      ]
     },
     {

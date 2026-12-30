@@ -1,4 +1,4 @@
-"""What the printed form shows for a period: the numbers and dates of its cells, the marks, and the lines of the second sheet (docs/spec/modules/journals/form.md)."""
+"""What the printed form shows for a period: the numbers and dates of its cells, the marks, and the lines of the second sheet (docs/spec/printed-journal.md)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -9,6 +9,8 @@ from rules import Day, Period, rounded
 FIRST_ROW, LAST_ROW = 15, 48
 DAY_COLUMNS = {"E": "hours", "F": "lost", "I": "v1", "J": "v2", "K": "m1", "L": "m2", "T": "heat"}
 MEANS = {"M": lambda r: r.v1 - r.v2, "N": lambda r: r.t1, "O": lambda r: r.t2, "P": lambda r: r.t1 - r.t2}
+SETTLED = {"E": "hours", "I": "v1", "J": "v2", "K": "m1", "L": "m2", "T": "heat"}  # row 50
+MONTHS = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 CHAIN = {"D": "v1", "E": "v2", "F": "m1", "G": "m2", "P": "heat", "S": "hours"}  # rows 9 to 11: opening, closing, the period
 SOURCES = {"estimate": "расчёт", "missing": "нет данных", "reading": None}
 CAUSES = {"heat_off": ("отключено", "тепло было отключено"), "meter_failed": ("отказ", "отказ прибора")}
@@ -24,12 +26,13 @@ def printed(p: Period) -> dict[str, object]:
     out: dict[str, object] = {"B9": p.first - dt.timedelta(days=1), "B10": p.last, "U11": p.total("lost"), "T55": p.correction()}
     closing = p.closing()
     for col, q in CHAIN.items():
-        out |= {f"{col}9": p.opening[q], f"{col}10": closing[q], f"{col}11": p.total(q)}
+        out |= {f"{col}9": p.opening[q], f"{col}10": closing[q], f"{col}11": closing[q] - p.opening[q]}
     for row, d in enumerate(p.days, FIRST_ROW):
         out[f"B{row}"] = d.day
         out |= {f"{c}{row}": d.value(q) for c, q in DAY_COLUMNS.items()}
         out |= {f"{c}{row}": f(d.reading) if d.reading else None for c, f in MEANS.items()}
     out |= {f"{c}49": p.total(q) for c, q in DAY_COLUMNS.items()}
+    out |= {f"{c}50": p.settlement(q) if p.settled else None for c, q in SETTLED.items()}
     return out | {f"{c}49": p.mean(f) for c, f in MEANS.items()}
 
 
@@ -48,6 +51,20 @@ def date(d: dt.date) -> str:
 
 def days(a: dt.date, b: dt.date) -> str:
     return date(a) if a == b else f"{a:%d.%m}–{date(b)}" if a.year == b.year else f"{date(a)}–{date(b)}"
+
+
+def listed(found: tuple[dt.date, ...]) -> str:
+    """19.10, 20.10 и 21.10.2026"""
+    words = [date(d) if d == found[-1] or d.year != found[-1].year else f"{d:%d.%m}" for d in found]
+    return " и ".join([", ".join(words[:-1]), words[-1]] if len(words) > 1 else words)
+
+
+def month(d: dt.date) -> str:
+    return f"{MONTHS[d.month - 1]} {d.year}"
+
+
+def signed(x: Decimal) -> str:
+    return ("+" if x > 0 else "−" if x < 0 else "") + ru(abs(x))
 
 
 def runs(found: list[Day], key) -> list[list[Day]]:
@@ -76,6 +93,8 @@ def changes(old: Period, new: Period) -> list[str]:
             out.append(f"{date(a.day)}: причина потери часов: {' → '.join(CAUSES[c][1] if c else 'нет' for c in (a.counting_cause(), b.counting_cause()))}.")
     sums = [("На начало", old.opening.get, new.opening.get), ("На конец", old.closing().get, new.closing().get), ("За период", lambda q: old.total(q) if q not in ("t1", "t2") else None, lambda q: new.total(q) if q not in ("t1", "t2") else None)]
     out += [f"{name}: {found}." for name, a, b in sums if (found := differ(a, b))]
+    if old.settlement("heat") != new.settlement("heat"):
+        out.append(f"Перерасчёт за прошлый период: {signed(old.settlement('heat'))} → {signed(new.settlement('heat'))} Гкал.")
     for name, a, b in (("Корректировка по п. 61", old.correction(), new.correction()), ("Рассчитано поставщиком", *(p.supplier_heat if p.needs_supplier() else None for p in (old, new))), ("Тепло за период всего", old.heat(), new.heat())):
         if a != b:
             out.append(f"{name}: {ru(a)} → {ru(b)} Гкал.")
@@ -88,7 +107,11 @@ def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, doc
     if replaces:
         old, count, sent = replaces
         out += [f"Исправленный журнал № {count}. Заменяет журнал, переданный {date(sent)}.", *changes(old, p)]
-    out += [f"{date(d.day)}: показаний нет. Повторены показания за {date(d.copied_from)}." for d in p.days if d.source == "estimate"]
+    out += [f"{days(r[0].day, r[-1].day)}: показаний нет. Расчёт: среднее за {listed(r[0].estimated_from)}." for r in runs([d for d in p.days if d.source == "estimate"], lambda d: d.estimated_from)]
+    for s in p.settled:
+        out.append(f"Перерасчёт за {month(s.last)}: {days(s.days[0], s.days[-1])} в журнале стоял расчёт, теперь есть показания.")
+        out += [f"{label}: расчёт {ru(s.estimated[q])}, показания {ru(s.measured[q])}, разница {signed(s.difference(q))} {unit}." for q, label, unit in LABELS if q in s.estimated and (q != "hours" or s.difference(q))]
+        out.append(f"Тепло за период с перерасчётом: {ru(p.total('heat'))} {signed(p.settlement('heat'))[0]} {ru(abs(p.settlement('heat')))} = {ru(p.total('heat') + p.settlement('heat'))} Гкал.")
     out += [f"{date(d.day)}: значения введены вручную. Причина: {d.typed}." for d in p.days if d.typed]
     out += [f"{days(r[0].day, r[-1].day)}: показаний нет, значения не рассчитаны." for r in runs([d for d in p.days if d.source == "missing"], lambda d: 0)]
     out += [f"{days(r[0].day, r[-1].day)}: потеряно {ru(p.total('lost', r))} ч. Причина: {CAUSES[r[0].cause][1]}." for r in runs([d for d in p.days if d.counting_cause()], lambda d: d.cause)]
@@ -99,7 +122,7 @@ def notes(p: Period, *, replaces: tuple[Period, int, dt.date] | None = None, doc
         out.append(f"Тепло за период рассчитано поставщиком: {ru(p.supplier_heat)} Гкал. Документ: {document}.")
     count = len(p.worked())
     if count and count < len(p.days):
-        out.append(f"Средние температуры — по {count} {'дню' if count % 10 == 1 and count % 100 != 11 else 'дням'} с показаниями, в которые прибор работал.")
+        out.append(f"Средние температуры — по {count} {'дню' if count % 10 == 1 and count % 100 != 11 else 'дням'} с показаниями, в которые шла вода.")
     if moved:
         out.append(f"Конец периода перенесён с {date(moved[0])} на {date(p.last)}. Причина: {moved[1]}.")
     out += [f"Месяц разделён с {date(day)}. Причина: {why}." for day, why in splits]
@@ -114,6 +137,7 @@ def form(p: Period, made: dt.date | None = None, **about) -> dict[str, object]:
     out |= {f"G{row}": ", ".join(w for w in (word(d), CAUSES[d.counting_cause()][0] if d.counting_cause() else None) if w) or None for row, d in enumerate(p.days, FIRST_ROW)}
     lines, old = notes(p, **about), about.get("replaces")
     out["B2"] = f"Исправленный журнал № {old[1]} от {date(made)}. Заменяет журнал, переданный {date(old[2])}." if old else None
+    out["B50"] = f"Перерасчёт за {month(p.settled[0].last)}:" if p.settled else None
     out["B51"] = "Есть пояснения, см. лист 2" if lines else None
     given = p.needs_supplier()
     return out | {"R57": "Рассчитано поставщиком, Гкал" if given else None, "T57": plain(p.supplier_heat) if given else None, "T58": plain(rounded(p.heat())), "notes": lines}

@@ -42,7 +42,7 @@ The [measures](../product/capabilities.md#measures-of-success) span organisation
 | Measure | Rows, for the month of the period | Counted from |
 | --- | --- | --- |
 | Estimated days without a mark | `estimated_days`, `estimated_days_unmarked` | `journals`: estimated days of each statement against the marks in the stored Excel file |
-| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: at the moment a journal of the period after it is marked as sent for the first time, the estimated days of the newest sent journal; unsettled are those whose readings had arrived by then: the days that [`periods.statements`](../modules/periods/api.md#operations-for-other-modules) answers as `arrived` for that statement. The question is asked when the event is handled, seconds after the sending |
+| Estimated days not settled at the next sending | `estimated_days_sent`, `estimated_days_unsettled` | `journals`: when a period's journal is first marked as sent, the estimated days of the period before; unsettled are those whose readings had arrived when this one was closed and that stand in no [settlement](../numbers.md#settling-an-estimate) |
 | Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |

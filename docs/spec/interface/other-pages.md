@@ -7,12 +7,9 @@ What surrounds every page is in [The frame](frame.md).
 
 ## Files
 
-`/o/<id>/files`, and one import at `/o/<id>/files/<id>`. Journeys 1 and 4; C-05, C-06.
+`/o/<id>/files`. C-05, C-06. The page of one file is in [What a file has done](../month.md#what-a-file-has-done).
 
 - **List:** file, when and by whom, building and meter if found, days, state, and the result, one line for each number: what needs a person first, with its sign, then "29 новых, 2 без изменений". The changed periods come from `GET /periods/corrections`: a period counts for a file that brought new or changed values if one of its differing days lies between the first and last day of the file, for the same point. So the line says what is still open and is gone once the period was closed again. Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
-- **One import, accepted:** days, numbers of each kind with links to the periods, refused lines with their number, the reason and the text of the row, and which profile read it. What needs a person comes first, in this order: a closed period whose figures changed, with "Посмотреть и закрыть заново", which opens the period; refused lines; days to check. A refused line names the column as the file does and underlines the part at fault. "Прочитать снова"; if a person chose the order of the dates, the other reading.
-- **One import, waiting:** the reason in one sentence, and the button that solves it ([texts](../modules/ingestion/api.md#what-an-error-says)): "Добавить прибор" with number and model filled in, "Исправить модель", choose between two readings of the dates, "Написать нам". Every waiting file also has "Прочитать снова" and "Файл не нужен". The first 20 rows of the file are shown, so that one sees what it is.
-- While it is read, the page says so and follows it. It can be left.
 
 ## Buildings and meters
 

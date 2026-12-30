@@ -7,7 +7,7 @@ The single motions, their times and their sources are in [Motion](motion.md).
 
 ## Opening a day
 
-The most frequent step of all, dozens of times for one building. It is a click on a row of [the table of days](period.md#the-table-of-days).
+The most frequent step of all, dozens of times for one building. It is a click on a row of [the table of days](../month.md#the-period).
 
 | At | Happens |
 | --- | --- |
@@ -20,7 +20,7 @@ The most frequent step of all, dozens of times for one building. It is a click o
 - **An action in the panel** (cause named, value corrected, one of two values chosen) changes panel and table at the same moment. The changed numbers are lit in both. The part of the panel that is settled leaves with `unfold`, the marks in the row leave with `fade`, and the row keeps its height until the panel is closed.
 - **Below 925 px** the day is a dialog over the page and comes as one, on a phone as a `sheet`. The table behind it doesn't change.
 
-"Выбрать" and "Проверить" in the block of obstacles, and a link from an import to a day, [open that day](period.md#the-page-of-a-period) and scroll the table to it. If the way is longer than 800 px, the page first jumps to 800 px before the goal and scrolls the rest: on a long ride through a page one loses one's place (Telegram). It is the browser's own smooth scrolling, which ends when the user scrolls.
+"Выбрать" and "Проверить" in the block of obstacles, and a link from an import to a day, [open that day](../month.md#the-period) and scroll the table to it. If the way is longer than 800 px, the page first jumps to 800 px before the goal and scrolls the rest: on a long ride through a page one loses one's place (Telegram). It is the browser's own smooth scrolling, which ends when the user scrolls.
 
 ## From the last obstacle to the journal
 

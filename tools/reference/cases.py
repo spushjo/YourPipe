@@ -6,11 +6,12 @@ from dataclasses import replace
 from decimal import Decimal
 
 from read import Reading, archive, excel_day, export, number, workbook
-from rules import DAY_HOURS, QUANTITIES, D, Period, density, mass, normal, period, rounded
+from rules import DAY_HOURS, QUANTITIES, D, Period, density, full, mass, normal, period, rounded, settle
 
 NAMES = {"v1": "supply_volume", "v2": "return_volume", "m1": "supply_mass", "m2": "return_mass", "heat": "heat", "hours": "hours_worked"}
 DAY1 = dt.timedelta(days=1)
 RESET = "06.26"  # the first sheet after the running totals began again (E-07)
+FIRST, LAST = dt.date(2026, 10, 6), dt.date(2026, 10, 23)  # the first period of the sample on the platform
 
 
 def text(x: Decimal | None) -> str | None:
@@ -48,8 +49,8 @@ def journals() -> dict[str, Period]:
 
 def day_json(d) -> dict:
     out = {"day": d.day.isoformat(), "source": "hand" if d.typed else d.source}
-    if d.copied_from:
-        out["copied_from"] = d.copied_from.isoformat()
+    if d.estimated_from:
+        out["estimated_from"] = [x.isoformat() for x in d.estimated_from]
     if d.source == "missing":
         return out
     if d.counting_cause():
@@ -66,6 +67,8 @@ def period_json(p: Period) -> dict:
     totals = lambda d: {NAMES[q]: text(d[q]) for q in QUANTITIES}  # noqa: E731
     return {"first_day": p.first.isoformat(), "last_day": p.last.isoformat(), "opening": totals(p.opening), "closing": totals(p.closing()),
             "totals": totals({q: p.total(q) for q in QUANTITIES}) | {"hours_lost": text(p.total("lost"))},
+            "settlements": [{"first_day": s.first.isoformat(), "last_day": s.last.isoformat(), "days": [x.isoformat() for x in s.days], "estimated": totals(s.estimated), "measured": totals(s.measured),
+                             "difference": totals({q: s.difference(q) for q in QUANTITIES})} for s in p.settled],
             "means": means(p), "correction": text(p.correction()), "supplier_heat": text(p.supplier_heat), "period_heat": text(p.heat()),
             "days": [day_json(d) for d in p.days]}
 
@@ -75,14 +78,35 @@ def means(p: Period) -> dict:
             "temperature_difference": text(p.mean(lambda r: r.t1 - r.t2)), "flow_difference": text(p.mean(lambda r: r.v1 - r.v2))}
 
 
-def october() -> tuple[Period, Period, Period]:
-    """October as first sent, corrected with the meter's file, and the November that follows it."""
-    made = journals()
-    first, file = made["10.26 2"], export()
-    real = {d.day: d.reading for d in first.days if d.source == "reading"} | {r.day: r for r in file if r.day <= first.last}
-    corrected = period(first.first, first.last, list(real.values()), first.opening)
-    november = period(first.last + DAY1, dt.date(2026, 11, 23), [r for r in file if r.day > first.last], corrected.closing(), before=list(real.values()))
-    return first, corrected, november
+def first_opening() -> dict[str, Decimal]:
+    """What the keeper types when the sample moves to the platform after 5 October 2026: the closing readings of the last old journal (D-30, D-19)."""
+    cells = workbook()["10.26"]
+    return {"v1": number(cells["F10"]), "v2": number(cells["G10"]), "m1": D(0), "m2": D(0), "heat": number(cells["P10"]), "hours": number(cells["S10"])}
+
+
+def october(file: list[Reading] | None = None) -> tuple[Period, Period]:
+    """October, the first period on the platform: as it was sent, with the readings up to the 21st, and as it is with the meter's later file."""
+    real = [d.reading for d in journals()["10.26 2"].days if d.source == "reading"]
+    later = {r.day: r for r in real} | {r.day: r for r in file or export() if r.day <= LAST}
+    return period(FIRST, LAST, real, first_opening()), period(FIRST, LAST, list(later.values()), first_opening())
+
+
+def november(before: Period, file: list[Reading] | None = None) -> Period:
+    """The November that follows an October: it settles the days that October estimated (D-41)."""
+    file = file or export()
+    real = {d.day: d.reading for d in before.days if d.source == "reading"} | {r.day: r for r in file if r.day <= LAST}
+    return period(LAST + DAY1, dt.date(2026, 11, 23), [r for r in file if r.day > LAST], before.closing(), before=list(real.values()), settled=settle(before, file))
+
+
+def other_file() -> list[Reading]:
+    """Made up: the meter's file, but with 2.79 instead of 2.81 Gcal on 21 October, a day that October's journal had as read."""
+    return [replace(r, heat=D("2.79")) if r.day == dt.date(2026, 10, 21) else r for r in export()]
+
+
+def gap_inside() -> Period:
+    """Made up: October as first sent, but 12 and 13 October are missing too, with real days on both sides (D-43)."""
+    p = october()[0]
+    return period(p.first, p.last, [d.reading for d in p.days if d.source == "reading" and d.day.day not in (12, 13)], p.opening)
 
 
 def june(cause: str, last: dt.date | None = None) -> Period:
@@ -111,11 +135,11 @@ def missing(first_missing: dt.date, supplier_heat: str | None = None) -> Period:
 
 
 def failing(days: int) -> Period:
-    """Made up: October 2026 as its corrected journal has it, but on its last days the meter failed for 12 of 24 hours."""
-    p = october()[1]
+    """Made up: October 2026 with all its days read, but on its last days the meter failed for 12 of 24 hours."""
+    p, opened = october()[1], journals()["10.26 2"].opening
     rows = [d.reading for d in p.days]
     rows = [replace(r, hours=D(12)) if r in rows[-days:] else r for r in rows]
-    return period(p.first, p.last, rows, p.opening, {r.day: "meter_failed" for r in rows}, supplier_heat=D("61.00") if days > 15 else None)
+    return period(p.first, p.last, rows, opened, {r.day: "meter_failed" for r in rows}, supplier_heat=D("61.00") if days > 15 else None)
 
 
 def history() -> str:
@@ -128,20 +152,22 @@ def history() -> str:
 
 
 def estimate_error() -> list[dict]:
-    """How far two ways to estimate miss: hide the last one to four real days of each sheet, estimate them, compare the heat."""
+    """How far three ways to estimate miss: hide the last one to four real days of each sheet, estimate them, compare the heat."""
     made, out = journals(), []
     for hide in range(1, 5):
-        repeat = mean = real_heat = D(0)
+        three = repeat = mean = real_heat = D(0)
         for p in made.values():
             rows = [d.reading for d in p.days if d.source == "reading"]
             left, hidden = [r for r in rows[:-hide] if normal(r)], rows[-hide:]
             if len(left) < hide:
                 continue
             real = sum(r.heat for r in hidden)
+            last = [r for r in rows[:-hide] if full(r)][-3:]
+            three += abs(rounded(sum(r.heat for r in last) / len(last)) * hide - real)
             repeat += abs(sum(r.heat for r in left[-hide:]) - real)
             mean += abs(sum(r.heat for r in left) / len(left) * hide - real)
             real_heat += real
-        out.append({"hidden_days": hide, "repeat_percent": text(rounded(repeat / real_heat * 100, D("0.1"))), "mean_percent": text(rounded(mean / real_heat * 100, D("0.1")))})
+        out.append({"hidden_days": hide, "three_days_percent": text(rounded(three / real_heat * 100, D("0.1"))), "repeat_percent": text(rounded(repeat / real_heat * 100, D("0.1"))), "mean_percent": text(rounded(mean / real_heat * 100, D("0.1")))})
     return out
 
 
@@ -155,17 +181,16 @@ def heat_check() -> dict:
         by_volume = mass(r.v1, r.t1) * (r.t1 - r.t2) / 1000
         out.append({"day": r.day.isoformat(), "meter": text(r.heat), "computed": text(rounded(by_volume)), "difference": text(rounded(by_volume - r.heat)),
                     "percent": text(rounded((by_volume / r.heat - 1) * 100, D("0.1")))})
-    # What the checks of readings.md would say if a profile had two columns exchanged, and how far the two volumes lie apart.
-    asks = lambda heat, v1, t1, t2: abs((c := mass(v1, t1) * (t1 - t2) / 1000) - heat) > D("0.05") and abs(c - heat) > heat * D("0.05")  # noqa: E731
-    back = lambda v1, v2: v2 - v1 > 1 and v2 > v1 * D("1.02")  # noqa: E731
-    share = lambda a, b: text(rounded((a / b - 1) * 100))  # noqa: E731
+    # What the checks of docs/spec/numbers.md would say if a profile had two columns exchanged, and how far the two volumes lie apart.
+    asks = lambda heat, v1, t1, t2: abs((c := mass(v1, t1) * (t1 - t2) / 1000) - heat) > D("0.03") and abs(c - heat) > heat * D("0.03")  # noqa: E731
+    apart = lambda r, v1, v2: (mass(v1, r.t1) - mass(v2, r.t2)) / mass(v1, r.t1) * 100  # noqa: E731
     warm = [r for r in rows if r.hours and r.heat]
     flowing = [r for r in rows if r.v1 and r.v2]
     fixed = next(r for r in rows if r.day == dt.date(2026, 10, 21))
     sizes = {"rows": len(rows), "warm": len(warm), "asks_as_it_is": sum(asks(r.heat, r.v1, r.t1, r.t2) for r in warm),
-             "asks_volumes_exchanged": sum(asks(r.heat, r.v2, r.t1, r.t2) for r in warm), "back_volumes_exchanged": sum(back(r.v2, r.v1) for r in rows),
+             "asks_volumes_exchanged": sum(asks(r.heat, r.v2, r.t1, r.t2) for r in warm), "flowing": len(flowing), "balance_asks": sum(abs(apart(r, r.v1, r.v2)) > 4 for r in flowing), "balance_notes": sum(abs(apart(r, r.v1, r.v2)) > 2 for r in flowing),
              "asks_temperatures_exchanged": sum(asks(r.heat, r.v1, r.t2, r.t1) for r in warm), "asks_gigajoules": sum(asks(r.heat * D("4.1868"), r.v1, r.t1, r.t2) for r in warm),
-             "return_above": sum(r.v2 > r.v1 for r in rows), "return_above_percent": max((share(r.v2, r.v1) for r in flowing), key=D), "supply_above_percent": max((share(r.v1, r.v2) for r in flowing), key=D),
+             "return_above": sum(apart(r, r.v1, r.v2) < 0 for r in flowing), "return_above_percent": text(rounded(-min(apart(r, r.v1, r.v2) for r in flowing))), "supply_above_percent": text(rounded(max(apart(r, r.v1, r.v2) for r in flowing))),
              "gigajoules_example": text(rounded(fixed.heat * D("4.1868"))), "computed_example": text(rounded(mass(fixed.v1, fixed.t1) * (fixed.t1 - fixed.t2) / 1000))}
     return {"days": out, "sizes": sizes, "largest_difference": max(out, key=lambda x: abs(D(x["difference"]))), "largest_percent": max(out, key=lambda x: abs(D(x["percent"])))}
 
@@ -201,14 +226,16 @@ def money() -> dict:
 
 
 def all_cases() -> dict[str, object]:
-    first, corrected, november = october()
+    sent, remade = october()
+    corrected = october(other_file())[1]
     off, failed = june("heat_off"), june("meter_failed")
     many = missing(dt.date(2026, 10, 8), "31.50")
     some = missing(dt.date(2026, 10, 9))
     return {
         "readings_export": [day_json(Day_from(r)) for r in export()],
         "journals": {n: period_json(p) for n, p in journals().items()},
-        "october_corrected": period_json(corrected), "november": period_json(november),
+        "october": period_json(sent), "october_remade": period_json(remade), "october_corrected": period_json(corrected), "october_gap_inside": period_json(gap_inside()),
+        "november": period_json(november(sent)), "november_after_remade": period_json(november(remade)), "november_after_corrected": period_json(november(corrected, other_file())),
         "june_heat_off": period_json(off), "june_meter_failed": period_json(failed), "june_corrected": period_json(june_corrected()),
         "over_15_days": period_json(many), "exactly_15_days": period_json(some),
         "failed_15_days": period_json(failing(15)), "failed_16_days": period_json(failing(16)),

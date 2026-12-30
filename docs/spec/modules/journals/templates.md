@@ -1,7 +1,7 @@
 # Journal templates
 
-Summary: what a journal template describes, its workbook, and how a platform administrator makes and tries a new one.
-Read this when: you add a form, or change what a template can say.
+Summary: what a journal template describes, and how a platform administrator makes and tries a new one. The form itself and its workbook are in [The printed journal](../../printed-journal.md).
+Read this when: you write `new-meter`.
 
 A rule without a source is my own choice.
 
@@ -13,9 +13,9 @@ A template is an Excel workbook plus a short definition. Whoever knows the suppl
 | --- | --- | --- |
 | `sheet` | the sheet that is the form | `Журнал` |
 | `first_day_row`, `day_rows` | the first row of the days and how many rows are prepared | 15, 34 |
-| `notes_sheet` | the sheet for the [explanations](form.md#the-second-sheet), may be missing | `Пояснения` |
+| `notes_sheet` | the sheet for the [explanations](../../printed-journal.md#the-second-sheet), may be missing | `Пояснения` |
 | `fields[]` | contract data and settings it asks for: `name`, `label` in Russian, `for` (`building`, `point`), `needed` (warn when empty) | the [table of contract data](making-and-sending.md#suppliers-and-contract-data); `needed` for `contract_number`, `identifier`, `responsible_person` |
-| `marks` | the word printed for each mark | [these words](form.md#marks) |
+| `marks` | the word printed for each mark | [these words](../../printed-journal.md#marks) |
 | `standard` | used when a building has no supplier | yes |
 
 **Placeholders** are names in braces. They stand in the cells of the workbook:
@@ -25,13 +25,6 @@ A template is an Excel workbook plus a short definition. Whoever knows the suppl
 - in the first day row only: `{day.…}` with the names of a day in the statement, `{day.date}` and `{day.mark}`. This row is repeated for each day.
 
 A cell that holds nothing but one placeholder for a number or a date gets a number or a date, shown in the cell's own format. Inside a longer text it is written with a decimal comma and the decimals of its quantity. A value that is missing leaves the cell empty, never 0 (E-03). An unknown placeholder is refused when the draft is saved: `journals.template_field` with the cell.
-
-## The workbook of a template
-
-- It is made from an empty file. Deleting sheets from an old journal is not enough: the texts of the deleted sheets stay inside, and every sheet of the sample carries another table (E-09). Saving a draft refuses a workbook with more sheets than the definition names, with formulas, macros or links to other files: `journals.template_workbook`.
-- Dates have the format `DD.MM.YYYY`. Excel's own short date follows the language of the machine and came out as `10/5/2026` in the PDF.
-- The page is fitted to one page wide and one page high for the form, and one page wide for the explanations.
-- Saved files have the organisation's name as author, and no name of a person.
 
 ## Making a new template
 

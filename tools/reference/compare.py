@@ -12,10 +12,9 @@ import rules
 from cases import is_copy, journals, text
 from form import CHAIN, DAY_COLUMNS, FIRST_ROW, LAST_ROW, MEANS, printed
 from read import archive, excel_day, number, workbook
-from rules import D, normal, rounded
+from rules import D, full, normal, rounded
 
 IN_SHEET = {"v1": "F", "v2": "G", "heat": "P", "hours": "S"}  # where the old journal keeps the same running total
-WRONG_COPY = dt.date(2026, 2, 23)  # the only day for which the old journal repeated another day than the rule of D-16 does
 NEAR = D("0.006")  # a printed number against one that was not rounded
 
 
@@ -91,7 +90,7 @@ def compare() -> dict[str, dict]:
                 n = sum(f"{col}{r}" in cells for r in range(FIRST_ROW, LAST_ROW + 1))
                 total = sum((mean(r) for r in rows), D(0))
                 assert abs(total / n - theirs) < NEAR, (name, cell)  # the average is what the sheet's formula makes of its rows
-                good = [mean(r) for i, r in enumerate(rows) if not is_copy(rows, i) and r.hours > 0]
+                good = [mean(r) for i, r in enumerate(rows) if not is_copy(rows, i) and r.hours > 0 and r.v1 > 0]
                 assert value == rounded(sum(good, D(0)) / len(good)), (name, cell)  # and ours is the mean of its real days
                 if n > len(rows):
                     why.add("E-03")
@@ -101,16 +100,27 @@ def compare() -> dict[str, dict]:
                     why.add("E-10")
                 return why
             day, row_there = p.days[row - FIRST_ROW], rows[row - FIRST_ROW]
-            source = read_on[day.copied_from or day.day]
+            if day.source == "estimate":  # the sheet repeats an earlier day; ours is the mean of the three full days before, worked out here once more
+                last = [read_on[d] for d in sorted(read_on) if d < day.day and full(read_on[d])][-3:]
+                mean = lambda f: rounded(sum((f(r) for r in last), D(0)) / 3)  # noqa: E731
+                assert is_copy(rows, row - FIRST_ROW) and [r.day for r in last] == list(day.estimated_from), (name, cell)
+                if col in "KL":
+                    q, t = ("v1", "t1") if col == "K" else ("v2", "t2")
+                    return {"E-01", "E-06"} if rounded(theirs) == rounded(getattr(row_there, q)) and is_mass(value, mean(lambda r: getattr(r, q)), mean(lambda r: getattr(r, t))) else set()
+                each = [mean(lambda r, f=f: f(r)) for f in (lambda r: r.v1, lambda r: r.v2, lambda r: r.t1, lambda r: r.t2)]
+                expected = {"M": each[0] - each[1], "N": each[2], "O": each[3], "P": each[2] - each[3], "F": D(0)}.get(col)
+                return {"E-01"} if value == (mean(lambda r: getattr(r, DAY_COLUMNS[col])) if expected is None else expected) else set()
+            source = read_on[day.day]
             if col in "KL":
                 q, t = ("v1", source.t1) if col == "K" else ("v2", source.t2)
                 return {"E-06"} if rounded(theirs) == rounded(getattr(row_there, q)) and is_mass(value, getattr(source, q), t) else set()
             if col == "F":
                 return {"E-05"} if not theirs and value == 24 - source.hours else set()
             expected = MEANS[col](source) if col in MEANS else getattr(source, DAY_COLUMNS[col])
-            return {"E-01"} if day.day == WRONG_COPY and is_copy(rows, row - FIRST_ROW) and rounded(expected) == rounded(value) else set()
+            raise AssertionError(f"{name} {cell}: a day that was read differs: {expected}, {value}")
 
         same = 0
+        ours = {cell: value for cell, value in ours.items() if value is not None}  # row 50 stays empty: these journals settle nothing
         for cell, value in ours.items():
             raw = cells.get(cell)
             if isinstance(value, Decimal):
@@ -146,7 +156,14 @@ def prove() -> list[str]:
 
     def repeats_the_first_day(*args, right=rules.period):
         p = right(*args)
-        p.days = [rules.Day(d.day, "estimate", p.days[0].reading, p.days[0].day) if d.source == "estimate" else d for d in p.days]
+        p.days = [rules.Day(d.day, "estimate", p.days[0].reading, d.estimated_from) if d.source == "estimate" else d for d in p.days]
+        return p
+
+    def repeats_the_last_day(*args, right=rules.period):
+        p = right(*args)
+        for i, d in enumerate(p.days):
+            if d.source == "estimate":
+                p.days[i] = rules.Day(d.day, "estimate", p.days[i - 1].reading, d.estimated_from)
         return p
     broken = {
         "masses 1 % too large": (rules, "mass", lambda v, t, mass=rules.mass: mass(v, t) * D("1.01")),
@@ -157,6 +174,7 @@ def prove() -> list[str]:
         "every mean 1.23": (rules.Period, "mean", lambda p, f: D("1.23")),
         "every date a day late": (forms, "printed", lambda p, f=printed: {c: v + dt.timedelta(days=1) if isinstance(v, dt.date) else v for c, v in f(p).items()}),
         "estimates repeat the first day": (cases, "period", repeats_the_first_day),
+        "estimates repeat the last day": (cases, "period", repeats_the_last_day),
         "running totals start one too high": (rules.Period, "closing", lambda p, f=rules.Period.closing: {q: v + 1 for q, v in f(p).items()}),
     }
     unnoticed = []

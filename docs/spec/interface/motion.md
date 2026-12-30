@@ -30,7 +30,7 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 | `replace` | the old one fades out where it stood, the new one fades in at its place; together 250 | 150 after 100 / 150 | ease | what gives way to something else: a page, a group, a table, a sentence | mine |
 | `menu` | grows from 96 % out of the corner beside its button, with a fade | 180 / 150 | Out | menus, selects, the calendar, the messages of the bell | DTF |
 | `dialog` | grows from 90 %, leaves towards 96 %, with a fade | 150 / 150 | ease | dialogs, from 640 px on | DTF, the width too; it has none for leaving, so that is mine |
-| `sheet` | comes up from the lower edge by its own height | 150 / 150 | ease | dialogs below 640 px, and with them [the day](period.md#the-day) | DTF; leaving mine |
+| `sheet` | comes up from the lower edge by its own height | 150 / 150 | ease | dialogs below 640 px, and with them [the day](../month.md#a-day) | DTF; leaving mine |
 | `panel` | comes 32 px from the right with a fade, leaves the same way | 250 / 150 | Out / ease | the day beside the table | mine. Telegram's column comes over its whole width in 300 ms; a table beside it has to be readable sooner |
 | `unfold` | grows from no height, its content 6 px from above, with a fade; leaves the same way back | 180 / 180 | Out | what is only missing, earlier values, the text of an error under a field, strips | DTF's side column |
 | `notice` | comes 16 px from below with a fade, leaves 8 px downwards | 180 / 150 | Out / ease | the short notice at the bottom | mine; Telegram only fades it, in 150 |
