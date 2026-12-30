@@ -45,7 +45,7 @@ One Go program made of modules. The map and the paths of a request and an event 
 
 ## Routes and errors
 
-- Declare routes in the module with `web.JSON`, with a summary, the roles, and typed request and response. The roles narrow the scope; no handler compares them. Then `make gen`; never edit a generated file.
+- Declare routes in the module with `web.JSON` or `web.File`, with a summary, the roles, and typed request and response. The roles narrow the scope; no handler compares them. Then `make gen`; never edit a generated file.
 - Return a `fault` for what a user can act on, with a code `<module>.<case>` and its Russian text in the module's translation file. Return other errors as they are; they are logged and shown as "internal".
 - Never put personal data, file contents or a session into a log line or an error text.
 

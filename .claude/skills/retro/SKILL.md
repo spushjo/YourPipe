@@ -48,7 +48,7 @@ Then look the other way. Which rule has not mattered in this period? Which does 
 - A changed check or hook: a test in `tools/kit/tests/` that fails without the change.
 - A changed reviewer or prompt: a case in `.claude/evals/` with the situation that went wrong, and one where it must stay quiet. Ask the owner before you run `make prompt-tests`, because it uses their plan, and compare the scores before and after.
 - A changed model or effort: one kind of work at a time, never `high` risk to save money, and with at least ten runs before and after from `make usage`. For `spec-critic` and `domain-auditor`, compare `make prompt-tests` instead. Fewer blockers and fewer repairs count as well as dollars.
-- A changed `REVIEW.md`: once the history has some twenty fixed bugs, `/eval-builder` measures which of them `/code-review` would have caught.
+- A changed `REVIEW.md`: once the history has some twenty fixed bugs, measure which of them `/code-review` would have caught.
 
 ## Finish
 
