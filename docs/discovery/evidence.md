@@ -109,6 +109,41 @@ The test of `estimate_error.json` with a third way added on 30 December 2026: hi
 
 Supply mass minus return mass, divided by supply mass, on real days with flow. It lies between −1.31 and 0.32 % on the 306 days of the journal, between −0.80 and 0.70 % on the 34 of the export, and between −0.45 and 0.08 % over a period. A limit of 2 % would never have been reached.
 
+## Heat from one period to the next
+
+Mean heat of a day with real readings and hours worked, and its change from the period before; computed on 30 December 2026 from both files. `11.26` is the export from 24 October to 22 November. A limit of 15 % would have fired in 8 of the 13 changes, one of 20 % in 6. Between `03.26` and `06.26` lie the 63 days of E-07.
+
+| Period | Gcal a day | Change |
+| --- | --- | --- |
+| `10.25` | 1.49 | |
+| `10.25 2` | 2.90 | +95 % |
+| `11.25` | 3.28 | +13 % |
+| `12.25` | 4.31 | +31 % |
+| `01.26` | 5.45 | +26 % |
+| `02.26` | 5.21 | −4 % |
+| `03.26` | 4.64 | −11 % |
+| `06.26` | 1.11 | −76 % |
+| `07.26` | 0.92 | −17 % |
+| `08.26` | 0.89 | −3 % |
+| `09.26` | 1.09 | +22 % |
+| `10.26` | 1.29 | +19 % |
+| `10.26 2` | 2.67 | +107 % |
+| `11.26` | 2.98 | +12 % |
+
+## Typing slips and the checks
+
+What if a person types a day and slips once? On the 340 days of both files with heat and hours, each of the six typed values was changed in every way of four kinds: two neighbouring digits swapped, one digit off by one, one digit left out, the decimal point left out. That makes 25 789 slips, each counted alike. Then the [checks](../spec/modules/metering/readings.md#checks-on-readings) that refuse or ask were applied, without `repeated_day` and `total_restarted`. Without a slip none of them fires.
+
+| Slip | Stopped | | Value | Stopped |
+| --- | --- | --- | --- | --- |
+| point left out | 100 % | | heat | 63 % |
+| digits swapped | 71 % | | supply volume | 61 % |
+| digit left out | 45 % | | t1, t2 | 55 %, 54 % |
+| digit off by one | 40 % | | hours worked | 41 % |
+| all | 50 % | | return volume | 28 % |
+
+A wrong heat that passes is off by at most 0.33 Gcal. The next digit counts most: slips in the last digit are nearly always too small to be seen.
+
 ## June 2026, the hardest sheet
 
 From 26 May to 1 June the meter reports 0 hours, no flow, and 18 to 20 °C in both pipes; on 2 June it worked 7.52 hours. Either the supply was off, or the meter was not yet in the pipe. It follows the gap of E-07. Whether 184.48 hours call for a correction depends on which it was, and the journal does not say.
