@@ -56,6 +56,7 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | It is sent, then the sample CSV arrives, and November is closed | no correction; the line for 22 and 23 October; `november.json` |
 | The same, but October was not handed over and is closed anew | `october_remade.json`, `november_after_remade.json`; no line, no number used up |
 | The same file with 2.79 Gcal on 21 October, after sending | October needs a corrected journal, November can't be closed before it is sent; `october_corrected.json`, `form_october_corrected.json`, `november_after_corrected.json` |
+| The same, but November had been sent already | both are corrected, October first; `form_november_corrected.json` |
 | 12 and 13 October are missing as well | `october_gap_inside.json` |
 | The change of mode, 9 to 11 November | no check asks |
 | June 2026 with each cause | `june_heat_off.json`, `june_meter_failed.json`; seven idle days are in no mean, and none feeds an estimate |

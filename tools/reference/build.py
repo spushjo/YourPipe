@@ -28,6 +28,7 @@ def main(check: bool) -> int:
     shorter = replace(first, last=dt.date(2026, 10, 20), days=first.days[:15])  # the meter turned out to have ended on the 20th
     about_june = {"moved": (dt.date(2026, 6, 23), "по просьбе поставщика"), "opening": "табло прибора"}
     cases |= {"form_october": form(first, **start), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start), "form_november": form(november(first)),
+              "form_november_corrected": form(november(corrected, other_file()), dt.date(2026, 11, 25), replaces=(november(first), 1, dt.date(2026, 11, 24))),
               "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_june": form(june("meter_failed"), **about_june),
               "form_june_corrected": form(june_corrected(), dt.date(2026, 7, 6), replaces=(june("heat_off"), 1, dt.date(2026, 6, 23)), **about_june),

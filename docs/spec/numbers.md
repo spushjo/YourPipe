@@ -29,7 +29,7 @@ Everything else is exact: sums and running totals are taken over unrounded value
 Every value a day ever had is kept, with its origin. Nothing is overwritten.
 
 - Between two files the one uploaded later counts (D-31), also if it was read first.
-- A keeper may type a missing day or correct a wrong one, always with a reason: heat, both volumes, both temperatures and the hours, all six (D-31). A typed day counts like a reading and is marked "вручную". To guess, there is the estimate.
+- A keeper may type a missing day or correct a wrong one, always with a reason: heat, both volumes, both temperatures and the hours, all six (D-31). Typed values have at most 2 decimals, or the printed days would not give the printed sum (our choice). A typed day counts like a reading and is marked "вручную". To guess, there is the estimate.
 - If a file has another value for a typed day, the keeper chooses, and until then the typed one counts and the period stays open (D-31). A file that says the same asks nothing, and the day stays marked as typed. A value the keeper had before them when they typed is not asked about again.
 - A typed value can be taken back, with a reason. Then the file's counts again, or the day is missing.
 - If somebody else changed the day meanwhile, nothing is saved and the new value is shown.
@@ -47,7 +47,7 @@ A **full day** has a real or typed reading, 24 hours of work, and water that flo
 - **At the end of what is known:** each missing day is the mean of the last three full days before the gap. If there are only one or two, their mean.
 - **With full days on both sides:** each missing day is the mean of the nearest full day before and the nearest after.
 - With no full day before the gap, nothing is estimated and a person types the day.
-- The mean is taken for every value, masses and temperatures too. An estimated day has 24 hours, no status codes and no cause, and carries the mark "расчёт" and the days it was made from.
+- The mean is taken for every value, masses and temperatures too. t1 − t2 and V1 − V2 are the differences of these rounded means, not means of their own, so that the printed row is right by calculator (our choice). An estimated day has 24 hours, no status codes and no cause, and carries the mark "расчёт" and the days it was made from.
 - Only days up to today can be missing; later ones are empty.
 - At most 15 days of a period are estimated. Above that see [When a person must enter the supplier's heat](modules/periods/calculation.md#when-a-person-must-enter-the-suppliers-heat).
 
@@ -59,18 +59,9 @@ A **full day** has a real or typed reading, 24 hours of work, and water that flo
 | 21.10 read | 2.81 | 292.30 | 284.70 | 76.39 |
 | **22.10 and 23.10, each: the mean** | **2.75** | **294.83** | **287.27** | **75.84** |
 
+Their t1 − t2 is 75.84 − 66.30 = 9.54, while the mean of the three days' differences is 9.53.
+
 Sixteen days read give 42.50 Gcal, the period 48.00. If 12 and 13 October were missing as well, each would be 2.60, the mean of the 11th and the 14th; the meter read 2.59 and 2.53.
-<!-- END GENERATED -->
-
-How far this misses, tried by hiding the last real days of each sheet. The three ways differ less than the supplier's habit may matter, so the way is a setting of the supplier's form; repeating the last days is the other choice.
-
-<!-- BEGIN GENERATED: estimate-error -->
-| Last days hidden | The mean of the last three full days | Repeating the last days | The mean of the period |
-| --- | --- | --- | --- |
-| 1 | 9.0 % | 8.6 % | 15.7 % |
-| 2 | 9.6 % | 9.5 % | 14.3 % |
-| 3 | 8.3 % | 8.6 % | 13.0 % |
-| 4 | 7.3 % | 6.9 % | 12.7 % |
 <!-- END GENERATED -->
 
 **No weather in the estimate.** For single days it makes the error [two to four times as large](../research/readings-quality.md#estimating-a-missing-day).
@@ -135,7 +126,7 @@ A check finds a reading that can't be right. It never changes a value. **Refuse:
 | `negative` | refuse | heat or a volume below 0 | a sum would hide it |
 | `temperature_range` | refuse | below 0 or above 150 °C, on a day with hours | the density holds from 0 to 150 °C; the sample has 18.30 to 105.41 |
 | `future_day` | refuse | the day is after the day of the upload | the meter's clock, or day and month exchanged |
-| `heat_mismatch` | ask | heat differs from supply mass × (t1 − t2) ÷ 1000 by more than 3 % **and** 0.03 Gcal | a wrong column, unit or digit. Only for a closed system (D-45); if nobody knows which it is, the check is silent |
+| `heat_mismatch` | ask | heat differs from supply mass × (t1 − t2) ÷ 1000 by more than 3 % of the metered heat **and** by more than 0.03 Gcal | a wrong column, unit or digit. Only for a closed system (D-45); if nobody knows which it is, the check is silent |
 | `mass_balance` | ask, note | the masses of the two pipes differ by more than 4 % of the supply; above 2 % a note | the methodology (points 92 and 115) lets a supplier throw out the period [if more comes back than two flow meters can err](../research/readings-quality.md#our-checks-tried-on-real-days) |
 | `heat_without_hours` | ask | 0 hours, but heat or a volume above 0 | |
 | `repeated_day` | ask | heat above 0, and heat, volumes and temperatures equal to those of one of the 31 days before | a copied day: all 19 of the sample, and no real one (E-01) |
@@ -156,10 +147,6 @@ More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most
 <!-- END GENERATED -->
 
 **What must stay quiet.** From 9 to 11 November 2026 the volume falls from 247.0 to 75.6 m³ a day while the heat stays near 3 Gcal: a real change of mode. A check on jumps of volume would reject good days, so there is none. A temperature difference below 3 °C is summer, not an error.
-
-## Proof against the old journal
-
-The scripts make the 13 periods of the customer's workbook by these rules and compare each printed cell. Every difference is explained by a finding of [the evidence](../discovery/evidence.md#what-is-wrong-in-the-journal), and each rule broken on purpose is noticed. The table is in [Comparison](modules/periods/comparison.md). Whoever changes a rule here changes the script first.
 
 ## Not here
 
