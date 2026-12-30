@@ -23,7 +23,11 @@ The request, empty for the whole backlog: $ARGUMENTS
 
 ## Cut
 
-Read every document on the map, `docs/spec/README.md`, the ADRs, and `docs/design/README.md` with what it links to. Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`.
+Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list.json` in the format of `docs/backlog/feature_list.schema.json`. The specification and the design together nearly fill your context, so don't read them all before you write, or you will write from a summary:
+
+1. Read the map, `docs/spec/README.md`, then `product/`, `system/`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and which module each needs, and cut M0.
+2. Take one module at a time, those first that others build on: read its folder and the pages of `interface/` that show it, write its features while the text is in front of you, and commit. Then `operations/`, the rest of `development/` and `interface/`, and `public-site/` in the same way.
+3. `make backlog-check` lists what no feature covers yet. Trust that list over your memory, and open the document again for each entry.
 
 - A feature is a slice someone can see working, from the database to the screen or the API, that fits one session and about 600 changed lines without generated files.
 - It changes one module. When a user's step needs two modules, the first feature adds the contract and the second uses it.
