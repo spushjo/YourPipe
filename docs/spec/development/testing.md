@@ -65,7 +65,7 @@ Nobody looks at the screen while it is built, so the proof has to be in the pull
 1. **Stories** for each state of [States of a page](../interface/frame.md#states-of-a-page) that the part can have, with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
 2. **A journey** in `tests/e2e/` that does what the capability says, as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
 3. **By keyboard alone,** once for each page.
-4. **Pictures:** `make screens` runs the journeys at 1280 and, for the pages of [On a phone](../interface/frame.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one and looks at it before `design-reviewer` compares it with the approved picture.
+4. **Pictures:** `make screens` runs the journeys at 1280 and, for the pages of [On a phone](../interface/frame.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request.
 5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.
 6. **Motion,** where the page has any, [as follows](#motion).
 

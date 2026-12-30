@@ -54,6 +54,6 @@ One `h1` per page, labelled controls, focus moved to the `h1` on navigation, vis
 
 - No committed unit tests beside the code; scratch tests are `*.scratch.test.ts`. Journeys in `tests/e2e/` prove behaviour; every component has stories for each state (default, loading, empty, error, each modifier) in both themes, run with axe.
 - Query by role and accessible name. Expected numbers come from `tools/reference/expected/`.
-- A change to the look is compared with its approved screen by `design-reviewer` before the pull request.
+- A change to the look is compared with its approved screen, picture beside picture, before the pull request.
 - `make gen` rewrites `shared/api/generated/`; a type error there is fixed in Go.
 - TypeScript strict; `any` is a lint error. Comments say why, in two lines at most.

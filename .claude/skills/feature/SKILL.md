@@ -60,7 +60,6 @@ When the spec leaves something open, settle it yourself if either answer is safe
 3. Commit, then have others check, all at the same time:
    - always `/code-review medium`, or `/code-review high` for a high-risk feature. Name the level: without one it repeats whatever was last typed on this machine;
    - `acceptance-checker` for a high-risk feature. It also compares the reported numbers;
-   - `design-reviewer` when a screen's look changed;
    - `domain-auditor` only when you changed a metering rule in `docs/spec/` or a script in `tools/reference/`. The rest was audited with the spec.
 
    A fix counts as high-risk when it touches reported numbers, isolation between organisations, access, money, migrations or stored data.

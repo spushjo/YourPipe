@@ -95,7 +95,7 @@ No service of others counts our visitors in the first version: it would need a c
 | Addresses | the `Caddyfile`, the router and the tables here and in [Addresses](../interface/frontend.md#addresses) name the same |
 | Way in | with the cookie `/` leads to `/start`; after signing out it doesn't; from an article to a finished sign-up, whose count then names the article |
 | Weight and speed | the [table of limits](look.md#how-heavy-it-may-be), for each page |
-| Look | pictures at 360, 768, 1 280 and 1 920 px in both themes, compared by `design-reviewer` with the approved ones; every state one can press on the first page, looked at by the session |
+| Look | pictures at 360, 768, 1 280 and 1 920 px in both themes, and every state one can press on the first page, opened by the session beside the approved ones |
 | Reach | axe in both themes; scenes 1, 2, 3 and 5 by keyboard, the panel and the dialog with Escape; with less motion |
 | Figures | every number with a unit in the finished HTML is either [marked and equal to its source](#where-the-figures-come-from) or on the short list of terms; any other fails |
 | Prices | with a script, while the answer waits, after it failed, and without a script: [what stands there](#prices-on-a-page) |
