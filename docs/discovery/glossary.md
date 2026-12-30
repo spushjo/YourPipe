@@ -41,7 +41,7 @@ One name for each thing, in documents, code and database. The Russian words are 
 | Тн | - | Hours of abnormal operation; always 0 in the sample | h | hours lost |
 | НС | Причина ненаработки | Why the meter did not work normally | code | status code |
 | Ти, ДС, V3, М3, t3 | - | Empty in the sample; confirm | - | - |
-| - | Наработка_2, Причина ненаработки_2, Vc | A second channel, perhaps make-up water; confirm | - | - |
+| - | Наработка_2, Причина ненаработки_2, Vc | A separate channel that counts water, with its own hours and codes; confirm which water | - | - |
 | tхв | - | Temperature of cold water; empty in the sample | °C | cold water temperature |
 | Qкорр, Qи, Траб, Тнш | - | Correction, measured heat, hours worked and hours lost in the formula of point 61 | - | correction, measured heat, hours worked, hours lost |
 
@@ -89,7 +89,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 
 ## From the research
 
-Proposals from the research on [metering rules](../research/metering-rules.md) and on [people and alternatives](../research/people-and-alternatives.md), until the specification settles them.
+Proposals from the research on [metering rules](../research/metering-rules.md), on [people and alternatives](../research/people-and-alternatives.md) and on [readings](../research/readings-quality.md), until the specification settles them.
 
 | Russian | Meaning | Name |
 | --- | --- | --- |
@@ -106,6 +106,10 @@ Proposals from the research on [metering rules](../research/metering-rules.md) a
 | Диспетчеризация | Fetching the archives of meters through modems, as a service or a program | remote reading |
 | Обслуживающая организация, сервисная компания | Who looks after metering units for others and often hands in their journals | service company |
 | Небаланс масс | Supply mass minus return mass, in per cent of the supply mass | mass balance |
+| Закрытая, открытая система | Whether all water returns to the supplier, or people draw hot water from the heating pipes. It decides how a meter computes heat | closed system, open system |
+| Тепловой ввод, ТВ1, ТВ2 | One of several measurements inside a meter, such as heating and hot water, each with its own pipes | heat input |
+| Время отсутствия счёта, ВОС | Hours in which the meter counted no heat; beside ВНР, the hours worked | hours without counting |
+| Договорное значение, подстановка | A constant that a meter uses in place of a sensor that is out of range | substituted value |
 
 ## Status codes seen
 
