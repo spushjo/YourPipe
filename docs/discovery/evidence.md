@@ -58,7 +58,7 @@ Periods mostly end on the 23rd, twice on the 22nd. Both Octobers are split in tw
 ## The meter file
 
 - First line: `Архив прибора:Эльф (19503113).Посуточный архив`. Then headers, then one row per day. Dates are in US order (`10/20/2026 0:00`), although the journal's pasted archive has `20.10.2026 0:00:00`. Something between the meter program and this file changed them, probably Excel. `11/5/2026` alone could be either month.
-- Columns: date, status, hours worked, `Q1_под` (heat), `V1_под`, `V1_обр`, `T1_под`, `T1_обр`, then a second status and hours, and `Vc`. The second pair and `Vc` are nearly always `Ok`, 24 and 0; what they measure is unknown.
+- Columns: date, status, hours worked, `Q1_под` (heat), `V1_под`, `V1_обр`, `T1_под`, `T1_обр`, then a second status and hours, and `Vc`. The second pair and `Vc` are nearly always `Ok`, 24 and 0. By the [maker's manual](http://www.encont.ru/files/elf_manual.pdf) (1.2.2, table 1.5) `Vc` is a separate channel that counts water, with its own hours; which water, nobody has told us.
 - Status codes seen in both files: `Ok`, `Vпод_min`, `Vобр_min`, `Tпод_Тобр`, joined with semicolons.
 - Volume × density × temperature difference reproduces the meter's own heat within 0.8 % on each of the 34 days. Without the density it would be up to about 3 % too high. So the columns are volumes, and this is a usable check for a broken row.
 - Return volume is above supply volume on 50 of the journal's 332 days, by little. That is normal here, not an error.
@@ -143,6 +143,42 @@ What if a person types a day and slips once? On the 340 days of both files with 
 | all | 50 % | | return volume | 28 % |
 
 A wrong heat that passes is off by at most 0.33 Gcal. The next digit counts most: slips in the last digit are nearly always too small to be seen.
+
+## Candidates for further checks
+
+How often a further check would have asked, counted on 30 December 2026 on the 332 days of the journal in their order (19 of them copies) and on the 34 of the export. The [checks we have](../spec/modules/metering/readings.md#checks-on-readings) say nothing on any of them, except `repeated_day` on the 19 copies.
+
+| Check | Journal | Export |
+| --- | --- | --- |
+| heat off volume × density × difference by more than 3 % and 0.03 Gcal | 0 | 0 |
+| masses of the two pipes differ by more than 2 %; by more than 1 % | 0; 2 | 0; 0 |
+| lost hours without a code, or a code with 24 hours | 0 | 0 |
+| supply temperature as on the day before; return temperature | 3; 4 | 0; 0 |
+| heat 50 % off the day before | 3 | 0 |
+| volume 30 % off the day before | 12 | 2 |
+| heat 30 % off the mean of the 7 days before; volume | 21; 40 | 0; 9 |
+| t1 − t2 below 3 °C | 20 | 0 |
+
+- The three jumps of heat are 29 September 2025 (+65 %) and 5 October 2026 (+97 %), each the day before an October was split, and 3 June 2026 (+140 %), after the idle week.
+- With 3 % and 0.03 Gcal the checks stop 53 % of single typing slips instead of 50 %, and a wrong heat that passes is off by at most 0.14 Gcal instead of 0.33. This count has 24 170 slips on the 338 real days with heat, fewer than the one [above](#typing-slips-and-the-checks), because it counts once the two days that stand in both files, and once the slips of a kind that give the same number.
+- Against the same period of the year before, the heat per day of `10.26`, `10.26 2` and `11.26` is 12, 8 and 9 % lower.
+
+## Every possible gap, estimated
+
+Like the [test on the last days](#three-ways-to-estimate-the-last-days), but with every run of 1 to 15 real days inside a period hidden in turn, and earlier periods of the same meter allowed as a source. Heating season only; 175 gaps of one day, 151 of four, 69 of fifteen. The gaps overlap, so the figures are not independent.
+
+| Way | 1 day | 2 | 3 | 4 | 7 | 15 |
+| --- | --- | --- | --- | --- | --- | --- |
+| repeat the last days (D-16) | 5.2 % | 6.7 % | 7.5 % | 8.2 % | 10.3 % | 12.2 % |
+| mean of the last three full days | 6.6 % | 7.0 % | 7.5 % | 7.9 % | 9.3 % | 12.3 % |
+| mean of the period so far | 11.3 % | 11.5 % | 11.8 % | 12.1 % | 12.7 % | 14.2 % |
+| the same × (20 − outdoor temperature of the gap) ÷ (20 − that of the days used) | 20.5 % | 19.5 % | 18.2 % | 17.0 % | 14.5 % | 12.3 % |
+
+Where real days follow the gap, over all seasons, the mean of the day before and the day after misses by 4.2, 4.8, 5.0 and 5.2 % for one to four days, repeating by 5.6, 6.8, 7.6 and 8.2 %.
+
+## Heat and the weather
+
+Daily means of the outdoor temperature in Vladivostok from Open-Meteo, a weather model, against the 210 normal days of the heating season. Heat and temperature go together over the season (correlation −0.79) and not from one day to the next (0.02). The mean heat of a normal day from 23 June to 21 September 2026 is 0.97 Gcal: what the building takes without heating.
 
 ## June 2026, the hardest sheet
 
