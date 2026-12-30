@@ -45,4 +45,9 @@ A public page is made of the parts above. The bar, the page of the month, the pa
 | **Fact** | an icon of 28 px in `accent` above a title and a sentence; four in one surface with lines between them |
 | **Number with a slider** | the product's field, under it a line of 4 px with a round handle of 24 in `accent` |
 | **Question** | a row of a surface, 64 high, with the chevron; the whole row is the button |
+| **First window of a page** | `brand-header` behind the path, the headline and one paragraph; on a legal text the product's outlined mark for "Черновик" |
+| **Contents of a page** | links of 38 px at the left, the one that is read on `background-content`; below 1 000 px a row of 56 px with a chevron that opens |
+| **Term of a subscription** | a line with round points in `accent`, above it the paid houses on `brand-header` and the added one in a dashed line; on a phone it stands upright |
+| **Explanation of a column** | a surface with corners of 24 and `shadow-floating` that stays below the head; the chosen column of the printed form is blue |
+| **Clip of the form** | four to six cells of the printed form, the wrong one framed in the colour of an error |
 | **Switch of the theme** | two words on `button-minimal-hover`, the chosen one on `background-content` with a line round it |

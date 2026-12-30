@@ -50,7 +50,7 @@ A file of the visitor's own that is dropped on step 1 is neither opened nor read
 
 ## The other pages
 
-They follow the same rule and are drawn after the owner has approved the first page: prices, an article, the guide to the journal and a legal text, one of each kind. All pages have the head, the end and the foot of the first one.
+They follow the same rule, and [what we take from Google](practices.md). All have the head, the end and the foot of the first page; the section one is in is marked in the head. What stands on each is in [The pages behind the first](inner-pages.md).
 
 ## Narrow windows
 
@@ -58,7 +58,8 @@ They follow the same rule and are drawn after the owner has approved the first p
 - **Below 1 200 px** the headline has 50 px instead of 58, and the columns move closer.
 - **The journal in the dialog** is as wide as the dialog, but at least 768 px; in a narrower window it moves sideways.
 - **In a window lower than 640 px** the headline has 46 px and less air around it, so that the page of the month begins in sight.
-- **Below 1 000 px** everything is one column, scene 1 loses the left column, and the four steps of scene 2 stand open below each other, because there is no place beside them. The pictures for 768 and 360 px come with the other pages; until then this line is a plan.
+- **Below 1 000 px** everything is one column, scene 1 loses the left column, and the four steps of scene 2 stand open below each other, because there is no place beside them. Contents are folded into one row, and the form of the guide moves sideways.
+- **Below 640 px** surfaces have corners of 16 px and a row of a table puts its values below each other. The button in the head stays, as "Попробовать".
 
 ## The dark theme
 
@@ -66,7 +67,7 @@ Everything follows DTF's dark colours by itself, because every colour is a token
 
 ## Words that can always be read
 
-The owner found words on an earlier first page that could not be read (28 December 2026). What was learned from it holds:
+The owner found words that could not be read (28 December 2026). Since then:
 
 - **Contrast holds in every state:** at rest, under the pointer, pressed, with the keyboard on it, chosen; 4.5 to 1, from 24 px on 3 to 1. Grey text (`text-secondary`) stands on white surfaces only; on light blue and on the grey ground text has `text-primary`.
 - **No word crosses an edge or leaves its field**, at every width from 1 000 px on.
@@ -75,7 +76,7 @@ The owner found words on an earlier first page that could not be read (28 Decemb
 
 ## What moves on the first page
 
-The owner found an early version of the motion clunky and distracting (28 December 2026). These rules come from that.
+The owner found an early version clunky and distracting (28 December 2026). Hence:
 
 1. **By itself only one thing moves, once:** the archives of scene 1 are read when the page opens. Nothing is bound to scrolling, and nothing appears because one scrolls.
 2. **Everything else answers a press**, and only what was asked for changes.
@@ -90,16 +91,16 @@ The owner found an early version of the motion clunky and distracting (28 Decemb
 | `site-point` | the points of a chart move up or down to their new value, and the line follows | 320, in step 4 300 | ease-in-out | the panel of scene 1, step 4 |
 | `site-close` | the rows get "журнал готов" one after another | 150 from row to row, each changes with `site-note` | | scene 1 |
 | `site-step` | the room of the open step passes to the pressed one, so that only the titles between them move, and the two cards never change. The old sentence fades out, the new one in; the number turns blue; at the right the content changes as in `site-note` | 250, the sentence 150 / 200 after 50 | `cubic-bezier(0.4, 0, 0.2, 1)`, the sentence ease | scene 2 |
-| `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scenes 3, 6 |
+| `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scenes 3, 6; the contents of a text, when they are folded |
 | `site-dialog` | the journal and the dark ground behind it fade in and out | 200 / 150 | ease | scene 1, step 3 |
-| `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2 |
+| `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2; the explanation of a column |
 | `site-sum` | a new sum fades in; the old one is gone at once, so that two sums never lie on each other | 200 | ease | scenes 2, 5 |
 
-A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../interface/motion.md#the-motions). At once change only the theme and the label of a button.
+A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](../interface/motion.md#the-motions). At once change only the theme and the label of a button. A link inside a page scrolls there with the browser's own smooth scrolling.
 
 How it is built:
 
-- **The four steps** are one grid with a row for each title and each sentence. The rows of the sentences are `0fr`, that of the open step is `1fr`, and one transition of `grid-template-rows` moves them all. Two transitions, one that closes and one that opens, would let the card grow and shrink on the way. The white ground belongs to the card, not to the open step: an earlier version gave each step its own, which came apart while it opened, and the owner refused it (30 December 2026). Material's expansion panel, Google's page for Chrome and Telegram's web client do the same: the ground stays, only the height and the text change.
+- **The four steps** are one grid with a row for each title and each sentence. The rows of the sentences are `0fr`, that of the open step is `1fr`, and one transition of `grid-template-rows` moves them all. Two transitions would let the card grow and shrink on the way. The white ground belongs to the card, not to the open step: an earlier version gave each step its own, which came apart while it opened, and the owner refused it (30 December 2026). Google's page for Chrome, its Material and Telegram's web client do the same.
 - **An answer and a group** are grids whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. An answer is a `<details>`, so that it works without script and is found by the browser's search. A browser without `::details-content` opens it at once.
 - **The surface of the table** is cut from the right with `clip-path`, so that nothing in it is laid out anew; what lies under the panel can't be reached by keyboard.
 - **The journal** stands in the HTML once, in a `<dialog>`; the script puts a copy into step 3 and scales both to their field with `zoom`.

@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798625868-2f24`: 131 boards on 9 pages, 6 on another that [move](motion.md), 2 with the [first public page](screens/public-site/README.md) and 2 with [all parts](parts.md). The last page, "Public pages, the rejected look", is not approved |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798627948-c103`: 131 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). The last page, "Public pages, the rejected look", is not approved |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -36,9 +36,9 @@ One folder for each group of pages. Its list says which state each picture shows
 | [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Account and signing in](../spec/interface/other-pages.md#account-and-signing-in) |
 | [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [For platform administrators](../spec/interface/other-pages.md#for-platform-administrators) |
 | [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [The frame of the product](../spec/interface/frame.md) |
-| [Public pages](screens/public-site/README.md) | the first page at 1 280 px, its states and steps | [Look of the public pages](../spec/public-site/look.md) |
+| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Look of the public pages](../spec/public-site/look.md) |
 
-Of the public pages only the first is drawn so far. Prices, an article, the guide to the journal, a legal text, and the first page on a phone, a tablet and a wide window follow once the owner has approved it.
+Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site/inner-pages.md#what-stands-where).
 
 ## What is made up in the pictures
 

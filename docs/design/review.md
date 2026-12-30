@@ -72,7 +72,14 @@ Measured by script at 1 280 px in both themes and at 1 097 px: every text, at re
 
 What the reviewer left to taste: the panel of the day has a chart where the product shows the other values; the price has a slider that the paying page lacks; the rounded cut-out lies on a square sheet; the form's empty fields are empty here too.
 
-**Not checked:** the page on a phone, a tablet and in a wide window, which are drawn after the owner has approved this one; Safari and Firefox, a screen reader, and the limits for the weight and speed of a page, which only the built page can show.
+**Not checked:** Safari and Firefox, a screen reader, and the limits for the weight and speed of a page, which only the built page can show.
+
+## The other public pages
+
+Drawn on 30 December 2026, after the owner had approved the direction, from the same parts. No reviewer has scored them, because the owner wants none. Checked by script on all 24 boards of the public pages: every part against the same part alone, contrast of at least 4.5 to 1 at rest, targets, names, and motions of at least 150 ms. Only the left column in the window of scene 1 differs from its part, on purpose: it has less padding there.
+
+- **Used by hand,** by a script at 1 920, 1 280, 1 097, 1 000, 768, 360 and 320 px, with and without motion, 333 checks: no page is wider than its window, the contents lead to their part and mark it, a column explains itself by mouse and by keyboard, and the calculator gives the right sum. Played in Chrome on the owner's computer: prices, the guide, the article, and the first page on a phone.
+- **The first page on a phone and a tablet had faults** that nobody had seen, because it had been drawn at 1 280 px only: an address that ran into the heat, a link cut off, the name in the middle of the head, no button in it, and the enlarged corner of the journal cut off. They are corrected.
 
 ## The working screens that changed with the public pages
 

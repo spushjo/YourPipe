@@ -51,3 +51,8 @@ DTF has no such pages, so these are our own sizes, measured on our board at 1 28
 | **Sum of the price** | 36/42/500 | the same |
 | **Question** | 64 high, 19/26/500 | the same |
 | **End** | padding 48, headline 36/42/500 | the same |
+| **Headline of another page** | 46/52/500, its paragraph 21/31, 760 wide at most | the same |
+| **Contents beside a text** | 276 wide, 12 beside the surface; links 15/22 | 232 |
+| **Text** | 17/28 in a column of 704, headline of a part 28/36/500 | the same |
+
+On a phone the headline of the first page has 36/40, that of another page 32/38, a heading 28/34 and one inside a text 24/32; surfaces have corners of 16 and stand 16 from the edge.
