@@ -8,14 +8,14 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798372697-90d1`, 126 boards on 9 pages, and 6 on a tenth that [move](motion.md) |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798628573-a97a`: 131 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
 | Look | DTF, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6` |
 
 What a page contains and says is in the documents of [docs/spec/interface](../spec/README.md#interface). If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
 
 | You want to | Read |
 | --- | --- |
-| build or change a page | its [pictures](#pictures) and [Sizes of DTF's parts](sizes.md) |
+| build or change a page | its [pictures](#pictures), [DTF's parts, taken apart](parts.md) and [their sizes](sizes.md) |
 | use or make a component DTF doesn't have | [New components](components.md) |
 | know whether a difference from DTF is meant | [Where we leave DTF](departures.md) |
 | see how something moves | [Motion to play](motion.md) |
@@ -36,8 +36,9 @@ One folder for each group of pages. Its list says which state each picture shows
 | [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Account and signing in](../spec/interface/other-pages.md#account-and-signing-in) |
 | [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [For platform administrators](../spec/interface/other-pages.md#for-platform-administrators) |
 | [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [The frame of the product](../spec/interface/frame.md) |
+| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Look of the public pages](../spec/public-site/look.md) |
 
-The public pages are not drawn yet. `/screens public pages` puts them into `screens/public-site/`, with a list of the same kind, and `/backlog` waits for it.
+Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site/inner-pages.md#what-stands-where).
 
 ## What is made up in the pictures
 
@@ -47,4 +48,4 @@ Days, readings, totals and dates of ул. Барбюса, 18 come from the sampl
 - all other addresses (their heat is that of other months of the sample), organisations, suppliers, people, mail addresses, file names, the serial numbers other than 19503113;
 - the price of a meter, 300 ₽ a month and 3 000 ₽ a year. The price of a building is the example of the specification. Neither is a decision about the price.
 
-The month and the buildings show a company with 50 buildings, the organisation and the subscription one with 9. Each picture is right by itself; together they are not one customer.
+The month and the buildings show a company with 50 buildings, the organisation and the subscription one with 9. Each picture is right by itself; together they are not one customer. What is made up on the public pages stands [in their folder](screens/public-site/README.md#what-is-made-up).

@@ -66,7 +66,9 @@ The working pages, for people who are signed in.
 | Document | Settles |
 | --- | --- |
 | [Public pages](public-site/pages.md) | whom they convince, every page, figures and prices, what is measured, tests |
-| [Look of the public pages](public-site/look.md) | the first page scene by scene, motion, weight |
+| [Look of the public pages](public-site/look.md) | the first page scene by scene, narrow windows, motion, weight |
+| [The pages behind the first](public-site/inner-pages.md) | prices, an article, the guide, a legal text |
+| [What the public pages take from Google](public-site/practices.md) | habits that hold up, those we leave out, how far the evidence goes |
 | [Search engines](public-site/search.md) | what every page needs to be found; titles and descriptions |
 | [Texts of the public pages](public-site/texts.md) | every sentence, or what it has to say and its source |
 

@@ -13,6 +13,7 @@ What stands on them is specified in [The month](../../../spec/interface/month.md
 | After an upload | [computer](month-uploaded.png) |
 | Nothing in this group | [computer](month-empty.png) |
 | Before the first period | [computer](month-before.png) |
-| The first day | [computer](month-first.png), [phone](month-first-phone.png) |
+| First steps without an organisation, `/start` | [computer](start.png), [phone](start-phone.png), [computer, dark](start-dark.png) |
+| The first day, with an organisation | [computer](month-first.png), [phone](month-first-phone.png) |
 | Loading | [computer](month-loading.png) |
 | Error | [computer](month-error.png) |

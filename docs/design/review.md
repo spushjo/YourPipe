@@ -1,7 +1,33 @@
 # The review
 
-Summary: what `design-reviewer` scored, what failed in its last round, and which pictures nobody has scored since they were corrected.
+Summary: how the screens were checked: the parts and boards by script, the earlier pictures by `design-reviewer`, and what nobody has checked.
 Read this when: you doubt a picture, or review the screens again.
+
+## All screens made of DTF's own parts
+
+On 28 December 2026 the owner saw that some components had drifted from DTF. All 139 boards of the product and of the first public page were built again from parts taken out of DTF's files, and every picture here was rendered again. [DTF's parts, taken apart](parts.md#how-we-know-that-they-are-the-same) says how the parts and the boards are compared.
+
+- **Used by hand,** by a script that presses, types and drags: the boards that move, 52 checks, and the first public page, 306 checks at 1 280, 1 097, 768 and 390 px, with and without motion. The last run found nothing. The page and one board that moves were also played in Chrome on the owner's computer.
+- **What leaves and what the pointer touches.** The owner missed motions for leaving and transitions under the pointer. Two scripts now look for both on every board ([how](parts.md#how-we-know-that-they-are-the-same)). The first run found nearly every colour under the pointer changing at once, as in DTF, and content that was replaced, a table, a page, a sentence, gone in one frame. All of it is corrected.
+- **Every text against its earlier version,** by a script on all 139 boards, 23 000 texts: its words, place, size, weight and colour. It found what the eye had passed over: the roles were gone from the organisation's menu, the chosen row from the search, and the button of the search, the cross of a notice and two links had no name for a screen reader. All of it is back, and the check of the boards now refuses a control without a name.
+- **Looked at** beside the picture it replaces: about half of the boards, of every kind.
+- **No reviewer has scored the rebuilt pictures,** because the owner wants none. The scores below are those of the pictures before.
+
+What one can see of it, all of it now as in DTF; no text and no figure has changed:
+
+| Where | Before | Now |
+| --- | --- | --- |
+| Name of the organisation in the top bar | 17/26/500 | 15/22/400 |
+| Title that stands alone above a page: files, the organisation, houses while there are none | a surface of 74 with 20/26/500 | a strip of 56 with 17/26/500 |
+| "Показать ещё" | black, medium | a blue link |
+| Numbers behind the names of tabs | medium | regular |
+| Search | began where the arrow back stands | begins behind it |
+| Menu of a period, menu of organisations | a line before the last entry | none |
+| Account menu | "как в системе" at the right | below "Оформление" |
+| Notice of two lines | sign and link in its middle | at its first line |
+| Phone, a strip with buttons | the buttons below the title | one short button beside it, several at the end of the surface |
+
+## The rounds of the reviewer
 
 The studio's `design-reviewer` compared pictures with DTF's own at the same width. The first version had three rounds, in each only what had failed or changed. It didn't notice the drift in sizes, because it judges pictures by eye. So all boards were measured and redrawn, and then it scored a selection twice more.
 
@@ -26,3 +52,35 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
+
+## The first public page
+
+The owner refused the first look of the public pages (28 December 2026), so its scores are gone with its pictures. The page that took its place is made of the dashboard's parts. DTF has no such page to compare it with: the `design-reviewer` got each part of the page, what it has to say, and the picture of the product it borrows from. A part passes with 4 of 5 in every column.
+
+| Part | First | Second | Third | What failed |
+| --- | --- | --- | --- | --- |
+| First window | pass | pass | | |
+| [Its states](screens/public-site/README.md) | failed | failed | pass | the panel covered the values it questions; then grey labels smaller than the product's |
+| Step 1 and the three cards | failed | pass | | 120 blank squares; house and letter that contradicted the window above |
+| Steps 2 to 4 | failed | failed | pass | the journal was cut off, then too small to read; the corrected journal came without "Закрыть заново"; other signs for the states than the product's |
+| Trust and price | failed | failed | pass | a line on the trial beside the sum of the subscription; labels of the fields |
+| Questions, end, foot | pass | | | |
+
+**Not scored again** after the third round, but measured and looked at: in step 2 a value typed by hand leaves the line of the file as it was; in step 3 the sentence no longer speaks of downloading; in step 4 the state of the journal stands above the chart, so that it is in sight in a low window; the slider is as wide as the field above it; a value refused in the panel of the day has the product's sentence below its field.
+
+Measured by script at 1 280 px in both themes and at 1 097 px: every text, at rest and with the pointer on each of 44 controls, has at least 4.5 to 1 against what lies behind it, from 24 px on 3 to 1. Played in Chrome in a window of 1 097 by 490 px: every button of the window, of the four steps, of the cards, the price and the questions, with values typed into its fields.
+
+What the reviewer left to taste: the panel of the day has a chart where the product shows the other values; the price has a slider that the paying page lacks; the rounded cut-out lies on a square sheet; the form's empty fields are empty here too.
+
+**Not checked:** Safari and Firefox, a screen reader, and the limits for the weight and speed of a page, which only the built page can show.
+
+## The other public pages
+
+Drawn on 30 December 2026, after the owner had approved the direction, from the same parts. No reviewer has scored them, because the owner wants none. Checked by script on all 24 boards of the public pages: every part against the same part alone, contrast of at least 4.5 to 1 at rest, targets, names, and motions of at least 150 ms. Only the left column in the window of scene 1 differs from its part, on purpose: it has less padding there.
+
+- **Used by hand,** by a script at 1 920, 1 280, 1 097, 1 000, 768, 360 and 320 px, with and without motion, 333 checks: no page is wider than its window, the contents lead to their part and mark it, a column explains itself by mouse and by keyboard, and the calculator gives the right sum. Played in Chrome on the owner's computer: prices, the guide, the article, and the first page on a phone.
+- **The first page on a phone and a tablet had faults** that nobody had seen, because it had been drawn at 1 280 px only: an address that ran into the heat, a link cut off, the name in the middle of the head, no button in it, and the enlarged corner of the journal cut off. They are corrected.
+
+## The working screens that changed with the public pages
+
+Signing up with the consent (3 pictures), an invitation, paying with the offer (3), adding buildings and `/start` without an organisation (3) belong to the dashboard and keep their look. The same reviewer scored them: 11 of 11, and 9 of 9 of those that had changed afterwards. In the offer's terms houses bought for the next term seemed to work at once; they work from its first day.

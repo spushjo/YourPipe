@@ -53,9 +53,9 @@ After signing up and after "Забыли пароль?" the page says, whoever a
 
 | Where | Text |
 | --- | --- |
-| signing up, invitation without an account: the box, empty at first | Даю согласие на обработку персональных данных (the last four words lead to `/soglasie/`) |
+| signing up, invitation without an account: the box, empty at first | Даю согласие на обработку персональных данных (from "согласие" on it is a link to `/soglasie/`) |
 | below it, small | Как мы храним данные, написано в политике. (`/politika/`) |
-| under the button to pay | Оплачивая, вы принимаете оферту. (`/oferta/`) |
+| under the button to pay, also in "Добавить дома" when the card is charged | Оплачивая, вы принимаете оферту. (`/oferta/`) |
 | above the form, while sign-up isn't open | the text of `accounts.not_open` |
 | the box left empty, after pressing the button | Без согласия мы не можем создать аккаунт. |
 

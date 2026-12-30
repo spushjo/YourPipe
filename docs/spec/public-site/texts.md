@@ -7,37 +7,48 @@ They speak [as the interface does](../interface/texts.md#how-it-speaks): "вы",
 
 ## The first page
 
+What scenes 1 and 2 borrow from the product, such as the heads of the table, marks, buttons and states, is the text of [the interface](../interface/month.md) and changes with it.
+
 | Part | Text |
 | --- | --- |
 | 1, headline | Из архива прибора — в журнал учёта тепла |
 | 1, sentence | Загрузите файл теплосчётчика. Платформа найдёт прибор, проверит показания и сделает журнал для поставщика в PDF и Excel. |
-| 1, button; below it | Попробовать бесплатно; 30 дней, один дом, без карты |
-| 1, link beside | Как проходит месяц |
-| 1, below the sheet | Данные выдуманы |
-| 2, headline | Спросите любое число |
-| 2, sentence | Нажмите на ячейку журнала. Вы увидите строку файла, человека, который ввёл значение, или день, который повторён. |
-| 2, one of a file, typed, estimated | Файл «{file}», строка {line}; Введено вручную, {name}: «{reason}»; Показаний нет. Повторены показания за {day} |
-| 3, headline | Показания пришли после отправки |
-| 3, sentence | Последние дни периода почти всегда без показаний: архив снимают раньше. Платформа рассчитает их и отметит в журнале, а когда придут настоящие, подготовит исправленный журнал. Отправленный остаётся как был. |
-| 3, on both sides | Отправлен {day}; Исправленный журнал № 1 |
-| 4, headline | Пять домов или триста |
-| 4, sentence | Месяц начинается с того, что требует решения. Остальное можно закрывать подряд. |
+| 1, button; beside it | Попробовать бесплатно; 30 дней, один дом, без карты |
+| 1, above the window | Это работает: проверьте значение, закройте периоды и посмотрите журнал. At the right: Дома и числа выдуманы |
+| 1, under the month | {n} домов, срок журналов {due_date}; Читаем архивы: {n} из {all}; {all} домов: {n} можно закрыть, {k} ждёт решения; {all} домов: все можно закрыть; Готово: {d}, можно закрыть: {n}, ждёт решения: {k} (without the parts that are 0); Готово: {all} журналов. Срок {due_date} |
+| 1, primary button | Загрузить архивы \| Читаем архивы \| Закрыть периоды: {n} \| Проверить значение \| Посмотреть PDF |
+| 2, headline | Как проходит месяц |
+| 2, step 1 | **Загрузите архивы.** Все файлы сразу. Каждый сам найдёт свой дом: по номеру прибора внутри, а не по названию. |
+| 2, step 1, files | {address}, {n} день \| {n} дня \| {n} дней, принят; № {serial} нет в списке; Добавить прибор; Новый дом |
+| 2, step 1, a file of one's own | Здесь файл не читается. Загрузите его в пробном периоде: 30 дней бесплатно |
+| 2, step 2 | **Проверьте показания.** Платформа читает каждую строку и показывает, где показания не могут быть верными. |
+| 2, step 2, the rows | {n} строки не прочитаны; Загрузите исправленный файл или введите значения вручную, иначе эти дни войдут в журнал как расчёт.; Объём в подаче: не число; Температура подачи {v} °C, ожидается до 150; Температура обратки: пусто; Загрузить исправленный файл; Ввести вручную. Then: Показания есть за все дни; Показания за эти три дня приняты и войдут в журнал.; in a row Показания приняты with принята, or the typed value, such as Объём в подаче {v} м³, with вручную; Вернуть как было |
+| 2, step 3 | **Передайте журнал.** Последние дни ещё не пришли? Платформа рассчитает их и отметит в журнале. Отправьте PDF или Excel поставщику и отметьте отправку. |
+| 2, step 3, the journal | Журнал за {month}; готов, не отправлен; отправлен {day}; Отметить отправку; Снять отметку; Посмотреть PDF; PDF для печати и подписи, Excel, если просят файл. |
+| 2, step 4 | **Уточните последние дни.** Когда придут настоящие показания, закройте месяц заново: рядом с отправленным журналом появится исправленный. |
+| 2, step 4, the chart | {address}, тепло за {month}; Гкал в день; Загрузить показания; Журнал отправлен {day}, два последних дня в нём рассчитаны. Then: Закрыть заново; Пришли показания за {days}: нужен исправленный журнал. At the end: Вернуть как было; Исправленный журнал № 1 готов. Прежний остался как был |
+| 3, first card | **Пять домов или триста.** Месяц начинается с того, что требует решения. Остальное видно и не мешает. {month}, {n} домов: Нужно решение, Ждут показаний, Готово; и ещё {n} |
+| 3, second card | **У каждого числа есть история.** Из какой строки файла оно пришло, кто его исправил и почему. |
+| 3, third card | **Срок не пройдёт незаметно.** За два дня до срока придёт письмо с домами, по которым журнала ещё нет. The letter is the one of [Messages](../modules/accounts/messages.md) |
+| 4, headline | Почему этому можно доверять |
+| 4, first | **Данные в России.** Серверы и копии находятся в России. |
+| 4, second | **Отправленное не меняется.** Исправление — это новый журнал рядом с прежним. |
+| 4, third | **Всё можно забрать.** Показания, файлы и журналы скачиваются одним архивом, и после окончания подписки тоже. |
+| 4, fourth | **Вы знаете, с кем имеете дело.** {seller}, ИНН {inn}. |
 | 5, headline | Цена за дом или за прибор |
-| 5, sentence | Выберите, что считать, и срок: месяц или год. |
-| 5, field; result; no price is set | Сколько у вас домов; {amount} ₽ в {length: месяц \| год}; Напишите нам, и мы назовём цену |
-| 6, headline | Почему этому можно доверять |
-| 6, first | **Данные в России.** Серверы и копии находятся в России. |
-| 6, second | **Отправленное не меняется.** Исправление — это новый журнал рядом с прежним. |
-| 6, third | **Всё можно забрать.** Показания, файлы и журналы скачиваются одним архивом, и после окончания подписки тоже. |
-| 6, fourth | **Вы знаете, с кем имеете дело.** {seller}, ИНН {inn}. |
-| 7, headline of the questions | Частые вопросы |
-| 7, end | Сделайте следующий журнал здесь; Попробовать бесплатно |
+| 5, what is counted | Что считать; Дома: {amount} ₽ в месяц, {amount} ₽ в год за дом; Приборы: {amount} ₽ в месяц, {amount} ₽ в год за прибор |
+| 5, how many, how long | Сколько и на какой срок; Домов \| Приборов; Срок; Год, дешевле на {n} месяца; Месяц |
+| 5, the sum | Сколько это стоит; {n} домов × {amount} ₽; Сотрудники, журналы, исправления входят; В месяц \| В год; Попробовать бесплатно; 30 дней, один дом, без карты |
+| 5, no price is set | Напишите нам, и мы назовём цену |
+| 6, headline of the questions | Частые вопросы; Не нашли ответа? Напишите нам |
+| 6, end | Сделайте следующий журнал здесь; Попробовать бесплатно; 30 дней, один дом, без карты |
+| foot, theme | Светлая; Тёмная |
 
 The questions, which open on the page and are in the HTML in full:
 
 | Question | Answer |
 | --- | --- |
-| Мой теплосчётчик подойдёт? | Сейчас читаются посуточные архивы Эльф-03 в CSV, XLS и XLSX. Другую модель мы настроим по образцу вашего файла: загрузите его, он подождёт. |
+| Мой теплосчётчик подойдёт? | Сейчас читаются посуточные архивы Эльф-03 в CSV, XLS и XLSX. Другую модель мы настроим по образцу вашего файла: загрузите его, файл подождёт. |
 | Примет ли журнал поставщик? | Сейчас есть одна форма: журнал учёта тепловой энергии с суточными строками, итогами, показаниями на начало и конец и подписями. Посмотрите её на странице «Журнал учёта» и сравните со своей. Если поставщик ждёт другую, пришлите образец, мы её настроим. Рассчитанные дни отмечены; как поставщик к ним относится, спросите у него. |
 | Что будет со старыми журналами? | Их можно загрузить к дому и хранить как файлы. Учёт продолжится с последних показаний. |
 | Нужно ли что-то устанавливать? | Нет. Всё работает в браузере, на телефоне можно посмотреть месяц и отметить отправку. |
@@ -50,17 +61,18 @@ The first answer follows the list of models: when a profile is published with th
 | Part | Text |
 | --- | --- |
 | headline | Цены |
-| switches | За дом, За прибор; На месяц, На год |
-| in the table | {amount} ₽ за дом в месяц (and the same for the other three) |
+| what is counted, how many, how long, the sum | the texts of scene 5. All four prices stand there in the two choices, so there is no table |
 | a price that isn't set | Напишите нам, и мы назовём цену |
 | no prices came, or no script | Сейчас цены не видны. Обновите страницу или напишите нам: {support_email} |
 | trial | Первые 30 дней бесплатно: один дом, без карты |
-| what counts | Считаются дома или вводы, которые сейчас в работе. То, что в архиве, не считается. Замена прибора на том же вводе ничего не стоит. |
-| included | В каждую подписку входит всё: любое число сотрудников до 200, загрузка архивов, журналы, исправления, полная выгрузка. |
-| adding | Добавить дом можно в любой день: заплатите только за оставшиеся дни срока. |
-| renewing | Подписка на карту продлевается сама: галочка стоит с самого начала. Её можно снять при оплате или позже, в любой момент до списания. За три дня мы пришлём сумму и дату. |
-| paying | Картой на сайте или по счёту от организации. Чек придёт на почту. |
-| refund | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
+| Что считается | Считаются дома или вводы, которые сейчас в работе. То, что в архиве, не считается. Замена прибора на том же вводе ничего не стоит. |
+| Что входит | В каждую подписку входит всё: then a list with ticks: Любое число сотрудников до 200; Загрузка архивов; Журналы; Исправления; Полная выгрузка |
+| Как проходит срок подписки, a drawing of the term | При оплате картой. Дома, которые вы оплатили сразу; Добавленный дом. Начало срока; Добавили дом: Оплата за оставшиеся дни; За три дня: Письмо: сумма и дата; Конец срока: Продление |
+| Добавить дом | Добавить дом можно в любой день: заплатите только за оставшиеся дни срока. |
+| Продление | Подписка на карту продлевается сама: галочка стоит с самого начала. Её можно снять при оплате или позже, в любой момент до списания. За три дня мы пришлём сумму и дату. |
+| Оплата | Картой на сайте или по счёту от организации. Чек придёт на почту. |
+| Возврат | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
+| Если перестать платить | the answer to the last question of the first page |
 
 Sources: D-05, D-23, D-26 to D-28, D-36 to D-38 and [Subscription](../modules/accounts/subscription.md). "Included" is C-01 to C-21.
 
@@ -100,14 +112,14 @@ How the archive is taken out of the device is not known to us. The page says it 
 
 | Part | Says | From |
 | --- | --- | --- |
-| Форма целиком | the made-up month in the form, with each column explained at a touch | [What stands in each cell](../modules/journals/form.md#what-stands-in-each-cell) |
-| Столбцы | what each is, its unit, where it comes from; the ones that usually stay empty | [glossary](../../discovery/glossary.md) |
+| Форма целиком | the made-up month in the whole form: head, settings of the meter, readings, days, signatures, the box of point 61. Each column is explained at a touch: "Нажмите на столбец, чтобы узнать, что в нём.", where the form is wider than the window "Форму можно двигать вбок.", and then "Данные выдуманы." The slips of the pen that the printed form keeps are corrected here, because a visitor would take them for ours | [What stands in each cell](../modules/journals/form.md#what-stands-in-each-cell) |
+| Столбцы | what each is, its unit, and its name in the archive of the Эльф-03, or "Считается", or for НС "Нет в архиве"; which totals are means; the ones that usually stay empty, by name only until a supplier says what they are | [glossary](../../discovery/glossary.md) |
 | Показания на начало и конец | opening plus the days is closing, and the next month begins there | I-04 |
-| Где чаще всего ошибаются | the five mistakes, one sentence and a link each: copied days, empty rows in means, hours lost shown as 0, m³ as tonnes, rounded readings. "Чаще всего" is not claimed: it says "Что стоит проверить" | E-01, E-03, E-05, E-06, E-08 |
+| Где чаще всего ошибаются | the five mistakes, each with a clip of the form, at most two sentences and a link: copied days, empty rows in means, hours lost shown as 0, m³ as tonnes, rounded readings. "Чаще всего" is not claimed: it says "Что стоит проверить" | E-01, E-03, E-05, E-06, E-08 |
 
 ### `/spravka/`
 
-Each article: the answer in its first paragraph, then an example in figures, then how one does it by hand, then one sentence on what the platform does.
+Each article: the answer in its first paragraph, "Обновлено {date}" with the [day of its last change](search.md#what-every-page-needs), then an example in figures ("Дом и числа выдуманы."), then how one does it by hand, then one sentence on what the platform does. The list of its parts is called "На этой странице".
 
 | Article | First paragraph | Then | From |
 | --- | --- | --- | --- |
@@ -117,7 +129,11 @@ Each article: the answer in its first paragraph, then an example in figures, the
 | Средняя температура | Среднюю температуру считают по-разному. Мы берём простую среднюю за дни, в которые прибор работал и есть показания. Пустая строка, посчитанная как ноль, занижает среднюю при любом способе. | the example with and without empty rows; how to write the formula in Excel (`СРЗНАЧЕСЛИ`) | [Totals, means and the carry-over](../modules/periods/calculation.md#totals-means-and-the-carry-over), D-34, E-03. The article says that this is our rule until a supplier confirms it, that point 20 of the methodology weights by mass, and that one should ask the supplier which mean they expect (Q-21) |
 | Замена или сброс прибора | Запишите последний полный день старого прибора и показания нового на начало. Дни между ними не считаются. | the example; two journals in one month; the tonnes begin at 0 | [A meter that is replaced or reset](../modules/periods/closing.md#a-meter-that-is-replaced-or-reset), D-35 |
 
-At the end of every article: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."
+The first article has the parts "Почему их нет", "Как рассчитать", "Если просто скопировать строки", "Что делает платформа", "Откуда это"; the others are divided in the same way. "Откуда это" says what is law, what is only our rule and whom to ask, and ends with "Пример посчитан по тем же правилам, по которым считает платформа." At the end of every article "Читайте также" with three links, and before it: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."
+
+### Legal texts
+
+"Публичная оферта", "Политика обработки персональных данных", "Согласие на обработку персональных данных". Below the headline "Редакция от {date}", before it "Черновик" as long as the lawyer's text is missing; and after it the link "Прежние редакции", which leads to the end; then "Содержание", the numbered text, and "Прежние редакции" with a link to each. Without an earlier one the link and that part are missing.
 
 ### `/kontakty/` and 404
 

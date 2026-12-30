@@ -21,9 +21,33 @@ Read this when: you need a component DTF doesn't have, or are about to make one.
 | **Bar for ticked rows, short notice** | PopoverMenu's surface and shadow; the notice has Alert's sign and a button to close or repeat |
 | **Strip under the top bar** | `background-warning` over the whole width, one line, one button on `background-content`. Alert's filled red sign where something is wrong, a neutral sign otherwise. In the dark theme what is wrong stands on `negative-subtle`. In a support session the strip and a frame round the page have a line in DTF's rating colour |
 | **Sentences on a page** | 15/22, the size DTF gives to details; in settings and in a dialog 17/26 |
-| **Page for signing in** | DTF's dialog for signing in as a page: one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width; corners as a dialog, title 22/30/500 in the middle, labels above the fields as in our dialogs, fields and button of 48 px |
+| **Page for signing in** | DTF's dialog for signing in as a page: one surface of 400 px in the middle, 56 px below the top bar, on a phone the whole width; corners as a dialog, title 22/30/500 in the middle, labels above the fields as in our dialogs, a field of 50 px, DTF's largest, and a button of 48 |
+| **Box for the consent** | DTF's Checkbox with its text in 17/26, the link in it as in any text. The error stands below as under a field. The sentence on the policy is a hint, 13/18 |
 | **Fields of a profile** | labels as in settings, hints in 13/18 below. The titles of columns in the sample are DTF's text links in 13/18, because a click puts them into a field; its numbers stand at the right and its last column fades where the table goes on |
 | **Message** | in the bell menu, on a phone a page: a sign for its kind, title 15/22, details 13/18. A new one has a medium title, a dot of 8 px in `accent` at the right and the word "новое" |
 | **Raw line of a file** | 13/18, because it is a quotation; the part at fault is medium with a line of 2 px below it |
 | **Numbers of an import** | 15/22 with the signs of the attention blocks in outline, in their order; on the page of an import on a phone one number to a line |
 | **Steps, nothing there, progress** | a round outline of 28 px with the number; our own sign above DTF's title and text, and one button; a bar of 6 px in `accent` on `border` |
+
+## On the public pages only
+
+A public page is made of the parts above. The bar, the page of the month, the panel of a day, tables, marks, the drop field, a raw line of a file, charts, radios, fields, islands and buttons are the product's own. What each part says is in [Look of the public pages](../spec/public-site/look.md), its sizes in [Sizes](sizes.md#the-public-pages). Added are:
+
+| Component | Made from |
+| --- | --- |
+| **Bar of the site** | the product's bar in `brand-header`, 60 high. In place of search and avatar it has DTF's transparent Buttons, "Войти" and the primary button, all of 34 px. It stays while one scrolls. Below 925 px the links lie in a PopoverMenu behind a round Button; on the site that is a `<details>` that opens without a script |
+| **Window of the product** | the ground of the product with corners of 32 and `shadow-floating`, in it the left column and the page of the month. The six rows, the header and the panel are the product's, with nothing smaller |
+| **Steps one can choose** | the product's left column with the round numbers of the steps. The chosen one is a surface with its sentence below, the number filled with `accent`; the surface beside it shows this step |
+| **Small sheet** | the printed journal, whole and scaled to its field, on `brand-header`. It is a button that opens the dialog |
+| **Cut-out of the sheet** | paper with corners of 16 and a shadow over the lower corner of the small sheet: three days and the total, 15/22, with the lines and marks of the printed form |
+| **Journal to read** | DTF's Modal as large as the window allows, with the header of an island; the sheet is as wide as the dialog, at least 768 px |
+| **Group that opens** | a row of 72 px with the sign of the state, a name and a number of 28/34; the buildings below it are uncovered. One at a time |
+| **Fact** | an icon of 28 px in `accent` above a title and a sentence; four in one surface with lines between them |
+| **Number with a slider** | the product's field, under it a line of 4 px with a round handle of 24 in `accent` |
+| **Question** | a row of a surface, 64 high, with the chevron; the whole row is the button |
+| **First window of a page** | `brand-header` behind the path, the headline and one paragraph; on a legal text the product's outlined mark for "Черновик" |
+| **Contents of a page** | links of 38 px at the left, the one that is read on `background-content`; below 1 000 px a row of 56 px with a chevron that opens |
+| **Term of a subscription** | a line with round points in `accent`, above it the paid houses on `brand-header` and the added one in a dashed line; on a phone it stands upright |
+| **Explanation of a column** | a surface with corners of 24 and `shadow-floating` that stays below the head; the chosen column of the printed form is blue |
+| **Clip of the form** | four to six cells of the printed form, the wrong one framed in the colour of an error |
+| **Switch of the theme** | two words on `button-minimal-hover`, the chosen one on `background-content` with a line round it |
