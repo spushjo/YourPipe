@@ -24,6 +24,24 @@ Everything else is exact: sums and running totals are taken over unrounded value
 - A day has 24 hours. Hours lost are 24 minus the hours worked.
 - "Today" is the date in the organisation's time zone, for the sample Vladivostok. It decides from when a period can be closed, never a figure.
 
+## From a cell to a value
+
+The program does the work of reading, not the keeper: no day is lost because of how it is written ([the owner on the trial](../research/trial-notes.md#what-the-owner-said)). Where the line runs between the three is our choice.
+
+| A cell has | For example | Then |
+| --- | --- | --- |
+| **one possible reading** | `2,81`; `30 087,50`; `'2.81`; `2.81 Гкал`; `24:00` hours; `2026-10-21`, `21.10.26` or Excel's day number 46316 | it is taken like any other |
+| **a likely one** | `1,292` in a file that never shows which sign its commas are; `2,81` torn into two cells, because the comma also separates them | the page proposes the value and says why. The keeper confirms all cells of the same kind at once; until then the day has no reading |
+| **none** | nothing; `-`; `###` | the page asks for this one value. The rest of the line is filled in already |
+
+- The file decides what a cell leaves open: its other lines show the decimal sign, as they show [day and month](month.md#reading-the-file).
+- Titles are found on whichever line they stand, also with other spaces, in other case, or with a Cyrillic `Т` for a Latin one. Empty lines, lines above the titles and sums below the days are no bad lines.
+- The origin of a value shows the cell as it stood in the file.
+- [Checks](#checks) come after reading, for every value alike.
+- **Never:** a digit changed, a unit converted without a profile that says so, a value taken from a neighbouring day or computed from the others. `2.81 ГДж` in a column of Gcal is no spelling of 2.81 Gcal. Residents would pay for the guess, and the checks see a wrong heat, not every wrong volume.
+
+`export_messy.csv` in `tools/reference/expected/` is the sample's export written in such ways (made up), and must give the same 34 days.
+
 ## Which value counts
 
 Every value a day ever had is kept, with its origin. Nothing is overwritten.

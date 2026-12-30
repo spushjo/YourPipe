@@ -46,8 +46,8 @@ Lost hours: 0.12 on 26.10.2026, below the hour that asks for a cause.
 
 The keeper gives only a file: no building, model or dates. What a file may be is in [Files from outside](operations/proxy-and-limits.md#files-from-outside).
 
-1. **The meter is found by the number inside the file**, `Эльф (19503113)` in its first line, never by the file's name. If no meter has this number, nothing is taken. The file waits, says why, and is read by itself once the meter is there.
-2. **Columns are found by their titles** in the second line:
+1. **The meter is found by the number inside the file**, `Эльф (19503113)` in its first line, never by the file's name. If no meter has it, the file waits, says why, and is read by itself once the meter is there.
+2. **Columns are found by their titles**, here in the second line:
 
 | Title | Is | Title | Is |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The keeper gives only a file: no building, model or dates. What a file may be is
 
    `Vc`, `Наработка_2` and `Причина ненаработки_2` belong to [a separate water meter](../research/readings-quality.md#files-of-other-meters) (Q-15). They are not read.
 3. **Day and month.** The same program writes `10/20/2026` or `20.10.2026`, and `11/5/2026` alone can be either. The order that fits most lines counts; if two fit equally, the one in which more lines follow each other day by day. If that doesn't decide, as with a single line, the keeper chooses.
-4. **Good lines are taken although others are bad.** A bad line is named with its number, its text and the place at fault, and its day counts as missing. A line is bad if a value is missing or no number, if its day can't be read, if two lines give one day different values, or if a [check](numbers.md#checks) refuses it. A line with 0 hours of work is never bad: [the meter stood still](numbers.md#a-day-on-which-the-meter-stood-still) (D-44).
+4. **Whatever [can be read](numbers.md#from-a-cell-to-a-value) is taken**, however it is written, and good lines although others are bad. A line is bad if a value or its day can't be read, if two lines give one day different values, or if a [check](numbers.md#checks) refuses it. It is named with its number, text and fault, and its day is missing until completed. A line with 0 hours of work is never bad: [the meter stood still](numbers.md#a-day-on-which-the-meter-stood-still) (D-44).
 5. **Nothing is taken** if more than half of the lines are bad or most days stand on several lines, as in an hourly archive (our choice). The file waits and says why.
 6. **The same file again changes nothing.** Between two files with the same day the one uploaded later counts (D-31), whichever was read first.
 
@@ -200,7 +200,7 @@ Each part ends with something one can see and a file in `tools/reference/expecte
 | 2. A whole month | the two missing days are estimated, the period is closed, November opens | `october.json` |
 | 3. The paper | Excel and PDF of October, marked as sent | `form_october.json` |
 | 4. The next month | November's archive goes in; the line for October; closing | `readings_export.json`, `november.json`, `form_november.json` |
-| 5. What goes wrong | bad lines, an unknown meter, day or month, a typed day against a file, a check that asks, an earlier end | `october_gap_inside.json`, `heat_check.json` |
+| 5. What goes wrong | an untidy file, bad lines, an unknown meter, day or month, a typed day against a file, a check that asks, an earlier end | `export_messy.csv`, `october_gap_inside.json`, `heat_check.json` |
 | 6. Corrections | October sent, then another value for the 21st | `october_corrected.json`, `november_after_corrected.json`, `form_october_corrected.json`, `form_november_corrected.json`; without sending, `october_remade.json`, `november_after_remade.json` |
 
 ## Not here

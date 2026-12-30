@@ -18,6 +18,7 @@ Choices without a source are mine.
 | --- | --- |
 | `readings_export.json` | the 34 days of the sample CSV as they must be read |
 | `history.csv` | the 313 real days of the workbook, as a file of the meter, to be uploaded |
+| `export_messy.csv` | the same 34 days, written untidily (made up); to be uploaded, and read as `readings_export.json` |
 | `journals.json` | the 13 periods of the workbook as the platform makes them, each with the readings of its time |
 | `october.json`, `november.json` | [the journey](../month.md#the-journey): October with two estimated days, November with the line for them |
 | `october_remade.json`, `november_after_remade.json` | the same if October was not handed over and is closed anew |

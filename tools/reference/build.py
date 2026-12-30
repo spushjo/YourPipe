@@ -9,7 +9,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from cases import all_cases, failing, history, june, june_corrected, missing, november, october, other_file
+from cases import all_cases, failing, history, june, june_corrected, messy, missing, november, october, other_file
 from compare import codes_without_mark, compare, prove
 from form import form
 from read import ROOT
@@ -35,6 +35,7 @@ def main(check: bool) -> int:
               "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document, splits=split), "form_failed_16_days": form(failing(16), document=document, splits=split)}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     files[EXPECTED / "history.csv"] = history()
+    files[EXPECTED / "export_messy.csv"] = messy()
     problems = [f"compare.py does not notice a broken rule: {what}" for what in prove()]
     for doc in sorted((ROOT / "docs").rglob("*.md")):
         old = doc.read_text(encoding="utf-8")

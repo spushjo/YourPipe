@@ -11,6 +11,9 @@ Six prompts that replace the 86,000-word specification with a shorter one that r
 | 4 | `Do docs/prompts/spec-rebuild/4-pilot.md` | the new spec for one journey: from the meter's file to the sent journal | read it in full; it is short |
 | 5 | `Do docs/prompts/spec-rebuild/5-trial.md` | a throwaway app built from that text alone, and a list of what the text got wrong | use the app for ten minutes with the sample file |
 | 6 | `Do docs/prompts/spec-rebuild/6-rest.md, area: <name>` | the rest, one area a session | merge each |
+| 7 | `/screens` and the pages of an area, for example `/screens the period, a day, a file and a correction, from docs/spec/month.md` | the approved pictures drawn anew from the new text | judge the look; merge |
+
+Step 7 comes after `working-pages` is merged, because that area holds the rules for every page: first for the pages of `month`, then after each area that has pages. The parts and the look of `docs/design/` stay; what a page shows and in which order is taken from its job, not from the old picture. No feature is built from a picture older than its text.
 
 Before step 6 reaches accounts and operations, run step 2 for `accounts-and-law` and `running-it`, then step 3 again.
 

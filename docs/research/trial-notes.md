@@ -13,7 +13,7 @@ Read this when: you write the next area of the specification, or change how it i
 6. **To change second: "Good when" needs somebody who can say so.** All eight measures of the pilot need another person, so none was measured. Give each one a second, smaller test that a session can run.
 7. The pictures were the weakest source: they show two rules that no longer hold and lack the three things D-41 added. Redraw them before the feature, not after.
 8. Little was unused: four places. Five of the seventeen invariants belong to areas that don't exist yet, and every feature reads them.
-9. Not proven: that a page is good for its job. No keeper has used it. The owner's answers are [below](#what-the-owner-said), still empty.
+9. Not proven: that a page is good for its job. No keeper has used it. The owner's first two remarks are [below](#what-the-owner-said); one of them overturned a verdict of mine.
 10. Not a clean test either: the builder had read `CLAUDE.md`, which tells much of the story, and saw parts of the expected files before the second sheet was written.
 
 ## Harm: the spec needs a rule
@@ -66,7 +66,7 @@ Read this when: you write the next area of the specification, or change how it i
 - **A corrected period explains itself by day** ("in the file, line 4, another value: −0.02"), before the table with "было, стало, разница".
 - **No events between modules, no outbox, no generated API, one Go package:** because everything about an open period is computed each time, no part had news for another. Fine for a trial of one building. It is worth a look before the first feature builds the outbox of ADR-0002.
 - **A wrong but unanswered reading feeds the estimates beside it.** They change when it is corrected.
-- **A typed day is offered the good values of its broken line.**
+- **A typed day is offered the good values of its broken line.** A rule since the owner's first remark.
 - **Numbers beside each other** in the table: at 1 100 pixels eleven columns fit only with 14-pixel letters.
 - **Contract data** can be filled in from the period; a journal that is made already doesn't change.
 
@@ -134,7 +134,10 @@ October and November went through in Chrome, from the file to "sent" and "accept
 
 ## What the owner said
 
-Not asked yet: what annoyed them in the three things to try.
+On 30 December 2026, after trying the app:
+
+1. **The reader is too strict.** A line whose format it doesn't like is thrown away; it should work harder to find the right value. I had put reading the file under "Fine", and that was wrong: the text said "no number", and I built the narrowest thing that satisfies it. Tried afterwards with one untidy line between two good ones, the app loses the day for `1 292.3`, `2.81 Гкал`, `'2.81`, `24:00`, `2026-10-21`, `10/21/26` and Excel's day number, and calls a line `Итого` bad. For a title with a space too many, a Cyrillic `Т` in `T1_под` or a line of text above the titles it refuses the whole file. The rule is now in [Numbers](../spec/numbers.md#from-a-cell-to-a-value), its case is `export_messy.csv`; a throwaway reader written from the rule alone got all 204 values right. The app was not changed.
+2. **The screens should be drawn anew once the text and its rules for pages are.** That agrees with P4. When is in [the plan](../prompts/spec-rebuild/README.md).
 
 ## How it was read
 
