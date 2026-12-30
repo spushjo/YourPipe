@@ -111,6 +111,17 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Время отсутствия счёта, ВОС | Hours in which the meter counted no heat; beside ВНР, the hours worked | hours without counting |
 | Договорное значение, подстановка | A constant that a meter uses in place of a sensor that is out of range | substituted value |
 
+## From the decisions of 30 December 2026
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Полный день | A day with flow and 24 hours worked; only such days feed an estimate | full day |
+| Перерасчёт за прошлый период | The line in a journal that settles an estimate of an earlier one (D-41). "Correction" stays the word for a corrected journal | settlement |
+| Распределено | A day whose value is its share of a sum that was measured (D-43, D-47); not an estimate | spread |
+| Снимается вручную | A meter whose readings somebody writes down once a month (D-47) | manual reading |
+| Нет расхода | A day on which no water flowed, whatever hours the meter reports (D-34) | no flow |
+| Заметка | A line on a period for colleagues; never printed (D-48) | note |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |

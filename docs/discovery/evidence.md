@@ -1,6 +1,6 @@
 # Evidence: what the real files show
 
-Two files from one building in Vladivostok, one meter (Эльф-03 no. 19503113):
+Two files from one building in Vladivostok, one meter (Эльф-03 no. 19503113). Two further journals are described [below](#two-more-buildings).
 
 - `sources/journal_reports_example.xlsx`: the journal kept by hand. 13 sheets, 332 days, 24 September 2025 to 23 October 2026.
 - `sources/one_input_example1.csv`: the meter's daily archive, 34 days, 20 October to 22 November 2026.
@@ -194,6 +194,32 @@ The methodology is order 99/пр of the Ministry of Construction, 17 March 2014,
 - Point 62: above 15 days of certain failures in a period, consumption is calculated by section 8 instead of measured.
 - Points 69 and 71: what replaces readings when a meter is out of order or readings are late.
 
+## Two more buildings
+
+Two journals of the same keeper, given to us on 30 December 2026. They hold a name, a telephone and a contract number, so they are not in `sources/` yet ([what is missing](questions.md#files-that-would-settle-more-than-any-answer)). `journal_check.py` doesn't know their columns: of its messages on the first file only those about dates, copied days and rounded carries are right, on the second none. The figures here were computed on that day.
+
+**The first: a ТВ-7** (`New Microsoft Excel Worksheet.xlsx`, SHA-256 `d55ec6bd…`), 15 sheets, 30 September 2025 to 23 October 2026. The sample's form, with other columns in the pasted archive: date, hours worked, hours without counting, V1, V2, M1, M2, t1, t2, their difference, heat. No status codes.
+
+**The second: a meter read by hand** (`New Microsoft Excel Worksheet (2).xlsx`, SHA-256 `550d2cc1…`), 13 sheets, 23 September 2025 to 23 October 2026. Another supplier's form: running totals for each day in MWh and Gcal (× 0.86), m³, temperatures, hours. No return volume, no masses.
+
+| No. | Finding | Where | Size |
+| --- | --- | --- | --- |
+| E-11 | A journal holds nine days of the next period, 27 September to 5 October 2026, in place of 24 August to 1 September. The same rows stand in the next journal. | first file, `09.26` rows 15 to 23, and `10.26` rows 15 to 23 | 13.25 Gcal reported twice; 24 August to 1 September and 24 to 26 September are nowhere |
+| E-12 | The next sheet opens with other totals than the one before closed with. | first file, `10.26` row 9 against `09.26` row 10 | +0.26 Gcal, +364.6 t, +10 h |
+| E-13 | The number of the device changes, and the totals go on. | first file, B3: 14015691 in `10.25 2` and `11.25`, 20-120438 from `12.25` on | replaced, or a slip: not known |
+| E-14 | Copied last days, unmarked, as in E-01. | first file, 5 of 15 sheets | 6 days |
+| E-15 | Days without flow count 24 hours worked. | first file, 17 to 29 June 2026, `06.26` and `07.26` | 13 days at 22 to 27 °C; `07.26` has 61.00 °C mean supply temperature with them, 70.94 °C without |
+| E-16 | The days are not measured. The heat rises in equal steps from the first reading to the last. | second file, all 13 sheets; `06.26` has three different steps and days with none | October 2026: 71.15 Gcal in 30 steps of 2.372 |
+| E-17 | The supply temperatures repeat from month to month, in the same order. | second file, column F | 30 of 31 values of `10.26` are those of `09.26` |
+| E-18 | Where the tariff changes, the heat is split by counting days. | second file, `10.26` C46 = C40 − C22 | 42.69 of 71.15 Gcal, 60 %, for 6 to 23 October. In the sample's building the same days took 76 % |
+
+What they show about our rules:
+
+- The ТВ-7 measures mass itself. On 166 of the 373 rows with flow M1 and M2 are equal to the last digit: the meter evens them out. The heat agrees with M1 × (t1 − t2) within 2.3 % on every row, so this system is closed.
+- The volumes of its two pipes differ by more than 2 % on 321 of these rows and by more than 4 % on 182, the masses by more than 4 % on 50. A question above 4 %, computed from the volumes, as [the research](../research/readings-quality.md#our-checks-tried-on-real-days) proposes, would be asked every second day. The specification has to find another limit.
+- Both split October at the 5th and the 6th, like the sample, and the first splits May at the 4th and the 5th.
+- The first file's last sheet, `10.26 2`, has readings up to its last day, 23 October. An export at the right time is possible there.
+
 ## What the owner told us
 
 On 26 December 2026, from experience and not measured:
@@ -201,6 +227,20 @@ On 26 December 2026, from experience and not measured:
 - One monthly journal takes a person up to 10 minutes today, about 4 on average.
 - The first three customers together have 30 to 300 buildings.
 
+## What a keeper told us
+
+On 30 December 2026, in writing, through the owner. Nobody has watched them work.
+
+- They have 100 buildings of different age, with different meters. They have only ever used Excel.
+- Most buildings are connected by Ethernet. A third party fetches the readings, and the keeper downloads them from its website, daily or hourly. It is expensive, and they would like a system of their own. In some buildings somebody reads the meter by hand.
+- For missing last days they mostly drag the last day down, sometimes without settling it later. They would like to settle copied days in the next month's figures.
+- Before handing a journal over they look quickly at the main figures and the dates. Journals come back for small things: a wrong date, running totals.
+- October is split because heating starts and the tariff changes.
+- The company hands its journals to the supplier by a set schedule: on paper all at once, by email singly and all together.
+- From 26 May to 1 June 2026 the heat was probably off: a meter that doesn't work leaves no rows at all. For the 63 days of E-07 the owner says that the meter was out for repair.
+- A building has to be able to move between organisations: a service company assigns buildings to different legal entities.
+- Whether hot water is drawn from the heating depends on when the house was built.
+
 ## What we do not know
 
-One building, one meter, one supplier. Nothing here shows another meter model's export, an hourly archive, a journal the supplier returned, water or electricity, or how the numbers turn into a bill.
+Three buildings, two suppliers' forms, one keeper. Nothing here shows an untouched export of another meter model, an hourly archive, a journal the supplier returned, an open system, water or electricity, or how the numbers turn into a bill.
