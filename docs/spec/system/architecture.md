@@ -78,9 +78,9 @@ The two real days of 22 and 23 October 2026, whose readings came after the journ
 
 1. A file is uploaded for an organisation. `ingestion` asks `accounts.organisation` whether the user belongs to it; if not, the answer is "not found". In one transaction it then stores the import, the file and the event `ingestion.import_received.v1`. The same bytes sent again for the same organisation return the import that exists.
 2. A worker takes the event and acts for that organisation alone. It finds the profile from the file: the one that can read it, finds a serial number in it, and has the model of the meter that `metering.find_meter` knows under this number ([all cases](../modules/ingestion/files.md#how-a-file-finds-its-profile-and-its-meter)). Nobody chooses a model when uploading.
-3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: a new revision for each day about which this import says something it hasn't said before, also if another file said the same ([why](../modules/metering/readings.md#which-value-counts)), and the event `metering.readings_accepted.v1` with the point and the first and last day.
+3. The worker calls `metering.accept` with the import's id. This is one transaction in `metering`: a new revision for each day about which this import says something it hasn't said before, also if another file said the same ([why](../numbers.md#which-value-counts)), and the event `metering.readings_accepted.v1` with the point and the first and last day.
 4. `Finish` marks the import `accepted`. If something only a person can settle is missing, it marks it `waiting`, with a reason code and the serial number if one was found.
-5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day whose value differs from the one in the statement, whether that was an estimate or a reading (D-25; [all kinds](../modules/periods/closing.md#changes-after-closing)). A day corrected by hand arrives the same way. The statement and the sent file stay as they are.
+5. The consumer `periods.settle` finds the closed periods of the point that contain those days, asks `metering.days` for the values of now, and records a correction for each day whose value differs from the one in the statement, whether that was an estimate or a reading (D-25; [all kinds](../month.md#readings-that-arrive-after-sending)). A day corrected by hand arrives the same way. The statement and the sent file stay as they are.
 
 A waiting import is taken up again in two ways, both by publishing its event once more:
 
@@ -156,8 +156,8 @@ Two later steps are possible, and neither is prepared further than this:
 
 ## Where the rest is settled
 
-- Units, precision, and what a day is: [Data](data.md). Tables and fields: the `data.md` of each module. The checks on readings: [Checks on readings](../modules/metering/readings.md#checks-on-readings). The fields of a profile: [Device profiles](../modules/ingestion/device-profiles.md). The states of an import: [Files](../modules/ingestion/files.md#states-of-an-import).
-- How a missing day is estimated and a difference settled: [Calculation](../modules/periods/calculation.md), [Closing and correcting](../modules/periods/closing.md). The spike copied days as the old journal does, only to have a number.
+- Units, precision, and what a day is: [Data](data.md). Tables and fields: the `data.md` of each module. The checks on readings: [Checks on readings](../numbers.md#checks). The fields of a profile: [Device profiles](../modules/ingestion/device-profiles.md). The states of an import: [Files](../month.md#reading-the-file).
+- How a missing day is estimated and a difference settled: [Numbers](../numbers.md#days-without-readings). The spike copied days as the old journal does, only to have a number.
 - How the PDF is made: [ADR-0009](../../adr/0009-pdf-from-the-excel-file.md).
 - Addresses, and why they keep the module's name: [API](api.md).
 - What the subscription counts and what its limit stops: [Subscription](../modules/accounts/subscription.md). Which facts are recorded: [What is recorded](../modules/accounts/record-of-changes.md#what-is-recorded).

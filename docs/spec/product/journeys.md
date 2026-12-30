@@ -1,31 +1,9 @@
 # Journeys
 
-Summary: five journeys through the product, step by step, with the real files.
-Read this when: you build a step of one and want to know what comes before and after it, or you check whether a document leaves a step out.
+Summary: three journeys through the product, step by step, with the real files. The month itself is in [A month](../month.md).
+Read this when: you write `first-day`, `new-meter` or `hard-months`, or build a step of one before that.
 
-The examples are the sample building with its one meter, an Эльф-03, whose periods end on the 23rd (D-17). The first two assume that its October journal was made on the platform, with the same estimates the old one has.
-
-## A month, from the export to the sent journal
-
-The period is 24 October to 23 November 2026.
-
-1. On 23 November the journal keeper opens the overview of the month. It lists the periods that need them, problems first. This building still waits for readings.
-2. They drop the meter's file into the window, with the files of other buildings if they like. The platform finds the meter by its serial number. Nobody chooses a model.
-3. The file has 34 days, 20 October to 22 November. The platform takes them; that `10/20/2026` is followed by `10/21/2026` proves the order of day and month. It shows the days with something to look at. The fall in volume from 247.0 to 75.6 m³ within two days in November is a real change of mode and raises no alarm.
-4. Four days of the file, 20 to 23 October, belong to the journal already sent. Two are the same as there, the 22nd and 23rd are not. They come first: the [next journey](#readings-that-arrive-after-sending).
-5. 23 November has no readings. It repeats the 22nd, 3.41 Gcal, and is marked as an estimate (D-16).
-6. The keeper looks through the month, sees which fields of the form are empty, and closes the period, which is possible from its last day on (D-32). The figures are now frozen.
-7. They download the PDF and the Excel file, have the paper signed, deliver it, and mark the journal as sent (D-20). Later they mark it as accepted, or as returned with the reason.
-
-## Readings that arrive after sending
-
-The October journal went out with estimates for 22 and 23 October: 5.69 Gcal and 588.3 m³.
-
-1. The November file brings the real days: 5.59 Gcal and 539.5 m³.
-2. The platform prepares a corrected October journal, with the two days as measured, and shows old and new side by side. The journal that was sent stays as it was.
-3. The keeper checks the corrected journal, closes it, has it signed, delivers it and marks it as sent (D-25). Until then the November period can't be closed. Had October been closed and not yet sent, the corrected journal would take its place.
-4. November opens with October's corrected closing reading: 194.31 Gcal, not 194.41.
-5. Had later journals been sent already, each would get a corrected version too, because its opening and closing readings change. Whatever else changes a printed number of a sent journal goes the same way: a day corrected by hand, another cause of lost hours, a journal the supplier returned.
+The examples are the sample building with its one meter, an Эльф-03, whose periods end on the 23rd (D-17).
 
 ## An organisation, from sign-up to its first journal
 

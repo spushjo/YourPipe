@@ -132,7 +132,7 @@ Mean heat of a day with real readings and hours worked, and its change from the 
 
 ## Typing slips and the checks
 
-What if a person types a day and slips once? On the 340 days of both files with heat and hours, each of the six typed values was changed in every way of four kinds: two neighbouring digits swapped, one digit off by one, one digit left out, the decimal point left out. That makes 25 789 slips, each counted alike. Then the [checks](../spec/modules/metering/readings.md#checks-on-readings) that refuse or ask were applied, without `repeated_day` and `total_restarted`. Without a slip none of them fires.
+What if a person types a day and slips once? On the 340 days of both files with heat and hours, each of the six typed values was changed in every way of four kinds: two neighbouring digits swapped, one digit off by one, one digit left out, the decimal point left out. That makes 25 789 slips, each counted alike. Then the [checks](../spec/numbers.md#checks) that refuse or ask were applied, without `repeated_day` and `total_restarted`. Without a slip none of them fires.
 
 | Slip | Stopped | | Value | Stopped |
 | --- | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ A wrong heat that passes is off by at most 0.33 Gcal. The next digit counts most
 
 ## Candidates for further checks
 
-How often a further check would have asked, counted on 30 December 2026 on the 332 days of the journal in their order (19 of them copies) and on the 34 of the export. The [checks we have](../spec/modules/metering/readings.md#checks-on-readings) say nothing on any of them, except `repeated_day` on the 19 copies.
+How often a further check would have asked, counted on 30 December 2026 on the 332 days of the journal in their order (19 of them copies) and on the 34 of the export. The [checks we have](../spec/numbers.md#checks) say nothing on any of them, except `repeated_day` on the 19 copies.
 
 | Check | Journal | Export |
 | --- | --- | --- |

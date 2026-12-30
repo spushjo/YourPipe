@@ -49,7 +49,7 @@ Memberships are read with every request and never cached. So whoever is removed 
 A person removes their own account with their password. It is refused with `accounts.last_administrator` while they are the only administrator of an active organisation: they name another one or close it first. Then:
 
 - the email, password, sessions and links are erased, memberships end, a stored card is deleted at the provider and here, and renewal stops. What was paid goes on covering its organisations until the paid date, and then the usual 14 days run for them;
-- the name stays, but only in the records of organisations they belonged to, so that a number typed by hand still leads to a person (principle 4 of the [product](../../product/overview.md#the-promise)). It goes with the data of the last such organisation; if there was none, it goes at once. The organisation answers for its journals, and we keep them on its behalf. **To be checked by the lawyer of D-24.**
+- the name stays, but only in the records of organisations they belonged to, so that a number typed by hand still leads to a person (principle 4 of the [product](../../README.md#the-promise)). It goes with the data of the last such organisation; if there was none, it goes at once. The organisation answers for its journals, and we keep them on its behalf. **To be checked by the lawyer of D-24.**
 
 The email can be used for a new account afterwards. It is a new user, without the old memberships. A trial is given once per user (D-26), so a person can get a second one this way. That is accepted: the platform keeps no list of erased addresses.
 

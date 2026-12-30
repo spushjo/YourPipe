@@ -27,6 +27,7 @@
    "hours_worked": "143.98",
    "hours_lost": "0.02"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "72.17",
    "return_temperature": "68.15",
@@ -149,22 +150,23 @@
    "hours_worked": "27346.98"
   },
   "closing": {
-   "supply_volume": "180072.2",
-   "return_volume": "178578.8",
-   "supply_mass": "8074.83",
-   "return_mass": "8088.73",
-   "heat": "3196.61",
+   "supply_volume": "180071.76",
+   "return_volume": "178578.4",
+   "supply_mass": "8074.42",
+   "return_mass": "8088.35",
+   "heat": "3196.63",
    "hours_worked": "27922.98"
   },
   "totals": {
-   "supply_volume": "6030.9",
-   "return_volume": "5998.6",
-   "supply_mass": "5876.23",
-   "return_mass": "5884.36",
-   "heat": "69.45",
+   "supply_volume": "6030.46",
+   "return_volume": "5998.2",
+   "supply_mass": "5875.82",
+   "return_mass": "5883.98",
+   "heat": "69.47",
    "hours_worked": "576",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "75.95",
    "return_temperature": "62.02",
@@ -173,7 +175,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "69.45",
+  "period_heat": "69.47",
   "days": [
    {
     "day": "2025-09-30",
@@ -530,35 +532,43 @@
    {
     "day": "2025-10-22",
     "source": "estimate",
-    "copied_from": "2025-10-20",
+    "estimated_from": [
+     "2025-10-19",
+     "2025-10-20",
+     "2025-10-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "112.8",
-    "return_volume": "111.2",
-    "supply_mass": "109.83",
-    "return_mass": "109.79",
-    "flow_difference": "1.6",
-    "supply_temperature": "76.97",
-    "return_temperature": "51.65",
-    "temperature_difference": "25.32",
-    "heat": "2.79"
+    "supply_volume": "114.13",
+    "return_volume": "112.5",
+    "supply_mass": "111.14",
+    "return_mass": "111.07",
+    "flow_difference": "1.63",
+    "supply_temperature": "76.79",
+    "return_temperature": "51.55",
+    "temperature_difference": "25.24",
+    "heat": "2.81"
    },
    {
     "day": "2025-10-23",
     "source": "estimate",
-    "copied_from": "2025-10-21",
+    "estimated_from": [
+     "2025-10-19",
+     "2025-10-20",
+     "2025-10-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "115.9",
-    "return_volume": "114.2",
-    "supply_mass": "112.86",
-    "return_mass": "112.73",
-    "flow_difference": "1.7",
-    "supply_temperature": "76.76",
-    "return_temperature": "51.89",
-    "temperature_difference": "24.87",
+    "supply_volume": "114.13",
+    "return_volume": "112.5",
+    "supply_mass": "111.14",
+    "return_mass": "111.07",
+    "flow_difference": "1.63",
+    "supply_temperature": "76.79",
+    "return_temperature": "51.55",
+    "temperature_difference": "25.24",
     "heat": "2.81"
    }
   ]
@@ -567,30 +577,31 @@
   "first_day": "2025-10-24",
   "last_day": "2025-11-23",
   "opening": {
-   "supply_volume": "180072.2",
-   "return_volume": "178578.8",
-   "supply_mass": "8074.83",
-   "return_mass": "8088.73",
-   "heat": "3196.61",
+   "supply_volume": "180071.76",
+   "return_volume": "178578.4",
+   "supply_mass": "8074.42",
+   "return_mass": "8088.35",
+   "heat": "3196.63",
    "hours_worked": "27922.98"
   },
   "closing": {
-   "supply_volume": "183882.8",
-   "return_volume": "182328.3",
-   "supply_mass": "11778.64",
-   "return_mass": "11790.06",
-   "heat": "3299.72",
+   "supply_volume": "183893.14",
+   "return_volume": "182338.62",
+   "supply_mass": "11788.66",
+   "return_mass": "11800.19",
+   "heat": "3299.86",
    "hours_worked": "28666.98"
   },
   "totals": {
-   "supply_volume": "3810.6",
-   "return_volume": "3749.5",
-   "supply_mass": "3703.81",
-   "return_mass": "3701.33",
-   "heat": "103.11",
+   "supply_volume": "3821.38",
+   "return_volume": "3760.22",
+   "supply_mass": "3714.24",
+   "return_mass": "3711.84",
+   "heat": "103.23",
    "hours_worked": "744",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "79.43",
    "return_temperature": "51.82",
@@ -599,7 +610,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "103.11",
+  "period_heat": "103.23",
   "days": [
    {
     "day": "2025-10-24",
@@ -1036,70 +1047,86 @@
    {
     "day": "2025-11-20",
     "source": "estimate",
-    "copied_from": "2025-11-16",
+    "estimated_from": [
+     "2025-11-17",
+     "2025-11-18",
+     "2025-11-19"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "115.7",
-    "return_volume": "113.6",
-    "supply_mass": "112.34",
-    "return_mass": "112.24",
-    "flow_difference": "2.1",
-    "supply_temperature": "81.31",
-    "return_temperature": "50.05",
-    "temperature_difference": "31.26",
-    "heat": "3.52"
+    "supply_volume": "126.47",
+    "return_volume": "124.33",
+    "supply_mass": "122.78",
+    "return_mass": "122.74",
+    "flow_difference": "2.14",
+    "supply_temperature": "81.49",
+    "return_temperature": "51.77",
+    "temperature_difference": "29.72",
+    "heat": "3.64"
    },
    {
     "day": "2025-11-21",
     "source": "estimate",
-    "copied_from": "2025-11-17",
+    "estimated_from": [
+     "2025-11-17",
+     "2025-11-18",
+     "2025-11-19"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "128.2",
-    "return_volume": "126",
-    "supply_mass": "124.44",
-    "return_mass": "124.37",
-    "flow_difference": "2.2",
-    "supply_temperature": "81.76",
-    "return_temperature": "52.07",
-    "temperature_difference": "29.69",
-    "heat": "3.7"
+    "supply_volume": "126.47",
+    "return_volume": "124.33",
+    "supply_mass": "122.78",
+    "return_mass": "122.74",
+    "flow_difference": "2.14",
+    "supply_temperature": "81.49",
+    "return_temperature": "51.77",
+    "temperature_difference": "29.72",
+    "heat": "3.64"
    },
    {
     "day": "2025-11-22",
     "source": "estimate",
-    "copied_from": "2025-11-18",
+    "estimated_from": [
+     "2025-11-17",
+     "2025-11-18",
+     "2025-11-19"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "138.8",
-    "return_volume": "136.6",
-    "supply_mass": "134.81",
-    "return_mass": "134.77",
-    "flow_difference": "2.2",
-    "supply_temperature": "80.92",
-    "return_temperature": "53.11",
-    "temperature_difference": "27.81",
-    "heat": "3.76"
+    "supply_volume": "126.47",
+    "return_volume": "124.33",
+    "supply_mass": "122.78",
+    "return_mass": "122.74",
+    "flow_difference": "2.14",
+    "supply_temperature": "81.49",
+    "return_temperature": "51.77",
+    "temperature_difference": "29.72",
+    "heat": "3.64"
    },
    {
     "day": "2025-11-23",
     "source": "estimate",
-    "copied_from": "2025-11-19",
+    "estimated_from": [
+     "2025-11-17",
+     "2025-11-18",
+     "2025-11-19"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "112.4",
-    "return_volume": "110.4",
-    "supply_mass": "109.1",
-    "return_mass": "109.07",
-    "flow_difference": "2",
-    "supply_temperature": "81.8",
-    "return_temperature": "50.14",
-    "temperature_difference": "31.66",
-    "heat": "3.46"
+    "supply_volume": "126.47",
+    "return_volume": "124.33",
+    "supply_mass": "122.78",
+    "return_mass": "122.74",
+    "flow_difference": "2.14",
+    "supply_temperature": "81.49",
+    "return_temperature": "51.77",
+    "temperature_difference": "29.72",
+    "heat": "3.64"
    }
   ]
  },
@@ -1107,30 +1134,31 @@
   "first_day": "2025-11-24",
   "last_day": "2025-12-23",
   "opening": {
-   "supply_volume": "183882.8",
-   "return_volume": "182328.3",
-   "supply_mass": "11778.64",
-   "return_mass": "11790.06",
-   "heat": "3299.72",
+   "supply_volume": "183893.14",
+   "return_volume": "182338.62",
+   "supply_mass": "11788.66",
+   "return_mass": "11800.19",
+   "heat": "3299.86",
    "hours_worked": "28666.98"
   },
   "closing": {
-   "supply_volume": "188118.8",
-   "return_volume": "186481.8",
-   "supply_mass": "15877.41",
-   "return_mass": "15885.59",
-   "heat": "3432.05",
+   "supply_volume": "188096.98",
+   "return_volume": "186460.46",
+   "supply_mass": "15856.5",
+   "return_mass": "15864.78",
+   "heat": "3431.5",
    "hours_worked": "29386.98"
   },
   "totals": {
-   "supply_volume": "4236",
-   "return_volume": "4153.5",
-   "supply_mass": "4098.77",
-   "return_mass": "4095.53",
-   "heat": "132.33",
+   "supply_volume": "4203.84",
+   "return_volume": "4121.84",
+   "supply_mass": "4067.84",
+   "return_mass": "4064.59",
+   "heat": "131.64",
    "hours_worked": "720",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "85.39",
    "return_temperature": "53.39",
@@ -1139,7 +1167,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "132.33",
+  "period_heat": "131.64",
   "days": [
    {
     "day": "2025-11-24",
@@ -1592,36 +1620,44 @@
    {
     "day": "2025-12-22",
     "source": "estimate",
-    "copied_from": "2025-12-20",
+    "estimated_from": [
+     "2025-12-19",
+     "2025-12-20",
+     "2025-12-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "179.3",
-    "return_volume": "175.4",
-    "supply_mass": "172.64",
-    "return_mass": "172.5",
-    "flow_difference": "3.9",
-    "supply_temperature": "93.58",
-    "return_temperature": "59.53",
-    "temperature_difference": "34.05",
-    "heat": "5.9"
+    "supply_volume": "154.77",
+    "return_volume": "151.17",
+    "supply_mass": "148.99",
+    "return_mass": "148.83",
+    "flow_difference": "3.6",
+    "supply_temperature": "93.8",
+    "return_temperature": "56.87",
+    "temperature_difference": "36.93",
+    "heat": "5.46"
    },
    {
     "day": "2025-12-23",
     "source": "estimate",
-    "copied_from": "2025-12-21",
+    "estimated_from": [
+     "2025-12-19",
+     "2025-12-20",
+     "2025-12-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "162.4",
-    "return_volume": "158.6",
-    "supply_mass": "156.27",
-    "return_mass": "156.1",
-    "flow_difference": "3.8",
-    "supply_temperature": "94.45",
-    "return_temperature": "57.99",
-    "temperature_difference": "36.46",
-    "heat": "5.71"
+    "supply_volume": "154.77",
+    "return_volume": "151.17",
+    "supply_mass": "148.99",
+    "return_mass": "148.83",
+    "flow_difference": "3.6",
+    "supply_temperature": "93.8",
+    "return_temperature": "56.87",
+    "temperature_difference": "36.93",
+    "heat": "5.46"
    }
   ]
  },
@@ -1629,30 +1665,31 @@
   "first_day": "2025-12-24",
   "last_day": "2026-01-23",
   "opening": {
-   "supply_volume": "188118.8",
-   "return_volume": "186481.8",
-   "supply_mass": "15877.41",
-   "return_mass": "15885.59",
-   "heat": "3432.05",
+   "supply_volume": "188096.98",
+   "return_volume": "186460.46",
+   "supply_mass": "15856.5",
+   "return_mass": "15864.78",
+   "heat": "3431.5",
    "hours_worked": "29386.98"
   },
   "closing": {
-   "supply_volume": "192391.2",
-   "return_volume": "190644.6",
-   "supply_mass": "19979.5",
-   "return_mass": "19985.9",
-   "heat": "3601.37",
+   "supply_volume": "192369.39",
+   "return_volume": "190623.25",
+   "supply_mass": "19958.58",
+   "return_mass": "19965.09",
+   "heat": "3600.81",
    "hours_worked": "30130.5"
   },
   "totals": {
-   "supply_volume": "4272.4",
-   "return_volume": "4162.8",
-   "supply_mass": "4102.09",
+   "supply_volume": "4272.41",
+   "return_volume": "4162.79",
+   "supply_mass": "4102.08",
    "return_mass": "4100.31",
-   "heat": "169.32",
+   "heat": "169.31",
    "hours_worked": "743.52",
    "hours_lost": "0.48"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "97.12",
    "return_temperature": "55.96",
@@ -1661,7 +1698,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "169.32",
+  "period_heat": "169.31",
   "days": [
    {
     "day": "2025-12-24",
@@ -2120,53 +2157,65 @@
    {
     "day": "2026-01-21",
     "source": "estimate",
-    "copied_from": "2026-01-18",
+    "estimated_from": [
+     "2026-01-18",
+     "2026-01-19",
+     "2026-01-20"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "119.7",
-    "return_volume": "116.1",
-    "supply_mass": "114.6",
-    "return_mass": "114.62",
-    "flow_difference": "3.6",
-    "supply_temperature": "101.37",
-    "return_temperature": "51.8",
-    "temperature_difference": "49.57",
-    "heat": "5.7"
+    "supply_volume": "120.57",
+    "return_volume": "117.03",
+    "supply_mass": "115.44",
+    "return_mass": "115.48",
+    "flow_difference": "3.54",
+    "supply_temperature": "101.17",
+    "return_temperature": "52.87",
+    "temperature_difference": "48.3",
+    "heat": "5.59"
    },
    {
     "day": "2026-01-22",
     "source": "estimate",
-    "copied_from": "2026-01-19",
+    "estimated_from": [
+     "2026-01-18",
+     "2026-01-19",
+     "2026-01-20"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "115.9",
-    "return_volume": "112.5",
-    "supply_mass": "110.96",
-    "return_mass": "111.02",
-    "flow_difference": "3.4",
-    "supply_temperature": "101.31",
-    "return_temperature": "52.65",
-    "temperature_difference": "48.66",
-    "heat": "5.42"
+    "supply_volume": "120.57",
+    "return_volume": "117.03",
+    "supply_mass": "115.44",
+    "return_mass": "115.48",
+    "flow_difference": "3.54",
+    "supply_temperature": "101.17",
+    "return_temperature": "52.87",
+    "temperature_difference": "48.3",
+    "heat": "5.59"
    },
    {
     "day": "2026-01-23",
     "source": "estimate",
-    "copied_from": "2026-01-20",
+    "estimated_from": [
+     "2026-01-18",
+     "2026-01-19",
+     "2026-01-20"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "126.1",
-    "return_volume": "122.5",
-    "supply_mass": "120.77",
-    "return_mass": "120.8",
-    "flow_difference": "3.6",
-    "supply_temperature": "100.84",
-    "return_temperature": "54.15",
-    "temperature_difference": "46.69",
-    "heat": "5.66"
+    "supply_volume": "120.57",
+    "return_volume": "117.03",
+    "supply_mass": "115.44",
+    "return_mass": "115.48",
+    "flow_difference": "3.54",
+    "supply_temperature": "101.17",
+    "return_temperature": "52.87",
+    "temperature_difference": "48.3",
+    "heat": "5.59"
    }
   ]
  },
@@ -2174,30 +2223,31 @@
   "first_day": "2026-01-24",
   "last_day": "2026-02-23",
   "opening": {
-   "supply_volume": "192391.2",
-   "return_volume": "190644.6",
-   "supply_mass": "19979.5",
-   "return_mass": "19985.9",
-   "heat": "3601.37",
+   "supply_volume": "192369.39",
+   "return_volume": "190623.25",
+   "supply_mass": "19958.58",
+   "return_mass": "19965.09",
+   "heat": "3600.81",
    "hours_worked": "30130.5"
   },
   "closing": {
-   "supply_volume": "196692.3",
-   "return_volume": "194842.2",
-   "supply_mass": "24119.9",
-   "return_mass": "24123.37",
-   "heat": "3762.57",
+   "supply_volume": "196660.06",
+   "return_volume": "194810.48",
+   "supply_mass": "24088.87",
+   "return_mass": "24092.42",
+   "heat": "3761.88",
    "hours_worked": "30874.5"
   },
   "totals": {
-   "supply_volume": "4301.1",
-   "return_volume": "4197.6",
-   "supply_mass": "4140.4",
-   "return_mass": "4137.47",
-   "heat": "161.2",
+   "supply_volume": "4290.67",
+   "return_volume": "4187.23",
+   "supply_mass": "4130.29",
+   "return_mass": "4127.33",
+   "heat": "161.07",
    "hours_worked": "744",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "94",
    "return_temperature": "54.72",
@@ -2206,7 +2256,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "161.2",
+  "period_heat": "161.07",
   "days": [
    {
     "day": "2026-01-24",
@@ -2691,19 +2741,23 @@
    {
     "day": "2026-02-23",
     "source": "estimate",
-    "copied_from": "2026-02-22",
+    "estimated_from": [
+     "2026-02-20",
+     "2026-02-21",
+     "2026-02-22"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "155.1",
-    "return_volume": "152",
-    "supply_mass": "149.73",
-    "return_mass": "149.72",
-    "flow_difference": "3.1",
-    "supply_temperature": "89.89",
-    "return_temperature": "56.47",
-    "temperature_difference": "33.42",
-    "heat": "5.02"
+    "supply_volume": "144.67",
+    "return_volume": "141.63",
+    "supply_mass": "139.62",
+    "return_mass": "139.58",
+    "flow_difference": "3.04",
+    "supply_temperature": "90.35",
+    "return_temperature": "55.37",
+    "temperature_difference": "34.98",
+    "heat": "4.89"
    }
   ]
  },
@@ -2711,30 +2765,31 @@
   "first_day": "2026-02-24",
   "last_day": "2026-03-23",
   "opening": {
-   "supply_volume": "196692.3",
-   "return_volume": "194842.2",
-   "supply_mass": "24119.9",
-   "return_mass": "24123.37",
-   "heat": "3762.57",
+   "supply_volume": "196660.06",
+   "return_volume": "194810.48",
+   "supply_mass": "24088.87",
+   "return_mass": "24092.42",
+   "heat": "3761.88",
    "hours_worked": "30874.5"
   },
   "closing": {
-   "supply_volume": "200267.7",
-   "return_volume": "198341",
-   "supply_mass": "27570.49",
-   "return_mass": "27575.5",
-   "heat": "3891.34",
+   "supply_volume": "200229.49",
+   "return_volume": "198303.35",
+   "supply_mass": "27533.6",
+   "return_mass": "27538.69",
+   "heat": "3890.58",
    "hours_worked": "31546.5"
   },
   "totals": {
-   "supply_volume": "3575.4",
-   "return_volume": "3498.8",
-   "supply_mass": "3450.59",
-   "return_mass": "3452.13",
-   "heat": "128.77",
+   "supply_volume": "3569.43",
+   "return_volume": "3492.87",
+   "supply_mass": "3444.73",
+   "return_mass": "3446.27",
+   "heat": "128.7",
    "hours_worked": "672",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "90.11",
    "return_temperature": "52.76",
@@ -2743,7 +2798,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "128.77",
+  "period_heat": "128.7",
   "days": [
    {
     "day": "2026-02-24",
@@ -3180,19 +3235,23 @@
    {
     "day": "2026-03-23",
     "source": "estimate",
-    "copied_from": "2026-03-22",
+    "estimated_from": [
+     "2026-03-20",
+     "2026-03-21",
+     "2026-03-22"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "125.9",
-    "return_volume": "123.9",
-    "supply_mass": "122.43",
-    "return_mass": "122.4",
-    "flow_difference": "2",
-    "supply_temperature": "79.02",
-    "return_temperature": "50.37",
-    "temperature_difference": "28.65",
-    "heat": "3.51"
+    "supply_volume": "119.93",
+    "return_volume": "117.97",
+    "supply_mass": "116.57",
+    "return_mass": "116.54",
+    "flow_difference": "1.96",
+    "supply_temperature": "79.76",
+    "return_temperature": "50.26",
+    "temperature_difference": "29.5",
+    "heat": "3.44"
    }
   ]
  },
@@ -3224,6 +3283,7 @@
    "hours_worked": "487.52",
    "hours_lost": "184.48"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "72.71",
    "return_temperature": "67.96",
@@ -3729,22 +3789,23 @@
    "hours_worked": "655.52"
   },
   "closing": {
-   "supply_volume": "13423.991",
-   "return_volume": "13430.115",
-   "supply_mass": "12589.75",
-   "return_mass": "12628.43",
-   "heat": "68.251",
+   "supply_volume": "13434.291",
+   "return_volume": "13440.415",
+   "supply_mass": "12599.63",
+   "return_mass": "12638.35",
+   "heat": "68.311",
    "hours_worked": "1373.42"
   },
   "totals": {
-   "supply_volume": "7752",
-   "return_volume": "7752",
-   "supply_mass": "7565.8",
-   "return_mass": "7581.89",
-   "heat": "27.4",
+   "supply_volume": "7762.3",
+   "return_volume": "7762.3",
+   "supply_mass": "7575.68",
+   "return_mass": "7591.81",
+   "heat": "27.46",
    "hours_worked": "717.9",
    "hours_lost": "2.1"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "73.05",
    "return_temperature": "69.42",
@@ -3753,7 +3814,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "27.4",
+  "period_heat": "27.46",
   "days": [
    {
     "day": "2026-06-23",
@@ -4243,19 +4304,23 @@
    {
     "day": "2026-07-22",
     "source": "estimate",
-    "copied_from": "2026-07-21",
+    "estimated_from": [
+     "2026-07-19",
+     "2026-07-20",
+     "2026-07-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "252.5",
-    "return_volume": "252",
-    "supply_mass": "246.53",
-    "return_mass": "246.49",
+    "supply_volume": "262.8",
+    "return_volume": "262.3",
+    "supply_mass": "256.41",
+    "return_mass": "256.41",
     "flow_difference": "0.5",
-    "supply_temperature": "72.43",
-    "return_temperature": "69.33",
-    "temperature_difference": "3.1",
-    "heat": "0.77"
+    "supply_temperature": "73.57",
+    "return_temperature": "70.36",
+    "temperature_difference": "3.21",
+    "heat": "0.83"
    }
   ]
  },
@@ -4263,30 +4328,31 @@
   "first_day": "2026-07-23",
   "last_day": "2026-08-23",
   "opening": {
-   "supply_volume": "13423.991",
-   "return_volume": "13430.115",
-   "supply_mass": "12589.75",
-   "return_mass": "12628.43",
-   "heat": "68.251",
+   "supply_volume": "13434.291",
+   "return_volume": "13440.415",
+   "supply_mass": "12599.63",
+   "return_mass": "12638.35",
+   "heat": "68.311",
    "hours_worked": "1373.42"
   },
   "closing": {
-   "supply_volume": "19722.191",
-   "return_volume": "19719.215",
-   "supply_mass": "18718.13",
-   "return_mass": "18764.88",
-   "heat": "96.761",
+   "supply_volume": "19740.921",
+   "return_volume": "19738.145",
+   "supply_mass": "18736.29",
+   "return_mass": "18783.29",
+   "heat": "96.851",
    "hours_worked": "2140.89"
   },
   "totals": {
-   "supply_volume": "6298.2",
-   "return_volume": "6289.1",
-   "supply_mass": "6128.38",
-   "return_mass": "6136.45",
-   "heat": "28.51",
+   "supply_volume": "6306.63",
+   "return_volume": "6297.73",
+   "supply_mass": "6136.66",
+   "return_mass": "6144.94",
+   "heat": "28.54",
    "hours_worked": "767.47",
    "hours_lost": "0.53"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "76.54",
    "return_temperature": "69.87",
@@ -4295,7 +4361,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "28.51",
+  "period_heat": "28.54",
   "days": [
    {
     "day": "2026-07-23",
@@ -4816,19 +4882,23 @@
    {
     "day": "2026-08-23",
     "source": "estimate",
-    "copied_from": "2026-08-22",
+    "estimated_from": [
+     "2026-08-20",
+     "2026-08-21",
+     "2026-08-22"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "60.7",
-    "return_volume": "60.2",
-    "supply_mass": "59.27",
-    "return_mass": "59.26",
-    "flow_difference": "0.5",
-    "supply_temperature": "72.19",
-    "return_temperature": "57.71",
-    "temperature_difference": "14.48",
-    "heat": "0.86"
+    "supply_volume": "69.13",
+    "return_volume": "68.83",
+    "supply_mass": "67.55",
+    "return_mass": "67.75",
+    "flow_difference": "0.3",
+    "supply_temperature": "71.32",
+    "return_temperature": "58.05",
+    "temperature_difference": "13.27",
+    "heat": "0.89"
    }
   ]
  },
@@ -4836,30 +4906,31 @@
   "first_day": "2026-08-24",
   "last_day": "2026-09-23",
   "opening": {
-   "supply_volume": "19722.191",
-   "return_volume": "19719.215",
-   "supply_mass": "18718.13",
-   "return_mass": "18764.88",
-   "heat": "96.761",
+   "supply_volume": "19740.921",
+   "return_volume": "19738.145",
+   "supply_mass": "18736.29",
+   "return_mass": "18783.29",
+   "heat": "96.851",
    "hours_worked": "2140.89"
   },
   "closing": {
-   "supply_volume": "25709.891",
-   "return_volume": "25695.815",
-   "supply_mass": "24569.65",
-   "return_mass": "24624.71",
-   "heat": "130.721",
+   "supply_volume": "25749.581",
+   "return_volume": "25735.785",
+   "supply_mass": "24608.3",
+   "return_mass": "24663.66",
+   "heat": "130.761",
    "hours_worked": "2884.89"
   },
   "totals": {
-   "supply_volume": "5987.7",
-   "return_volume": "5976.6",
-   "supply_mass": "5851.52",
-   "return_mass": "5859.83",
-   "heat": "33.96",
+   "supply_volume": "6008.66",
+   "return_volume": "5997.64",
+   "supply_mass": "5872.01",
+   "return_mass": "5880.37",
+   "heat": "33.91",
    "hours_worked": "744",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "70.79",
    "return_temperature": "63.46",
@@ -4868,7 +4939,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "33.96",
+  "period_heat": "33.91",
   "days": [
    {
     "day": "2026-08-24",
@@ -5337,36 +5408,44 @@
    {
     "day": "2026-09-22",
     "source": "estimate",
-    "copied_from": "2026-09-20",
+    "estimated_from": [
+     "2026-09-19",
+     "2026-09-20",
+     "2026-09-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "272.6",
-    "return_volume": "271.9",
-    "supply_mass": "266.35",
-    "return_mass": "266.37",
-    "flow_difference": "0.7",
-    "supply_temperature": "71.23",
-    "return_temperature": "66.64",
-    "temperature_difference": "4.59",
-    "heat": "1.24"
+    "supply_volume": "255.13",
+    "return_volume": "254.47",
+    "supply_mass": "249.29",
+    "return_mass": "249.31",
+    "flow_difference": "0.66",
+    "supply_temperature": "71.15",
+    "return_temperature": "66.45",
+    "temperature_difference": "4.7",
+    "heat": "1.17"
    },
    {
     "day": "2026-09-23",
     "source": "estimate",
-    "copied_from": "2026-09-21",
+    "estimated_from": [
+     "2026-09-19",
+     "2026-09-20",
+     "2026-09-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "216.7",
-    "return_volume": "216",
-    "supply_mass": "211.74",
-    "return_mass": "211.71",
-    "flow_difference": "0.7",
+    "supply_volume": "255.13",
+    "return_volume": "254.47",
+    "supply_mass": "249.29",
+    "return_mass": "249.31",
+    "flow_difference": "0.66",
     "supply_temperature": "71.15",
-    "return_temperature": "65.75",
-    "temperature_difference": "5.4",
-    "heat": "1.15"
+    "return_temperature": "66.45",
+    "temperature_difference": "4.7",
+    "heat": "1.17"
    }
   ]
  },
@@ -5374,19 +5453,19 @@
   "first_day": "2026-09-24",
   "last_day": "2026-10-05",
   "opening": {
-   "supply_volume": "25709.891",
-   "return_volume": "25695.815",
-   "supply_mass": "24569.65",
-   "return_mass": "24624.71",
-   "heat": "130.721",
+   "supply_volume": "25749.581",
+   "return_volume": "25735.785",
+   "supply_mass": "24608.3",
+   "return_mass": "24663.66",
+   "heat": "130.761",
    "hours_worked": "2884.89"
   },
   "closing": {
-   "supply_volume": "30087.491",
-   "return_volume": "30079.615",
-   "supply_mass": "28835.54",
-   "return_mass": "28905.87",
-   "heat": "146.221",
+   "supply_volume": "30127.181",
+   "return_volume": "30119.585",
+   "supply_mass": "28874.19",
+   "return_mass": "28944.82",
+   "heat": "146.261",
    "hours_worked": "3170.35"
   },
   "totals": {
@@ -5398,6 +5477,7 @@
    "hours_worked": "285.46",
    "hours_lost": "2.54"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "75.3",
    "return_temperature": "71.58",
@@ -5620,30 +5700,31 @@
   "first_day": "2026-10-06",
   "last_day": "2026-10-23",
   "opening": {
-   "supply_volume": "30087.491",
-   "return_volume": "30079.615",
-   "supply_mass": "28835.54",
-   "return_mass": "28905.87",
-   "heat": "146.221",
+   "supply_volume": "30127.181",
+   "return_volume": "30119.585",
+   "supply_mass": "28874.19",
+   "return_mass": "28944.82",
+   "heat": "146.261",
    "hours_worked": "3170.35"
   },
   "closing": {
-   "supply_volume": "35583.891",
-   "return_volume": "35560.815",
-   "supply_mass": "34190.67",
-   "return_mass": "34274.55",
-   "heat": "194.411",
+   "supply_volume": "35624.941",
+   "return_volume": "35602.345",
+   "supply_mass": "34230.68",
+   "return_mass": "34314.95",
+   "heat": "194.261",
    "hours_worked": "3602.35"
   },
   "totals": {
-   "supply_volume": "5496.4",
-   "return_volume": "5481.2",
-   "supply_mass": "5355.13",
-   "return_mass": "5368.68",
-   "heat": "48.19",
+   "supply_volume": "5497.76",
+   "return_volume": "5482.76",
+   "supply_mass": "5356.49",
+   "return_mass": "5370.13",
+   "heat": "48",
    "hours_worked": "432",
    "hours_lost": "0"
   },
+  "settlements": [],
   "means": {
    "supply_temperature": "75.91",
    "return_temperature": "67.07",
@@ -5652,7 +5733,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "48.19",
+  "period_heat": "48",
   "days": [
    {
     "day": "2026-10-06",
@@ -5913,36 +5994,44 @@
    {
     "day": "2026-10-22",
     "source": "estimate",
-    "copied_from": "2026-10-20",
+    "estimated_from": [
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "296",
-    "return_volume": "294.6",
-    "supply_mass": "288.48",
-    "return_mass": "288.78",
-    "flow_difference": "1.4",
-    "supply_temperature": "75.45",
-    "return_temperature": "65.54",
-    "temperature_difference": "9.91",
-    "heat": "2.88"
+    "supply_volume": "294.83",
+    "return_volume": "293.63",
+    "supply_mass": "287.27",
+    "return_mass": "287.71",
+    "flow_difference": "1.2",
+    "supply_temperature": "75.84",
+    "return_temperature": "66.3",
+    "temperature_difference": "9.54",
+    "heat": "2.75"
    },
    {
     "day": "2026-10-23",
     "source": "estimate",
-    "copied_from": "2026-10-21",
+    "estimated_from": [
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21"
+    ],
     "status": [],
     "hours_worked": "24",
     "hours_lost": "0",
-    "supply_volume": "292.3",
-    "return_volume": "291.1",
-    "supply_mass": "284.7",
-    "return_mass": "285.19",
+    "supply_volume": "294.83",
+    "return_volume": "293.63",
+    "supply_mass": "287.27",
+    "return_mass": "287.71",
     "flow_difference": "1.2",
-    "supply_temperature": "76.39",
-    "return_temperature": "66.57",
-    "temperature_difference": "9.82",
-    "heat": "2.81"
+    "supply_temperature": "75.84",
+    "return_temperature": "66.3",
+    "temperature_difference": "9.54",
+    "heat": "2.75"
    }
   ]
  }

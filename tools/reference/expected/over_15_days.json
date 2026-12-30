@@ -2,19 +2,19 @@
  "first_day": "2026-10-06",
  "last_day": "2026-10-23",
  "opening": {
-  "supply_volume": "30087.491",
-  "return_volume": "30079.615",
-  "supply_mass": "28835.54",
-  "return_mass": "28905.87",
-  "heat": "146.221",
+  "supply_volume": "30127.181",
+  "return_volume": "30119.585",
+  "supply_mass": "28874.19",
+  "return_mass": "28944.82",
+  "heat": "146.261",
   "hours_worked": "3170.35"
  },
  "closing": {
-  "supply_volume": "30801.391",
-  "return_volume": "30791.815",
-  "supply_mass": "29531.12",
-  "return_mass": "29603.3",
-  "heat": "152.191",
+  "supply_volume": "30841.081",
+  "return_volume": "30831.785",
+  "supply_mass": "29569.77",
+  "return_mass": "29642.25",
+  "heat": "152.231",
   "hours_worked": "3218.35"
  },
  "totals": {
@@ -26,6 +26,7 @@
   "hours_worked": "48",
   "hours_lost": "0"
  },
+ "settlements": [],
  "means": {
   "supply_temperature": "75.88",
   "return_temperature": "67.35",

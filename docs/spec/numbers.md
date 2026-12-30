@@ -1,0 +1,166 @@
+# Numbers
+
+Summary: how a meter's readings become the figures of a journal: which value counts, missing days, mass, sums, means, running totals, the settlement of an estimate, rounding, and the checks.
+Read this when: you compute, store, compare or show any figure, or one differs from what somebody expected.
+
+Residents pay by these figures. Every number here is computed from the customer's files by `tools/reference/`, whose results in `tools/reference/expected/` are what the product must match exactly, not within a tolerance. "Our choice" marks a rule that has no other source. "The methodology" is order 99/пр.
+
+## Units and rounding
+
+Heat is in Gcal, volume in m³, mass in t, temperature in °C, time in hours. Decimal numbers stay decimal from the file to the paper; a binary fraction turns 67.07 into 67.069999999999993.
+
+Rounding is half away from zero and happens only here:
+
+1. the density, to 0.01 kg/m³, and the mass of a day, to 0.01 t;
+2. each value of an estimated day, to 0.01 (D-16);
+3. a mean of the period and the correction for lost hours, to 0.01, as the last step;
+4. any number when it is printed or shown, to 0.01.
+
+Everything else is exact: sums and running totals are taken over unrounded values and carried on unrounded. Mass is rounded per day so that a supplier with a calculator gets our total from the printed days (our choice).
+
+## What a day is
+
+- The date the meter prints: the row `10/21/2026 0:00` is 21 October. The sample's journal reads it so; nobody who knows the device has confirmed it. A wrong guess would shift every period by one day.
+- A day has 24 hours. Hours lost are 24 minus the hours worked.
+- "Today" is the date in the organisation's time zone, for the sample Vladivostok. It decides from when a period can be closed, never a figure.
+
+## Which value counts
+
+Every value a day ever had is kept, with its origin. Nothing is overwritten.
+
+- Between two files the one uploaded later counts (D-31), also if it was read first.
+- A keeper may type a missing day or correct a wrong one, always with a reason: heat, both volumes, both temperatures and the hours, all six (D-31). A typed day counts like a reading and is marked "вручную". To guess, there is the estimate.
+- If a file has another value for a typed day, the keeper chooses, and until then the typed one counts and the period stays open (D-31). A file that says the same asks nothing, and the day stays marked as typed. A value the keeper had before them when they typed is not asked about again.
+- A typed value can be taken back, with a reason. Then the file's counts again, or the day is missing.
+- If somebody else changed the day meanwhile, nothing is saved and the new value is shown.
+
+## A day on which the meter stood still
+
+A line with 0 hours worked is a reading, whatever else in it is empty (D-44): its heat and volumes are 0, its temperatures stay empty if they were. It is never estimated. In October 2026 an estimate would have invented 2.75 Gcal for each such day. It leads to the question for the cause of the lost hours, which comes with `hard-months`.
+
+## Days without readings
+
+D-16, a default until a supplier answers Q-01; days inside a period D-43.
+
+A **full day** has a real or typed reading, 24 hours of work, and water that flowed. Only full days feed an estimate, never another estimate. They may lie in the neighbouring period of the same meter, never further away and never at another meter.
+
+- **At the end of what is known:** each missing day is the mean of the last three full days before the gap. If there are only one or two, their mean.
+- **With full days on both sides:** each missing day is the mean of the nearest full day before and the nearest after.
+- With no full day before the gap, nothing is estimated and a person types the day.
+- The mean is taken for every value, masses and temperatures too. An estimated day has 24 hours, no status codes and no cause, and carries the mark "расчёт" and the days it was made from.
+- Only days up to today can be missing; later ones are empty.
+- At most 15 days of a period are estimated. Above that see [When a person must enter the supplier's heat](modules/periods/calculation.md#when-a-person-must-enter-the-suppliers-heat).
+
+<!-- BEGIN GENERATED: october -->
+| October 2026 | Heat, Gcal | Supply, m³ | Supply, t | t1, °C |
+| --- | --- | --- | --- | --- |
+| 19.10 read | 2.57 | 296.20 | 288.63 | 75.67 |
+| 20.10 read | 2.88 | 296.00 | 288.48 | 75.45 |
+| 21.10 read | 2.81 | 292.30 | 284.70 | 76.39 |
+| **22.10 and 23.10, each: the mean** | **2.75** | **294.83** | **287.27** | **75.84** |
+
+Sixteen days read give 42.50 Gcal, the period 48.00. If 12 and 13 October were missing as well, each would be 2.60, the mean of the 11th and the 14th; the meter read 2.59 and 2.53.
+<!-- END GENERATED -->
+
+How far this misses, tried by hiding the last real days of each sheet. The three ways differ less than the supplier's habit may matter, so the way is a setting of the supplier's form; repeating the last days is the other choice.
+
+<!-- BEGIN GENERATED: estimate-error -->
+| Last days hidden | The mean of the last three full days | Repeating the last days | The mean of the period |
+| --- | --- | --- | --- |
+| 1 | 9.0 % | 8.6 % | 15.7 % |
+| 2 | 9.6 % | 9.5 % | 14.3 % |
+| 3 | 8.3 % | 8.6 % | 13.0 % |
+| 4 | 7.3 % | 6.9 % | 12.7 % |
+<!-- END GENERATED -->
+
+**No weather in the estimate.** For single days it makes the error [two to four times as large](../research/readings-quality.md#estimating-a-missing-day).
+
+## Mass
+
+D-19, a default until a supplier objects (Q-06). The Эльф-03 measures cubic metres, and the old journals print them under "тонны" unchanged (E-06). The mass of a day is its volume times the density of water at that day's temperature in the same pipe (point 22 of the methodology), supply with t1, return with t2. A mass that a meter records itself is printed as recorded: `new-meter`.
+
+Density in kg/m³ for t from 0 to 150 °C, after G. S. Kell (J. Chem. Eng. Data 20, 1975, 97, equation 16). The methodology names no table, so the formula is our choice:
+
+> ρ = (999.83952 + 16.945176 t − 7.9870401·10⁻³ t² − 46.170461·10⁻⁶ t³ + 105.56302·10⁻⁹ t⁴ − 280.54253·10⁻¹² t⁵) ÷ (1 + 16.879850·10⁻³ t)
+
+<!-- BEGIN GENERATED: density -->
+| Temperature, °C | Density, kg/m³ |
+| --- | --- |
+| 0 | 999.84 |
+| 20 | 998.20 |
+| 50 | 988.04 |
+| 65.54 | 980.26 |
+| 75.45 | 974.58 |
+| 90 | 965.32 |
+| 105.41 | 954.41 |
+| 150 | 916.83 |
+<!-- END GENERATED -->
+
+<!-- BEGIN GENERATED: mass-example -->
+21 October 2026: 292.3 m³ at 76.39 °C is 284.70 t; 291.1 m³ at 66.57 °C is 285.19 t. Over all 13 sheets 63 523.1 m³ of supply is 61 748.37 t, 2.8 % less than the old journal's tonnes.
+<!-- END GENERATED -->
+
+## Sums and means
+
+- **Sums** of heat, volumes, masses, hours worked and hours lost go over all days of the period, estimated ones included.
+- **Means** of t1, t2, t1 − t2 and V1 − V2 are plain means over the days with a real or typed reading on which water flowed (D-34, a default until a supplier answers Q-21). Estimated days, days with 0 hours and days without flow are left out. The mean difference is the mean of the daily differences. Without such a day the mean is empty, not 0. The old sheets counted empty rows as 0: 42.70 °C in October instead of 75.91 (E-03).
+
+## Running totals and the heat of the period
+
+- **Closing reading = opening reading + sum of the days + [settlement](#settling-an-estimate)**, for heat, both volumes, both masses and hours worked.
+- The first period opens with the typed readings and 0 t, every other one with the closing reading of the one before.
+- **The heat of the period** is the sum of the days, plus the settlement, plus the correction for lost hours. That correction is shown apart and is not part of the closing reading, so that the reading stays comparable with the meter (D-33, a default until a supplier answers Q-20). In this journey it is 0; its formula is in [Lost hours and their cause](modules/periods/calculation.md#lost-hours-and-their-cause).
+- The total is what the building took at the meter. A supplier may add losses in the pipe from the contract, so never call it the amount billed.
+
+## Settling an estimate
+
+D-41, a default until a supplier answers Q-24. When it happens is in [A month](month.md#readings-that-arrive-after-sending); the figures of October stand there too.
+
+> settlement = sum of the real readings − sum of the estimates, over the days of earlier closed periods of this meter that were estimated in their newest version, have a reading now, and stand in no earlier settlement
+
+- It is taken for heat, both volumes, both masses and hours worked. All of it enters the sums, never only the heat.
+- It is computed anew as long as the period is open, and frozen when it is closed.
+- It enters no mean and no estimate, and it isn't a day.
+- Real readings that equal the estimate are a settlement of 0.00 and are shown, because the supplier was told that they were missing.
+
+So the closing reading of November is the same whether October is settled by the line or closed anew.
+
+## Checks
+
+A check finds a reading that can't be right. It never changes a value. **Refuse:** the line of a file is not taken, a typed day is not saved. **Ask:** the value counts, and the period stays open until a keeper confirms it with a note or corrects it. **Note:** it is shown.
+
+| Check | | Fires when | Why |
+| --- | --- | --- | --- |
+| `hours_range` | refuse | hours below 0 or above 24 | |
+| `negative` | refuse | heat or a volume below 0 | a sum would hide it |
+| `temperature_range` | refuse | below 0 or above 150 °C, on a day with hours | the density holds from 0 to 150 °C; the sample has 18.30 to 105.41 |
+| `future_day` | refuse | the day is after the day of the upload | the meter's clock, or day and month exchanged |
+| `heat_mismatch` | ask | heat differs from supply mass × (t1 − t2) ÷ 1000 by more than 3 % **and** 0.03 Gcal | a wrong column, unit or digit. Only for a closed system (D-45); if nobody knows which it is, the check is silent |
+| `mass_balance` | ask, note | the masses of the two pipes differ by more than 4 % of the supply; above 2 % a note | the methodology (points 92 and 115) lets a supplier throw out the period [if more comes back than two flow meters can err](../research/readings-quality.md#our-checks-tried-on-real-days) |
+| `heat_without_hours` | ask | 0 hours, but heat or a volume above 0 | |
+| `repeated_day` | ask | heat above 0, and heat, volumes and temperatures equal to those of one of the 31 days before | a copied day: all 19 of the sample, and no real one (E-01) |
+
+The limits are [our own trial](../research/readings-quality.md#our-checks-tried-on-real-days) on one closed building. An answer holds for the day's values and is asked again only when they change.
+
+<!-- BEGIN GENERATED: heat-check -->
+Over 338 days with readings and heat the largest difference is 0.03 Gcal (16.01.2026: meter 6.43, computed 6.4) and the largest share 2.2 % (04.08.2026: 0.82 against 0.8). On 09.11.2026 it is 0.01 Gcal (3.2 against 3.19). On 11.11.2026 it is 0 Gcal (2.68 against 2.68).
+
+More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most, and less by 0.70 % at most: `mass_balance` asks on 0 days and notes 0.
+
+| If a profile | `heat_mismatch` asks on, of 338 days | Then |
+| --- | --- | --- |
+| is right | 0 |  |
+| takes GJ for Gcal | 338 | 21 October 2026 would be 11.76 against 2.8 |
+| exchanges t1 and t2 | 338 |  |
+| exchanges V1 and V2 | 14 | on the other days nothing notices, `mass_balance` neither: whoever makes a profile has to look at the titles |
+<!-- END GENERATED -->
+
+**What must stay quiet.** From 9 to 11 November 2026 the volume falls from 247.0 to 75.6 m³ a day while the heat stays near 3 Gcal: a real change of mode. A check on jumps of volume would reject good days, so there is none. A temperature difference below 3 °C is summer, not an error.
+
+## Proof against the old journal
+
+The scripts make the 13 periods of the customer's workbook by these rules and compare each printed cell. Every difference is explained by a finding of [the evidence](../discovery/evidence.md#what-is-wrong-in-the-journal), and each rule broken on purpose is noticed. The table is in [Comparison](modules/periods/comparison.md). Whoever changes a rule here changes the script first.
+
+## Not here
+
+Causes of lost hours, failed and replaced meters and the supplier's figure: `hard-months`, until then [Calculation](modules/periods/calculation.md). Running totals in a file, which make an exact share out of a gap (D-43), recorded masses, open systems, meters read by hand (D-47): `new-meter`.

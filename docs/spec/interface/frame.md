@@ -43,7 +43,7 @@ The numbers of the bell and beside "Файлы" are asked for with each change o
 
 ### What is not saved yet
 
-The browser keeps a request that got no answer or an `internal` as long as the page of the product is open; sending it twice [does no harm](../system/api.md#repeating-a-request) (my own choice, so that no change is lost without a word).
+The browser keeps a request that got no answer or an `internal` as long as the page of the product is open; sending it twice [does no harm](../invariants.md#a-repeat) (my own choice, so that no change is lost without a word).
 
 - **No connection:** the request is sent again by itself as soon as there is one, and every 5 seconds until then. That is what "Введённое сохранится" promises.
 - **Any other failure** waits for "Повторить".

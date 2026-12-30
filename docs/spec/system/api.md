@@ -17,20 +17,9 @@ Each module's requests and errors are in its own `api.md`. Once a module is buil
 
 **A field that is missing, too long or not of its type** is always `platform.invalid`, in every module: `data` has the `field`, the `problem` (`missing`, `too_long`, `too_short`, `format`, `unknown`) and the `limit`. The interface puts the text beside the field. A module has a code of its own only where one of its rules is broken, such as a day outside the period.
 
-### Ids of others
+### A role that is missing
 
-An id of another organisation is answered exactly like one that doesn't exist: `not_found`, with the code of the thing, such as `metering.point`. In a list it is simply not there. In a request that names an organisation, a foreign one gives `accounts.organisation`.
-
-**A role that is missing.** Whoever has the role of a request in none of their organisations gets `platform.forbidden`, and so does everybody but a platform administrator on the requests marked PA. Whoever has it only in another organisation gets `not_found`, because a request sees only the organisations in which the user has its role ([ADR-0007](../../adr/0007-users-and-organisations.md#decision)).
-
-### Repeating a request
-
-Every request may be sent twice, because a connection breaks after the work was done:
-
-- a `POST` that stores something carries an `id` made by the client (UUIDv7). The second one finds the row and answers with it as it is now;
-- with a taken id that belongs to something else, the answer is `not_found`, and nothing changes ([ADR-0007](../../adr/0007-users-and-organisations.md#decision));
-- `PUT`, `PATCH` and `DELETE` have the same result the second time. Something that is gone already answers like the first time;
-- **a mailed link is the exception:** it works once, and the second request answers `accounts.link_expired`. The page then offers to sign in, because the first may have done its work.
+Whoever has the role of a request in none of their organisations gets `platform.forbidden`, and so does everybody but a platform administrator on the requests marked PA. Whoever has it only in another organisation gets `not_found`, because a request sees only the organisations in which the user has its role ([ADR-0007](../../adr/0007-users-and-organisations.md#decision)).
 
 ### Long lists
 

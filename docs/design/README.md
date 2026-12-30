@@ -28,7 +28,7 @@ One folder for each group of pages. Its list says which state each picture shows
 | Pictures | Show | Specified in |
 | --- | --- | --- |
 | [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [The month](../spec/interface/month.md) |
-| [A period](screens/period/README.md) | the days, one day, closing, a correction, the journal and its marks | [A period](../spec/interface/period.md) |
+| [A period](screens/period/README.md) | the days, one day, closing, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
 | [Files](screens/files/README.md) | the list, an import and what it waits for | [Files](../spec/interface/other-pages.md#files) |
 | [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/interface/other-pages.md#buildings-and-meters) |
 | [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Organisation](../spec/interface/other-pages.md#organisation) |

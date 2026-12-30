@@ -2,30 +2,31 @@
  "first_day": "2026-10-06",
  "last_day": "2026-10-23",
  "opening": {
-  "supply_volume": "30087.491",
-  "return_volume": "30079.615",
-  "supply_mass": "28835.54",
-  "return_mass": "28905.87",
-  "heat": "146.221",
-  "hours_worked": "3170.35"
+  "supply_volume": "30087.5",
+  "return_volume": "30079.62",
+  "supply_mass": "0",
+  "return_mass": "0",
+  "heat": "146.22",
+  "hours_worked": "3170.46"
  },
  "closing": {
-  "supply_volume": "35535.091",
-  "return_volume": "35514.715",
-  "supply_mass": "34143.68",
-  "return_mass": "34230.09",
-  "heat": "194.311",
-  "hours_worked": "3602.35"
+  "supply_volume": "35535.1",
+  "return_volume": "35514.72",
+  "supply_mass": "5308.14",
+  "return_mass": "5324.22",
+  "heat": "194.29",
+  "hours_worked": "3602.46"
  },
  "totals": {
   "supply_volume": "5447.6",
   "return_volume": "5435.1",
   "supply_mass": "5308.14",
   "return_mass": "5324.22",
-  "heat": "48.09",
+  "heat": "48.07",
   "hours_worked": "432",
   "hours_lost": "0"
  },
+ "settlements": [],
  "means": {
   "supply_temperature": "75.72",
   "return_temperature": "66.69",
@@ -34,7 +35,7 @@
  },
  "correction": "0",
  "supplier_heat": null,
- "period_heat": "48.09",
+ "period_heat": "48.07",
  "days": [
   {
    "day": "2026-10-06",
@@ -290,7 +291,7 @@
    "supply_temperature": "76.39",
    "return_temperature": "66.57",
    "temperature_difference": "9.82",
-   "heat": "2.81"
+   "heat": "2.79"
   },
   {
    "day": "2026-10-22",

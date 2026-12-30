@@ -124,7 +124,7 @@ Confidence: high.
 Source: Barchard's laboratory, University of Nevada, [Data checking](https://img.faculty.unlv.edu/lab/newsletter/issue3/data-checking/), its own summary of studies from 2011 on; [our test](../discovery/evidence.md#typing-slips-and-the-checks).
 What it says: about 1 % of values typed once were wrong. Looking over them again left as many errors, typing them twice removed nearly all.
 For us: a typed day has six values, so at that rate about one day in 17 holds an error. We tried 25 789 single slips on the 340 days with heat. The planned checks stop 50 % of them: every lost decimal point, 71 % of swapped digits, 40 % of digits off by one. A wrong heat that slips through is off by at most 0.33 Gcal. Wrong hours pass in 59 % of cases, and hours decide about the correction.
-Do: no typing twice, because these days are few. Show beside the field what volume and temperatures give, and the values of the days around it. Run the checks on "Сохранить" and put the question into the form, not on the period afterwards. Say in words what the typed hours mean: "20 ч из 24, 4 ч потеряно". No check on jumps from day to day: [the rule against it](../spec/modules/metering/readings.md#checks-on-readings) has a good reason, and seeing the neighbours does the job.
+Do: no typing twice, because these days are few. Show beside the field what volume and temperatures give, and the values of the days around it. Run the checks on "Сохранить" and put the question into the form, not on the period afterwards. Say in words what the typed hours mean: "20 ч из 24, 4 ч потеряно". No check on jumps from day to day: [the rule against it](../spec/numbers.md#checks) has a good reason, and seeing the neighbours does the job.
 Confidence: high for our test; medium for the 1 %, which comes from data in psychology. Every slip counted alike, although people make some more often.
 
 **Keep the neighbours in sight while one day is edited.**
@@ -173,7 +173,7 @@ Do: **For the owner:** in "Не отправлены" let several be ticked: one
 Confidence: high for the count. That journals are handed over in one pile is a guess; ask.
 
 **The corrected journal makes closing at once the exception.**
-Source: [Making and sending](../spec/modules/journals/making-and-sending.md#closing-a-period-and-making-its-journal), the blocker `journals.earlier_unsent`, from D-25; E-01.
+Source: [Making and sending](../spec/month.md#closing), the blocker `journals.earlier_unsent`, from D-25; E-01.
 What it says: once a sent October has changed, November can't be closed until the corrected October is marked as sent.
 For us: 10 of 13 sheets end in estimated days, so real readings will change about three journals in four, or 38 of 50. The evening then has two parts with a signature and a trip to the supplier between them. The second research found that the trade [settles the difference inside the next report](people-and-alternatives.md#the-last-days-of-the-month) instead. This is a second reason for it, from the keeper's side.
 Do: **For the owner:** decide D-25 with this number in mind. If it stays, let November be closed when the corrected October is closed, not when it is sent: its closing reading is final by then. Both papers can then go to the supplier together. Also allow closing corrected periods several at once.

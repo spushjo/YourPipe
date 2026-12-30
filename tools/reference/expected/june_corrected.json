@@ -26,6 +26,7 @@
   "hours_worked": "488",
   "hours_lost": "184"
  },
+ "settlements": [],
  "means": {
   "supply_temperature": "72.71",
   "return_temperature": "67.96",
