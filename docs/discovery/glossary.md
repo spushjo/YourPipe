@@ -89,7 +89,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 
 ## From the research
 
-Proposals from [the research on metering rules](../research/metering-rules.md), until the specification settles them.
+Proposals from the research on [metering rules](../research/metering-rules.md) and on [people and alternatives](../research/people-and-alternatives.md), until the specification settles them.
 
 | Russian | Meaning | Name |
 | --- | --- | --- |
@@ -103,6 +103,9 @@ Proposals from [the research on metering rules](../research/metering-rules.md), 
 | Срок снятия показаний | The days on which housing law has the building meter read, the 23rd to the 25th | reading window |
 | Норматив потребления | The heat per square metre that is billed when no meter counts | norm |
 | Досчёт | Heat some suppliers add for the days from the reading to the end of the month | top-up |
+| Диспетчеризация | Fetching the archives of meters through modems, as a service or a program | remote reading |
+| Обслуживающая организация, сервисная компания | Who looks after metering units for others and often hands in their journals | service company |
+| Небаланс масс | Supply mass minus return mass, in per cent of the supply mass | mass balance |
 
 ## Status codes seen
 
