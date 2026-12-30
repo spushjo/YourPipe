@@ -78,18 +78,33 @@ The rows on causes, lost hours, the supplier's heat and splits belong to `hard-m
 
 ### What changed
 
-Against the last journal of the period that was sent: one line for each day and each sum whose printed figure differs, in the order of the paper.
+Against the last journal of the period that was sent: only what is printed otherwise, each on its own line, in this order.
 
-- `22.10.2026 (расчёт → показания): Q 2,75 → 2,78 Гкал; V1 294,83 → 271,90 м³; …`. The words in brackets only if the day's origin changed. If nothing else did, `значения те же` follows.
-- Then `На конец: …`, `За период: …`, and `Тепло за период всего: 48,00 → 48,07 Гкал.`
-- `Показания за период не изменились.` after a journal that was returned for its contract data.
+1. `Последний день периода: 23.10.2026 → 20.10.2026.` Days that left the period have no line.
+2. The days: `22.10.2026 (расчёт → показания): Q 2,75 → 2,78 Гкал; V1 294,83 → 271,90 м³; …`. The words in brackets only if the day's origin changed. If nothing else did, `значения те же` follows. Another cause of lost hours has a line after its day.
+3. The sums, which are rows 9, 10 and 11 of the paper, so `За период` includes the settlement. Then the line for the earlier month, the correction for lost hours, the supplier's heat, and the heat of the period.
+4. `Показания за период не изменились.` if there is none of these, as after a journal that was returned for its contract data.
+
+A line names its quantities in the order Q, V1, V2, М1, М2, t1, t2, Тш, Тн. V1 − V2, dt and the means are left out, because they follow from the others (our choice).
+
+November was sent with the line for October, and then October is corrected (made up). No day of November changes:
+
+<!-- BEGIN GENERATED: what-changed -->
+```text
+На начало: Q 194,22 → 194,29 Гкал; V1 35 585,26 → 35 535,10 м³; V2 35 562,38 → 35 514,72 м³; М1 5 356,49 → 5 308,14 т; М2 5 370,13 → 5 324,22 т.
+На конец: Q 287,35 → 287,33 Гкал.
+За период: Q 93,13 → 93,04 Гкал; V1 6 117,27 → 6 167,43 м³; V2 6 059,77 → 6 107,43 м³; М1 5 956,74 → 6 005,09 т; М2 5 953,12 → 5 999,03 т.
+Перерасчёт за прошлый период: +0,09 → 0,00 Гкал.
+Тепло за период всего: 93,13 → 93,04 Гкал.
+```
+<!-- END GENERATED -->
 
 ## The files
 
 - **Excel and PDF of every journal** (D-12, D-20), made together from one filled workbook ([ADR-0009](../adr/0009-pdf-from-the-excel-file.md)), so that they can't differ. The form is one A4 page, the explanations follow on their own.
 - Cells hold values, not formulas: the file is what was signed. Numbers are numbers and days are dates, so that the supplier can add them up.
 - The workbook is **built from an empty file**, not from an old journal. Deleted sheets leave their texts inside, and each sheet of the sample carries eight days of another table (E-09): somebody else's data would be sent along.
-- Dates need the explicit format `DD.MM.YYYY`. Excel's own short date came out as `10/5/2026` in the PDF.
+- Dates need the explicit format `DD.MM.YYYY`, numbers `[$-419]0.00`, because the PDF is made on a system that isn't Russian. Excel's own short date came out as `10/5/2026`, and a plain `0.00` as `2.76`, beside `2,75` on the second sheet.
 - No person's name in the file's properties.
 - Name: `Журнал ул. Барбюса 18 2026-10 (06.10–23.10) 19503113.pdf`: address, month, days, meter; a corrected one ends in ` исправленный 1`.
 - The form is a template with values put into it, not a page drawn in code, because a second form follows (D-12). What a template can say is in `new-meter`.
@@ -108,6 +123,7 @@ Every cell of B1 to U58 and every line of the second sheet, with `tools/referenc
 | --- | --- |
 | `form_october.json`, `form_november.json` | October as sent on 24 October, and November with the settlement |
 | `form_october_corrected.json` | October corrected on 24 November, because the file has another value for the 21st (made up) |
+| `form_november_corrected.json` | November corrected on 25 November, because October was |
 | `form_october_shortened.json` | October corrected because the meter ended on the 20th: `hard-months` |
 | `form_june.json`, `form_june_corrected.json`, `form_supplier_heat.json`, `form_failed_16_days.json` | causes, a typed day, the supplier's heat: `hard-months` |
 
@@ -116,4 +132,3 @@ They hold numbers, dates, marks and lines. Texts such as the address come from t
 ## Not known
 
 - What this supplier says to the settlement line, the tonnes that suddenly are tonnes, and the plain means: Q-24, Q-06, Q-21.
-- Whether row 50, which is lower than the others in the sample, still leaves everything on one page. Try it with the first PDF.

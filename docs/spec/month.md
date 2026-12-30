@@ -44,10 +44,10 @@ Lost hours: 0.12 on 26.10.2026, below the hour that asks for a cause.
 
 ## Reading the file
 
-The keeper gives a file and nothing else: no building, no model, no dates. What a file may be is in [Files from outside](operations/proxy-and-limits.md#files-from-outside). Errors arise [on the way from the meter](../research/readings-quality.md#how-others-do-it), not in it, so the right meter and the right day come first.
+The keeper gives only a file: no building, model or dates. What a file may be is in [Files from outside](operations/proxy-and-limits.md#files-from-outside).
 
-1. **The meter is found by the number inside the file**, `Эльф (19503113)` in its first line, never by the file's name. If no meter has this number, nothing is taken. The file waits, says why, and is read by itself once the meter is there.
-2. **Columns are found by their titles** in the second line:
+1. **The meter is found by the number inside the file**, `Эльф (19503113)` in its first line, never by the file's name. If no meter has it, the file waits, says why, and is read by itself once the meter is there.
+2. **Columns are found by their titles**, here in the second line:
 
 | Title | Is | Title | Is |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The keeper gives a file and nothing else: no building, no model, no dates. What 
 
    `Vc`, `Наработка_2` and `Причина ненаработки_2` belong to [a separate water meter](../research/readings-quality.md#files-of-other-meters) (Q-15). They are not read.
 3. **Day and month.** The same program writes `10/20/2026` or `20.10.2026`, and `11/5/2026` alone can be either. The order that fits most lines counts; if two fit equally, the one in which more lines follow each other day by day. If that doesn't decide, as with a single line, the keeper chooses.
-4. **Good lines are taken although others are bad.** A bad line is named with its number, its text and the place at fault, and its day counts as missing. A line is bad if a value is missing or no number, if its day can't be read, if two lines give one day different values, or if a [check](numbers.md#checks) refuses it. A line with 0 hours of work is never bad: [the meter stood still](numbers.md#a-day-on-which-the-meter-stood-still) (D-44).
+4. **Whatever [can be read](numbers.md#from-a-cell-to-a-value) is taken**, however it is written, and good lines although others are bad. A line is bad if a value or its day can't be read, if two lines give one day different values, or if a [check](numbers.md#checks) refuses it. It is named with its number, text and fault, and its day is missing until completed. A line with 0 hours of work is never bad: [the meter stood still](numbers.md#a-day-on-which-the-meter-stood-still) (D-44).
 5. **Nothing is taken** if more than half of the lines are bad or most days stand on several lines, as in an hourly archive (our choice). The file waits and says why.
 6. **The same file again changes nothing.** Between two files with the same day the one uploaded later counts (D-31), whichever was read first.
 
@@ -69,7 +69,7 @@ Result: 34 readings, 20.10.2026 to 22.11.2026, heat 100.80 Gcal, supply 7 167.20
 
 In 10 of the sample's 13 sheets the file ended one to four days too early (E-01), and [no law provides for estimating](../research/metering-rules.md#reading-window-deadline-and-missing-days) days that merely weren't read. So the page offers three ways, in this order, and the keeper picks (D-16, a default until a supplier answers Q-01):
 
-1. **A newer file.** Say from which day on the meter has the missing days: from the day after the period's last. Never insist: some walk to a basement for it.
+1. **A newer file.** Say from which day on the meter has the missing days, the day after the period's last, and whether that is before the due day. Never insist: some walk to a basement for it.
 2. **An earlier end** (D-17, a default until the contract answers Q-03). The keeper gives a reason. The next period starts the day after and keeps its own end; both must have 1 to 34 days, the rows of the form. The period keeps the name of its month.
 3. **The estimate** stands in the open period from the start, marked. Closing with it is the choice, so the closing dialog names the days and their heat.
 
@@ -80,10 +80,10 @@ All of it is shown at once, with its days and the way out.
 | Open until | Source |
 | --- | --- |
 | the period's last day has come | D-32 |
-| the meter's earlier period is closed | our choice: the opening reading comes from there |
+| the meter's earlier period is closed and needs no closing anew | our choice: the opening reading comes from there |
 | a day that has no reading, and no [full day](numbers.md#days-without-readings) to estimate it from, is typed | D-16 |
 | the keeper has chosen, where a typed value and a file's differ, here or in the period before | D-31 |
-| every [check](numbers.md#checks) that asks is answered: the value is right, with a note, or it is corrected | our choice |
+| every [check](numbers.md#checks) that asks is answered: right, with a note, or corrected. Also for days outside the period that the settlement or an estimate uses | our choice |
 | each day with more than 1 lost hour has a cause: `hard-months`. None in this journey | D-18 |
 | a corrected journal for the period before is marked as sent | D-25 |
 | a returned journal of the period before is replaced | our choice |
@@ -94,12 +94,12 @@ All of it is shown at once, with its days and the way out.
 
 1. **What the keeper saw is what is closed.** If a figure has changed since, nothing is closed and the new ones are shown.
 2. Closing freezes every day with its source, all totals, the line for the earlier month, and what the paper says about building, meter and contract. The journal is made from that and never computed again.
-3. Closing and making the journal is one action for the keeper. If making the files fails, the period stays closed, and they can be asked for again.
+3. Closing and making the journal is one action. If the files fail, the period stays closed, and they can be asked for again.
 4. The next period opens with the unrounded closing reading. The old sheets typed it anew and lost hours (E-08).
 
 ## Readings that arrive after sending
 
-The estimate was right to within 0.09 Gcal, and nobody should have to sign October twice for that. [The trade settles it like this](../research/people-and-alternatives.md#the-last-days-of-the-month).
+The estimate missed by 0.09 Gcal, and nobody should sign October twice for that. [The trade settles it like this](../research/people-and-alternatives.md#the-last-days-of-the-month).
 
 1. **What was sent never changes** (D-25).
 2. **A real reading in place of an estimate becomes a line in the next journal of the same meter** (D-41, a default until a supplier answers Q-24). It needs no action and holds nothing up. The next period opens with the reading the sent journal closed with.
@@ -166,7 +166,7 @@ November 3.00 Gcal a day, October 2.67: +13 %.
 
 **Job:** answer "where does this number come from?", and type or correct a day.
 
-**Must be visible:** the origin of what counts, in one sentence: file, line, who uploaded it and when; or who typed it and why; or which days an estimate is the mean of. Below, every earlier value with its origin. While somebody types: the days before and after, and what volume and temperatures give as heat. The [checks](numbers.md#checks) run on saving.
+**Must be visible:** the origin of what counts, in one sentence: file, line, who uploaded it and when; or who typed it and why; or which days an estimate is the mean of. In a closed period, value and origin stay as closed, with what is known now beside them. Below, every earlier value with its origin. While somebody types: the days before and after, and what volume and temperatures give as heat. The [checks](numbers.md#checks) run on saving.
 
 **Good when** of ten slips planted by dictation nine are noticed before the day is saved. The checks alone [stop about half](../discovery/evidence.md#candidates-for-further-checks).
 
@@ -200,8 +200,8 @@ Each part ends with something one can see and a file in `tools/reference/expecte
 | 2. A whole month | the two missing days are estimated, the period is closed, November opens | `october.json` |
 | 3. The paper | Excel and PDF of October, marked as sent | `form_october.json` |
 | 4. The next month | November's archive goes in; the line for October; closing | `readings_export.json`, `november.json`, `form_november.json` |
-| 5. What goes wrong | bad lines, an unknown meter, day or month, a typed day against a file, a check that asks, an earlier end | `october_gap_inside.json`, `heat_check.json` |
-| 6. Corrections | October sent, then another value for the 21st | `october_corrected.json`, `november_after_corrected.json`, `form_october_corrected.json`; without sending, `october_remade.json`, `november_after_remade.json` |
+| 5. What goes wrong | an untidy file, bad lines, an unknown meter, day or month, a typed day against a file, a check that asks, an earlier end | `export_messy.csv`, `october_gap_inside.json`, `heat_check.json` |
+| 6. Corrections | October sent, then another value for the 21st | `october_corrected.json`, `november_after_corrected.json`, `form_october_corrected.json`, `form_november_corrected.json`; without sending, `october_remade.json`, `november_after_remade.json` |
 
 ## Not here
 

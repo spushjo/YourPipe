@@ -91,7 +91,8 @@ def changes(old: Period, new: Period) -> list[str]:
             out.append(f"{date(a.day)}{why}: {found or 'значения те же'}.")
         if a.counting_cause() != b.counting_cause():
             out.append(f"{date(a.day)}: причина потери часов: {' → '.join(CAUSES[c][1] if c else 'нет' for c in (a.counting_cause(), b.counting_cause()))}.")
-    sums = [("На начало", old.opening.get, new.opening.get), ("На конец", old.closing().get, new.closing().get), ("За период", lambda q: old.total(q) if q not in ("t1", "t2") else None, lambda q: new.total(q) if q not in ("t1", "t2") else None)]
+    row_11 = lambda p: lambda q: None if q in ("t1", "t2") else p.total(q) + (p.settlement(q) if q in CHAIN.values() else 0)  # noqa: E731  closing minus opening, as the paper has it
+    sums = [("На начало", old.opening.get, new.opening.get), ("На конец", old.closing().get, new.closing().get), ("За период", row_11(old), row_11(new))]
     out += [f"{name}: {found}." for name, a, b in sums if (found := differ(a, b))]
     if old.settlement("heat") != new.settlement("heat"):
         out.append(f"Перерасчёт за прошлый период: {signed(old.settlement('heat'))} → {signed(new.settlement('heat'))} Гкал.")

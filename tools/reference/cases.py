@@ -151,6 +151,20 @@ def history() -> str:
     return "\n".join(lines) + "\n"
 
 
+def messy() -> str:
+    """Made up: the 34 days of the meter's file, each cell written in another way that can still be read in only one. It must give readings_export.json."""
+    dates = [lambda d: d.isoformat(), lambda d: f"{d:%d.%m.%Y}", lambda d: f"{d:%d.%m.%y}", lambda d: str((d - dt.date(1899, 12, 30)).days), lambda d: f"{d:%d.%m.%Y} 0:00:01"]
+    comma = lambda x: text(x).replace(".", ",")  # noqa: E731
+    numbers = [comma, lambda x: f" {comma(x)}\u00a0", lambda x: f"'{comma(x)}", lambda x: f"{x:.3f}".replace(".", ",")]
+    units = {"heat": " Гкал", "v1": " м³", "v2": " м3", "t1": " °C", "t2": "°C"}
+    lines = ["Выгрузка за октябрь и ноябрь;;;;;;;", "", "Архив прибора: Эльф (19503113). Посуточный архив;;;;;;;", "дата;Причина  ненаработки;НАРАБОТКА;Q1_под ;V1 под;V1_обр;Т1_под;Т1_обр"]  # the last two begin with a Cyrillic letter
+    for i, r in enumerate(export()):
+        cells = [numbers[(i + k) % 4](getattr(r, q)) + (unit if (i + k) % 5 == 0 else "") for k, (q, unit) in enumerate(units.items())]
+        hours = f"{int(r.hours)}:00" if i % 3 == 0 and r.hours == int(r.hours) else comma(r.hours)
+        lines.append(";".join([dates[i % 5](r.day), ";".join(r.status).join('""') if r.status else "OK", hours, *cells]))
+    return "\n".join([*lines, f"Итого;;;{comma(sum(r.heat for r in export()))};;;;"]) + "\n"
+
+
 def estimate_error() -> list[dict]:
     """How far three ways to estimate miss: hide the last one to four real days of each sheet, estimate them, compare the heat."""
     made, out = journals(), []

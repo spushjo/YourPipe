@@ -9,7 +9,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from cases import all_cases, failing, history, june, june_corrected, missing, november, october, other_file
+from cases import all_cases, failing, history, june, june_corrected, messy, missing, november, october, other_file
 from compare import codes_without_mark, compare, prove
 from form import form
 from read import ROOT
@@ -28,12 +28,14 @@ def main(check: bool) -> int:
     shorter = replace(first, last=dt.date(2026, 10, 20), days=first.days[:15])  # the meter turned out to have ended on the 20th
     about_june = {"moved": (dt.date(2026, 6, 23), "по просьбе поставщика"), "opening": "табло прибора"}
     cases |= {"form_october": form(first, **start), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start), "form_november": form(november(first)),
+              "form_november_corrected": form(november(corrected, other_file()), dt.date(2026, 11, 25), replaces=(november(first), 1, dt.date(2026, 11, 24))),
               "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_june": form(june("meter_failed"), **about_june),
               "form_june_corrected": form(june_corrected(), dt.date(2026, 7, 6), replaces=(june("heat_off"), 1, dt.date(2026, 6, 23)), **about_june),
               "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document, splits=split), "form_failed_16_days": form(failing(16), document=document, splits=split)}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     files[EXPECTED / "history.csv"] = history()
+    files[EXPECTED / "export_messy.csv"] = messy()
     problems = [f"compare.py does not notice a broken rule: {what}" for what in prove()]
     for doc in sorted((ROOT / "docs").rglob("*.md")):
         old = doc.read_text(encoding="utf-8")

@@ -18,6 +18,7 @@ Choices without a source are mine.
 | --- | --- |
 | `readings_export.json` | the 34 days of the sample CSV as they must be read |
 | `history.csv` | the 313 real days of the workbook, as a file of the meter, to be uploaded |
+| `export_messy.csv` | the same 34 days, written untidily (made up); to be uploaded, and read as `readings_export.json` |
 | `journals.json` | the 13 periods of the workbook as the platform makes them, each with the readings of its time |
 | `october.json`, `november.json` | [the journey](../month.md#the-journey): October with two estimated days, November with the line for them |
 | `october_remade.json`, `november_after_remade.json` | the same if October was not handed over and is closed anew |
@@ -56,6 +57,7 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | It is sent, then the sample CSV arrives, and November is closed | no correction; the line for 22 and 23 October; `november.json` |
 | The same, but October was not handed over and is closed anew | `october_remade.json`, `november_after_remade.json`; no line, no number used up |
 | The same file with 2.79 Gcal on 21 October, after sending | October needs a corrected journal, November can't be closed before it is sent; `october_corrected.json`, `form_october_corrected.json`, `november_after_corrected.json` |
+| The same, but November had been sent already | both are corrected, October first; `form_november_corrected.json` |
 | 12 and 13 October are missing as well | `october_gap_inside.json` |
 | The change of mode, 9 to 11 November | no check asks |
 | June 2026 with each cause | `june_heat_off.json`, `june_meter_failed.json`; seven idle days are in no mean, and none feeds an estimate |

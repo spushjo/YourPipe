@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from decimal import Decimal as D
+from decimal import ROUND_HALF_UP, Decimal as D
 
 
 def table(head: list[str], rows: list[list[str]]) -> str:
@@ -76,7 +76,10 @@ def october(c: dict) -> str:
     est = day(p, "2026-10-22")
     rows.append(["**22.10 and 23.10, each: the mean**", *(f"**{n(est[k])}**" for k in ("heat", "supply_volume", "supply_mass", "supply_temperature"))])
     inside, real = day(gap, "2026-10-12"), [day(p, f"2026-10-{x}")["heat"] for x in (12, 13)]
+    apart = [D(day(p, d)["temperature_difference"]) for d in est["estimated_from"]]
+    mean = (sum(apart) / len(apart)).quantize(D("0.01"), ROUND_HALF_UP)
     return (table(["October 2026", "Heat, Gcal", "Supply, m³", "Supply, t", "t1, °C"], rows)
+            + f"\n\nTheir t1 − t2 is {n(est['supply_temperature'])} − {n(est['return_temperature'])} = {n(est['temperature_difference'])}, while the mean of the three days' differences is {n(str(mean))}."
             + f"\n\nSixteen days read give {n(str(D(p['totals']['heat']) - 2 * D(est['heat'])))} Gcal, the period {n(p['totals']['heat'])}. If 12 and 13 October were missing as well, each would be {n(inside['heat'])}, the mean of the 11th and the 14th; the meter read {n(real[0])} and {n(real[1])}.")
 
 
@@ -120,6 +123,13 @@ def journey(c: dict) -> str:
     return table(["", "October 2026", "November 2026"], rows) + f"\n\nLost hours: {', '.join(n(x['hours_lost']) + ' on ' + date(x['day']) for x in lost)}, below the hour that asks for a cause."
 
 
+def what_changed(c: dict) -> str:
+    """The first lines of the second sheet of November's corrected journal: only sums, because no day of November changed."""
+    lines = c["form_november_corrected"]["notes"]
+    last = next(i for i, line in enumerate(lines) if line.startswith("Тепло за период всего"))
+    return "```text\n" + "\n".join(lines[1:last + 1]) + "\n```"
+
+
 def june(c: dict) -> str:
     off, failed = c["june_heat_off"], c["june_meter_failed"]
     row = lambda label, f: [label, f(off), f(failed)]  # noqa: E731
@@ -142,10 +152,6 @@ def limit(c: dict) -> str:
         ["Heat of the period, Gcal", n(some["period_heat"]), f"{n(many['period_heat'])}, typed from the supplier's document (made-up figure)"]]) + "\n\n" + table(["Made up: every day has readings, and on the last days the meter failed for 12 of 24 hours", "15 such days", "16 such days"], [
         ["Lost hours of these days", lost(a), lost(b)], ["Correction, Gcal", n(a["correction"]), f"{n(b['correction'])}, because the supplier's heat takes its place"],
         ["Heat of the period, Gcal", n(a["period_heat"]), f"{n(b['period_heat'])}, typed from the supplier's document"]])
-
-
-def estimate_error(c: dict) -> str:
-    return table(["Last days hidden", "The mean of the last three full days", "Repeating the last days", "The mean of the period"], [[r["hidden_days"], f"{n(r['three_days_percent'], 1)} %", f"{n(r['repeat_percent'], 1)} %", f"{n(r['mean_percent'], 1)} %"] for r in c["estimate_error"]])
 
 
 def heat_check(c: dict) -> str:
@@ -190,5 +196,5 @@ def codes(c: dict) -> str:
     return f"Of {k['days']} days with real readings in the 13 sheets {k['with_lost_hours']} have lost hours, and only {k['above_one_hour']} of them more than one hour."
 
 
-BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "june": june,
-          "limit-15-days": limit, "estimate-error": estimate_error, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes}
+BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
+          "limit-15-days": limit, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes}
