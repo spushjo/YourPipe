@@ -236,12 +236,21 @@ class Stage(Repo):
 
     def test_the_backlog_waits_for_the_pictures_of_the_public_pages(self):
         self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/system/architecture.md": DOC, "docs/design/README.md": "# Approved\n",
-                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n", **{f"docs/spec/{d}.md": DOC for files in check.DOCS.values() for d in files}})
+                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n", **{f"docs/spec/{d}.md": DOC for d in [*check.AREAS, *check.KEPT]}})
         code, out = self.run_check("stage", "--require", "backlog")
         self.assertEqual(code, 3, out)
         self.assertIn("the public pages have no pictures", out)
         self.add({"docs/design/screens/public-site/README.md": "# Pictures: public pages\n"})
         self.assertEqual(self.run_check("stage", "--require", "backlog")[0], 0)
+
+    def test_the_backlog_waits_until_the_specification_is_rebuilt(self):
+        ready = {"docs/adr/0001-modules.md": ADR, "docs/design/README.md": "# Approved\n", "docs/design/screens/public-site/README.md": "# Pictures\n",
+                 "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n"}
+        self.add(ready | {f"docs/spec/{d}.md": DOC for d in [*check.AREAS, *check.KEPT, "modules/periods/closing"] if d != "numbers"})
+        code, out = self.run_check("stage", "--require", "backlog")
+        self.assertEqual(code, 3, out)
+        self.assertIn("docs/spec/numbers.md is not on main", out)
+        self.assertIn("1 documents from before it are still on main, modules/periods/closing", out)
 
     def test_a_proposed_adr_does_not_open_the_gate(self):
         self.add({"docs/spec/system/architecture.md": DOC, "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"),
@@ -260,13 +269,14 @@ class Stage(Repo):
             self.assertEqual(code, 3, doc)
             self.assertIn("Run /discover first", out)
 
-    def test_every_document_has_its_entry_and_every_module_its_document(self):
+    def test_every_area_has_its_entry_and_no_document_is_added_to_the_old_ones(self):
         entries = (ROOT / ".claude/skills/spec/documents.md").read_text(encoding="utf-8")
-        topics = re.findall(r"^## (.+)\n\nDocuments: (.+?)\.", entries, re.M)
-        self.assertEqual([(t, re.findall(r"`([^`]+)`", names)) for t, names in topics], [(t, [d.split("/")[-1] for d in files]) for t, files in check.DOCS.items()])
-        self.assertEqual({d for files in check.DOCS.values() for d in files}, set(check.spec_files(check.Repo(ROOT))))
+        self.assertEqual(re.findall(r"^\d+\. \*\*`([a-z-]+)`", entries, re.M), check.AREAS)
+        here = set(check.spec_files(check.Repo(ROOT)))
+        self.assertLessEqual(set(check.KEPT), here)
+        self.assertLessEqual({d for d in here if "/" in d}, {*check.KEPT, *(d for files in check.OLD.values() for d in files)})
         modules = (ROOT / "docs/spec/system/architecture.md").read_text(encoding="utf-8").split("## Modules", 1)[1].split("\n## ", 1)[0]
-        self.assertLessEqual(set(re.findall(r"^\| `([a-z]+)` \|", modules, re.M)), set(check.DOCS))
+        self.assertEqual(set(re.findall(r"^\| `([a-z]+)` \|", modules, re.M)), set(spec_lists.MODULES) - {"platform"})
 
     def test_malformed_table_is_an_error_not_a_pass(self):
         self.add({"docs/discovery/decisions.md": DECISIONS.replace("| D-02 | Who signs a report | open |", "| D-02 | Who signs a report | maybe |")})
@@ -325,6 +335,8 @@ class Lists(Repo):
     def test_every_list_is_found_in_the_real_specification(self):
         """A heading that is renamed would switch its list off without a word."""
         docs = check.documents(check.Repo(ROOT))
+        if any("/" not in d and d != "adr-0008" for d in docs):
+            self.skipTest("the specification is being rebuilt, and check.py compares its lists no longer")
         for heading in spec_lists.LISTS:
             with self.subTest(heading):
                 self.assertTrue(spec_lists.listed_under(docs, heading))
@@ -369,6 +381,15 @@ class Lists(Repo):
     def test_lists_that_fit_give_no_finding(self):
         self.put()
         self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
+
+    def test_the_lists_are_compared_only_until_the_first_area_is_written(self):
+        torn = {"system/events": SMALL["system/events"].replace("| always | `periods.settle` |", "| always | `periods.forget` |")}
+        self.put(torn)
+        self.assertEqual(self.run_check("spec")[0], 1)
+        self.put(torn | {"month": HEAD.format("A month")})
+        self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
+        self.put({"month": "# A month\n"})
+        self.assertIn("docs/spec/month.md: no line starts with 'Summary:'", self.run_check("spec")[1])
 
     def test_each_name_missing_from_its_list_is_found(self):
         for doc, old, new, expected in (
