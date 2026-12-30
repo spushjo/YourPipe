@@ -3,8 +3,9 @@
 
     python3 tools/kit/models.py show                    who works with which model and effort
     python3 tools/kit/models.py apply                   copy the choices to where Claude Code reads them (make models)
-    python3 tools/kit/models.py start spec                    open a stage with its model for the whole session (make start RUN=...)
-    python3 tools/kit/models.py usage [--days 30]       what the night runs cost, by model and by feature (make usage)
+    python3 tools/kit/models.py start spec              open a stage with its model for the whole session (make start RUN=...)
+    python3 tools/kit/models.py usage [--days 30]       what sessions and night runs on this machine cost (make usage)
+    python3 tools/kit/models.py claude                  where the claude command is
 
 A model or effort named in a skill holds only for the turn that starts it, so `start` also passes both to the session,
 and `apply` writes those of [default] to settings.json for every later turn.
@@ -30,6 +31,9 @@ MODEL = re.compile(rf"(?:{'|'.join(FAMILIES)})(?:\[1m\])?|claude-[a-z0-9]+(?:-[a
 EFFORT = ("low", "medium", "high", "xhigh", "max")
 NIGHT = {"features": int, "parallel": int, "feature_budget": (int, float), "total_budget": (int, float), "fallback": list}
 GROUPS = ("stages", "features", "reviewers")
+# Dollars for a million tokens: input, written to the cache for 5 minutes, for an hour, read from it, output. List prices of
+# December 2026: https://platform.claude.com/docs/en/about-claude/pricing. The report names a model that is missing here.
+PRICES = {"claude-opus-5-6": (4, 5, 8, 0.2, 20), "claude-sonnet-5-6": (2, 2.5, 4, 0.1, 10)}
 
 
 class Wrong(Exception):
@@ -152,6 +156,15 @@ def show(settings: dict) -> int:
     return 0
 
 
+def find_claude(home: Path | None = None) -> str | None:
+    """The claude command, or the one inside the VS Code or VSCodium extension, which is not on the PATH."""
+    if exe := shutil.which("claude"):
+        return exe
+    inside = (home or Path.home()).glob(".vscode*/extensions/anthropic.claude-code-*/resources/native-binary/claude*")
+    newest = max(inside, key=lambda p: [int(n) for n in re.findall(r"\d+", p.parts[-4])[:3]], default=None)
+    return str(newest) if newest else None
+
+
 def start(settings: dict, words: str) -> int:
     import check  # only here: the other commands need no repository
 
@@ -165,7 +178,7 @@ def start(settings: dict, words: str) -> int:
         found = [f for f in features if f["id"] == asked[0]] if asked else check.ready(features)
         risk = found[0]["risk"] if found else "high"  # a fix, or nothing planned yet: the careful choice
     c = choice(settings, words, risk)
-    exe = shutil.which("claude")
+    exe = find_claude()
     if not exe:
         raise Wrong("Claude Code is not installed: https://code.claude.com/docs")
     print(f"/{words} with {c['model']}, effort {c['effort']}")
@@ -174,12 +187,76 @@ def start(settings: dict, words: str) -> int:
 
 # ---------------------------------------------------------------- what it cost
 
-def usage(log: Path, days: int) -> int:
+def cost(model: str, u: dict) -> list[float]:
+    """Dollars for one answer: input, written to the cache, read from it, output."""
+    p, made = PRICES[model], u.get("cache_creation") or {"ephemeral_1h_input_tokens": u.get("cache_creation_input_tokens", 0)}
+    written = made.get("ephemeral_5m_input_tokens", 0) * p[1] + made.get("ephemeral_1h_input_tokens", 0) * p[2]
+    return [x / 1e6 for x in (u.get("input_tokens", 0) * p[0], written, u.get("cache_read_input_tokens", 0) * p[3], u.get("output_tokens", 0) * p[4])]
+
+
+def talk(path: Path, since: str) -> tuple[str, dict[str, tuple[str, dict]], int]:
+    """The stage a session was opened with, its answers by id, because each is written down once for every block it has,
+    and how often its context was full and had to be summarised."""
+    stage, answers, full = "other", {}, 0
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            full += '"subtype":"compact_boundary"' in line  # quoted inside a message, it would have backslashes
+            if stage == "other" and (m := re.search(r"<command-name>/([\w-]+)", line)) and (ROOT / ".claude/skills" / m[1]).is_dir():
+                stage = f"/{m[1]}"
+            if '"usage"' not in line or '"assistant"' not in line:  # the rest is large: pictures, files that were read
+                continue
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            said = d.get("message") or {}
+            if d.get("type") == "assistant" and said.get("usage") and d.get("timestamp", "") >= since:
+                answers[said["id"]] = said["model"], said["usage"]
+    return stage, answers, full
+
+
+def sessions(folder: Path, since: str) -> None:
+    """What the sessions a person started cost, by stage, from the transcripts Claude Code keeps on this machine for 30 days."""
+    rows, parts, unknown = collections.defaultdict(lambda: [0, 0, 0.0, 0.0, 0]), [0.0] * 4, set()
+    for path in sorted(folder.glob("*.jsonl")):
+        stage, answers, full = talk(path, since)
+        if not answers:
+            continue
+        row = rows[stage]
+        row[0] += 1
+        row[1] += len(answers)
+        row[4] += full
+        agents = [a for p in path.with_suffix("").glob("subagents/**/*.jsonl") for a in talk(p, since)[1].values()]
+        for column, found in ((2, answers.values()), (3, agents)):
+            for model, u in found:
+                if model not in PRICES:
+                    unknown.add(model)
+                    continue
+                dollars = cost(model, u)
+                row[column] += sum(dollars)
+                if column == 2:
+                    parts = [a + b for a, b in zip(parts, dollars)]
+    if not rows:
+        return
+    print(f"sessions you started: about ${sum(r[2] + r[3] for r in rows.values()):.2f} at list prices. On a subscription, use it only to compare\n")
+    print(f"{'work':24}{'sessions':>9}{'answers':>9}{'summarised':>12}{'$ itself':>10}{'$ agents':>10}")
+    for stage, (n, answers, own, agents, full) in sorted(rows.items(), key=lambda r: -r[1][2] - r[1][3]):
+        print(f"{stage:24}{n:9}{answers:9}{full:12}{own:10.2f}{agents:10.2f}")
+    print("\nsummarised: how often the context was full. Work that has it often is too large for one session")
+    print(f"the sessions themselves: written to the cache ${parts[1]:.2f}, read from it ${parts[2]:.2f}, answers and thinking ${parts[3]:.2f}")
+    if unknown := unknown - {"<synthetic>"}:
+        print(f"not counted, because tools/kit/models.py has no price for them: {', '.join(sorted(unknown))}")
+    print()
+
+
+def usage(log: Path, days: int, folder: Path | None = None) -> int:
     since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    if folder:
+        sessions(folder, since)
     runs = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()] if log.is_file() else []
     runs = [r for r in runs if r["at"][:10] >= since]
     if not runs:
-        print(f"no night runs in the last {days} days on this machine. For sessions you start yourself, type /usage in Claude Code")
+        print(f"no night runs in the last {days} days on this machine")
         return 0
     total = sum(r["cost"] for r in runs)
     print(f"{len(runs)} night runs in the last {days} days, about ${total:.2f}\n")
@@ -214,12 +291,16 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="what", required=True)
     sub.add_parser("show")
     sub.add_parser("apply")
+    sub.add_parser("claude")
     sub.add_parser("start").add_argument("words")
     sub.add_parser("usage").add_argument("--days", type=int, default=30)
     a = p.parse_args(argv)
     try:
         if a.what == "usage":
-            return usage(ROOT / "runs/usage.jsonl", a.days)
+            return usage(ROOT / "runs/usage.jsonl", a.days, Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT)))
+        if a.what == "claude":
+            print(find_claude() or "claude")
+            return 0
         if a.what == "apply":
             return apply(ROOT)
         return show(read()) if a.what == "show" else start(read(), a.words)

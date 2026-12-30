@@ -121,7 +121,7 @@ Documents: `frame`, `month`, `period`, `other-pages`, `texts`, `frontend`, `moti
 - The first day of a new organisation, when everything is empty.
 - The import with problems, the settling of estimates, and the creation of a device profile.
 - Which tasks work on a phone, and at what width. The rest are designed for 1280 px and wider. Whether there is a dark theme.
-- For each part of a screen, the DTF component it uses. DTF has no table, file upload or date picker: name the DTF parts each of these is made from.
+- For each part of a screen, the part or component of our design it uses, by its name in `docs/design/parts.md` or `components.md`. One that is missing there is drawn in `/screens` first.
 - Keyboard use and accessibility.
 - What moves, why, how long and in which order, and what happens for people who want less motion.
 - Every address with its page and who may open it, where one lands after signing in, and what a mailed link opens.
@@ -132,7 +132,7 @@ Documents: `frame`, `month`, `period`, `other-pages`, `texts`, `frontend`, `moti
 
 ## public-site
 
-Documents: `pages`, `look`, `search`, `texts`.
+Documents: `pages`, `look`, `inner-pages`, `practices`, `search`, `texts`.
 
 - Whom the pages for people without an account have to convince, and what may be claimed.
 - Every page with address, title, description and content; the legal texts and who writes them.

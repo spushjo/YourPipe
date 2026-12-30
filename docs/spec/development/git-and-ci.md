@@ -38,7 +38,7 @@ This holds as long as sessions do three things:
 
 ## Branches
 
-- One branch for one session's work, from `origin/main`, never from another open branch. A feature that needs an unmerged one is not ready, and the backlog doesn't offer it.
+- One branch for one piece of work, however many sessions it takes, from `origin/main`, never from another open branch. A feature that needs an unmerged one is not ready, and the backlog doesn't offer it.
 - The name is `<stage or type>/<topic>`, for a feature `feat/F-NNN-<topic>`. The part before the slash decides which files may change (`tools/kit/protected.json`).
 - `spike/` branches are for measuring and are never merged. An ADR that quotes one names its commit.
 - GitHub deletes a branch when it is merged.

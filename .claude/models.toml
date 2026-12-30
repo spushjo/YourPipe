@@ -38,7 +38,6 @@ high   = { effort = "high" }
 spec-critic        = { model = "sonnet", effort = "high" }
 domain-auditor     = { model = "sonnet", effort = "high" }
 acceptance-checker = { model = "sonnet", effort = "high" }
-design-reviewer    = { model = "sonnet", effort = "high" }
 
 # Unattended runs. Options of night_run.py win over these for one night.
 [night]
