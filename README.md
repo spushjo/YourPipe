@@ -60,7 +60,7 @@ python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    
 
 ## On another machine
 
-Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` needs the claude.ai account that can open the DTF design system. `make verify` should pass.
+Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` needs the claude.ai account that can open the DTF design system. The account's connectors, such as Google Drive and Figma, are off in this repository (`disableClaudeAiConnectors` in `.claude/settings.json`): no session has used one, and an unattended one has no business in your Drive. `make verify` should pass.
 
 ## Where things are
 
