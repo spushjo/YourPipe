@@ -4,14 +4,16 @@ What stands on them is specified in [Other meters and other forms](../../../spec
 
 | Screen or state | Pictures |
 | --- | --- |
-| Device models | [computer](devices.png) |
-| A device profile, one field missing | [computer](device-profile.png), [computer, dark](device-profile-dark.png) |
-| A device profile, tried | [computer](device-profile-tried.png) |
+| Device models, and files that wait for a description | [computer](devices.png) |
+| A device profile with two inputs, masses and running totals, one field missing | [computer](device-profile.png), [computer, dark](device-profile-dark.png) |
+| A device profile, tried; supply and return are compared with a report | [computer](device-profile-tried.png) |
 | Forms | [computer](forms.png) |
 | A form with a mistake | [computer](form-edit.png) |
 | A form, tried | [computer](form-tried.png) |
-| Payments | [computer](payments.png) |
-| A payment by invoice | [part](invoice-dialog.png) |
+| Payments: what waits for us, a payer, the price | [computer](payments.png) |
+| Making an invoice from a request | [part](invoice-make.png) |
+| Entering a transfer, its term computed | [part](invoice-dialog.png) |
+| Noting that money went back | [part](return-dialog.png) |
 | Accesses, and letters from companies | [computer](accesses.png) |
 | A letter from the head of a company, new | [computer](company-letter-new.png) |
 | A letter that doesn't fit | [computer](company-letter-no.png) |

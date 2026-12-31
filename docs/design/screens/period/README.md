@@ -56,6 +56,18 @@ What stands on them is specified in [Hard months](../../../spec/hard-months.md#t
 | The heat jumps: an offer to split | [computer](period-jump.png) |
 | Splitting, and joining the parts again | [splitting](split-dialog.png), [joining](join-dialog.png) |
 
+## A meter read by hand
+
+[Other meters](../../../spec/other-meters.md#a-meter-read-by-hand) says what it is. The readings of heat are those of D-47, the building and the rest are made up.
+
+| Screen or state | Pictures |
+| --- | --- |
+| The month before the reading | [computer](hand-period.png), [phone](hand-period-phone.png) |
+| Typing it, with what it makes | [part](hand-reading.png), [on a phone](hand-reading-phone.png) |
+| Less than before, and more hours than went by | [part](hand-reading-low.png) |
+| The month after the reading, its days spread | [computer](hand-period-read.png) |
+| Splitting such a month, with a reading between | [part](hand-split.png) |
+
 ## Beside the period
 
 | Screen or state | Pictures |

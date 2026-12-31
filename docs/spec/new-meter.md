@@ -91,7 +91,8 @@ Where a picture differs, this text counts.
 
 | Job | Must be visible | Pictures |
 | --- | --- | --- |
-| Describe a file | the sample beside the fields; what is still missing for publishing | [fields](../design/screens/platform/device-profile.png), [tried](../design/screens/platform/device-profile-tried.png), [models](../design/screens/platform/devices.png); without inputs, masses and totals |
+| Describe a file | the sample beside the fields; what is still missing for publishing | [fields](../design/screens/platform/device-profile.png), [tried](../design/screens/platform/device-profile-tried.png), [models](../design/screens/platform/devices.png) |
+| Hand a file over; add the second input | what we get and what not; what the file has of each input | [nobody reads it](../design/screens/files/import-unknown.png), [two inputs](../design/screens/files/import-inputs.png) |
 | Set up a form | the cell of each mistake; the trial journals as PDF and Excel | [forms](../design/screens/platform/forms.png), [a mistake](../design/screens/platform/form-edit.png), [tried](../design/screens/platform/form-tried.png) |
 
 ## Good when

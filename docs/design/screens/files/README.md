@@ -12,6 +12,8 @@ What a file has done is specified in [The month](../../../spec/month.md#what-a-f
 | Refused: an hourly archive | [computer](import-hourly.png) |
 | Files, by upload | [computer](files.png), [phone](files-phone.png), [computer, dark](files-dark.png) |
 | No files yet | [computer](files-empty.png) |
+| A model nobody has described yet, and handing the file to us | [computer](import-unknown.png), [phone](import-unknown-phone.png) |
+| A file with two inputs, one of them unknown here | [computer](import-inputs.png) |
 | Unknown meter | [computer](import-meter.png), [computer, dark](import-meter-dark.png) |
 | Two files of one meter in one upload that say different things | [computer](import-newer.png) |
 | Day or month first | [computer](import-dates.png) |
