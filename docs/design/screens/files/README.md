@@ -9,8 +9,9 @@ What a file has done is specified in [The month](../../../spec/month.md#what-a-f
 | A damaged file: a period to correct, refused lines, a day to check | [computer](import-lines.png), [phone](import-lines-phone.png), [computer, dark](import-lines-dark.png) |
 | Read only on a guess, such as a comma that cut numbers in two | [computer](import-guess.png) |
 | Refused: an hourly archive | [computer](import-hourly.png) |
-| Files | [computer](files.png), [phone](files-phone.png), [computer, dark](files-dark.png) |
+| Files, by upload | [computer](files.png), [phone](files-phone.png), [computer, dark](files-dark.png) |
 | No files yet | [computer](files-empty.png) |
 | Unknown meter | [computer](import-meter.png), [computer, dark](import-meter-dark.png) |
+| Two files of one meter in one upload that say different things | [computer](import-newer.png) |
 | Day or month first | [computer](import-dates.png) |
 | While it is read | [computer](import-reading.png) |

@@ -89,7 +89,7 @@ All of it is made up; `month_round.json` has the facts.
 
 **A note** (D-48) is one line on a period, open or closed, such as "Петров пришлёт акт в четверг". Every member sees it on the row with name and date, and it is never printed. Any keeper may change or remove it.
 
-**Pictures:** [decisions first](../design/screens/month/month.png), [waiting](../design/screens/month/month-wait.png), [nothing in a group](../design/screens/month/month-empty.png), [phone](../design/screens/month/month-phone.png). They lack notes, heat per day, the last day read and what the top says.
+**Pictures:** [decisions first](../design/screens/month/month.png), [waiting](../design/screens/month/month-wait.png), [nothing in a group](../design/screens/month/month-empty.png), [phone](../design/screens/month/month-phone.png). [In the owner's window](../design/screens/frame/low-month.png), [a note](../design/screens/month/note-dialog.png), [the next building](../design/screens/month/period-next.png).
 
 ## Many files at once
 
@@ -108,7 +108,7 @@ All of it is made up; `month_round.json` has the facts.
 
 **The page of the files** lists every file with building, days, state and result, and on top those that wait. [What a file has done](month.md#what-a-file-has-done) is one click away.
 
-**Pictures:** [dropping](../design/screens/month/month-drop.png), [files](../design/screens/files/files.png), [phone](../design/screens/files/files-phone.png). [After an upload](../design/screens/month/month-uploaded.png) counts files and not buildings.
+**Pictures:** [dropping](../design/screens/month/month-drop.png), [files](../design/screens/files/files.png), [phone](../design/screens/files/files-phone.png). [After an upload](../design/screens/month/month-uploaded.png), [which of two files is newer](../design/screens/files/import-newer.png).
 
 ## Closing many
 
@@ -120,7 +120,7 @@ All of it is made up; `month_round.json` has the facts.
 6. **Each period is closed only with the figures the question showed** ([rule](month.md#closing)). One whose figures have moved since stays open and says so; the others go on.
 7. The list is closed on the server (D-48), in the name of the one who confirmed it. **Before each period their role is checked again**: if they have lost it, the rest stays open (our choice). A subscription that lapses meanwhile stops nothing, because what was accepted is finished. The list can be stopped; what is closed stays closed. The result names each period that wasn't closed, and why, until somebody has seen it.
 
-**Pictures:** [ticked](../design/screens/month/month-ticked.png), [the question](../design/screens/month/month-close-dialog.png), [under way](../design/screens/month/month-closing.png). The question lists all alike, in the order of the page.
+**Pictures:** [ticked](../design/screens/month/month-ticked.png), [the question](../design/screens/month/month-close-dialog.png), [under way](../design/screens/month/month-closing.png). [The same sorted by change](../design/screens/month/month-close-sorted.png), [the result](../design/screens/month/month-closed.png).
 
 ## Printing, handing over, marking
 
@@ -132,6 +132,8 @@ D-48. Without this a keeper with 50 buildings has [250 clicks](../research/worki
 - Downloading marks nothing as sent: days, a signature and another person may lie between.
 - What is ticked and has no files yet is named, not left out silently.
 - Viewers may download several at once too, support may not, for the same reason as [the full download](access.md#support-looks-into-an-organisation) (our choice).
+
+**Pictures:** [ticked](../design/screens/month/month-send.png), [the PDF](../design/screens/month/month-print.png), [the date](../design/screens/month/month-sent-dialog.png), [the answer](../design/screens/month/month-sent.png).
 
 ## Must never happen
 

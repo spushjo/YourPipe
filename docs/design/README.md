@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798735191-5f07`: 160 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798735750-97ae`: 175 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
 | Built from | DTF's parts, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6`. Where ours differs, ours counts |
 
 What a page has to achieve is in the [specification](../spec/README.md#the-areas): what holds on all of them in [Working pages](../spec/working-pages.md), the rest in the area of the page. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
