@@ -26,7 +26,7 @@ Do: adopt the cause, the way out and the number of days on every row, which we h
 Confidence: high for Google; the order is our judgement.
 
 **The text and the picture of the month disagree about last month's correction.**
-Source: [The month](../spec/interface/month.md#the-page-of-the-month); [the approved picture](../design/screens/month/month.png).
+Source: [The month](../spec/many-buildings.md#the-page-of-the-month); [the approved picture](../design/screens/month/month.png).
 What it says: by the text a period stands only in the month whose name it carries, and the page opens on the earliest unfinished month. The picture shows October of ул. Лесная, 12 among the rows of November.
 For us: by the text, a keeper who has just uploaded November's files lands in October, and the work is split over two pages. The picture has it in one list.
 Do: follow the picture: unfinished periods of earlier months stand first in "Нужно решение", with their month written out.
@@ -102,7 +102,7 @@ Do: keep an upload as one thing with one answer (**For the owner:** new stored d
 Confidence: high.
 
 **A file that ends too early gets a number, not a question.**
-Source: [The month](../spec/interface/month.md#the-page-of-the-month) against the [first](metering-rules.md#reading-window-deadline-and-missing-days) and [second](people-and-alternatives.md#the-last-days-of-the-month) research.
+Source: [The month](../spec/many-buildings.md#the-page-of-the-month) against the [first](metering-rules.md#reading-window-deadline-and-missing-days) and [second](people-and-alternatives.md#the-last-days-of-the-month) research.
 What it says: a period waits for readings only if none of its last five days has one. With one to four days missing at the end it can be closed with estimated days, and the row and the dialog say how many. The text does this on purpose, because of E-01.
 For us: both earlier researches ask for a newer export before an estimate. If only the page of a period offers that, whoever closes many at once never sees it. It is no rare case: 10 of the 13 sheets end this way.
 Do: name these buildings together right after the upload, while the meters can still be read again, with "Загрузить более новый архив" before "Закрыть с расчётом". In "Можно закрыть" let one filter by "есть расчётные дни".

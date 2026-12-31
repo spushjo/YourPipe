@@ -27,7 +27,7 @@ DTF's name, logo and illustrations stay out (D-09).
 | 5. What it costs | the islands of the paying page: what is counted, how many, for how long. Beside them the sum | no "ask us" | C-20 |
 | 6. Questions, and the button | five questions that open; the headline of the end on light blue | | C-01 |
 
-**Scene 1 can be used.** It is the [page of the month](../interface/month.md#the-page-of-the-month) with its columns, marks and links. The primary button always names the next step, and "Загрузить архивы" beside it reads the files again from the start.
+**Scene 1 can be used.** It is the [page of the month](../many-buildings.md#the-page-of-the-month) with its columns, marks and links. The primary button always names the next step, and "Загрузить архивы" beside it reads the files again from the start.
 
 1. The six archives are read one after another. This plays once by itself when the page opens.
 2. One building asks. "Проверить значения: 1 день" opens the [panel of the day](../month.md#a-day) beside the table: the heat of 14 November stands ten times too high in a small chart. "Исправить" shows the fields "Q, тепло" with 1,84 and "Причина"; after "Сохранить" the point comes down to its neighbours, the panel closes, and the row says "вручную: 1". "Значение верное" keeps the value with a "Примечание". "Закрыть периоды: 5" and "Закрыть" in a row can be pressed before that too, and leave this building open.

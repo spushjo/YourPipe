@@ -14,7 +14,7 @@ D-22. A role holds in one organisation; the same person can have another one els
 | Action | Administrator | Journal keeper | Viewer | Support |
 | --- | --- | --- | --- | --- |
 | See buildings, readings, periods, files, journals, notes, the record of changes; download each file and journal | yes | yes | yes | yes |
-| The full download | yes | yes | yes | no |
+| The full download; [several journals at once](many-buildings.md#printing-handing-over-marking) | yes | yes | yes | no |
 | Upload, read again and drop files; type or correct a day, answer a check, choose between two values | yes | yes | no | no |
 | Meters and metering points, verification dates, contract data, supplier and form, due day, old journals | yes | yes | no | no |
 | Move or split a period, name a cause, enter the supplier's heat, write a note, close | yes | yes | no | no |
@@ -26,7 +26,7 @@ D-22. A role holds in one organisation; the same person can have another one els
 | [Ask for the administrator's role](no-administrator.md#members-ask-for-the-role) | has it | yes | without a keeper | no |
 
 - Everybody sees the members' names and roles; only administrators see their email addresses, and whom somebody invited (our choice).
-- **Who pays needs no role**, and an administrator may not pay in their place (D-36). What the payer may do comes with `paying-and-leaving`, and so does [what still works after a lapse](modules/accounts/subscription.md#what-a-lapsed-subscription-stops). Removing a member, opening access for support and [getting a new administrator](no-administrator.md) always work (D-38).
+- **Who pays needs no role**, and an administrator may not pay in their place (D-36). `paying-and-leaving` says what the payer may do and [what still works after a lapse](modules/accounts/subscription.md#what-a-lapsed-subscription-stops). Removing a member, opening access for support and [getting a new administrator](no-administrator.md) always work (D-38).
 - An action that isn't in the table goes with the one most like it, else to administrators only, and the pull request says so.
 
 **A platform administrator** works for us and keeps device profiles, journal templates, prices and invoices. That opens no organisation. They find a payer only by the exact email, and see name, company and payments, not the organisations, except on [a letter](no-administrator.md#the-company-writes-to-us). The mark is [set on the server](operations/releasing.md#the-first-platform-administrator), never by a request.

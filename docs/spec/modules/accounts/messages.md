@@ -1,69 +1,42 @@
 # Messages and mail
 
-Summary: which messages the product sends by itself, when, to whom, until when they stay, and their Russian texts.
-Read this when: you tell somebody something, or add a kind of message or mail.
+Summary: messages about payment, support, a new administrator and data that will be removed, and the texts of all mails that aren't about work.
+Read this when: you write `first-day` or `paying-and-leaving`, or build one of these mails before that.
 
-All wording is my own choice; [how the product speaks](../../working-pages.md#how-it-speaks) holds here too.
+How messages work and the mail about work are in [What people are told unasked](../../told-unasked.md). All wording is my own choice; [how the product speaks](../../working-pages.md#how-it-speaks) holds here too.
 
 ## What people are told
 
-`accounts` stores a message for each person and sends the mail. A message appears in the bell on every page until its cause is gone; the module that sent it says so with `accounts.clear_notice`. Texts are in [Texts](#texts).
+Texts are in [Texts](#texts).
 
 | Kind | When | To |
 | --- | --- | --- |
-| `journals_due` | in the morning two days before the day the supplier wants the journal ([below](#the-reminder-before-the-due-day)); one mail for the organisation, naming all such buildings | keepers, administrators |
-| `readings_missing` | in the morning after a period ended, if it has no reading at all; one mail for the organisation | keepers, administrators |
-| `correction_found` | the message at once; one mail the next morning, naming all buildings where a sent journal has got a correction since the last such mail and still has it | keepers, administrators |
-| `journal_returned` | a journal was marked as returned | keepers and administrators, except who marked it |
 | `support_opened` | access was opened | administrators |
 | `role_request` | a member [asks for the administrator's role](../../no-administrator.md#members-ask-for-the-role); it ended, and how. Mails on days 1, 7 and 13 to administrators only | all members |
 | `subscription` | see [Reminders](payment.md#reminders-and-retries) | the payer; the administrators when it is overdue, lapsed, given up or taken over |
 | `export_ready` | the full download can be fetched | who asked |
 | `organisation_removed_soon` | 30 days before the data is deleted | the administrators who remain |
 
-"In the morning" is the event `accounts.day_started.v1`, 9:00 in the organisation's time zone. Messages about a subscription go out at 10:00 in the subscription's.
+Messages about a subscription go out at 10:00 in its time zone.
 
-- Each member can switch off mails about work (`journals_due`, `readings_missing`, `correction_found`, `journal_returned`) for an organisation. The messages on the page stay.
 - **What a message is about** (`subject_id`) and its `day`, which together with the kind make it unique, so that news delivered twice makes one message:
 
 | Kind | Subject | Day | Gone when |
 | --- | --- | --- | --- |
-| `journals_due` | period | its due date | its newest journal is sent or accepted; building or point is archived |
-| `readings_missing` | period | its last day | a reading arrived, it was closed, or building or point is archived |
-| `correction_found` | period | the day it was found | it was closed again, or the change was undone |
-| `journal_returned` | period | the day it was recorded | a new journal is made, or it is marked otherwise |
 | `support_opened` | access | its first day | the access ended |
 | `role_request` | request | the day of the news | the next news of the same request; its end after 30 days |
 | `subscription` | subscription, for the payer; organisation, for administrators | the day of the news | the next news of the same subject, or it is paid: for the payer with the payment, for administrators by the news `covered` |
 | `export_ready` | export | the day it was ready | the file is deleted |
 | `organisation_removed_soon` | organisation | `remove_after` | never |
 
-- **A newer message takes the place of an older one** with the same kind and subject: the older is cleared in the same step. So a period whose due date moved is in the bell once.
-- **In the bell,** messages of the same kind, organisation and day are one line with their number, such as "Показания изменились после закрытия: 3 дома". `journals_due` and `readings_missing` are grouped by the day on which they were stored.
-- A message is for whoever was a member when it was stored. Whoever joins later sees the month, not old messages.
 - The payer's messages about their subscription belong to no organisation and lie in `payer_notification`; the bell shows both.
-- The mails about work are stored with their organisation (`organisation_id`). When a membership ends, those that wait for this person and organisation are deleted in the same step, so nobody gets a mail about an organisation they have left. Mail that can't be sent is tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and is then `failed`. Nothing else waits for a mail.
-
-### The reminder before the due day
-
-`journals` decides it each morning, because it knows due days and sent journals:
-
-1. The **due date** of a period is the first due day of a building on or after the period's last day. The period to 23 October with the due day 25 is due on 25 October, with the due day 5 on 5 November. If a month has no such day, its last day counts.
-2. The **reminder date** is two days before the due date, but not before the period's last day, because until then nothing can be closed (D-32).
-3. Every period whose reminder date is today or earlier, whose newest journal is not `sent` or `accepted`, and that has not been in such a mail yet, goes into the mail of today. So each period is named once, also after an outage.
-
-A building without a due day has no reminder; its page says so.
 
 ## Texts
 
-The bell shows the subject as one line. A mail has the subject, the text, one link, and at the end: "Это письмо отправил {product}. Письма о работе отключаются на странице «Участники»." The second sentence is only in mails about work. Links lead to the page named in the last column.
+The bell shows the subject as one line. A mail has the subject, the text, one link, and at the end: "Это письмо отправил {product}." Links lead to the page named in the last column.
 
 | Kind | Subject | Text | Link |
 | --- | --- | --- | --- |
-| `journals_due` | Скоро срок журналов: {n} дом \| {n} дома \| {n} домов | {address}, срок {date}: {state}. (one line for each; the state follows from the [group](../../interface/month.md#the-page-of-the-month): "нет показаний", "нужно решение", "можно закрыть", "ждёт прошлый месяц", "не отправлен", and "возвращён" for a returned one) | the month |
-| `readings_missing` | Нет показаний за {month}: {n} дом \| {n} дома \| {n} домов | За период не пришло ни одного показания: {addresses}. Загрузите архив прибора. | the month |
-| `correction_found` | Показания изменились после закрытия: {n} дом \| {n} дома \| {n} домов | {address}, {period}: пришли другие показания. Закройте период заново и передайте исправленный журнал. | the period, or the month |
-| `journal_returned` | Поставщик вернул журнал: {address} | {period}. Причина: {reason}. | the period |
 | `support_opened` | Открыт доступ для поддержки | {name} открывает доступ до {date}. Причина: {note}. Каждое действие видно в разделе «Поддержка». | the list of uses |
 | `role_request` | {name} просит роль администратора | «{organisation}»: если никто из администраторов не откажет, {name} станет администратором {date}. Если вы согласны, ничего не делайте. | the page with the button, for administrators; the members |
 | … given, refused, withdrawn | {given: {name} теперь администратор}{refused: {name} не получает роль администратора}{withdrawn: {name} больше не просит роль администратора} | «{organisation}». {given: За 14 дней никто не отказал.}{refused: Отказ: {administrator}.} | the members |

@@ -1,6 +1,7 @@
 """The generated blocks of the spec documents: name -> markdown. The numbers come from the expected cases, never from a hand."""
 from __future__ import annotations
 
+import datetime as dt
 from collections import Counter
 from decimal import ROUND_HALF_UP, Decimal as D
 
@@ -265,5 +266,26 @@ def screen(c: dict) -> str:
     return table(["Typed", "Is"], taken) + "\n\n" + table(["Stored", "Is shown as"], written)
 
 
+GROUPS = ["decide", "wait", "close", "earlier", "send", "running", "done"]
+
+
+def groups(c: dict) -> str:
+    """The periods whose group one gets wrong most easily, in the order of the page."""
+    rows = sorted(c["month_round"]["periods"], key=lambda r: GROUPS.index(r["group"]))
+    return table(["On 24 October 2026", "Group"], [[r["about"], f"`{r['group']}`"] for r in rows])
+
+
+def after_upload(c: dict) -> str:
+    n = c["month_round"]["after_upload"]
+    return (f"{n['buildings']} buildings: for {n['nothing_read']} nothing is read, for {n['ends_early']} the archive ends too early, {n['days_missing_inside']} lacks a day in between, "
+            f"{n['complete']} have every day, {n['needs_no_file']} need no file, for {n['running']} the period still runs, {n['without_period']} has no period.")
+
+
+def due_mails(c: dict) -> str:
+    week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    named = lambda iso: f"{week[dt.date.fromisoformat(iso).weekday()]}, {date(iso)}"  # noqa: E731
+    return table(["The period ends on", "Due day", "Due", "The mail names it on"], [[date(r["last_day"]), r["due_day"], named(r["due_date"]), "; ".join(map(named, r["mails"]))] for r in c["month_round"]["due"]])
+
+
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen}
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails}

@@ -10,7 +10,7 @@ A rule without a source is my own choice. The reason stands beside it. Passwords
 - **Signing up** (D-26) asks for name, email and [consent](#consent-and-offer). The answer is always "we sent you a letter", so nobody learns who has an account. A new address gets a link, valid for 24 hours, that opens a page to choose a password; only then does the account exist, and the person is signed in. A known address gets a letter saying that an account exists, with a link to set a new password. So there are no unconfirmed accounts, and nobody can put their own password on somebody else's address.
 - A later sign-up for the same address makes the earlier link invalid. Any link that somebody opened from the mailbox proves the address; no second proof is asked.
 - **Email** has at most 254 characters. **Name** has 1 to 100 characters and is what the record of changes shows.
-- Whoever has no organisation lands on the [first steps](../../interface/month.md#the-first-day) after signing in, a platform administrator on the device profiles.
+- Whoever has no organisation lands on the [first steps](../../interface/month.md#the-first-steps) after signing in, a platform administrator on the device profiles.
 
 ## Consent and offer
 

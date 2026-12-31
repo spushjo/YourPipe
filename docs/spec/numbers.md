@@ -46,7 +46,7 @@ The program does the work of reading, not the keeper: no day is lost because of 
 
 Every value a day ever had is kept, with its origin. Nothing is overwritten.
 
-- Between two files the one uploaded later counts (D-31), also if it was read first.
+- Between two files the one uploaded later counts (D-31), also if it was read first; within one upload the one that [reaches further](many-buildings.md#many-files-at-once).
 - A keeper may type a missing day or correct a wrong one, always with a reason: heat, both volumes, both temperatures and the hours, all six (D-31). Typed values have at most 2 decimals, or the printed days would not give the printed sum (our choice). A typed day counts like a reading and is marked "вручную". To guess, there is the estimate.
 - If a file has another value for a typed day, the keeper chooses, and until then the typed one counts and the period stays open (D-31). A file that says the same asks nothing, and the day stays marked as typed. A value the keeper had before them when they typed is not asked about again.
 - A typed value can be taken back, with a reason. Then the file's counts again, or the day is missing.

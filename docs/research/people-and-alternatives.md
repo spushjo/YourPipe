@@ -115,6 +115,16 @@ For us: people check sums and the balance of the pipes first. Our sums hold, bec
 Do: add a note when a day's or a period's mass differs by more than 2 % between the pipes, and show the per cent on the page. A day above it asks for a look and doesn't stop closing. When a journal is marked as returned, offer these reasons to choose from; that also answers Q-08 over time.
 Confidence: medium. Three voices, two of them from Moscow or unknown places, and Линкор sells the remedy.
 
+### How suppliers take the reports
+
+Added on 31 December 2026 for the area `many-buildings`.
+
+Source: suppliers' own pages: [Vologda](https://vgts35.ru/potrebitelyam/pokazaniya-priborov-ucheta), [Komi](https://komiesc.ru/business/clients/teplosnabzhenie/kak-peredat-pokazaniya-yur-litsult/).
+What it says: Vologda takes building meters from the 23rd to the 26th "включая праздничные и выходные дни", by email or on paper. Komi wants the signed originals by the 25th, and by email the daily readings as `.xls` or `.txt` with a certified copy as PDF. Each message has to name the contract, the address, the company and the serial number; if data are lacking, the readings "не могут быть приняты в обработку". A correction is the whole message once more, marked "корректировка данных". Neither page speaks of several buildings at once.
+For us: a date on a Sunday stays a date on a Sunday, so a reminder has to come before the weekend. Excel and PDF both have a taker. An empty contract number may cost the whole report at such a supplier, while we only warn (D-20). A corrected report is a known thing there, which speaks to Q-08.
+Do: remind on the Friday before. Put a missing contract number where people see it before they close. Ask our supplier whether a list of the journals comes with them.
+Confidence: high for the two pages; neither is our supplier.
+
 **Every make has its own program and its own file.**
 Source: Asbest and Элдис's article, as above.
 What it says: the town has meters of several makers, each with its own, mostly free program and file format. Handing in electronically failed on the question "in which format?". Элдис says the same of handheld readers: most come from the maker of a meter and fit few models.
@@ -200,6 +210,8 @@ After the GOV.UK guidance on [watching people at work](https://www.gov.uk/servic
 - How many journals are returned.
 - What the "8 000 modern meters" are that Vladivostok is said to have [installed before October 2025](https://vladivostoktimes.ru/news/47571), and who reads them. If the supplier reads buildings itself, the journal could disappear there.
 - МОЭК's page on errors in submitted readings refused us (online-moek.ru).
+- Whether a supplier wants a list of the journals handed in together. Two searches on 31 December 2026 found none.
+- Whether one reminder shortly before a date works better than an earlier one. For taxes a [trial in Indonesia](https://www.socialscienceregistry.org/trials/10387) compares 13 days with 2; we read only a summary of its registration and found no result.
 
 ## Questions only people can answer
 

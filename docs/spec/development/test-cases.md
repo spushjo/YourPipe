@@ -30,6 +30,7 @@ Choices without a source are mine.
 | `form_*.json` | what stands in the cells and on the second sheet ([which journal](../printed-journal.md#the-form)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
+| `month_round.json` | [many buildings](../many-buildings.md): made-up periods with their groups, what an upload leaves missing, which of two files counts, and the mornings of the [reminder](../told-unasked.md#the-reminder-before-the-date) |
 | `water.json` | the made-up water meter of S-10 |
 
 ### A reference file against the program
@@ -110,14 +111,14 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | --- | --- |
 | C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, and has archived the building and brought it back |
 | [letting in and out](../access.md#letting-a-colleague-in-and-out) | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
-| C-05, C-06 | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
+| [many files](../many-buildings.md#many-files-at-once) | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
 | typing and origins ([a day](../month.md#a-day)) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
 | [hard months](../hard-months.md#good-when) | June 2026 from the reset to its journal, once with each cause; October with a broken meter, and with 16 missing days and the supplier's figure |
 | October ([the journey](../month.md#the-journey)) | October 2026 is closed, both files are downloaded, and the journal is marked as sent |
 | November | its file arrives, October stays as it is, November is closed with the line; and once with a corrected October |
-| C-17 | 300 buildings: the groups, the search, closing three at once |
+| [many buildings](../many-buildings.md#good-when) | 300 buildings: the groups, the search, closing three at once, one PDF of them, one date |
 | C-18 | an old journal is uploaded and comes back byte for byte |
-| C-19 | the clock is set to two days before the due day, and the mail names the right buildings, once |
+| [the mail of the morning](../told-unasked.md#good-when) | the clock goes through the end of a month, and each mail names the right buildings, once |
 | C-20 | trial, payment, more units, renewal by the timer, fewer units, a failed charge, 14 days, lapse, payment |
 | C-21 | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
 | [support](../access.md#support-looks-into-an-organisation) | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |

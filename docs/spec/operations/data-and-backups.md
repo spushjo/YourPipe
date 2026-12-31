@@ -40,4 +40,4 @@ What the owner has to settle before launch is in the [list](releasing.md#before-
 
 Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [Texts](../modules/accounts/messages.md#texts). Each mail is plain text with one link at most and never carries a reading, a file or a password.
 
-While mail can't be sent, everything goes on except what needs a link: signing up, a forgotten password, a new address and accepting an invitation. Messages on the page appear anyway. Mails wait and are [tried again](../modules/accounts/messages.md#what-people-are-told).
+While mail can't be sent, everything goes on except what needs a link: signing up, a forgotten password, a new address and accepting an invitation. Messages on the page appear anyway. Mails wait and are tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and are then `failed`. The [mail about work](../told-unasked.md#messages-and-the-mail-of-the-morning) isn't sent after its day.

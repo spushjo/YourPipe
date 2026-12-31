@@ -162,7 +162,7 @@ The [table of motions](../design/motion.md#the-motions) has the values; each can
 | What | Where it comes |
 | --- | --- |
 | Who may do what, signing in, where one lands, support's view | [Access](access.md) |
-| The page of the month, closing and marking many, the messages | `many-buildings` |
+| The page of the month, closing and marking many, the messages | [Many buildings](many-buildings.md), [What people are told](told-unasked.md) |
 | Readings from the basement: written down there, [typed upstairs](other-meters.md#a-meter-read-by-hand) | [Meters that count otherwise](other-meters.md) |
 | Hints beside fields, the first steps | `first-day` |
 | A strip about payment, and what lapsing stops | `paying-and-leaving` |

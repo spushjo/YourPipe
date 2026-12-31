@@ -136,6 +136,9 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Образец | A meter's file that a keeper hands to us so that its model gets a profile | sample |
 | Нет расхода | A day on which no water flowed, whatever hours the meter reports (D-34) | no flow |
 | Заметка | A line on a period for colleagues; never printed (D-48) | note |
+| Загрузка | The files one person hands over in one go, kept with their result (D-48) | upload |
+| Срок журнала | The day by which the journal of one period has to be with the supplier: the first due day on or after its last day | due date |
+| Письмо о работе | The one mail a morning that names what needs the keepers | mail about work |
 
 ## From the decisions of 31 December 2026
 
