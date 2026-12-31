@@ -89,7 +89,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 
 ## From the research
 
-Proposals from the research on [metering rules](../research/metering-rules.md), on [people and alternatives](../research/people-and-alternatives.md) and on [readings](../research/readings-quality.md), until the specification settles them.
+Proposals from the research on [metering rules](../research/metering-rules.md), on [people and alternatives](../research/people-and-alternatives.md), on [readings](../research/readings-quality.md) and on [accounts and law](../research/accounts-and-law.md), until the specification settles them.
 
 | Russian | Meaning | Name |
 | --- | --- | --- |
@@ -110,6 +110,11 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Тепловой ввод, ТВ1, ТВ2 | One of several measurements inside a meter, such as heating and hot water, each with its own pipes | heat input |
 | Время отсутствия счёта, ВОС | Hours in which the meter counted no heat; beside ВНР, the hours worked | hours without counting |
 | Договорное значение, подстановка | A constant that a meter uses in place of a sensor that is out of range | substituted value |
+| Реквизиты плательщика | The company or sole trader that pays: name, INN, KPP, address; kept with each payment as they were that day | payer's details |
+| Поручение на обработку персональных данных | The part of the offer by which a company lets us process data about its people | processing instruction |
+| УПД, закрывающие документы | What the customer's bookkeeping needs to show that a service was given | closing document |
+| Закрывающий чек, зачёт предоплаты | The second receipt, when a prepaid term has been delivered | closing receipt |
+| Акт об уничтожении, выгрузка из журнала | What proves that data about a person was erased; kept for 3 years | proof of erasure |
 
 ## From the decisions of 30 December 2026
 
