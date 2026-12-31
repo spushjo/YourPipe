@@ -4,11 +4,10 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 
 ## Numbers people pay by
 
-- **Q-01 (D-16). Which estimate does the supplier accept for a day without readings, and for how many days?** We offer a new export first, then an earlier end, then the mean of the last three full days, marked, for up to 15 days. For 22 and 23 October 2026 that gives 5.50 Gcal, the meter later said 5.59. [No rule we found](../research/metering-rules.md#reading-window-deadline-and-missing-days) allows estimating days on which the meter worked. Get the answer in writing from one supplier.
+- **Q-01 (D-16). Which estimate does the supplier accept for a day without readings, and for how many days?** We offer a new export first, then an earlier end, then the mean of the last three full days, marked, for up to 15 days. For 22 and 23 October 2026 that gives 5.50 Gcal, the meter later said 5.59. [No rule we found](../research/metering-rules.md#reading-window-deadline-and-missing-days) allows estimating days on which the meter worked. Above 15 days we take the supplier's figure for the unread days only, 5.97 + 40.00 in the example of D-16, and send a corrected journal when the readings turn up. Get the answers in writing from one supplier.
 - **Q-24 (D-41). Does the supplier accept the difference as a line in the next journal?** November 2026 would show 93.04 Gcal and +0.09 for October. The keeper wants it that way, and [the trade does it](../research/people-and-alternatives.md#the-last-days-of-the-month). If the supplier insists on a corrected October, D-25 applies to estimates again.
 - **Q-25 (D-42). What does the supplier bill while a meter is out of order?** Housing law says [the mean of 12 months](../research/metering-rules.md#a-meter-that-failed-or-whose-verification-expired) for the days without the meter. We use the formula of point 61 until their figure is there. For ten days of October 2026 that is 27.95 Gcal, and the working meter measured 25.73.
 - **Q-05 (D-18). When does the supplier correct lost hours?** The keeper thinks that the heat was off from 26 May to 1 June 2026, so nothing is added; otherwise it would be 8.82 Gcal. Does the supplier accept a person's word for days above one hour, or only a signed act? Which status codes count?
-- **Q-36 (D-16). More than 15 unread days: does the supplier's figure replace the whole period or only those days?** For a failed meter the owner chose only the days (D-42). For days that merely weren't read the old rule still stands, and two rules for nearly the same case are hard to explain. We recommend only the days for both. For the owner.
 - **Q-06 (D-19). Does the supplier use the tonnes columns for anything?** In the sample they held cubic metres, 2.9 % more than the mass. We will print the mass. Would the change make them ask questions, and do they accept that the tonnes start again at 0 while the old total goes on in the boxes for volume?
 - **Q-20 (D-33). Does the closing reading include the correction for lost hours?** For June 2026 that would be 8.82 Gcal. We keep it out, so that the reading stays comparable with the meter, and count it in the period's total.
 - **Q-21 (D-34). How does the supplier want the mean temperatures?** We print the plain mean of the days on which water flowed. Point 20 of the methodology weights by mass. For November 2026 the mean return temperature is about 58 °C plain and about 61.5 °C weighted.
@@ -27,8 +26,11 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 
 ## Customers and money
 
-- **Q-37 (D-28). What are the other prices?** 150 ₽ per building and month is set. Still open: a year per building, and a month and a year per meter. We suggest ten months' price for a year. For the owner, before launch.
-- **Q-40 (D-29). Two edges of moving a building.** May it move in the middle of a period, and who corrects a journal that the old organisation sent, if the supplier returns it after the move? We suggest: only at the end of a period, which a person may move or split (D-17), and the new organisation corrects, because the old one only reads. For the owner, before `access` is written.
+- **Q-42 (D-24, D-28, D-52, D-53). What does the lawyer say?** Licence or service comes first, because VAT, refunds and the closing document depend on it. The offer can't be finished before. The message is below.
+- **Q-43 (D-27, D-28, D-57). What does the accountant say?** Tax system, VAT, how many receipts a prepaid year needs, the УПД. Until then nobody can pay by card.
+- **Q-44 (D-54, D-55). Whose phone rings from the 23rd to the 26th, and what does the second server cost?** The rule stands. The name and the hosting companies are due before the first customer. For the owner.
+- **Q-41 (D-27). A company that pays by invoice adds one building in mid-year. Card or invoice?** It is less than 1 530 ₽, below the limit of 5 000 ₽. We suggest an invoice of any size for units added to a term that was paid by invoice, because such a company may have no card. For the owner, before `paying-and-leaving` is written.
+- **Q-45 (D-27, D-28). How do managing companies want to pay?** We expect most to want an invoice and a closing document, and found nobody who says so. Ask the first three; the message is below.
 - **Q-12. May the supplier's inspector have a login?** D-22 names three roles and none for the supplier. Until someone answers: no login of their own.
 
 ## Files that would settle more than any answer
@@ -46,7 +48,7 @@ The two journals of [the second visit](evidence.md#two-more-buildings) are not i
 > 1. Прибор работал, но на день сдачи нет показаний за последние один–два дня периода. Примете ли вы за эти дни среднее за три последних полных дня с пометкой «расчёт»? Пример: период 6–23 октября, показания есть по 21-е, за 22-е и 23-е ставим по 2,75 Гкал, всего 48,00 Гкал. Сколько таких дней допустимо?
 > 2. Потом приходят настоящие показания: за эти два дня 5,59 Гкал вместо 5,50. Можно ли показать разницу отдельной строкой в журнале за ноябрь («октябрь: +0,09 Гкал»), или нужен исправленный журнал за октябрь?
 > 3. Когда вы делаете корректировку за часы нештатной работы: с какого количества часов, по каким кодам прибора и нужен ли двусторонний акт? Входит ли корректировка в показания на конец периода?
-> 4. Прибор вышел из строя на десять дней. Как вы считаете тепло за эти дни? А если показаний нет больше 15 дней: заменяете весь период или только эти дни?
+> 4. Прибор вышел из строя на десять дней. Как вы считаете тепло за эти дни? А если прибор работал, но показаний нет больше 15 дней: ваш расчёт заменяет весь период или только эти дни? Если показания потом нашлись, нужен ли исправленный журнал?
 > 5. В графах «т» мы печатаем массу, а не кубометры, и начинаем её с нуля, а прежний итог продолжаем в м³. Удобно ли вам это? Среднюю температуру считать простой или взвешенной по массе?
 > 6. До какого числа, в какой форме и как сдавать журнал: на бумаге, файлом по почте? Почему вы чаще всего возвращаете журналы?
 
@@ -61,6 +63,40 @@ The two journals of [the second visit](evidence.md#two-more-buildings) are not i
 > 5. В том же доме с декабря 2025 указан другой номер прибора. Его меняли?
 > 6. Какой день конца периода указан в договоре? Можно посмотреть раздел об учёте?
 > 7. Что подключено ко второму входу Эльф-03, который считает воду?
+
+**To the first three customers.**
+
+> Здравствуйте! Подскажите, пожалуйста, как вашей компании удобнее платить за программу.
+>
+> 1. Картой или по счёту? Кто у вас это решает?
+> 2. Какие документы нужны бухгалтерии и в каком виде: через ЭДО, в PDF или на бумаге?
+> 3. Удобнее платить каждый месяц или сразу за год? Дом стоит 150 ₽ в месяц или 1 530 ₽ в год.
+> 4. Спрашивает ли ваш юрист договор и поручение на обработку персональных данных?
+> 5. В какие дни месяца вы делаете журналы и до которого часа? Что вы сделаете, если 25-го числа программа не откроется полдня?
+> 6. Менялся ли когда-нибудь формат файлов на сайте, откуда вы их скачиваете?
+
+**To the lawyer.**
+
+> Здравствуйте! ИП продаёт управляющим компаниям и другим ИП доступ к программе на сайте: 150 ₽ за дом в месяц или 1 530 ₽ в год, оплата вперёд картой или по счёту. Перед запуском нужны оферта, политика и согласие. Вопросы в порядке срочности:
+>
+> 1. Что нам выбрать: лицензию или договор услуг (абонентский)? От этого зависят НДС, возвраты и закрывающие документы.
+> 2. Оферту принимает тот, кто создаёт организацию на сайте, ещё до пробного периода. Внутри оферты есть поручение на обработку персональных данных сотрудников компании. Достаточно ли такой формы? Должна ли компания подтвердить, что у неё есть согласия людей?
+> 3. Мы хотим возвращать деньги за неиспользованные дни оплаченного года, а за оплаченный месяц не возвращать. Как это записать, чтобы условие действовало?
+> 4. Мы продаём только компаниям и ИП. Достаточно ли условия в оферте и запроса ИНН, чтобы закон о защите прав потребителей не применялся?
+> 5. Нужно ли отдельное согласие на обработку данных от того, кто сам принял оферту?
+> 6. Как подтверждать уничтожение персональных данных: хватит ли в выгрузке номера пользователя без имени, и можно ли составлять один акт за месяц? Могут ли удалённые данные до 60 дней оставаться в зашифрованных резервных копиях, если после восстановления мы удаляем их снова?
+> 7. У нас четвёртый уровень защищённости. Нужны ли сертифицированные средства защиты?
+> 8. Вход на сайт только по почте и паролю, владелец сайта — ИП, гражданин РФ без второго гражданства. Выполняем ли мы статью 8 закона 149-ФЗ?
+
+**To the accountant.**
+
+> Здравствуйте! ИП продаёт компаниям и ИП доступ к программе на сайте: 150 ₽ за дом в месяц или 1 530 ₽ в год, оплата вперёд картой через Т-Банк или по счёту.
+>
+> 1. Какую систему налогообложения выбрать? Правильно ли, что на УСН при доходе до 20 млн ₽ в год НДС нет?
+> 2. Компания платит картой за год вперёд. Нужен ли второй чек, когда услуга оказана, и когда она считается оказанной: каждый месяц или в конце года?
+> 3. Какой закрывающий документ выдавать и когда? Нужен ли ЭДО с самого начала и через какой сервис?
+> 4. Клиент ушёл через 100 дней из 365, мы возвращаем 11 108,22 ₽ из 15 300 ₽. Какие документы и чеки нужны?
+> 5. Сведения о платежах мы храним пять лет после конца года, в котором прошёл платёж. Этого достаточно?
 
 ## Wishes
 
