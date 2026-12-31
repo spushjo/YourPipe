@@ -52,7 +52,7 @@ The content decides what a file is, not its name. **What is taken is the stored 
 
 ### Which profile and which meter
 
-The device's number inside the file finds the meter among those of the organisation: the one in use, otherwise the one that ended last. Of the profiles that can read the file, that of the meter's model counts. If the model is another one, the file waits, names both, and offers to correct it.
+The device's number inside the file finds the meter among those of the organisation: the one in use, otherwise the one that ended last. [Two models can have the same number](buildings-and-meters.md#the-place-and-the-device); then it is the one whose model can read the file. Of the profiles that can read the file, that of the meter's model counts. If the model is another one, the file waits, names both, and offers to correct it.
 
 **Reading a file again** is open to a keeper at any time. The result takes the place of all this file said before, also where it now says nothing. The moment of upload stays the first one, so an old file never wins over a newer one (D-31). In a closed period that is [a change like any other](month.md#readings-that-arrive-after-sending). If it can't be read any more, what it brought stays.
 
@@ -132,7 +132,7 @@ Parts 4 to 6 stand in [Meters that count otherwise](other-meters.md#the-order-of
 | --- | --- |
 | Open systems, hot water, recorded masses, running totals, readings by hand | [Meters that count otherwise](other-meters.md) |
 | Many files at once, reminders to read a meter | [Many buildings](many-buildings.md), [What people are told](told-unasked.md) |
-| Adding a meter, verification dates (D-46), contract data | `first-day` |
+| Adding a meter; verification dates (D-46), contract data | [The first day](first-day.md); [Buildings and meters](buildings-and-meters.md) |
 | Hourly archives | [not in the first version](README.md#what-it-leaves-out); such a file waits and says so |
 
 ## Not known

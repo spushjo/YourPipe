@@ -27,10 +27,10 @@ One folder for each group of pages. Its list says which state each picture shows
 
 | Pictures | Show | Specified in |
 | --- | --- | --- |
-| [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [Many buildings](../spec/many-buildings.md#the-page-of-the-month), [The first day](../spec/interface/month.md) |
+| [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [Many buildings](../spec/many-buildings.md#the-page-of-the-month), [The first day](../spec/first-day.md) |
 | [A period](screens/period/README.md) | the days, one day, closing, the line for the month before, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
 | [Files](screens/files/README.md) | what a file has done and what it waits for, the list | [What a file has done](../spec/month.md#what-a-file-has-done), [Many files at once](../spec/many-buildings.md#many-files-at-once) |
-| [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/interface/other-pages.md#buildings-and-meters) |
+| [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/buildings-and-meters.md#the-pages) |
 | [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Organisation](../spec/interface/other-pages.md#organisation) |
 | [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Subscription](../spec/interface/other-pages.md#subscription) |
 | [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Account and signing in](../spec/interface/other-pages.md#account-and-signing-in) |

@@ -16,7 +16,7 @@ In `/etc/yourpipe/env` on the server, readable by root only. None is in the repo
 | `SITE_URL` | the address in links, and the only `Origin` that is accepted |
 | `SITE_NAME` | the product's name in the head of each page and in mails, at most 15 characters, so that [titles](../public-site/search.md#title-and-description) keep their length; "YourPipe" if it is not set, in the program and in the web container, until the owner has chosen one |
 | `SITE_INDEXED` | `yes` only in production: search engines may list the public pages. It is also how scripts and `server -check` know production: elsewhere nothing asks for backups or a rehearsal. `ready.sh` finds a production server that has it wrong |
-| `SIGN_UP` | `open`, or the addresses that may sign up before the [site is open](../modules/accounts/users.md#before-the-site-is-open), with commas between them; `open` in development, in the tests and on the test server |
+| `SIGN_UP` | `open`, or the addresses that may sign up before the [site is open](../first-day.md#signing-up), with commas between them; `open` in development, in the tests and on the test server |
 | `SITE_PROOFS` | name and content of the files by which Yandex Webmaster, Search Console and IndexNow know the site; may be empty |
 | `SELLER_NAME`, `SELLER_INN`, `SELLER_OGRN`, `SELLER_ADDRESS`, `SELLER_PHONE` | who sells the product, on the public pages. These, `SITE_…` and `SUPPORT_EMAIL` are also given to the web container, which [fills them in](../../adr/0011-public-pages-as-finished-html.md#decision) and doesn't start without them, `SITE_NAME` and `SITE_PROOFS` aside |
 | `MAIL_URL`, `MAIL_FROM` | server with user and password; sender |

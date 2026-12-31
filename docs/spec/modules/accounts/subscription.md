@@ -26,7 +26,7 @@ How the money comes in is in [Payment](payment.md). Sources: D-23, D-26 to D-28,
 
 ## The trial
 
-D-26. It is a term of 30 days, counts buildings, and has one unit. It starts when a user creates their first organisation or takes one over, not when they sign up: somebody who only accepts an invitation keeps theirs. It is given once per user (`trial_used_at`). After it the 14 days run.
+D-26. It is a term that ends when the second journal is made, at the latest 75 days after its start, counts buildings, and has one unit. How the end and the reminders before it are computed is for `paying-and-leaving`. It starts when a user creates their first organisation or takes one over, not when they sign up: somebody who only accepts an invitation keeps theirs. It is given once per user (`trial_used_at`). After it the 14 days run.
 
 ## Terms and dates
 

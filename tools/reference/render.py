@@ -287,5 +287,34 @@ def due_mails(c: dict) -> str:
     return table(["The period ends on", "Due day", "Due", "The mail names it on"], [[date(r["last_day"]), r["due_day"], named(r["due_date"]), "; ".join(map(named, r["mails"]))] for r in c["month_round"]["due"]])
 
 
+def first_periods(c: dict) -> str:
+    note = {"sheet 10.26": "", "sheet 10.26 2": "", "sheet 06.26": "; one day if the first closing day counted", "made up": ""}
+    return table(["The old journal ends on", "Closing day", "First period", "Days"], [
+        [date(p["opening_day"]) + (f", `{p['source'][6:]}`" if p["source"] != "made up" else ""), "the last" if p["closing_day"] == 31 else p["closing_day"],
+         f"{date(p['first_day'])} to {date(p['last_day'])}", f"{p['days']}{note[p['source']]}"] for p in c["first_day"]["first_periods"]])
+
+
+def typed_totals(c: dict) -> str:
+    return "; ".join(f"`{t['typed']}` " + (f"is {t['value'].replace('.', ',')}" if t["value"] else "asks") for t in c["first_day"]["typed_totals"]) + "."
+
+
+def old_journal(c: dict) -> str:
+    o = c["first_day"]["old_journals"]
+    early, late, last = o["opening_day_one_early"], o["opening_day_one_late"], o["last_sheet"]
+    return table(["If the opening day is typed", "Then", "Of what residents pay for"], [
+        ["04.10.2026 for 05.10.2026", f"{date(early['day'])} is in the old journal and in ours", f"{n(early['heat_in_two_journals'])} Gcal twice"],
+        ["06.10.2026 for 05.10.2026", f"{date(late['day'])} is in no journal", f"{n(late['heat_in_no_journal'])} Gcal never"],
+        ["right, but an opening reading is wrong", "both totals on the paper are off by the same", "nothing, if the days come from a file"]])
+
+
+def verification(c: dict) -> str:
+    v = c["first_day"]["verification"]
+    span = lambda d: f"{date(d[0])[:5]} to {date(d[-1])}, {len(d)} days" if d else "none"  # noqa: E731
+    dates = lambda x: "; ".join(f"{date(a)} to {date(b)}" for a, b in x["verifications"]) or "not entered"  # noqa: E731
+    return table(["Verified", "Warned on", f"Days without, in the period {date(v['first_day'])[:5]} to {date(v['last_day'])}"], [
+        [dates(x), ", ".join(map(date, x["warned_on"])) or "never", span(x["days_without"])] for x in v["cases"]])
+
+
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails}
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
+          "first-periods": first_periods, "typed-totals": typed_totals, "old-journal": old_journal, "verification": verification}

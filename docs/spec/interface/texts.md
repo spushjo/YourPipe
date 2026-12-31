@@ -1,7 +1,7 @@
 # Texts that other areas still need
 
-Summary: Russian texts for areas that aren't written yet: strips about payment, consent and offer, hints beside fields, and what follows from an action that can't be undone.
-Read this when: you write or build `first-day` or `paying-and-leaving`.
+Summary: Russian texts for areas that aren't written yet: strips about payment, the offer when paying, and what follows from an action that can't be undone.
+Read this when: you write or build `paying-and-leaving`.
 
 How the product speaks, and when it asks before an action, is in [Working pages](../working-pages.md#how-it-speaks). `{…}` is filled in; a part in braces with a condition, such as `{payer: …}`, appears only then. All wording is our own choice.
 
@@ -19,32 +19,12 @@ One at a time, the first that applies.
 
 ## Consent and offer
 
-| Where | Text |
-| --- | --- |
-| signing up, invitation without an account: the box, empty at first | Даю согласие на обработку персональных данных (from "согласие" on it is a link to `/soglasie/`) |
-| below it, small | Как мы храним данные, написано в политике. (`/politika/`) |
-| under the button to pay, also in "Добавить дома" when the card is charged | Оплачивая, вы принимаете оферту. (`/oferta/`) |
-| above the form, while sign-up isn't open | the text of `accounts.not_open` |
-| the box left empty, after pressing the button | Без согласия мы не можем создать аккаунт. |
-
-The three links open in a new window, so that nothing typed is lost.
-
-## Hints beside fields
-
-| Field | Hint |
-| --- | --- |
-| closing day of a building | Обычно с 23 по 25. Смотрите договор: в этот день заканчивается каждый период. |
-| opening day | Последний день старого журнала. Новый период начнётся на следующий день. |
-| opening readings | Из старого журнала в Excel, строка «на конец»: тепло — P10, подача — F10, обратка — G10, часы — S10. Подача и обратка там стоят под заголовком «тонны», но это кубометры: так и вводите. |
-| where they were read | Например: журнал за сентябрь, табло прибора. Попадёт на первый журнал. |
-| due day | День месяца, к которому поставщик ждёт журнал. За два дня мы напомним. |
+Under the button to pay, also where units are added and the card is charged: "Оплачивая, вы принимаете оферту.", with a link to `/oferta/` in a new window. The rest is in [The first day](../first-day.md#what-one-agrees-to).
 
 ## Before something that can't be undone
 
 | Action | Text of the dialog | Button |
 | --- | --- | --- |
-| Archive a building or point | Он уйдёт из обзора и перестанет считаться в подписке. Показания и журналы останутся. Вернуть можно, если в подписке есть место. | "В архив" |
-| Correct a serial number under which files were read | Файлы с № {old} сняты с другого прибора. {n} дней из них перестанут учитываться здесь, а файлы будут прочитаны заново.{closed: Журналы за {periods} придётся исправить.} | "Исправить номер" |
 | Close the organisation | Вернуть её будет нельзя. Все, кроме администраторов, сегодня потеряют доступ. Данные можно смотреть и скачивать до {date}, потом они удаляются навсегда. Under the name: Введите название целиком: {name} | "Закрыть навсегда" |
 | Remove the account | Почта, пароль и карта будут стёрты. Ваше имя останется в истории организаций. {payer: Оплаченное действует до {date}, продления не будет.} | "Удалить аккаунт" |
 | Stop covering an organisation | Через 14 дней в «{organisation}» останется только просмотр, если её не переведут на другую подписку. | "Больше не оплачивать" |

@@ -1,24 +1,9 @@
 # The other pages
 
-Summary: buildings and meters, the organisation, the subscription, signing in, the pages for platform administrators, and where smaller actions are.
+Summary: the organisation, the subscription, the account, the pages for platform administrators, and where smaller actions are.
 Read this when: you design or build one of these pages, or look for the place of an action.
 
-What holds on every page is in [Working pages](../working-pages.md).
-
-## Buildings and meters
-
-`/o/<id>/buildings`, one at `/o/<id>/buildings/<id>`. Journeys 3 and 5; C-03, C-04, C-18.
-
-- **List:** address, name, meters, supplier, due day, what is missing, locked or archived. Search; "Добавить дом". Missing can be: closing day, meter, supplier, due day, contract data that the form needs.
-- **One building:**
-  - address, name, closing day ("Последний день периода"), due day, supplier. A new closing day shows the next three periods before it is saved;
-  - each metering point with its meter, earlier meters and gaps on a line of time; "Заменить или сбросить прибор", "Исправить данные прибора", "В архив";
-  - contract data and device settings, with "Для журнала не хватает: …", and after a new meter "Прибор заменён: проверьте настройки и сохраните их";
-  - periods, newest first, with state and journal;
-  - old journals: upload, list, download;
-  - history.
-- **Adding a building** is one page in three parts, saved one after another: the building with its closing day; the meter (may be skipped); supplier and contract data (may be skipped). The opening readings have a hint for people with an Excel journal: which cell each figure stands in, that the date is the last day of the old journal, and that its "tonnes" go into the fields for volume (E-06).
-- **Replacing or resetting a meter, another closing day:** in [Hard months](../hard-months.md#the-pages).
+What holds on every page is in [Working pages](../working-pages.md), the pages of buildings and suppliers in [Buildings and meters](../buildings-and-meters.md#the-pages).
 
 ## Organisation
 
@@ -27,21 +12,20 @@ What holds on every page is in [Working pages](../working-pages.md).
 | Tab | Content |
 | --- | --- |
 | "Общее" | name, time zone, the full download, closing the organisation. For administrators who don't pay for it: paid number, used units and date, who pays, and "Перевести на мою подписку" |
-| "Поставщики" | the list with form and number of buildings; add, rename, another form, archive |
 
 ## Subscription
 
-`/subscription`. Journey 3; C-20. Belongs to the user, not to an organisation.
+`/subscription`. C-20. Belongs to the user, not to an organisation.
 
 - What is paid: "10 домов, оплачено до 31.12.2027", used units, the organisations it covers, renewal with date and amount, the card's last digits, payments with receipts.
-- **Paying** (`/subscription/pay`): buildings or meters, number, month or year. Beside it the amount, the days it covers, the used number of both kinds, and which units would be locked. The amount comes from the server. A ticked box "Продлевать автоматически". Then "Оплатить картой", under it the sentence on the [offer](texts.md#consent-and-offer) with its link, and in small type "Нет карты? Напишите нам, выставим счёт".
+- **Paying** (`/subscription/pay`): buildings or meters, number, month or year. Beside it the amount, the days it covers, the used number of both kinds, and which units would be locked. The amount comes from the server. A ticked box "Продлевать автоматически". Then "Оплатить картой", under it the sentence on the [offer](../first-day.md#what-one-agrees-to) with its link, and in small type "Нет карты? Напишите нам, выставим счёт".
 - After the provider's page: "Проверяем оплату", then the result. While a payment is open: "Продолжить оплату", "Начать заново".
 - "Добавить", "Уменьшить при продлении" with the choice of what stays, "Отключить продление", "Удалить карту".
 - Whoever has none, and is an administrator, finds the way to one in their organisation under "Общее".
 
 ## Account and signing in
 
-Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), then the password after the letter. C-01. `/account` also has the theme and removing the account. Signing in, a forgotten password, invitations and the rest of the account are in [Access](../access.md#the-pages).
+`/account` also has the theme and removing the account. Signing up is in [The first day](../first-day.md#signing-up); signing in, a forgotten password, invitations and the rest of the account are in [Access](../access.md#the-pages).
 
 ## For platform administrators
 
@@ -56,9 +40,6 @@ Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), 
 | --- | --- | --- |
 | Take a typed value back | the day | "Убрать введённое" |
 | Take a mark back | period, beside the newest mark | "Снять отметку" |
-| Add a second metering point; rename or archive one | building, below and beside the points | "Добавить ввод"; "Переименовать", "В архив" |
-| Restore a building or point | its page, in the strip that says it is archived | "Вернуть из архива" |
-| Hide an old journal | building, in the list | "Скрыть" |
 | Stop covering an organisation | subscription, beside its name | "Больше не оплачивать" |
 | Swap kept and locked units | subscription, while it is [possible](../modules/accounts/subscription.md#renewing-for-fewer-units) | "Выбрать, что оставить" |
 | Withdraw an invoice; ask the bank; settle by hand | "Оплаты", beside the payment | "Отозвать счёт"; "Спросить банк"; "Оплачен", "Не прошёл" |

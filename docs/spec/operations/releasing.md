@@ -19,7 +19,7 @@ A rule without a source is my own choice. It is made for a small team with one s
 
 ## Before the first customer
 
-`deploy/ready.sh <address>` checks what a script can see and prints the rest as questions. Until none is open, `SIGN_UP` holds [our own addresses and the bank's](../modules/accounts/users.md#before-the-site-is-open), so nobody else gets in; setting it to `open` is the launch.
+`deploy/ready.sh <address>` checks what a script can see and prints the rest as questions. Until none is open, `SIGN_UP` holds [our own addresses and the bank's](../first-day.md#signing-up), so nobody else gets in; setting it to `open` is the launch.
 
 | What | Who | Checked by |
 | --- | --- | --- |

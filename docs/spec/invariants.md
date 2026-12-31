@@ -24,7 +24,7 @@ No step of a journey mentions these rules, and [that is where generated code fai
 | I-13 | No reading, file, closed period, journal or record of an organisation is deleted before 3 years after it was closed (D-24), nor while another organisation may still read it (D-29) | run the removal a day early |
 | I-14 | A card is charged only by a request of the payer, or by the renewal they agreed to, once for each | send the request and the bank's message twice; ask as another administrator |
 | I-16 | The same files, uploaded in the same order, and the same decisions give the same figures, in whatever order the program reads the files | read them in every order |
-| I-17 | No account exists without the stored consent of its person, and no card is charged for a payer who hasn't accepted an offer | sign up and pay with the field left out |
+| I-17 | No account exists without the stored [consent](first-day.md#what-one-agrees-to) of its person, no organisation without an accepted offer (D-53), and no card is charged for a payer who hasn't accepted one | sign up, create an organisation and pay with the field left out |
 
 ## What is stored how
 

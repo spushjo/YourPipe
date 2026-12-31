@@ -1,0 +1,224 @@
+{
+ "first_periods": [
+  {
+   "opening_day": "2026-10-05",
+   "closing_day": 23,
+   "source": "sheet 10.26",
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-23",
+   "days": 18
+  },
+  {
+   "opening_day": "2026-10-23",
+   "closing_day": 23,
+   "source": "sheet 10.26 2",
+   "first_day": "2026-10-24",
+   "last_day": "2026-11-23",
+   "days": 31
+  },
+  {
+   "opening_day": "2026-06-22",
+   "closing_day": 23,
+   "source": "sheet 06.26",
+   "first_day": "2026-06-23",
+   "last_day": "2026-07-23",
+   "days": 31
+  },
+  {
+   "opening_day": "2026-10-20",
+   "closing_day": 23,
+   "source": "made up",
+   "first_day": "2026-10-21",
+   "last_day": "2026-11-23",
+   "days": 34
+  },
+  {
+   "opening_day": "2026-10-19",
+   "closing_day": 23,
+   "source": "made up",
+   "first_day": "2026-10-20",
+   "last_day": "2026-10-23",
+   "days": 4
+  },
+  {
+   "opening_day": "2026-01-28",
+   "closing_day": 31,
+   "source": "made up",
+   "first_day": "2026-01-29",
+   "last_day": "2026-02-28",
+   "days": 31
+  },
+  {
+   "opening_day": "2026-12-31",
+   "closing_day": 31,
+   "source": "made up",
+   "first_day": "2027-01-01",
+   "last_day": "2027-01-31",
+   "days": 31
+  }
+ ],
+ "typed_totals": [
+  {
+   "typed": "146,22",
+   "value": "146.22"
+  },
+  {
+   "typed": "40,851",
+   "value": "40.851"
+  },
+  {
+   "typed": "30 087,491",
+   "value": "30087.491"
+  },
+  {
+   "typed": "30087.5",
+   "value": "30087.5"
+  },
+  {
+   "typed": "3 170",
+   "value": "3170"
+  },
+  {
+   "typed": "30.087",
+   "value": null
+  },
+  {
+   "typed": "около 30 070",
+   "value": null
+  }
+ ],
+ "old_journals": {
+  "closing": {
+   "06.26": {
+    "heat": "40.851",
+    "supply_volume": "5671.991",
+    "return_volume": "5678.115",
+    "hours_worked": "655.52"
+   },
+   "10.26": {
+    "heat": "146.22",
+    "supply_volume": "30087.5",
+    "return_volume": "30079.62",
+    "hours_worked": "3170.46"
+   },
+   "10.26 2": {
+    "heat": "194.41",
+    "supply_volume": "35583.9",
+    "return_volume": "35560.82",
+    "hours_worked": "3602"
+   }
+  },
+  "volumes_apart_at_most": "0.96",
+  "digit_left_out": {
+   "supply_volume": "30087.5",
+   "return_volume": "3079.62",
+   "apart": "89.76"
+  },
+  "last_sheet": {
+   "copied_days": [
+    "2026-10-22",
+    "2026-10-23"
+   ],
+   "copied": "5.69",
+   "read": "5.59"
+  },
+  "opening_day_one_early": {
+   "day": "2026-10-05",
+   "heat_in_two_journals": "2.35"
+  },
+  "opening_day_one_late": {
+   "day": "2026-10-06",
+   "heat_in_no_journal": "3.07"
+  }
+ },
+ "verification": {
+  "first_day": "2026-10-24",
+  "last_day": "2026-11-23",
+  "cases": [
+   {
+    "case": "one verification",
+    "verifications": [
+     [
+      "2022-11-11",
+      "2026-11-10"
+     ]
+    ],
+    "warned_on": [
+     "2026-08-12",
+     "2026-10-11"
+    ],
+    "days_without": [
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23"
+    ]
+   },
+   {
+    "case": "verified again nine days late",
+    "verifications": [
+     [
+      "2022-11-11",
+      "2026-11-10"
+     ],
+     [
+      "2026-11-20",
+      "2030-11-19"
+     ]
+    ],
+    "warned_on": [
+     "2026-08-12",
+     "2026-10-11",
+     "2030-08-21",
+     "2030-10-20"
+    ],
+    "days_without": [
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19"
+    ]
+   },
+   {
+    "case": "verified again in time",
+    "verifications": [
+     [
+      "2022-11-11",
+      "2026-11-10"
+     ],
+     [
+      "2026-10-30",
+      "2030-10-29"
+     ]
+    ],
+    "warned_on": [
+     "2026-08-12",
+     "2026-10-11",
+     "2030-07-31",
+     "2030-09-29"
+    ],
+    "days_without": []
+   },
+   {
+    "case": "no date known",
+    "verifications": [],
+    "warned_on": [],
+    "days_without": []
+   }
+  ]
+ }
+}

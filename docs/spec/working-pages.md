@@ -63,7 +63,7 @@ The [proxy](operations/proxy-and-limits.md#what-the-proxy-answers) opens the pro
 | 2026-12-24 to 2027-01-23 | 24.12.2026–23.01.2027 |
 <!-- END GENERATED -->
 
-- `1,292` may be 1.292 or 1 292 m³, and a reading has [at most two decimals](numbers.md#which-value-counts).
+- `1,292` may be 1.292 or 1 292 m³, and a reading has [at most two decimals](numbers.md#which-value-counts). An [opening reading](first-day.md#the-opening-readings) may have three, so there the comma is always the decimal sign.
 - `11/5/2026` is 5 November in a file of the meter and would be 11 May in a field. The message says that it wants the day first, with points.
 - All of this is made up; the cases are in `tools/reference/expected/screen.json`.
 
@@ -164,7 +164,7 @@ The [table of motions](../design/motion.md#the-motions) has the values; each can
 | Who may do what, signing in, where one lands, support's view | [Access](access.md) |
 | The page of the month, closing and marking many, the messages | [Many buildings](many-buildings.md), [What people are told](told-unasked.md) |
 | Readings from the basement: written down there, [typed upstairs](other-meters.md#a-meter-read-by-hand) | [Meters that count otherwise](other-meters.md) |
-| Hints beside fields, the first steps | `first-day` |
+| Hints beside fields, the first steps | [The first day](first-day.md) |
 | A strip about payment, and what lapsing stops | `paying-and-leaving` |
 | The public pages, which share the parts and may do more | `public-site` |
 

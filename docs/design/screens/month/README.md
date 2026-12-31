@@ -1,6 +1,6 @@
 # Pictures: the month
 
-What stands on them is specified in [Many buildings](../../../spec/many-buildings.md), the first steps in [The first day](../../../spec/interface/month.md); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Many buildings](../../../spec/many-buildings.md), the first steps in [The first day](../../../spec/first-day.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

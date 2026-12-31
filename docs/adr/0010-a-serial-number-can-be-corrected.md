@@ -12,7 +12,7 @@ Date: 2026-12-26
 
 This replaces that half-sentence of ADR-0007; the rest of it stands.
 
-- A meter's **id** never changes. Its **serial number** and model can be corrected, with a reason ([rule](../spec/modules/metering/meters.md#correcting-what-was-typed)).
+- A meter's **id** never changes. Its **serial number** and model can be corrected, with a reason ([rule](../spec/buildings-and-meters.md#correcting-what-was-typed)).
 - `metering.meter_added.v1` keeps the number the meter was added with. A correction publishes `metering.meter_changed.v1` with the meter's id and the number it has now.
 - A consumer uses the number of an event only to find what waits for it, and then asks `metering` for the meters with this number. So an old event can't bring an old number back.
 

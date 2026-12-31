@@ -63,7 +63,7 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Messages](screens/frame/messages.png), [dark](screens/frame/messages-dark.png) | the open bell looked closed | it is lit and turned as in DTF |
 | [Adding a building](screens/buildings/building-add.png) | the example of an error had a letter that looks like a digit | "около 30 070" |
 | [Checking a payment](screens/subscription/pay-checking.png) | grey bars that looked like missing text | the form the result will have |
-| [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Organisations, members, buildings](../spec/modules/accounts/organisations.md)) |
+| [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Closing an organisation](../spec/modules/accounts/organisations.md)) |
 | [A building on a phone](screens/buildings/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
 Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.

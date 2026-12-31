@@ -1,7 +1,7 @@
 # Messages and mail
 
 Summary: messages about payment, support, a new administrator and data that will be removed, and the texts of all mails that aren't about work.
-Read this when: you write `first-day` or `paying-and-leaving`, or build one of these mails before that.
+Read this when: you write `paying-and-leaving`, or build one of these mails.
 
 How messages work and the mail about work are in [What people are told unasked](../../told-unasked.md). All wording is my own choice; [how the product speaks](../../working-pages.md#how-it-speaks) holds here too.
 

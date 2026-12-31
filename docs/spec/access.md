@@ -5,7 +5,7 @@ Read this when: you build a request or a page and need to know who may use it, o
 
 **Whose job.** The administrator's: a new colleague works within minutes, someone who left is out at once, and "who changed this?" has an answer. And everyone's: getting in on the evening of the 25th.
 
-**Assumed here:** there are organisations, each with an administrator. Until `first-day` is built they are put there without a page. [What always holds](invariants.md) applies, above all I-01. "Our choice" marks a rule that has no other source.
+**Assumed here:** there are organisations, each with an administrator ([The first day](first-day.md)). [What always holds](invariants.md) applies, above all I-01. "Our choice" marks a rule that has no other source.
 
 ## Who may do what
 
@@ -21,7 +21,7 @@ D-22. A role holds in one organisation; the same person can have another one els
 | Make a journal, mark it as sent, accepted or returned | yes | yes | no | no |
 | Add, change, archive, restore or [hand over](#a-building-that-changes-hands) a building; set its closing day | yes | no | no | no |
 | Members and invitations; the organisation's name and time zone; closing it | yes | no | no | no |
-| Open and end support's access, see what it looked at | yes | no | no | no |
+| Open and end support's access, see what it looked at; let the platform ask [the register](buildings-and-meters.md#looking-it-up) | yes | no | no | no |
 | See the paid number and date (D-36) | yes | no | no | no |
 | [Ask for the administrator's role](no-administrator.md#members-ask-for-the-role) | has it | yes | without a keeper | no |
 
@@ -34,10 +34,10 @@ D-22. A role holds in one organisation; the same person can have another one els
 ## Letting a colleague in and out
 
 1. An administrator **invites** by email and role. The link works once and for 7 days. Sending it or inviting the same address again makes a new link and ends the old one; the newest role counts.
-2. **The page behind the link** says which organisation, who invites, which role and for which address. Signed in with that address, one joins with one click. Whoever has an account signs in first; whoever has none types name and password there and ticks the box of the [consent](modules/accounts/users.md#consent-and-offer) (I-17). They accept no offer, because the company has done that (D-53).
+2. **The page behind the link** says which organisation, who invites, which role and for which address. Signed in with that address, one joins with one click. Whoever has an account signs in first; whoever has none types name and password there and ticks the box of the [consent](first-day.md#what-one-agrees-to) (I-17). They accept no offer, because the company has done that (D-53).
 3. Someone signed in with another address is told both and can change over. The other account never gets the invitation.
 4. **Opening a mailed link uses nothing up**, because mail programs open links by themselves. Only the button does.
-5. **A new role and a removal count from the next request**, in every open window. What the person had typed and not saved is refused; a file that was taken before is read to its end. Mails about work that still wait for them aren't sent.
+5. **A new role and a removal count from the next request**, in every open window. What was typed and not saved is refused; a file taken before is read. Mails about work that still wait for them aren't sent.
 6. **What they did stays, under their name.** The question before removing says so; and if they pay the subscription, that somebody has to take it over (D-36).
 7. **One administrator always remains.** The last one can neither leave nor lose the role. If the last two remove each other at the same moment, one succeeds and the other is told why not.
    While there is only one, the page advises to name a second (our choice): otherwise a new one takes [14 days or a letter](no-administrator.md).
@@ -83,8 +83,8 @@ The figures meet OWASP's first level; [the research](../research/accounts-and-la
 I-15: without open access a platform administrator sees nothing of an organisation, except its name on [a letter](no-administrator.md#the-company-writes-to-us) and [a file handed over](new-meter.md#a-model-nobody-has-set-up-yet); every use is listed (D-22).
 
 1. **An administrator opens it** for 1 to 7 days, 3 proposed, and writes what it is about. The other administrators are told, and every member sees until when it is open. Opening again sets a new end, at most 7 days from then.
-2. It is opened for our support, not for a named person; the list says who used it.
-3. **Support sees what a viewer sees and changes nothing.** The full download is refused too: it copies everything at once (our choice).
+2. It is opened for our support, not a named person; the list says who used it.
+3. **Support sees what a viewer sees and changes nothing.** The full download is refused too: it copies everything (our choice).
 4. While somebody looks as support, they see this one organisation and none of their own, and a strip says so on every page. Otherwise a request could mix two. In every other session of theirs the access opens nothing.
 5. **Each page and each file is listed before it is shown.** If it can't be written down, it isn't shown. The list names the thing in words, "Октябрь 2026, ул. Барбюса, 18", with person and time, and stays as long as the organisation's data.
 6. It ends by time, or at once when an administrator ends it: the next request is refused, also in the middle of a visit. Closing the organisation ends it.
@@ -100,10 +100,10 @@ Whoever runs the server can reach the database. So no text promises that nobody 
 
 | About | Recorded |
 | --- | --- |
-| Organisation | created, name, time zone, closed; which subscription covers it; a full download |
+| Organisation | created, with the version of the offer; name, time zone, closed; which subscription covers it; a full download; asking the register allowed |
 | People | invited, invitation withdrawn, joined, role, removed or left; [role asked for](no-administrator.md#what-is-recorded); support's access opened and ended |
 | Building | added, changed, archived, restored, handed over; locked and unlocked by the subscription |
-| Meter | added, corrected, replaced, reset, a replacement taken back; a metering point renamed, archived, restored |
+| Meter | added, corrected, replaced, reset, a replacement taken back; a verification entered or found; a metering point renamed, archived, restored |
 | Readings | a file uploaded, read again, handed over, dropped; a day typed, taken back, chosen; a check answered |
 | Period | closing day, end moved, split, cause, supplier's heat, note, closed and closed anew with its heat; that readings changed after closing |
 | Journal | supplier and contract data; made, sent, accepted, returned, a mark taken back; an old journal added or hidden |
@@ -117,7 +117,7 @@ D-29. Another company takes over a building, and its history goes along.
 1. **It moves on the first day of its earliest open period.** Every period before that is closed, for all its metering points. For another day somebody first [splits the period](hard-months.md#which-days-a-period-has) there.
 2. An administrator of both organisations moves it at once. Otherwise an administrator of the old one offers it to an email address, and an administrator of the new one accepts. The answer to an offer is the same whether or not the address is known. Before accepting, one sees the address, the meters, the first day and who offers, no readings.
 3. An offer ends when it is accepted or withdrawn, or when its first day no longer fits because another period was closed.
-4. It is refused, with the reason, if the new organisation has the address or a serial number already, or no room in its subscription. Then nothing has moved.
+4. It is refused, with the reason, if the new organisation has the address or the same number and model already, or no room in its subscription. Then nothing has moved.
 5. **From then on the new one has everything**: readings, files, journals, settings and the building's part of the record.
 6. **The old one goes on reading and downloading everything as it was at the move**, because it has to keep readings for 3 years, and changes nothing. What arrives later it doesn't see, not even a reading for one of its own days (our choice), except as in point 7.
 7. **What was sent keeps the name it was sent under.** If the supplier returns such a journal, or it needs [correcting](month.md#readings-that-arrive-after-sending), the new organisation does it. The corrected journal has the old one's name too, and the old one can read it. A real reading in place of an estimate is only a line in the new one's journal (D-41).
@@ -164,8 +164,8 @@ The table [Who may do what](#who-may-do-what) is tried for every request with ea
 
 | What | Where it comes |
 | --- | --- |
-| Signing up, the consent and the offer, creating an organisation, adding buildings | `first-day`; until then [Users](modules/accounts/users.md) and [Organisations and buildings](modules/accounts/organisations.md) |
-| Closing an organisation, removing an account, how long we keep what about people | `paying-and-leaving`; until then the same two |
+| Signing up, the consent and the offer, creating an organisation, adding buildings | [The first day](first-day.md) |
+| Closing an organisation, removing an account, how long we keep what about people | `paying-and-leaving`; until then [Closing](modules/accounts/organisations.md) and [Users](modules/accounts/users.md) |
 | Scanning uploads for viruses, being told when somebody tries many foreign ids, handling a leak | `operations`; [the research](../research/accounts-and-law.md#security) says why |
 
 ## Not known

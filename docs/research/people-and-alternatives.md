@@ -101,6 +101,24 @@ For us: this may explain our sample, where the archive always ends between the 1
 Do: store for each meter how its archive is fetched, and offer the new export first only where that is easy. Show the keeper on the 23rd which files end too early, all at once, so that one round is enough.
 Confidence: high that such rounds exist, low that our keeper makes one. Question 1 below settles it.
 
+## Moving in from Excel
+
+Added on 31 December 2026 for the area `first-day`.
+
+**A report has to open with the totals the last one closed with.**
+Source: [Минсккоммунтеплосеть](https://mkts.by/index.php/news/764-priem-pokazanij-priborov-ucheta-za-yanvar-2026-goda), a supplier in Belarus, January 2026; [our keeper](../discovery/evidence.md#what-a-keeper-told-us); the sample's sheets.
+What it says: in Minsk "начальные показания текущего отчетного периода должны совпадать с конечными показаниями предыдущего отчетного периода". Our keeper has journals returned for running totals. In the sample's sheets the closing hours are shown without decimals and held with two: S10 of `10.26` shows 3170 and holds 3170.46.
+For us: whoever moves in types the closing readings of the last paper, also if the display of the meter says something else.
+Do: name the cell, take what is typed, and print where it was read.
+Confidence: medium. The rule is another country's; that ours looks at totals we have from one keeper.
+
+**Others let a list of buildings come from Excel.**
+Source: ЛЭРС УЧЁТ, [manual](https://docs.lers.ru/manual/web/service/web-excel-import.html); [its forum](https://forum.lers.ru/t/dorabotka-importa-iz-excel/139), September 2026.
+What it says: objects, premises and metering points are imported from an `.xlsx`, whose template the program writes itself. In the forum somebody says that entering one residential building with all its flats takes "целый рабочий день", most of it typing and waiting.
+For us: we have about seven fields for each building and no flats. For 50 buildings that is still an afternoon, and the four readings have to be looked up in 50 Excel files either way.
+Do: take number and model from the meters' files and the rest from the building before. **For the owner:** whether a table of buildings is worth building, once somebody has moved in with 50.
+Confidence: high that others have it; nobody has timed ours.
+
 ## What goes wrong, in their words
 
 **Why reports come back.**

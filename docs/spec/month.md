@@ -17,7 +17,7 @@ Read this when: you build or judge anything between uploading a file and marking
 heat 146.22 Gcal, supply 30 087.50 m³, return 30 079.62 m³, 3 170.46 hours, masses 0
 <!-- END GENERATED -->
 
-The contract data are empty, as in the sample. All this is put there without a page (`first-day`).
+The contract data are empty, as in the sample. See [The first day](first-day.md#the-way).
 
 | Day | The keeper | What is true afterwards |
 | --- | --- | --- |
@@ -209,7 +209,7 @@ Each part ends with something one can see and a file in `tools/reference/expecte
 | --- | --- |
 | Lost hours, a failed or replaced meter, more than 15 missing days, splitting | [Hard months](hard-months.md) |
 | Several buildings or files at once, reminders | [Many buildings](many-buildings.md) |
-| Adding the building and the meter, verification dates (D-46), contract data, old journals | `first-day` |
+| Adding the building and the meter; verification dates (D-46), contract data, old journals | [The first day](first-day.md); [Buildings and meters](buildings-and-meters.md) |
 | XLS, other models, the second form; open systems, meters read by hand | [Other meters](new-meter.md) |
 | Keyboard, phone, a lost connection | [Working pages](working-pages.md) |
 

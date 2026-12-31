@@ -215,7 +215,26 @@ Source: [ФГИС «Аршин»](https://fgis.gost.ru/fundmetrology/cm/results/
 What it says: anybody can look up a device by number and see until when its verification is valid. A [third party](https://reestr-reestrov.ru/r/fif-oei-arshin/) describes an open interface.
 For us: keepers could get the date without typing it. We looked up no customer's meter, because its number belongs to the customer.
 Do: link to the register beside the field. **For the owner:** whether we may later query it with customers' serial numbers.
-Confidence: high for the register, low for the interface, which we didn't try.
+Confidence: high for the register, low for the interface, which we didn't try. Tried since: [below](#looking-a-device-up-in-the-register).
+
+### Looking a device up in the register
+
+Added on 31 December 2026 for the area `first-day`.
+
+**The register answers a program without a key, and a careless question gets a wrong answer.**
+Source: our own requests to `https://fgis.gost.ru/fundmetrology/eapi/vri` on 31 December 2026, about ten, with numbers that the register itself had listed and none of a customer; a [description by others](https://reestr-reestrov.ru/r/fif-oei-arshin/), which is not the operator's.
+What it says:
+
+- The answer is JSON with type, modification, serial number, day of the verification (`verification_date`), last valid day (`valid_date`) and whether the device passed (`applicability`). One verified on 23.10.2025 for four years has 22.10.2029: the last day still counts.
+- **Numbers stand there as the laboratory wrote them**: `№20135532`, `№ 4013013`, `С97687`, a pair of sensors as `№9537/9537А`. The bare number finds nothing; `*20135532*` finds it.
+- **A number alone isn't a device.** `*97687` matched 456 devices verified in 2025, scales and thermometers among them; with the type `СПТ941*` it was one.
+- **Without a year only the current one seems to be searched.** `*20135532*` found nothing without a date, 2 devices with `year=2025`, and 8 with a span from 2021 to 2026. A verification holds four years, so ask with a span.
+- A device that failed has `applicability: false` and no last valid day.
+- Search by number took about 3 seconds, by type 0.3. Several third parties name a limit of 2 requests a second; we didn't test it.
+
+For us: D-46 can be built. The type is needed beside the number, and a person has to pick the device once.
+Do: search with the number between asterisks, the type and a span of six years; let the keeper choose; afterwards look for the same type and number by itself. Be polite: one request at a time for all customers. Expect that it is down at times.
+Confidence: high for what we saw, medium that it stays so: we found no promise by the operator, and we haven't read its manual.
 
 ## The questions of `questions.md`
 

@@ -11,6 +11,7 @@ import datetime as dt
 
 from cases import all_cases, failing, history, june, june_corrected, messy, missing, november, october, other_file, settled_with_lost_hours
 from compare import codes_without_mark, compare, prove
+from first import first_day
 from form import form
 from meters import export_second_model, meter_cases
 from read import ROOT
@@ -42,7 +43,7 @@ def main(check: bool) -> int:
               "form_november_lost_hours": form(settled_with_lost_hours()[0]),
               "form_october_lost_hours": form(settled_with_lost_hours()[1], dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_october_last_of_meter": form(october()[1], dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start)}
-    cases |= meter_cases() | {"month_round": month_round()}
+    cases |= meter_cases() | {"month_round": month_round(), "first_day": first_day()}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     files[EXPECTED / "history.csv"] = history()
     files[EXPECTED / "export_messy.csv"] = messy()

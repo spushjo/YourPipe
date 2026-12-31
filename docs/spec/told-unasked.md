@@ -17,7 +17,7 @@ Read this when: you build anything that tells somebody something, or change a du
 | a period ended and days are missing at its end, or no reading by hand covers it | the morning after its last day | the same | the days are there, or it is closed |
 | a closed period [needs correcting](month.md#readings-that-arrive-after-sending) | message at once; in the next mail if its journal was sent | the same | it is closed anew, or the change was undone |
 | the supplier returned a journal | message at once; next mail | the same, except who recorded it | the journal is made again, or the mark is taken back |
-| a verification ends (D-46) | 90 and 30 days before | the same | a later date is entered |
+| [a verification](buildings-and-meters.md#verification) ends (D-46) | 90 and 30 days before; if it is nearer when its date is entered, in the next mail | the same | a later date is there, or the device is gone |
 | the meter's model [has a profile now](new-meter.md#a-model-nobody-has-set-up-yet) | at once, no mail | who handed the file over | its waiting files are read |
 
 - The mail names each building with its state, first what is late, then what needs a decision. It has one link, to the month, and [no reading](operations/data-and-backups.md#mail).
