@@ -38,7 +38,7 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 
 A table is called what the [glossary](../../discovery/glossary.md) calls the thing, in the singular. Two modules may not give a table the same name. The one exception is `user_account`: `user` is a reserved word in PostgreSQL ([ADR-0007](../../adr/0007-users-and-organisations.md#decision)).
 
-The table above is the overview; every event and operation, with its fields and who uses it, is in [Events and operations](events.md). Every table and field is in the `data.md` of its module. A new table may be added there; moving one to another owner takes a new ADR. Each module also keeps its own [record of changes](../modules/accounts/record-of-changes.md#fields). Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md#decision).
+The table above is the overview; every event and operation, with its fields and who uses it, is in [Events and operations](events.md). Every table and field is in the `data.md` of its module. A new table may be added there; moving one to another owner takes a new ADR. Each module writes its own part of the [record of changes](../access.md#the-record-of-changes), in the transaction of the change: sent to `accounts` by a call, an entry would be lost when the process dies between the two. Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md#decision).
 
 Points that are easy to put in the wrong place:
 
@@ -160,7 +160,7 @@ Two later steps are possible, and neither is prepared further than this:
 - How a missing day is estimated and a difference settled: [Numbers](../numbers.md#days-without-readings). The spike copied days as the old journal does, only to have a number.
 - How the PDF is made: [ADR-0009](../../adr/0009-pdf-from-the-excel-file.md).
 - Addresses, and why they keep the module's name: [API](api.md).
-- What the subscription counts and what its limit stops: [Subscription](../modules/accounts/subscription.md). Which facts are recorded: [What is recorded](../modules/accounts/record-of-changes.md#what-is-recorded).
+- What the subscription counts and what its limit stops: [Subscription](../modules/accounts/subscription.md). Which facts are recorded: [The record of changes](../access.md#the-record-of-changes).
 - Deployment: [Releasing](../operations/releasing.md). Backups, and how long done events are kept: [Data, backups and mail](../operations/data-and-backups.md).
 - Which event carries what: [Events and operations](events.md). Keys, locks and shapes: [Storage](storage.md). What holds on every page: [Working pages](../working-pages.md).
 - Which test proves what, and where expected numbers come from: [Test cases](../development/test-cases.md).

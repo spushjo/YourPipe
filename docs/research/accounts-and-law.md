@@ -206,9 +206,9 @@ For us: we hold no card numbers and few personal data. The damage we fear is a s
 | --- | --- |
 | Isolation between tenants, held by the database, with a role that can't bypass it, set for one transaction, tested by breaking it (V8.4.1; tenants, 2) | [ADR-0007](../adr/0007-users-and-organisations.md), I-01 |
 | Work in the background keeps its organisation (tenants, 5) | [ADR-0007](../adr/0007-users-and-organisations.md) |
-| Membership is read with each request, so a removed member is out at once (V7.4.2) | [users](../spec/modules/accounts/users.md#sessions) |
-| Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [users](../spec/modules/accounts/users.md#sessions) |
-| Changing the email needs the password (V7.5.1) | [users](../spec/modules/accounts/users.md#signing-up-email-and-password) |
+| Membership is read with each request, so a removed member is out at once (V7.4.2) | [Access](../spec/access.md#letting-a-colleague-in-and-out) |
+| Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [Access](../spec/access.md#signing-in) |
+| Changing the email needs the password (V7.5.1) | [Access](../spec/access.md#signing-in) |
 | Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/operations/proxy-and-limits.md#files-from-outside) |
 | Answers of the API aren't cached (V14.3.2) | [API](../spec/system/api.md) |
 
@@ -230,8 +230,36 @@ Carry these over into the new areas word for word; they were hard to get right.
 Source: OWASP's [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), on account lockout.
 What it says: failed attempts are counted by account, not by address of the caller. But a lockout must not become a way to shut others out; the way through "forgotten password" can stay open.
 For us: after 10 wrong passwords the right one is refused for up to 15 minutes. Whoever knows a keeper's email can repeat that all evening. A new password by mail ends the lock, but the next ten attempts start it again. Who is signed in already isn't affected.
-Do: keep the rule. In a browser where this account has signed in before, known by a cookie of its own, count separately. This way out is our own idea, not OWASP's.
-Confidence: high for the weakness, medium for how likely it is.
+Do: keep the rule. In a browser where this account has signed in before, known by a cookie of its own, count separately. OWASP's community describes the same as [device cookies](https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies): a signed value for one account, given after each successful sign-in; failures with it count for this browser alone, all others together; a browser that uses its attempts up counts as unknown.
+Confidence: high for the weakness and the way out, medium for how likely it is.
+
+### The figures for signing in
+
+**Ours meet level 1 of ASVS. The American standard asks for more in two places, and we choose otherwise.**
+Source, read on 31 December 2026: ASVS 5.0.0, chapters [6](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md) and [7](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x16-V7-Session-Management.md); [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html); OWASP's [Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).
+
+| | ASVS | NIST | We |
+| --- | --- | --- | --- |
+| Shortest password | 8, "15 strongly recommended" (V6.2.1) | 15 where it is the only factor, 8 beside a second | 10, with common ones refused |
+| Kinds of characters, regular changes | none may be demanded (V6.2.5, V6.2.10) | the same | none |
+| Longest password | at least 64 allowed (V6.2.9) | | 200 |
+| Wrong attempts | limited and written down, without a malicious lockout (V6.1.1) | at most 100 in a row | 10 in 15 minutes, a known browser apart |
+| End of a session | a fixed end, with the reason written down (V7.1.1, V7.3.2) | should be 30 days at the lowest level, 24 hours with two factors | 90 days; 24 hours for platform administrators |
+| Without use | after a time by one's own judgement (V7.3.1) | none needed at the lowest level, 1 hour with two factors | 30 days; none apart for platform administrators |
+| Link for a new password | short, once (V6.4.1, V6.4.3) | | 1 hour, once. The cheat sheet names no time, and advises not to sign anybody in by it |
+
+For us: 15 characters would send more keepers to "forgotten password" on the last evening. What a shorter password loses, the limit on attempts mostly gives back, as long as our database isn't stolen. A keeper comes once a month, so an end after 30 days would mean a password at each visit.
+Do: keep 10, 30 and 90. Raise the length if customers ask for it. A lost second factor has to be proven as strictly as it was set up (V6.4.4), so it is reset on the server and not by mail.
+Confidence: high for the figures, medium for our reasons.
+
+### How others let their support in
+
+**The customer opens it for a set time and can end it; read-only seems to be rarer.**
+Source: Salesforce, [granting login access](https://help.salesforce.com/s/articleView?id=000384334&language=en_US&type=1). About Zendesk and Okta we found only [reports by others](https://www.lochana.co/blog/admin-impersonation); Zendesk's own page didn't open from here.
+What it says: at Salesforce each user grants access themselves, for the shortest time that is needed, may take it back at any moment, and its use is recorded with the time. The reports advise that a record names both the person of the support and the customer, because otherwise support's work looks like the customer's.
+For us: D-22 has all of this and is stricter, since support changes nothing.
+Do: nothing in the decision. Never let support act under a member's name.
+Confidence: high for Salesforce, low for the others.
 
 **Two things to write into the runbook.**
 Source: the cheat sheet on tenants, on restoring and on monitoring.

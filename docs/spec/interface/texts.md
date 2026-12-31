@@ -1,7 +1,7 @@
 # Texts that other areas still need
 
-Summary: Russian texts for areas that aren't written yet: strips about support and payment, consent and offer, hints beside fields, and what follows from an action that can't be undone.
-Read this when: you write or build `access`, `first-day`, `hard-months`, `new-meter` or `paying-and-leaving`.
+Summary: Russian texts for areas that aren't written yet: strips about payment, consent and offer, hints beside fields, and what follows from an action that can't be undone.
+Read this when: you write or build `first-day`, `hard-months`, `new-meter` or `paying-and-leaving`.
 
 How the product speaks, and when it asks before an action, is in [Working pages](../working-pages.md#how-it-speaks). `{…}` is filled in; a part in braces with a condition, such as `{payer: …}`, appears only then. All wording is our own choice.
 
@@ -11,12 +11,10 @@ One at a time, the first that applies.
 
 | Strip | Text | Button |
 | --- | --- | --- |
-| you look as support | Вы смотрите «{organisation}» как поддержка, до {date}, {time}. Каждый шаг записывается. | "Выйти" |
 | closed | Организация закрыта {date}. Данные можно смотреть и скачивать до {remove_after}. | "Скачать всё" |
 | lapsed | Подписка закончилась {date}. Всё можно смотреть и скачивать, но не менять. {others: Напишите администратору: {names}.} | payer "Оплатить"; administrator "Перевести на мою подписку" |
 | overdue | Подписка не оплачена. Всё работает до {date}, потом останется только просмотр. | the same |
 | without a subscription | the text of `accounts.no_subscription` | administrator "Перевести на мою подписку" |
-| access is open | Поддержка видит эту организацию до {date}, {time}. | "Закрыть доступ" |
 | new version | Вышла новая версия. | "Обновить страницу" |
 
 ## Consent and offer
@@ -48,7 +46,6 @@ The three links open in a new window, so that nothing typed is lost.
 | Action | Text of the dialog | Button |
 | --- | --- | --- |
 | Archive a building or point | Он уйдёт из обзора и перестанет считаться в подписке. Показания и журналы останутся. Вернуть можно, если в подписке есть место. | "В архив" |
-| Remove a member | {name} сразу потеряет доступ. Сделанное останется в истории под этим именем. | "Удалить из организации" |
 | New closing day | Текущий период закончится {day}, как раньше. Дальше: {period_1}, {period_2}. / Все периоды дома будут построены заново. Перенесённые концы и разделения пропадут. | "Изменить день" |
 | Replace or reset a meter | Период {period} закончится {last_day}. {gap: Перерыв {gap}: {n} дней без журнала. }Новый период начнётся {first_day}.{closed: Журнал за {period} придётся исправить.} | "Записать замену" |
 | Correct the opening day | Все периоды прибора будут построены заново, первый начнётся {first_day}. Перенесённые концы и разделения пропадут. | "Изменить день" |

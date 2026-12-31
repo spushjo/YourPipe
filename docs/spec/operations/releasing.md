@@ -39,7 +39,7 @@ A rule without a source is my own choice. It is made for a small team with one s
 
 ## The first platform administrator
 
-`server -platform-administrator <email>` sets the mark on a user, `-remove` before the email takes it away. It runs on the server with the owner's rights. No request does this.
+`server -platform-administrator <email>` sets the mark on a user, `-remove` before the email takes it away. A lost [second factor](../access.md#signing-in) is reset here too. It runs on the server with the owner's rights. No request does this.
 
 ## Keeping it current
 

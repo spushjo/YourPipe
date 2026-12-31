@@ -43,7 +43,7 @@ They come from the owner's answer of 27 December 2026 ([pull request #12](https:
 
 ### Who is signed in already
 
-The proxy leads from `/` to `/start` when the browser has the cookie `yp_in` ([what it is](../modules/accounts/users.md#sessions)). On every other public page, "Войти" in the head becomes "Открыть" by a script that reads the cookie. `/?site` shows the first page to everybody; the account menu of the product links there as "О продукте".
+The proxy leads from `/` to `/start` when the browser has the cookie `yp_in`. Scripts may read it and it proves nothing; it is set and deleted together with the [session](../access.md#signing-in), and deleted with every answer that says one isn't signed in. On every other public page, "Войти" in the head becomes "Открыть" by a script that reads the cookie. `/?site` shows the first page to everybody; the account menu of the product links there as "О продукте".
 
 ### Every page has
 

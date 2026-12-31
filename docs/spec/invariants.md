@@ -3,13 +3,13 @@
 Summary: the rules no feature may break, whatever else it does, and what happens on a repeat, with two people at once, and with another organisation's data.
 Read this when: you build anything that stores, changes or shows data. Every feature reads this.
 
-No step of a journey mentions these rules, and [that is where generated code fails most](../research/spec-method.md#1-how-much-a-spec-settles). Each has a test that breaks the rule on purpose and must fail; it carries the number in its name. Rules without a source are our choice.
+No step of a journey mentions these rules, and [that is where generated code fails most](../research/spec-method.md#1-how-much-a-spec-settles). Each has a test that breaks the rule on purpose and must fail; it carries the number in its name. Rules without a source are our choice. A number that is missing here stands in its area: I-15 in [Access](access.md#support-looks-into-an-organisation).
 
 ## Invariants
 
 | No. | Always true | The test that would break it |
 | --- | --- | --- |
-| I-01 | A user reads and changes only what belongs to an organisation they are a member of, or that opened access to support (D-01). An id of another one is answered like one that doesn't exist | every request, event and download with ids of another organisation, also with the filters gone |
+| I-01 | A user reads and changes only what belongs to an organisation they are a member of (D-01), and [support](access.md#support-looks-into-an-organisation) reads only while access is open. Of a building that was [handed over](access.md#a-building-that-changes-hands) the old one reads what it had. An id of another one is answered like one that doesn't exist | every request, event and download with ids of another organisation, also with the filters gone |
 | I-02 | A sent journal, its files and its figures stay byte for byte what they were (D-25) | new readings, a new form, new rules, a new address: compare the files; try to change and delete them as the program |
 | I-03 | Every day of a closed period has exactly one origin, and the paper marks each day that is not a file's reading | a period with a read, a typed, an estimated and a missing day; compare marks and origins |
 | I-04 | Closing reading = opening reading + the sum of the days + the settlement of earlier estimates; the next period of the meter opens with it | October and November in all three ways of [the table](month.md#readings-that-arrive-after-sending) |
@@ -21,9 +21,8 @@ No step of a journey mentions these rules, and [that is where generated code fai
 | I-10 | No period is closed while something [keeps it open](month.md#what-keeps-a-period-open) | for each row of that table a period with exactly this one missing |
 | I-11 | A mean counts only days with real or typed readings on which water flowed (D-34) | June 2026 with its idle days and October with its estimated ones, against `tools/reference/expected/` |
 | I-12 | A file is taken whole or not at all | kill the process in the middle of a file of 1 000 days |
-| I-13 | No reading, file, closed period, journal or record of an organisation is deleted before 3 years after it was closed (D-24) | run the removal a day early |
+| I-13 | No reading, file, closed period, journal or record of an organisation is deleted before 3 years after it was closed (D-24), nor while another organisation may still read it (D-29) | run the removal a day early |
 | I-14 | A card is charged only by a request of the payer, or by the renewal they agreed to, once for each | send the request and the bank's message twice; ask as another administrator |
-| I-15 | A platform administrator without open access sees nothing of an organisation, and every use of an access is listed (D-22) | I-01 as a platform administrator; end the access while they read |
 | I-16 | The same files, uploaded in the same order, and the same decisions give the same figures, in whatever order the program reads the files | read them in every order |
 | I-17 | No account exists without the stored consent of its person, and no card is charged for a payer who hasn't accepted an offer | sign up and pay with the field left out |
 
