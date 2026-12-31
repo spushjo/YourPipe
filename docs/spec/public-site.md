@@ -61,7 +61,7 @@ These claims repeat a rule from elsewhere. Whoever changes the rule changes the 
 | any other | 404, with the way to the first page and the articles |
 
 - **An address once released stays.** A page that moves leaves a permanent redirect.
-- **The seller** stands at the foot of each page with name, INN and ОГРНИП, as a sole trader (D-57), and in full on `/kontakty/`: address, telephone, email too. [The law asks for name, address and email](../research/public-pages.md#what-the-law-asks-of-the-site), the bank [for all of it](https://www.tbank.ru/business/help/business-payments/internet-acquiring/how-involve/preparing/) before anybody may pay. All of it comes from [settings](operations/settings.md#on-the-server).
+- **The seller** stands at the foot of each page with name, INN and ОГРНИП, as a sole trader (D-57), and in full on `/kontakty/`: address, telephone, email too. [The law asks for name, address and email](../research/public-pages.md#what-the-law-asks-of-the-site), the bank [for all of it](https://www.tbank.ru/business/help/business-payments/internet-acquiring/how-involve/preparing/) before anybody may pay. All of it comes from [settings](installation.md#settings).
 - **The legal texts are the lawyer's**, word for word, from the [files the program uses too](first-day.md#what-one-agrees-to). A draft says "Черновик" at its top. **Every version ever in force stays readable at its own address**, `/oferta/<date>/`, because somebody has accepted exactly that one.
 
 ### Who is signed in already
@@ -130,7 +130,7 @@ A platform administrator changes them at any time, so [they come from the server
 **No service of others counts our visitors** (our choice): it would need a consent and a bar about cookies, and would send addresses to somebody else. Instead:
 
 - the search engines show for which words a page appeared and was opened;
-- **with a finished sign-up goes where it began:** the first public page of this visit, and the word in `utm_source`, or else the host they came from: `/spravka/punkt-61/|yandex.ru`. The browser keeps it for this visit only. The server [counts it by day](operations/monitoring.md#measures-of-success) and doesn't store whose it was. Anybody can send anything there, so only an address of ours and a short plain word are counted.
+- **with a finished sign-up goes where it began:** the first public page of this visit, and the word in `utm_source`, or else the host they came from: `/spravka/punkt-61/|yandex.ru`. The browser keeps it for this visit only. The server [counts it by day](launch.md#whether-it-succeeds) and doesn't store whose it was. Anybody can send anything there, so only an address of ours and a short plain word are counted.
 
 ## Look and weight
 

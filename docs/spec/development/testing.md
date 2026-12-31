@@ -10,7 +10,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Kind | Must catch | Where | Runs in |
 | --- | --- | --- | --- |
 | Reference | a rule that no longer gives the numbers of the customer's files | `tools/reference/`, `make reference-check` | 5 s |
-| Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min, in both layouts |
+| Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min |
 | Isolation | anything of an organisation that reaches somebody else | `backend/tests/isolation/`, the same target | within these 2 min |
 | Contract | an event or operation that has other fields than [Events and operations](../system/events.md), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
 | Concurrent | two requests that undo each other ([list](../invariants.md#two-at-once), [the last administrator](../access.md#letting-a-colleague-in-and-out)) | the module's folder: twenty at once, a hundred rounds | the same |
@@ -25,7 +25,8 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 
 - `make verify` runs independent targets at the same time (`make -j5 verify`) and should stay under 10 minutes on a machine with 4 cores. A test that needs more than 5 seconds has to say why.
 - **Tests set the clock.** `world` moves "now"; no test waits for time to pass, and none depends on today's date. For journeys, see [below](#the-clock-of-the-journeys).
-- **Outside services are stand-ins** written after their documentation: T-Bank, the mail server. They can answer late, twice, wrongly and not at all, and record what they got. The PDF converter is the real one.
+- **Outside services are stand-ins** written after their documentation: T-Bank, the mail server, the state register. They can answer late, twice, wrongly and not at all, and record what they got. The PDF converter is the real one.
+- **Whatever the program needs is made to fail once:** database, converter, mail, bank, scanner and disk each refuse, hang, answer nonsense and come back. After each the data is whole, the person has read a true sentence, and the work goes on by itself. [Most of the worst failures](../../research/running-it.md#which-tests-find-what-hurts) come from code that handles an error.
 - A test makes what it needs through requests, never by writing into tables. Only the isolation and crash tests and that of I-02 look into the database.
 - A test is worth keeping if somebody would be harmed by its loss. Each is seen failing once, by breaking the code it guards; a feature names in its pull request what no test guards.
 - A test that fails now and then is repaired or deleted the same day. Nothing is run a second time to make it pass.
@@ -56,7 +57,7 @@ The one mistake that can't be taken back (S-03). It has two worlds with the same
 
 ## Files made to do harm
 
-Beside the real files, `backend/tests/ingestion/` makes these and expects a reason and never a crash, a full memory or a wrong number: a workbook of 1 MB that unpacks to 2 GB, one with 100 000 parts, one with external entities, a CSV of one line of 20 MB, a file that ends in the middle, a wrong ending, zero bytes in a text. And a reason that begins with `=`, which has to come out of the full download as a text ([limits](../operations/proxy-and-limits.md#files-from-outside)).
+Beside the real files, `backend/tests/ingestion/` makes these and expects a reason and never a crash, a full memory or a wrong number: a workbook of 1 MB that unpacks to 2 GB, one with 100 000 parts, one with external entities, a CSV of one line of 20 MB, a file that ends in the middle, a wrong ending, zero bytes in a text. And a reason that begins with `=`, which has to come out of the full download as a text ([limits](../installation.md#files-from-outside)).
 
 ## How a session proves that a screen works
 

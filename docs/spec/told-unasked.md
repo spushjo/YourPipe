@@ -20,7 +20,7 @@ Read this when: you build anything that tells somebody something, or change a du
 | [a verification](buildings-and-meters.md#verification) ends (D-46) | 90 and 30 days before; if it is nearer when its date is entered, in the next mail | the same | a later date is there, or the device is gone |
 | the meter's model [has a profile now](new-meter.md#a-model-nobody-has-set-up-yet) | at once, no mail | who handed the file over | its waiting files are read |
 
-- The mail names each building with its state, first what is late, then what needs a decision. It has one link, to the month, and [no reading](operations/data-and-backups.md#mail).
+- The mail names each building with its state, first what is late, then what needs a decision. It has one link, to the month, and [no reading](installation.md#mail).
 - A period that was over before its meter was added is named in no mail; the month shows it. Otherwise the first mail to a new customer is a list of a year's old dates.
 - It names a thing when there is news of it, not every morning: what is repeated daily isn't read.
 - Whoever wants none switches the mails about work off, for each organisation. The messages stay.
@@ -80,7 +80,7 @@ The second mail and the Friday are our choice. A building without a due day gets
 | --- | --- |
 | Mails that go out at once, because somebody has to act on them or could object: signing in, support, a new administrator | [Access](access.md), [No administrator](no-administrator.md) |
 | Payment, and data that will be removed | [Paying](paying-and-leaving.md#renewal), [Leaving](leaving.md) |
-| How mail is sent, and what works without it | [Mail](operations/data-and-backups.md#mail) |
+| How mail is sent, and what works without it | [Mail](installation.md#mail) |
 
 ## Not known
 

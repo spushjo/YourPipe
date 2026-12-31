@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Twelve are written. The ones in folders still hold what the last area needs, and what says how we build.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. All thirteen are written. The ones in folders say how we build; those in `system/` are still to be shortened.
 
 ## The problem
 
@@ -52,7 +52,7 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. | **written** |
 | **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. | **written** |
 | **[Public site](public-site.md)** | The pages for people without an account: what they may claim, every address, figures and prices, how they are found. | **written** |
-| `operations` | Running it: releases, backups, limits, what wakes a person up. | [Operations](#operations) |
+| **[Operations](operations.md)** | Keeping it running: what makes a phone ring, releases, backups, the spare server, a leak. Beside it, [The installation](installation.md): the servers, files from outside, limits, headers, log, mail, settings. And [The launch](launch.md): what has to be true before real people come in, and whether it succeeds. | **written** |
 
 They are built in this order (D-50), all of them before the product opens (D-49).
 
@@ -74,12 +74,6 @@ Decisions of the owner are in [decisions.md](../discovery/decisions.md), names i
 | Reading a file on the public page without an account | yes ([why not now](public-site.md#not-here)) |
 | Other payment providers than T-Bank | yes: they share one payment part (D-27) |
 
-## Product
-
-| Document | Settles |
-| --- | --- |
-| [Capabilities](product/capabilities.md) | how success is measured |
-
 ## System
 
 What holds for the whole program, and how its parts work together. Tables and requests are the builder's.
@@ -95,17 +89,6 @@ What holds for the whole program, and how its parts work together. Tables and re
 ## Interface
 
 What holds on all pages for signed-in people is in [Working pages](working-pages.md). What each has to show stands in its area, under "The pages".
-
-## Operations
-
-| Document | Settles |
-| --- | --- |
-| [Environments](operations/environments.md) | what runs where, stand-ins, the test server |
-| [Releasing](operations/releasing.md) | a release and its undoing; the list before the first customer |
-| [Proxy, headers and limits](operations/proxy-and-limits.md) | what the proxy answers, security headers, limits |
-| [Data, backups and mail](operations/data-and-backups.md) | where data lies and how long, backups, sending mail |
-| [Monitoring](operations/monitoring.md) | what wakes a person up, the log, the measures of success |
-| [Settings](operations/settings.md) | every setting, secret and flag |
 
 ## Development
 

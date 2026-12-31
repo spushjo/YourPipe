@@ -52,7 +52,7 @@ One ZIP with everything of an organisation. Any member may ask, at any time, als
 - **Email addresses are in it only if an administrator asked for them.** Open invitations never.
 - It belongs to whoever asked: nobody else sees or fetches it, and neither do they once they have left. For 7 days, then it is deleted; one can ask again. One at a time for each person.
 - One may leave the page; a mail says when it is ready. If a part fails, there is no file: **half a download never looks like a whole one**.
-- Lists are CSV that a Russian Excel opens: semicolon, decimal comma, days as `22.10.2026`. A text that begins like a formula [can't run](operations/proxy-and-limits.md#files-from-outside).
+- Lists are CSV that a Russian Excel opens: semicolon, decimal comma, days as `22.10.2026`. A text that begins like a formula [can't run](installation.md#files-from-outside).
 - A building that was [handed over](access.md#a-building-that-changes-hands) is in the old company's download as it was that day.
 - Asking for it is recorded.
 
@@ -95,11 +95,25 @@ A person does it themselves, with their password. It withdraws the consent and c
 | Ended sessions with time, browser and system | 90 days |
 | Wrong passwords, by a keyed hash of the address | one day |
 | Responsible person and telephone of a building | the organisation's data goes |
-| Backups | [their own time](operations/data-and-backups.md#where-data-lives) |
+| Backups | [30 days at most](operations.md#backups) |
+| Log of the program; the proxy's, with the caller's address | [30 days; 14 days](installation.md#what-is-logged) |
 
 - **No IP address is stored in the database.** Who signs a journal signs on paper; we don't store who.
-- **Erasing leaves a proof** ([why](../research/accounts-and-law.md#deleting-has-to-be-proven)): the id, which kinds of data, why and on which day, never a name or an address. It is kept for 3 years and lies outside the database as well, because **whoever restores an older state erases again what it names**. A command prints a month of it as an act to sign. Whether an id is enough is Q-42.
+- **Erasing leaves a proof** ([why](../research/accounts-and-law.md#deleting-has-to-be-proven)): the id, which kinds of data, why and on which day, never a name or an address. It is kept for 3 years and lies [outside the database as well](operations.md#the-server-is-gone), because **whoever restores an older state erases again what it names**. A command prints a month of it as an act to sign. Whether an id is enough is Q-42.
 - A new kind of personal data gets a row here first.
+
+### Letters about personal data
+
+They come to the address on the site, also from people without an account, such as the responsible person on a form. [The law's days](../research/accounts-and-law.md#deleting-has-to-be-proven):
+
+| Somebody asks | We | Within |
+| --- | --- | --- |
+| what we hold about them | send what a command prints for their email | 10 working days; 5 more if we tell them why |
+| to correct it | correct it, or show where they can | 7 working days |
+| to stop, or to erase it | have them [remove the account](#removing-an-account); if they can't, do the same for them, with its proof | 10 working days |
+| about something a company has entered | pass it on to that company and say so | at once (our choice) |
+
+We answer only to the address we have stored: otherwise anybody could ask about anybody (our choice). Whoever has lost it proves in another way who they are; a person of ours decides.
 
 ## Must never happen
 
@@ -135,9 +149,8 @@ Where a picture differs, this text counts.
 
 | What | Where it comes |
 | --- | --- |
-| A letter that asks what we hold about somebody, or to erase it: who reads it, in how many days | `operations`; [the law](../research/accounts-and-law.md#deleting-has-to-be-proven) gives 10 working days |
 | A building that goes to another company | [Access](access.md#a-building-that-changes-hands) |
-| Restoring and backups | [Data and backups](operations/data-and-backups.md) |
+| Restoring and backups | [Operations](operations.md#backups) |
 
 ## Not known
 

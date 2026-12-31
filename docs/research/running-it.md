@@ -2,7 +2,7 @@
 
 Research of 31 December 2026, for whoever writes `operations` and the rules for testing, and builds from them. It changes no decision: what it says against one is marked **For the owner**, what needs a professional's word **Lawyer**.
 
-"SRE" is Google's book [Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/) of 2016, "AIP" one of Google's [rules for APIs](https://google.aip.dev/). "Tried" means tried on 31 December 2026 on a laptop, with the images we have pinned. There is no program yet, so everything about it is judged by its documents.
+"SRE" is Google's book [Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/) of 2016, "AIP" one of Google's [rules for APIs](https://google.aip.dev/). "Tried" means tried on 31 December 2026 on a laptop, with the images we have pinned. There is no program yet, so everything about it is judged by its documents. "Our text" means the documents of that day. [Operations](../spec/operations.md) replaced them the same evening and follows this research; the links lead there.
 
 ## What changes for our product
 
@@ -20,8 +20,8 @@ Points 1 and 2 cost somebody's time or money, so the owner decides them. So does
 
 | Our text | Verdict |
 | --- | --- |
-| At most 5 minutes of work are lost, back within 4 hours ([backups](../spec/operations/data-and-backups.md#backups)) | the first is realistic, the second [only with a machine that is there already](#a-machine-that-is-there-already) |
-| At night only a dead site and the backup wake somebody ([monitoring](../spec/operations/monitoring.md#what-wakes-a-person-up)) | right idea, [wrong night and wrong second alarm](#our-night-is-their-day) |
+| At most 5 minutes of work are lost, back within 4 hours ([backups](../spec/operations.md#backups)) | the first is realistic, the second [only with a machine that is there already](#a-machine-that-is-there-already) |
+| At night only a dead site and the backup wake somebody ([monitoring](../spec/operations.md#what-makes-the-phone-ring)) | right idea, [wrong night and wrong second alarm](#our-night-is-their-day) |
 | Backups are kept for 30 days and then forget | [up to 37 days](#how-far-back-a-backup-reaches) with a full copy each week |
 | A restored copy is checked by 100 random statements and files | good, but [once a month and not on the real data](#check-the-real-data-every-day) |
 | pgBackRest | right. It was given up in April 2026 and [is maintained again](#pgbackrest-is-still-the-right-tool) |
@@ -44,7 +44,7 @@ Confidence: high for what happened, though second hand; high that it concerns us
 
 **A backup is only as good as what one needs to open it.**
 Source: SRE, [chapter 26](https://sre.google/sre-book/data-integrity/): "backups don't matter; what matters is recovery", and the question whether recovery depends on anything out of our control. pgBackRest, [repo-cipher-pass](https://pgbackrest.org/configuration.html). PostgreSQL 18, [continuous archiving](https://www.postgresql.org/docs/18/continuous-archiving.html): the log doesn't restore the configuration files.
-For us: the copies are encrypted. The [settings](../spec/operations/settings.md#on-the-server) are "in `/etc/yourpipe/env` on the server, readable by root only", and "none is in the repository". The passphrase and the access to the storage are named nowhere. If they lie only on the lost machine, the backups can't be read. The program's images are in GitHub's registry. We found no report of a block in Russia, but Docker's own registry was closed to Russian addresses for some days from [30 May 2024](https://habr.com/ru/articles/818565/).
+For us: the copies are encrypted. The [settings](../spec/installation.md#settings) are "in `/etc/yourpipe/env` on the server, readable by root only", and "none is in the repository". The passphrase and the access to the storage are named nowhere. If they lie only on the lost machine, the backups can't be read. The program's images are in GitHub's registry. We found no report of a block in Russia, but Docker's own registry was closed to Russian addresses for some days from [30 May 2024](https://habr.com/ru/articles/818565/).
 Do: a rescue kit that two people can open without the server:
 
 | In the kit | Kept |
@@ -91,7 +91,7 @@ Confidence: high for the idea, medium for the list.
 
 **Thirty days are shorter than our month.**
 Source: SRE, chapter 26: many Google services keep 30 to 90 days, because quiet faults are noticed late. pgBackRest, [repo-retention-full-type](https://pgbackrest.org/configuration.html): an old full copy goes only when another one is also older than the limit.
-For us: a fault of 24 October is often noticed when November is closed, on 24 to 26 November or later, after 31 days or more. And with one full copy a week, "30 days" means that data stays for up to 37. The text that [backups forget after 30 days](../spec/operations/data-and-backups.md#removing-a-closed-organisation) isn't true as planned, and the law wants erased data gone [within 30 days](accounts-and-law.md#deleting-has-to-be-proven).
+For us: a fault of 24 October is often noticed when November is closed, on 24 to 26 November or later, after 31 days or more. And with one full copy a week, "30 days" means that data stays for up to 37. The text that [backups forget after 30 days](../spec/operations.md#backups) isn't true as planned, and the law wants erased data gone [within 30 days](accounts-and-law.md#deleting-has-to-be-proven).
 Do: decide between two honest settings. For 30 days at most, set the limit to 23. For safety, set it to 60 and treat what lies in backups as blocked data, with the list of erasures applied after each restore. We recommend 60. **Lawyer:** whether the second is allowed. The [last research](accounts-and-law.md#deleting-has-to-be-proven) asks this already.
 Confidence: high for the arithmetic, medium for 60.
 
@@ -106,7 +106,7 @@ Confidence: high for the risk; the two together are untried.
 **It was given up in April 2026, and a group of companies took it over in May.**
 Source: [LWN](https://lwn.net/Articles/1069951/); [Percona](https://percona.community/blog/2026/05/19/backrests-back-alright/); the project's [news](https://pgbackrest.org/news.html) and [releases](https://pgbackrest.org/release.html).
 What it says: nine companies pay for it now, and it has had a release each month since September. Two repaired faults concern us. Before 2.59.3 the keys inside an encrypted store could be weak, and an update doesn't replace them. Before 2.60.2 one unreachable store kept the log from reaching the others.
-For us: many pages found by a search still say that it is dead. The image `postgres:18.7-trixie` doesn't contain it (tried), and the database calls it from inside its own container. So we need an image of our own, which [no list of our images](../spec/operations/releasing.md#releasing-a-version) names.
+For us: many pages found by a search still say that it is dead. The image `postgres:18.7-trixie` doesn't contain it (tried), and the database calls it from inside its own container. So we need an image of our own, which [no list of our images](../spec/operations.md#releasing) names.
 Do: a fourth image, `db`: the pinned PostgreSQL with pgBackRest 2.60.2 or later. Make the store with this version, never with an older one. The rehearsal uses the same image. Sorting texts depends on the system's library, and the index of a text can be wrong under [another version of it](https://www.postgresql.org/docs/18/sql-altercollation.html).
 Confidence: high.
 
@@ -133,7 +133,7 @@ Confidence: high.
 ### Our night is their day
 
 **Alarms wait while the first customers work.**
-Source: our [monitoring](../spec/operations/monitoring.md#what-wakes-a-person-up) and [backups](../spec/operations/data-and-backups.md#backups); the evidence comes from Vladivostok, 7 hours ahead of Moscow.
+Source: our [monitoring](../spec/operations.md#what-makes-the-phone-ring) and [backups](../spec/operations.md#backups); the evidence comes from Vladivostok, 7 hours ahead of Moscow.
 
 | Moscow | Vladivostok | Planned then |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ Confidence: high for the principle; the three are our choice.
 **Watch the job, not the parts.**
 Source: SRE, chapter 6, on symptoms before causes; [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch14.html), chapter 14, on probers: known requests sent to the real system all the time.
 For us: twelve findings describe parts. None says whether a file can become a journal at this moment.
-Do: every 15 minutes `server -check` reads a made-up archive in the format of the Эльф-03 ([no image holds a customer's file](../spec/operations/environments.md#the-test-server)), computes a period and makes the PDF, all without storing anything, and compares the heat with the expected figure. The answer is the state of the reader, the rules and the converter in one.
+Do: every 15 minutes `server -check` reads a made-up archive in the format of the Эльф-03 ([no image holds a customer's file](../spec/installation.md#the-test-server)), computes a period and makes the PDF, all without storing anything, and compares the heat with the expected figure. The answer is the state of the reader, the rules and the converter in one.
 Confidence: high.
 
 **An alarm that is silent because it is broken looks like a good day.**
