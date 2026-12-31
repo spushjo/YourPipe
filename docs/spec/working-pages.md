@@ -166,7 +166,7 @@ The [table of motions](../design/motion.md#the-motions) has the values; each can
 | Readings from the basement: written down there, [typed upstairs](other-meters.md#a-meter-read-by-hand) | [Meters that count otherwise](other-meters.md) |
 | Hints beside fields, the first steps | [The first day](first-day.md) |
 | A strip about payment, and what lapsing stops | [Paying](paying-and-leaving.md#what-stops-when-nobody-has-paid) |
-| The public pages, which share the parts and may do more | `public-site` |
+| The public pages, which share the parts and may do more | [Public site](public-site.md) |
 
 ## Not known
 

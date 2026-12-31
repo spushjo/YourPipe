@@ -17,7 +17,7 @@ Read this when: you create a file, add a target, or change how the platform is b
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
 | `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [Working pages](../working-pages.md) says what holds on every page |
-| `frontend/src/site/` | the [public pages](../public-site/pages.md), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
+| `frontend/src/site/` | the [public pages](../public-site.md#the-pages), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
 | `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `compose.test.yaml` ([test server](../operations/environments.md#the-test-server)), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` with its start script, `release.sh`, `rehearse.sh`, `ready.sh`, `reset-test.sh` |

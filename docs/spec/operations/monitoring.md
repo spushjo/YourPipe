@@ -46,7 +46,7 @@ The [measures](../product/capabilities.md#measures-of-success) span organisation
 | Working time | `working_minutes`, one row for each period, because the aim is a median | `periods`, see below |
 | Wrong averages | none | the reference figures, in `make verify` |
 | Returned journals | `journals_sent`, `journals_returned` | `journals`: the marks |
-| Where customers come from | `sign_up:<came_from>` in `accounts_measure`, by day: finished sign-ups with the [page and source](../public-site/pages.md#what-we-measure) they began with; `trial`, `paid` for first trials and first payments | `accounts`, in the step itself |
+| Where customers come from | `sign_up:<came_from>` in `accounts_measure`, by day: finished sign-ups with the [page and source](../public-site.md#what-we-measure) they began with; `trial`, `paid` for first trials and first payments | `accounts`, in the step itself |
 
 `working_minutes` grows with each day's signals, and the two rows about the next sending are written by the event of this sending; neither is counted again. The others are counted anew each day for the last 3 months, because journals are sent and returned late. `server -measures` prints them by month, the working time as the median of its periods.
 

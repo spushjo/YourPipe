@@ -69,7 +69,7 @@ The figures meet OWASP's first level; [the research](../research/accounts-and-la
 **Sessions**
 
 - The browser holds a random value of 256 bits in the cookie `__Host-yp_session`, which scripts can't read; the database holds only its hash. The same goes for links sent by mail, whose secret stands after the `#`, so that it is in no log.
-- With the session comes and goes [`yp_in`](public-site/pages.md#who-is-signed-in-already), a cookie that proves nothing.
+- With the session comes and goes [`yp_in`](public-site.md#who-is-signed-in-already), a cookie that proves nothing.
 - A request that changes something is refused if another site sent it. The one exception is the bank's message, which proves itself by its signature.
 - Everybody sees where they are signed in, by browser, system and last use, and can end each or all others.
 - Signing out ends the session on the server and leaves nothing of the organisation in the browser.

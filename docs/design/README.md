@@ -36,9 +36,9 @@ One folder for each group of pages. Its list says which state each picture shows
 | [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Access](../spec/access.md#the-pages), [The first day](../spec/first-day.md#the-pages), [Leaving](../spec/leaving.md#the-pages) |
 | [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [Other meters and other forms](../spec/new-meter.md#the-pages), [Paying](../spec/paying-and-leaving.md#the-pages), [Access](../spec/access.md#the-pages) |
 | [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [Working pages](../spec/working-pages.md) |
-| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Look of the public pages](../spec/public-site/look.md) |
+| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Public site](../spec/public-site.md) |
 
-Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site/inner-pages.md#what-stands-where).
+Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site.md#the-pages).
 
 ## What is made up in the pictures
 

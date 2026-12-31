@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Eleven are written. The ones in folders still hold what the other two areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Twelve are written. The ones in folders still hold what the last area needs, and what says how we build.
 
 ## The problem
 
@@ -51,7 +51,7 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. | **written** |
 | **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. | **written** |
 | **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. | **written** |
-| `public-site` | The pages for people without an account. | [Public site](#public-site) |
+| **[Public site](public-site.md)** | The pages for people without an account: what they may claim, every address, figures and prices, how they are found. | **written** |
 | `operations` | Running it: releases, backups, limits, what wakes a person up. | [Operations](#operations) |
 
 They are built in this order (D-50), all of them before the product opens (D-49).
@@ -71,14 +71,14 @@ Decisions of the owner are in [decisions.md](../discovery/decisions.md), names i
 | Calculating heat from weather and contract load | no: a person enters the supplier's figure (D-16) |
 | Reading numbers out of old journals | on purpose: their errors would come along (D-30) |
 | Dividing the heat among residents, or their bills | on purpose: the product ends with the accepted journal |
-| Reading a file on the public page without an account | yes ([why not now](public-site/pages.md#later)) |
+| Reading a file on the public page without an account | yes ([why not now](public-site.md#not-here)) |
 | Other payment providers than T-Bank | yes: they share one payment part (D-27) |
 
 ## Product
 
 | Document | Settles |
 | --- | --- |
-| [Capabilities](product/capabilities.md) | what the first version can do beyond the month; how success is measured |
+| [Capabilities](product/capabilities.md) | how success is measured |
 
 ## System
 
@@ -95,17 +95,6 @@ What holds for the whole program, and how its parts work together. Tables and re
 ## Interface
 
 What holds on all pages for signed-in people is in [Working pages](working-pages.md). What each has to show stands in its area, under "The pages".
-
-## Public site
-
-| Document | Settles |
-| --- | --- |
-| [Public pages](public-site/pages.md) | whom they convince, every page, figures and prices, what is measured, tests |
-| [Look of the public pages](public-site/look.md) | the first page scene by scene, narrow windows, motion, weight |
-| [The pages behind the first](public-site/inner-pages.md) | prices, an article, the guide, a legal text |
-| [What the public pages take from Google](public-site/practices.md) | habits that hold up, those we leave out, how far the evidence goes |
-| [Search engines](public-site/search.md) | what every page needs to be found; titles and descriptions |
-| [Texts of the public pages](public-site/texts.md) | every sentence, or what it has to say and its source |
 
 ## Operations
 

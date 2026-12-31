@@ -340,6 +340,18 @@ def verification(c: dict) -> str:
         [dates(x), ", ".join(map(date, x["warned_on"])) or "never", span(x["days_without"])] for x in v["cases"]])
 
 
+def site(c: dict) -> str:
+    s = c["site"]
+    nov, line, t, p61, new = s["november"], s["line_in_december"], s["mean_supply_temperature"], s["point_61"], s["replacement"]
+    guess, failed = [d for d in nov["days"] if d["source"] == "estimate"], p61["meter_failed"]
+    return table(["Page", "What the example says"], [
+        ["`/spravka/net-pokazaniy/`", f"November is {n(nov['period_heat'])} Gcal, of it {n(line['estimated']['heat'])} for {estimates(nov)}, {n(guess[0]['heat'])} each; the meter later says {n(line['measured']['heat'])}; the line in December is {difference(line['difference']['heat'])}"],
+        ["`/spravka/punkt-61/`", f"{n(failed['totals']['hours_lost'], 0)} hours lost on two days, {n(failed['totals']['heat'])} Gcal measured: {n(p61['heat_off']['period_heat'])} if the heat was off, {n(failed['period_heat'])} if the meter failed, of it {n(failed['correction'])} by the formula"],
+        ["`/spravka/kuby-i-tonny/`", f"on 21 November {n(nov['days'][28]['supply_volume'], 1)} m³ at {nov['days'][28]['supply_temperature']} °C are {n(nov['days'][28]['supply_mass'])} t"],
+        ["`/spravka/srednyaya-temperatura/`", f"{n(t['right'])} °C in the supply; {n(t['empty_rows_as_zero'])} if the two empty rows count as 0"],
+        ["`/spravka/zamena-pribora/`", f"replaced on {date(new['gap'][0])}: the old meter closes at {n(new['old']['closing']['heat'])} on {date(new['old']['last_day'])}, the new one opens at {n(new['new']['opening']['heat'])} and begins on {date(new['new']['first_day'])}; the day between is in neither journal"]])
+
+
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
           "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "returned": returned, "trials": trials, "works-until": works_until, "terms": terms, "invoices": invoices, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
-          "first-periods": first_periods, "typed-totals": typed_totals, "old-journal": old_journal, "verification": verification}
+          "first-periods": first_periods, "typed-totals": typed_totals, "old-journal": old_journal, "verification": verification, "site": site}

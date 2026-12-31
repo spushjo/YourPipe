@@ -16,7 +16,7 @@ A rule without a source is my own choice.
 | `/` with the cookie `yp_in` and without `?site` | 302 to `/start`; `/` always has `Vary: Cookie` and is never cached |
 | an address of the [app](../working-pages.md#addresses) | `app.html` with `X-Robots-Tag: noindex` |
 | `/assets/*` | a file with a hash in its name, `Cache-Control: public, max-age=31536000, immutable`; 404 if there is none, never `app.html` |
-| any other | the file of a [public page](../public-site/pages.md#pages), or the page for 404 with the status 404 |
+| any other | the file of a [public page](../public-site.md#the-pages), or the page for 404 with the status 404 |
 
 HTML is sent with `Cache-Control: no-cache`, so that a new release is seen at once; text is compressed with zstd or gzip. The files of the release before stay: the start script of the web container copies `/assets` into a volume beside those that are there and deletes what is older than 14 days.
 
