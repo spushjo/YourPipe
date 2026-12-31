@@ -16,6 +16,7 @@ All wording is my own choice; [how the product speaks](../../working-pages.md#ho
 | `correction_found` | the message at once; one mail the next morning, naming all buildings where a sent journal has got a correction since the last such mail and still has it | keepers, administrators |
 | `journal_returned` | a journal was marked as returned | keepers and administrators, except who marked it |
 | `support_opened` | access was opened | administrators |
+| `role_request` | a member [asks for the administrator's role](../../no-administrator.md#members-ask-for-the-role); it ended, and how. Mails on days 1, 7 and 13 to administrators only | all members |
 | `subscription` | see [Reminders](payment.md#reminders-and-retries) | the payer; the administrators when it is overdue, lapsed, given up or taken over |
 | `export_ready` | the full download can be fetched | who asked |
 | `organisation_removed_soon` | 30 days before the data is deleted | the administrators who remain |
@@ -32,6 +33,7 @@ All wording is my own choice; [how the product speaks](../../working-pages.md#ho
 | `correction_found` | period | the day it was found | it was closed again, or the change was undone |
 | `journal_returned` | period | the day it was recorded | a new journal is made, or it is marked otherwise |
 | `support_opened` | access | its first day | the access ended |
+| `role_request` | request | the day of the news | the next news of the same request; its end after 30 days |
 | `subscription` | subscription, for the payer; organisation, for administrators | the day of the news | the next news of the same subject, or it is paid: for the payer with the payment, for administrators by the news `covered` |
 | `export_ready` | export | the day it was ready | the file is deleted |
 | `organisation_removed_soon` | organisation | `remove_after` | never |
@@ -63,6 +65,8 @@ The bell shows the subject as one line. A mail has the subject, the text, one li
 | `correction_found` | Показания изменились после закрытия: {n} дом \| {n} дома \| {n} домов | {address}, {period}: пришли другие показания. Закройте период заново и передайте исправленный журнал. | the period, or the month |
 | `journal_returned` | Поставщик вернул журнал: {address} | {period}. Причина: {reason}. | the period |
 | `support_opened` | Открыт доступ для поддержки | {name} открывает доступ до {date}. Причина: {note}. Каждое действие видно в разделе «Поддержка». | the list of uses |
+| `role_request` | {name} просит роль администратора | «{organisation}»: если никто из администраторов не откажет, {name} станет администратором {date}. Если вы согласны, ничего не делайте. | the page with the button, for administrators; the members |
+| … given, refused, withdrawn | {given: {name} теперь администратор}{refused: {name} не получает роль администратора}{withdrawn: {name} больше не просит роль администратора} | «{organisation}». {given: За 14 дней никто не отказал.}{refused: Отказ: {administrator}.} | the members |
 | `export_ready` | Выгрузка «{organisation}» готова | Её можно скачать до {date}. | the organisation |
 | `organisation_removed_soon` | Данные «{organisation}» удаляются {date} | Организация закрыта {closed}. Через 30 дней все данные будут удалены навсегда. Скачайте то, что нужно сохранить. | the organisation |
 | `subscription`, trial 7 days and 1 day before | Пробный период заканчивается {date} | Чтобы работать дальше, оплатите подписку. После {date} ещё 14 дней всё работает, потом останется только просмотр. | the subscription |
@@ -86,5 +90,6 @@ Mails that no message goes with:
 | new address, to the old one | Адрес для входа меняется | Новый адрес: {masked}. Если это были не вы, задайте новый пароль по ссылке. |
 | new address that has an account | Этот адрес уже занят | Кто-то хотел указать этот адрес для своего аккаунта, но у него уже есть аккаунт. Ничего не изменилось. |
 | invitation | {name} приглашает вас в «{organisation}» | Роль: {role}. Откройте ссылку, чтобы присоединиться. Она действует 7 дней. |
+| [a letter from the head of the company](../../no-administrator.md#the-company-writes-to-us), to the old administrator | В «{organisation}» хотят назначить администратора | Руководитель компании написал нам, что вы больше не отвечаете, и просит назначить другого администратора. Если вы против, откройте ссылку и откажите до {date}. Если вы согласны, ничего не делайте. |
 
 Roles are "администратор", "ведёт журналы", "только просмотр".

@@ -23,30 +23,31 @@ D-22. A role holds in one organisation; the same person can have another one els
 | Members and invitations; the organisation's name and time zone; closing it | yes | no | no | no |
 | Open and end support's access, see what it looked at | yes | no | no | no |
 | See the paid number and date (D-36) | yes | no | no | no |
+| [Ask for the administrator's role](no-administrator.md#members-ask-for-the-role) | has it | yes | without a keeper | no |
 
 - Everybody sees the members' names and roles; only administrators see their email addresses, and whom somebody invited (our choice).
-- **Who pays needs no role**, and an administrator may not pay in their place (D-36). What the payer may do comes with `paying-and-leaving`, and so does [what still works after a lapse](modules/accounts/subscription.md#what-a-lapsed-subscription-stops). Removing a member and opening access for support always work (D-38).
+- **Who pays needs no role**, and an administrator may not pay in their place (D-36). What the payer may do comes with `paying-and-leaving`, and so does [what still works after a lapse](modules/accounts/subscription.md#what-a-lapsed-subscription-stops). Removing a member, opening access for support and [getting a new administrator](no-administrator.md) always work (D-38).
 - An action that isn't in the table goes with the one most like it, else to administrators only, and the pull request says so.
 
-**A platform administrator** works for us and keeps device profiles, journal templates, prices and invoices. That opens no organisation. They find a payer only by the exact email, and see name, company and payments, not the organisations. The mark is [set on the server](operations/releasing.md#the-first-platform-administrator), never by a request.
+**A platform administrator** works for us and keeps device profiles, journal templates, prices and invoices. That opens no organisation. They find a payer only by the exact email, and see name, company and payments, not the organisations, except on [a letter](no-administrator.md#the-company-writes-to-us). The mark is [set on the server](operations/releasing.md#the-first-platform-administrator), never by a request.
 
 ## Letting a colleague in and out
 
-1. An administrator **invites** by email and role. The link works once and for 7 days. Sending it again, or inviting the same address again, makes a new link and ends the old one; the newest role counts.
+1. An administrator **invites** by email and role. The link works once and for 7 days. Sending it or inviting the same address again makes a new link and ends the old one; the newest role counts.
 2. **The page behind the link** says which organisation, who invites, which role and for which address. Signed in with that address, one joins with one click. Whoever has an account signs in first; whoever has none types name and password there and ticks the box of the [consent](modules/accounts/users.md#consent-and-offer) (I-17). They accept no offer, because the company has done that (D-53).
 3. Someone signed in with another address is told both and can change over. The other account never gets the invitation.
 4. **Opening a mailed link uses nothing up**, because mail programs open links by themselves. Only the button does.
 5. **A new role and a removal count from the next request**, in every open window. What the person had typed and not saved is refused; a file that was taken before is read to its end. Mails about work that still wait for them aren't sent.
 6. **What they did stays, under their name.** The question before removing says so; and if they pay the subscription, that somebody has to take it over (D-36).
 7. **One administrator always remains.** The last one can neither leave nor lose the role. If the last two remove each other at the same moment, one succeeds and the other is told why not.
-   While there is only one, the page advises to name a second: [nobody of us](#not-known) can put another in their place (our choice).
+   While there is only one, the page advises to name a second (our choice): otherwise a new one takes [14 days or a letter](no-administrator.md).
 8. Any member may leave.
 
 ## Signing in
 
 With email and password on our own site. **No sign-in by a foreign service is ever added**, no "Sign in with Google": [the law forbids it](../research/accounts-and-law.md#signing-in) and fines it.
 
-The figures meet the first level of OWASP's standard; [the research](../research/accounts-and-law.md#the-figures-for-signing-in) says where another one asks for more.
+The figures meet OWASP's first level; [the research](../research/accounts-and-law.md#the-figures-for-signing-in) says where another standard asks for more.
 
 | | Rule |
 | --- | --- |
@@ -79,11 +80,11 @@ The figures meet the first level of OWASP's standard; [the research](../research
 
 ## Support looks into an organisation
 
-I-15: without open access a platform administrator sees nothing of an organisation, and every use is listed (D-22).
+I-15: without open access a platform administrator sees nothing of an organisation, except its name on [a letter](no-administrator.md#the-company-writes-to-us), and every use is listed (D-22).
 
 1. **An administrator opens it** for 1 to 7 days, 3 proposed, and writes what it is about. The other administrators are told, and every member sees until when it is open. Opening again sets a new end, at most 7 days from then.
 2. It is opened for our support, not for a named person; the list says who used it.
-3. **Support sees what a viewer sees and changes nothing.** The full download is refused too, because it copies everything at once (our choice).
+3. **Support sees what a viewer sees and changes nothing.** The full download is refused too: it copies everything at once (our choice).
 4. While somebody looks as support, they see this one organisation and none of their own, and a strip says so on every page. Otherwise a request could mix two. In every other session of theirs the access opens nothing.
 5. **Each page and each file is listed before it is shown.** If it can't be written down, it isn't shown. The list names the thing in words, "Октябрь 2026, ул. Барбюса, 18", with person and time, and stays as long as the organisation's data.
 6. It ends by time, or at once when an administrator ends it: the next request is refused, also in the middle of a visit. Closing the organisation ends it.
@@ -100,7 +101,7 @@ Whoever runs the server can reach the database. So no text promises that nobody 
 | About | Recorded |
 | --- | --- |
 | Organisation | created, name, time zone, closed; which subscription covers it; a full download |
-| People | invited, invitation withdrawn, joined, role, removed or left; support's access opened and ended |
+| People | invited, invitation withdrawn, joined, role, removed or left; [role asked for](no-administrator.md#what-is-recorded); support's access opened and ended |
 | Building | added, changed, archived, restored, handed over; locked and unlocked by the subscription |
 | Meter | added, corrected, replaced, reset, a replacement taken back; a metering point renamed, archived, restored |
 | Readings | a file uploaded, read again, dropped; a day typed, taken back, chosen; a check answered |
@@ -170,5 +171,4 @@ The table [Who may do what](#who-may-do-what) is tried for every request with ea
 ## Not known
 
 - Whether the supplier's inspector may have a login (Q-12). Until then none of their own; invited as a viewer they would see every building.
-- The only administrator is gone and nobody reaches their mailbox: do we name another, and on which proof? The owner decides. Until then we don't.
 - Whether the new company may see the names of the old one's people in a building's history. D-29 gives it the whole history; a lawyer should see it (Q-42).

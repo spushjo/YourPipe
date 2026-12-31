@@ -137,6 +137,7 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | --- | --- | --- |
 | Счёт | What a company pays by bank transfer (D-27) | invoice |
 | Запрос роли администратора | A member asks for the role because no administrator answers; silence for 14 days means yes (D-58) | role request |
+| Письмо руководителя | The signed letter on which we invite a new administrator, if the only member of an organisation is gone (D-59) | head's letter |
 | Передача дома | A building moves to another organisation with its history (D-29) | handover |
 | Запасной сервер | The second machine, always rented, on which backups are rehearsed and which can take over (D-54) | spare server |
 | - | What one needs to restore everything without the first server (D-54) | rescue kit |
