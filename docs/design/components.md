@@ -37,7 +37,7 @@ Read this when: you need a component DTF doesn't have, or are about to make one.
 
 ## On the public pages only
 
-A public page is made of the parts above. The bar, the page of the month, the panel of a day, tables, marks, the drop field, a raw line of a file, charts, radios, fields, islands and buttons are the product's own. What each part says is in [Look of the public pages](../spec/public-site/look.md), its sizes in [Sizes](sizes.md#the-public-pages). Added are:
+A public page is made of the parts above. The bar, the page of the month, the panel of a day, tables, marks, the drop field, a raw line of a file, charts, radios, fields, islands and buttons are the product's own. What they may say is in [Public site](../spec/public-site.md), its sizes in [Sizes](sizes.md#the-public-pages). Added are:
 
 | Component | Made from |
 | --- | --- |

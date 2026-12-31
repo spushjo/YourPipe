@@ -59,3 +59,37 @@ Into the panel when a day opens, and back to its row when it closes. What one pr
 ## Measured
 
 On 28 December 2026 in Chromium, on the board of the day, a period of 28 days: opening and closing a day never held up a frame for more than 17 ms, and on a processor slowed down four times for 50 ms. With the page scrolled by 200, 420 and 900 px, the clicked row stood at the same pixel before and after. On 30 December the same held for November, 31 days, in a Chromium window of 1 100 by 530: opening and closing dropped no frame, closing a period dropped two, the longest 49 ms.
+
+## The public pages
+
+They can be played on [the boards of the site](screens/public-site/README.md). Step 4 and scene 5 still show [what is wrong now](screens/public-site/README.md#what-is-wrong-in-them); the motions stay.
+
+The owner found an early version clunky and distracting (28 December 2026). Hence:
+
+1. **By itself only one thing moves, once:** the archives of scene 1 are read when the page opens. Nothing is bound to scrolling, and nothing appears because one scrolls.
+2. **Everything else answers a press**, and only what was asked for changes.
+3. **Straight, short and flat.** Nothing turns, bounces or flies.
+4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [the product](../spec/working-pages.md#motion). The label of a button changes without motion.
+5. **What changes keeps its room:** the button of scene 1 is as wide as its longest label, both cards of scene 2 as high as the highest step, whichever is open, and the table keeps its columns while the panel stands beside it.
+
+| Name | What one sees | ms | Curve | Where |
+| --- | --- | --- | --- | --- |
+| `site-read` | the rows say "читается", then one after another what was found | starts after 900; 170 from row to row, each changes with `site-note` | | scene 1; the files of step 1, 150 apart |
+| `site-panel` | the surface of the table becomes narrower from the right while its text stays, and the panel of the day fades in beside it; when it closes, it fades out, the surface grows back, and the covered columns fade in | 220, the panel 200 after 60 / 150, the columns 150 after 100 | `cubic-bezier(0.4, 0, 0.2, 1)`, the panel ease | scene 1 |
+| `site-point` | the points of a chart move up or down to their new value, and the line follows | 320, in step 4 300 | ease-in-out | the panel of scene 1, step 4 |
+| `site-close` | the rows get "журнал готов" one after another | 150 from row to row, each changes with `site-note` | | scene 1 |
+| `site-step` | the room of the open step passes to the pressed one, so that only the titles between them move, and the two cards never change. The old sentence fades out, the new one in; the number turns blue; at the right the content changes as in `site-note` | 250, the sentence 150 / 200 after 50 | `cubic-bezier(0.4, 0, 0.2, 1)`, the sentence ease | scene 2 |
+| `site-open` | what belongs to a question or a group is uncovered from above and pushes what is below it; the arrow turns, and the group that was open closes | 240 | `cubic-bezier(0.4, 0, 0.2, 1)` | scenes 3, 6; the contents of a text, when they are folded |
+| `site-dialog` | the journal and the dark ground behind it fade in and out | 200 / 150 | ease | scene 1, step 3 |
+| `site-note` | the old sentence, mark or button fades out where it stood, and the new one fades in at its place, as `replace` in the product | 150 after 100 / 150 | ease / ease-out | scenes 1, 2; the explanation of a column |
+| `site-sum` | a new sum fades in; the old one is gone at once, so that two sums never lie on each other | 200 | ease | scenes 2, 5 |
+
+A colour that changes, under the pointer or on what is chosen, is `tint` from [the product](#the-motions). At once change only the theme and the label of a button. A link inside a page scrolls there with the browser's own smooth scrolling.
+
+How the design builds it:
+
+- **The four steps** are one grid with a row for each title and each sentence. The rows of the sentences are `0fr`, that of the open step is `1fr`, and one transition of `grid-template-rows` moves them all. Two transitions would let the card grow and shrink on the way. The white ground belongs to the card, not to the open step: an earlier version gave each step its own, which came apart while it opened, and the owner refused it (30 December 2026). Google's page for Chrome, its Material and Telegram's web client do the same.
+- **An answer and a group** are grids whose one row goes from `0fr` to `1fr`: the browser finds the height, no script measures it. An answer is a `<details>`, so that it works without script and is found by the browser's search. A browser without `::details-content` opens it at once.
+- **The surface of the table** is cut from the right with `clip-path`, so that nothing in it is laid out anew; what lies under the panel can't be reached by keyboard.
+- **The journal** stands in the HTML once, in a `<dialog>`; the script puts a copy into step 3 and scales both to their field with `zoom`.
+- **Every state of a row of scene 1 is in the HTML**, and an attribute of the row says which one is shown. What stands there without script is the month after its archives were read.

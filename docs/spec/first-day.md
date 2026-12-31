@@ -179,7 +179,7 @@ What follows for buildings that exist is in [Buildings and meters](buildings-and
 | Passwords, letters and their limits, inviting | [Access](access.md) |
 | A model or a form we don't have | [Other meters and other forms](new-meter.md), [Supplier and contract data](buildings-and-meters.md#supplier-and-contract-data) |
 | When the trial ends, paying, removing an account, how long personal data is kept | [Paying](paying-and-leaving.md), [Leaving](leaving.md) |
-| The pages that lead here | `public-site` |
+| The pages that lead here | [Public site](public-site.md) |
 
 ## Not known
 

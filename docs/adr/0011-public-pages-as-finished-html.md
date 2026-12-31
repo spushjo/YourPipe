@@ -15,7 +15,7 @@ The owner wants public pages that search engines find and that win customers (an
 - **They are files of the web image,** served by Caddy next to `app.html`. The two share fonts and tokens and nothing else, so a visitor doesn't load the app and a user doesn't load the pages.
 - **The page works without a script.** Text, links and the end state of every picture are in the HTML. A small script per page adds motion and the interactive parts.
 - **Names of the installation are filled in when the container starts.** The image is the same for the test server and production ([Releasing a version](../spec/operations/releasing.md#releasing-a-version)), but the address, the product's name and the seller are settings. The pages hold them as `%SITE_URL%`; the start script puts the escaped values in, and refuses to start if one is missing or a name is left over. `SITE_NAME` alone has a value of its own, "YourPipe", as in the program.
-- **Prices come from the server,** by a request of the page to `GET /accounts/site`, because a platform administrator changes them at any time and a second copy would be wrong some day. What stands there without them is in [Prices on a page](../spec/public-site/pages.md#prices-on-a-page).
+- **Prices come from the server,** by a request of the page to `GET /accounts/site`, because a platform administrator changes them at any time and a second copy would be wrong some day. What stands there without them is in [Prices on a page](../spec/public-site.md#prices-on-a-page).
 - **`/` is the public first page.** The product keeps its addresses and begins at `/start`. A cookie without any secret tells the proxy to lead whoever is signed in from `/` to `/start`.
 
 ## Alternatives

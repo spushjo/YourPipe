@@ -1,13 +1,7 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the first day](../first-day.md), [buildings and meters](../buildings-and-meters.md), [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md), [many buildings](../many-buildings.md), [paying](../paying-and-leaving.md) and [leaving](../leaving.md), and how its success is measured.
-Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
-
-## Capabilities of the first version
-
-| No. | Who can do what | One sees that it works when |
-| --- | --- | --- |
-| C-26 | Anyone finds us with a search engine, sees what the product does, what it costs and who sells it, and signs up ([public site](../public-site/pages.md)) | a stranger who asked about point 61 has read the answer, seen the prices and started a trial |
+Summary: how the success of the first version is measured. What it can do stands in [the areas](../README.md#the-areas), each with how one sees that it is good.
+Read this when: you want to know whether the product does what it is for.
 
 ## Measures of success
 

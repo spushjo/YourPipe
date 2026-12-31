@@ -18,7 +18,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Form | a cell, line or format of the printed journal that is not the expected one | `backend/tests/journals/`, with the real `pdf` | the same |
 | Generated files | description, types, texts and code that disagree | `make gen-check` | 10 s |
 | Story | a component that is broken, unreadable or unreachable in one of its states | `*.stories.ts`, in a browser, `make test-fe` | 2 min |
-| Public page | a page that is empty without a script, too heavy, or not found by a search engine ([list](../public-site/pages.md#tests)) | `tests/e2e/site/`, against the web image, `make e2e` | 1 min |
+| Public page | a page that is empty without a script, too heavy, or not found by a search engine ([list](../public-site.md#good-when)) | `tests/e2e/site/`, against the web image, `make e2e` | 1 min |
 | Journey | parts that work alone and not together | `tests/e2e/`, a browser against both images, `make e2e` | 3 min |
 | Upgrade | a migration that breaks the version still serving (S-11) | `make upgrade-test` | 3 min |
 | Load | one organisation that slows down the others (S-09) | `make load-test`, not part of `verify` | 10 min |

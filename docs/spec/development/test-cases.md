@@ -31,6 +31,7 @@ Choices without a source are mine.
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
 | `month_round.json` | [many buildings](../many-buildings.md): made-up periods with their groups, what an upload leaves missing, which of two files counts, and the mornings of the [reminder](../told-unasked.md#the-reminder-before-the-date) |
+| `site.json` | [the figures of the public pages](../public-site.md#where-the-figures-come-from): a made-up building |
 | `first_day.json` | [the first day](../first-day.md#the-opening-day): first periods, opening readings as typed, what the last old sheet holds; [days without a valid verification](../buildings-and-meters.md#verification) (partly made up) |
 | `water.json` | the made-up water meter of S-10 |
 
@@ -127,4 +128,4 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | [a second model](../new-meter.md#a-model-nobody-has-set-up-yet) | `export_second_model.csv` waits, is handed over, gets a profile in the interface, and is read with it |
 | [a second form](../new-meter.md#a-second-form) | it is uploaded, tried, published, and a journal comes out in it |
 | [an invoice](../paying-and-leaving.md#by-invoice), [money back](../leaving.md#money-back) | a customer asks for an invoice, it is entered as paid, they leave, and the sum is noted |
-| C-26 | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |
+| [the public pages](../public-site.md#good-when) | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |
