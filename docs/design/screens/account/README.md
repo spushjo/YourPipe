@@ -23,3 +23,5 @@ What stands on them is specified in [Access](../../../spec/access.md#the-pages),
 | Behind the link in the mail: somebody asks for the administrator's role | [part](role-refuse.png) |
 | The same after refusing | [part](role-refused.png) |
 | Account | [computer](account.png), [computer, dark](account-dark.png) |
+| Removing the account: refused for the only administrator | [part](account-remove-alone.png) |
+| Removing the account of who pays | [part](account-remove.png) |

@@ -125,12 +125,12 @@ We answer only to the address we have stored: otherwise anybody could ask about 
 
 Where a picture differs, this text counts.
 
-| Page | Pictures | They lack |
+| Page | Pictures | Must be visible |
 | --- | --- | --- |
 | Organisation, general | [general](../design/screens/organisation/org-general.png) | |
 | Closing | [dialog](../design/screens/organisation/close-org.png) | what is left undone |
-| Account | [account](../design/screens/account/account.png) | what follows for payer and administrator |
-| Money back; ours beside it | none | |
+| Account | [account](../design/screens/account/account.png), removing it: [the only administrator](../design/screens/account/account-remove-alone.png), [who pays](../design/screens/account/account-remove.png) | what follows for payer and administrator |
+| Money back; ours beside it | [the sum](../design/screens/subscription/money-back.png), [asked for](../design/screens/subscription/subscription-returning.png), [ours](../design/screens/platform/return-dialog.png) | the sum before asking, and until when everything works |
 
 ## Good when
 

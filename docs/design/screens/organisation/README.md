@@ -20,4 +20,5 @@ What stands on them is specified in [Access](../../../spec/access.md#the-pages),
 | Removing a member | [part](remove-member.png) |
 | Removing the member who pays | [part](remove-payer.png) |
 | Opening an access | [part](open-support.png) |
-| Closing the organisation | [part](close-org.png) |
+| Taking the subscription over | [part](take-over.png) |
+| Closing the organisation, with what is left undone | [part](close-org.png) |
