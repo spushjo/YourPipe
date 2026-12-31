@@ -7,7 +7,7 @@ What holds on every page is in [Working pages](../working-pages.md).
 
 ## The page of the month
 
-`/o/<id>/month/2026-11`. The start page after signing in ([where one lands](../modules/accounts/users.md#after-signing-in)). Journeys 1 and 2; C-13 to C-17. For somebody with 50 or 300 buildings who has an evening to finish them.
+`/o/<id>/month/2026-11`. The start page after signing in ([where one lands](../access.md#signing-in)). Journeys 1 and 2; C-13 to C-17. For somebody with 50 or 300 buildings who has an evening to finish them.
 
 Each period of the month is in the **first group that fits**. "Has ended" means that its last day is today or past, because from then on it can be closed (D-32).
 

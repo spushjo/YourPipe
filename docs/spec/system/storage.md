@@ -1,6 +1,6 @@
 # Storage
 
-Summary: which locks a step takes and in which order, and what happens when two people change a member or a payment at once.
+Summary: which locks a step takes and in which order, and what happens when two people pay at once.
 Read this when: you write code that reads something first and changes it afterwards, beyond [Two at once](../invariants.md#two-at-once).
 
 All of this is my own choice, so that two sessions don't choose differently; where it follows from an ADR, the ADR is named.
@@ -27,5 +27,4 @@ A step that reads something and then writes because of what it read takes a lock
 
 | They do | Result |
 | --- | --- |
-| remove each other as the last two administrators | the second gets `accounts.last_administrator` |
 | pay twice from two windows | the second gets `accounts.payment_open` |

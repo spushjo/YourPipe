@@ -92,7 +92,7 @@ Each row is a part of its page. The builder writes it out in the words of its so
 | Назовите причину потерянных часов | the heat was off, or the meter failed; what each does | C-11 |
 | Закройте период и скачайте журнал | PDF and Excel in the form of the heat journal. That it is the only form so far is said here too | C-13, C-14 |
 | Показания изменились: исправленный журнал | the sent one stays | C-15 |
-| Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | C-02, C-16, C-19, C-22 |
+| Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | [Access](../access.md), C-19 |
 
 ### `/pribory/` and `/pribory/elf-03/`
 

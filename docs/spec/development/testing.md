@@ -13,7 +13,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min, in both layouts |
 | Isolation | anything of an organisation that reaches somebody else | `backend/tests/isolation/`, the same target | within these 2 min |
 | Contract | an event or operation that has other fields than [Events and operations](../system/events.md), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
-| Concurrent | two requests that undo each other ([list](../system/storage.md#two-people-at-once)) | the module's folder: twenty at once, a hundred rounds | the same |
+| Concurrent | two requests that undo each other ([list](../invariants.md#two-at-once), [the last administrator](../access.md#letting-a-colleague-in-and-out)) | the module's folder: twenty at once, a hundred rounds | the same |
 | Crash | half a step after the process died, a second effect of news that came twice | the module's folder; `world` stops the program between two steps | the same |
 | Form | a cell, line or format of the printed journal that is not the expected one | `backend/tests/journals/`, with the real `pdf` | the same |
 | Generated files | description, types, texts and code that disagree | `make gen-check` | 10 s |

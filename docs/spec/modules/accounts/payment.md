@@ -19,7 +19,7 @@ One part of `accounts` knows payments; a provider is a folder `accounts/pay/<nam
 8. **Renewal** is a box beside the amount, "Продлевать автоматически", ticked at first (D-28). It can be changed at any time until the charge, together with the next number of units and the next length. Switching it off is the cancellation of D-23 (`cancelled_at`): it changes nothing else.
 9. The payer may remove the card. Then nothing renews; the reminder asks to pay by hand. A payment on the provider's page stores the new card in its place.
 
-Only the payer starts any of this (D-36). Others get `not_found`; what they see of the subscription stands under [Roles](organisations.md#roles). `accounts.unit_limit` names the paid and the used number of the whole subscription, and only to the payer and to administrators.
+Only the payer starts any of this (D-36). Others get `not_found`; what they see of the subscription stands under [Roles](../../access.md#who-may-do-what). `accounts.unit_limit` names the paid and the used number of the whole subscription, and only to the payer and to administrators.
 
 **T-Bank**, as its [documentation](https://developer.tbank.ru/eacq/api/init) and libraries describe it on 26 December 2026; the exact fields are taken from there when the provider is built:
 

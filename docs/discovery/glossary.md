@@ -75,6 +75,10 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | Старый журнал | A journal from before the platform, kept as a file | old journal |
 | Доступ для поддержки | The time in which our support may look into an organisation | support access |
 | Пояснения | The second sheet of a journal, which explains estimates, causes and changes | explanations |
+| Приглашение | A link by mail with which a person joins an organisation in a role | invitation |
+| История | Who changed what, when and why | record of changes |
+| Код из приложения | What a platform administrator needs beside the password | second factor |
+| - | A browser in which an account has signed in before; it has its own count of wrong passwords | known browser |
 | Полная выгрузка | One file with everything of an organisation | full download |
 | Оплаченный срок | What was paid for: a number of units from a first to a last day | term |
 | Оплачено до | The last day of the last term | paid date |
@@ -133,6 +137,7 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | --- | --- | --- |
 | Счёт | What a company pays by bank transfer (D-27) | invoice |
 | Запрос роли администратора | A member asks for the role because no administrator answers; silence for 14 days means yes (D-58) | role request |
+| Передача дома | A building moves to another organisation with its history (D-29) | handover |
 | Запасной сервер | The second machine, always rented, on which backups are rehearsed and which can take over (D-54) | spare server |
 | - | What one needs to restore everything without the first server (D-54) | rescue kit |
 

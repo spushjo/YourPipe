@@ -101,7 +101,7 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | Capability | Journey ends when |
 | --- | --- |
 | C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, has replaced the meter, and has archived the building and brought it back |
-| C-02 | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
+| [letting in and out](../access.md#letting-a-colleague-in-and-out) | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
 | C-05, C-06 | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
 | typing and origins ([a day](../month.md#a-day)) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
 | C-09, C-11, C-12 | June 2026 from the reset to its journal, once with each cause; October with 16 missing days and the supplier's heat |
@@ -112,7 +112,7 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | C-19 | the clock is set to two days before the due day, and the mail names the right buildings, once |
 | C-20 | trial, payment, more units, renewal by the timer, fewer units, a failed charge, 14 days, lapse, payment |
 | C-21 | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
-| C-22 | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |
+| [support](../access.md#support-looks-into-an-organisation) | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |
 | C-23 | a made-up second format gets a profile in the interface, and a waiting file is read with it |
 | C-24 | a second form is uploaded, tried, published, and a journal comes out in it |
 | C-25 | prices are set, an invoice is entered for a customer, a refund is noted |
