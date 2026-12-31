@@ -7,7 +7,7 @@ They speak [as the product does](../working-pages.md#how-it-speaks): "вы", sho
 
 ## The first page
 
-What scenes 1 and 2 borrow from the product, such as the heads of the table, marks, buttons and states, is the text of [the interface](../interface/month.md) and changes with it.
+What scenes 1 and 2 borrow from the product, such as the heads of the table, marks, buttons and states, is the text of [the page of the month](../many-buildings.md#the-page-of-the-month) and changes with it.
 
 | Part | Text |
 | --- | --- |
@@ -29,7 +29,7 @@ What scenes 1 and 2 borrow from the product, such as the heads of the table, mar
 | 2, step 4, the chart | {address}, тепло за {month}; Гкал в день; Загрузить показания; Журнал отправлен {day}, два последних дня в нём рассчитаны. Then: Закрыть заново; Пришли показания за {days}: нужен исправленный журнал. At the end: Вернуть как было; Исправленный журнал № 1 готов. Прежний остался как был |
 | 3, first card | **Пять домов или триста.** Месяц начинается с того, что требует решения. Остальное видно и не мешает. {month}, {n} домов: Нужно решение, Ждут показаний, Готово; и ещё {n} |
 | 3, second card | **У каждого числа есть история.** Из какой строки файла оно пришло, кто его исправил и почему. |
-| 3, third card | **Срок не пройдёт незаметно.** За два дня до срока придёт письмо с домами, по которым журнала ещё нет. The letter is the one of [Messages](../modules/accounts/messages.md) |
+| 3, third card | **Срок не пройдёт незаметно.** За два дня до срока придёт письмо с домами, по которым журнала ещё нет. The letter is the one of [the reminder](../told-unasked.md#the-reminder-before-the-date) |
 | 4, headline | Почему этому можно доверять |
 | 4, first | **Данные в России.** Серверы и копии находятся в России. |
 | 4, second | **Отправленное не меняется.** Исправление — это новый журнал рядом с прежним. |
@@ -86,13 +86,13 @@ Each row is a part of its page. The builder writes it out in the words of its so
 
 | Part | Says | From |
 | --- | --- | --- |
-| Загрузите архивы | many files at once, each finds its meter by the serial number, the same file twice changes nothing | C-05, C-06 |
+| Загрузите архивы | many files at once, each finds its meter by the serial number, the same file twice changes nothing | [Many buildings](../many-buildings.md#many-files-at-once) |
 | Проверьте то, что требует решения | what is checked, with two examples; a change of mode raises no alarm; a day can be typed with a reason | C-07, C-08 |
 | Пропущенные дни рассчитаны и отмечены | each is the mean of the last three full days, never without a mark | [Days without readings](../numbers.md#days-without-readings) |
 | Назовите причину потерянных часов | the heat was off, or the meter failed; what each does | [The cause](../hard-months.md#the-cause-of-lost-hours) |
 | Закройте период и скачайте журнал | PDF and Excel in the form of the heat journal. That it is the only form so far is said here too | C-13, C-14 |
 | Показания изменились: исправленный журнал | the sent one stays | C-15 |
-| Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | [Access](../access.md), C-19 |
+| Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | [Access](../access.md), [What people are told](../told-unasked.md) |
 
 ### `/pribory/` and `/pribory/elf-03/`
 

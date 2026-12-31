@@ -1,6 +1,6 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md), [access](../access.md) and [other meters and forms](../new-meter.md), and how its success is measured.
+Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md) and [many buildings](../many-buildings.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
@@ -10,11 +10,7 @@ Read this when: you want to know whether something belongs to the first version,
 | C-01 | Anyone signs up, starts a trial, and gets back in after forgetting the password | a stranger has an organisation and one building without our help |
 | C-03 | An administrator adds and archives buildings, with contract data, the last day of the period, and the day the supplier wants the journal | an archived building no longer counts, and its journals can be read |
 | C-04 | A keeper adds a meter with opening readings | its first period starts the day after them |
-| C-05 | A keeper uploads one or many meter files, CSV, XLS or XLSX | each file finds its meter, and the same file twice changes nothing |
-| C-06 | A keeper sees why an import waits, and settles it | no file ends without a result or a reason |
-| C-17 | A keeper sees all buildings of a month, problems first, and filters them | with 300 buildings, those that need a decision come first, then those that wait for readings, then the finished ones, each group with its number |
 | C-18 | A keeper stores old journals with a building | the file comes back byte for byte |
-| C-19 | Members are told by email and on the page what needs them | two days before the supplier wants the journal, the keepers have an email naming each building without one |
 | C-20 | Whoever pays does so by card, adds units, renews for fewer, and cancels | access follows the payment without our help, and nobody else can charge the card |
 | C-21 | Any member downloads what they may read; an administrator closes the organisation and keeps access to its data for 3 years | one download holds every reading, uploaded file, journal and record of changes of the organisation, also after the subscription lapsed |
 | C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |

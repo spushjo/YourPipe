@@ -1,0 +1,353 @@
+{
+ "today": "2026-10-24",
+ "periods": [
+  {
+   "building": "ул. Зелёная, 1",
+   "about": "every day is read",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "group": "close",
+   "readings": "complete"
+  },
+  {
+   "building": "ул. Зелёная, 3",
+   "about": "read up to the 21st",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-21",
+   "group": "close",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Зелёная, 5",
+   "about": "read up to the 19th",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-19",
+   "group": "close",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Зелёная, 7",
+   "about": "read up to the 18th",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-18",
+   "group": "wait",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Зелёная, 9",
+   "about": "read up to the 18th, and a check asks about the 10th",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-18",
+   "asks": true,
+   "group": "wait",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Зелёная, 11",
+   "about": "read up to 3 October, and the supplier's figure is entered",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-03",
+   "supplier_heat": true,
+   "group": "close",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Кирова, 2",
+   "about": "read up to the 21st, and a check asks about the 10th",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-21",
+   "asks": true,
+   "group": "decide",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Кирова, 4",
+   "about": "every day is read except the 12th, which is estimated",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "inside": 1,
+   "group": "close",
+   "readings": "days_missing_inside"
+  },
+  {
+   "building": "ул. Кирова, 6",
+   "about": "September: returned by the supplier",
+   "month": "2026-09",
+   "first_day": "2026-08-24",
+   "last_day": "2026-09-23",
+   "last_read": "2026-09-23",
+   "journal": "returned",
+   "group": "decide",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Кирова, 6",
+   "about": "October of the same meter: every day is read",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "before_open": true,
+   "group": "earlier",
+   "readings": "complete"
+  },
+  {
+   "building": "ул. Речная, 1",
+   "about": "closed, the journal is made",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "journal": "made",
+   "group": "send",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Речная, 3",
+   "about": "sent with two estimated days, whose readings have come since",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "journal": "sent",
+   "group": "done",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Речная, 5",
+   "about": "sent, then a file with another value for the 10th",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-23",
+   "journal": "sent",
+   "differs": true,
+   "group": "decide",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Речная, 7",
+   "about": "split: the first part is sent",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-05",
+   "last_read": "2026-10-05",
+   "journal": "sent",
+   "group": "done",
+   "readings": "needs_no_file"
+  },
+  {
+   "building": "ул. Речная, 7",
+   "about": "split: the second part is read up to the 21st",
+   "month": "2026-10",
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-21",
+   "group": "close",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Лесная, 2",
+   "about": "ends on the 28th, read up to the 23rd",
+   "month": "2026-10",
+   "first_day": "2026-09-29",
+   "last_day": "2026-10-28",
+   "last_read": "2026-10-23",
+   "group": "running",
+   "readings": "running"
+  },
+  {
+   "building": "ул. Лесная, 4",
+   "about": "ends on the 28th, and a check asks about the 10th",
+   "month": "2026-10",
+   "first_day": "2026-09-29",
+   "last_day": "2026-10-28",
+   "last_read": "2026-10-23",
+   "asks": true,
+   "group": "decide",
+   "readings": "running"
+  },
+  {
+   "building": "ул. Лесная, 6",
+   "about": "read by hand, the last time on 21 October",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-21",
+   "by_hand": true,
+   "group": "wait",
+   "readings": "ends_early"
+  },
+  {
+   "building": "ул. Лесная, 8",
+   "about": "read by hand on 24 October",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": "2026-10-24",
+   "by_hand": true,
+   "group": "close",
+   "readings": "complete"
+  },
+  {
+   "building": "ул. Лесная, 10",
+   "about": "no file has come",
+   "month": "2026-10",
+   "first_day": "2026-09-24",
+   "last_day": "2026-10-23",
+   "last_read": null,
+   "group": "wait",
+   "readings": "nothing_read"
+  }
+ ],
+ "without_period": [
+  "ул. Лесная, 12"
+ ],
+ "after_upload": {
+  "buildings": 19,
+  "nothing_read": 1,
+  "ends_early": 7,
+  "days_missing_inside": 1,
+  "complete": 3,
+  "running": 2,
+  "needs_no_file": 4,
+  "without_period": 1
+ },
+ "due": [
+  {
+   "last_day": "2026-10-23",
+   "due_day": 26,
+   "due_date": "2026-10-26",
+   "mails": [
+    "2026-10-23",
+    "2026-10-26"
+   ]
+  },
+  {
+   "last_day": "2026-11-23",
+   "due_day": 26,
+   "due_date": "2026-11-26",
+   "mails": [
+    "2026-11-24",
+    "2026-11-26"
+   ]
+  },
+  {
+   "last_day": "2026-12-23",
+   "due_day": 26,
+   "due_date": "2026-12-26",
+   "mails": [
+    "2026-12-24",
+    "2026-12-25"
+   ]
+  },
+  {
+   "last_day": "2026-10-05",
+   "due_day": 26,
+   "due_date": "2026-10-26",
+   "mails": [
+    "2026-10-23",
+    "2026-10-26"
+   ]
+  },
+  {
+   "last_day": "2026-10-23",
+   "due_day": 25,
+   "due_date": "2026-10-25",
+   "mails": [
+    "2026-10-23"
+   ]
+  },
+  {
+   "last_day": "2026-10-23",
+   "due_day": 23,
+   "due_date": "2026-10-23",
+   "mails": [
+    "2026-10-23"
+   ]
+  },
+  {
+   "last_day": "2026-10-23",
+   "due_day": 5,
+   "due_date": "2026-11-05",
+   "mails": [
+    "2026-11-03",
+    "2026-11-05"
+   ]
+  },
+  {
+   "last_day": "2027-02-28",
+   "due_day": 31,
+   "due_date": "2027-02-28",
+   "mails": [
+    "2027-02-28"
+   ]
+  }
+ ],
+ "files_of_one_meter": [
+  {
+   "case": "one upload; the name says nothing about the age",
+   "files": [
+    {
+     "name": "archive.csv",
+     "last_day": "2026-11-22",
+     "heat": "2.79"
+    },
+    {
+     "name": "archive_oct.csv",
+     "last_day": "2026-10-21",
+     "heat": "2.81"
+    }
+   ],
+   "counts": "2.79"
+  },
+  {
+   "case": "one upload, both end on the same day",
+   "files": [
+    {
+     "name": "a.csv",
+     "last_day": "2026-11-22",
+     "heat": "2.79"
+    },
+    {
+     "name": "b.csv",
+     "last_day": "2026-11-22",
+     "heat": "2.81"
+    }
+   ],
+   "counts": "asks"
+  },
+  {
+   "case": "the same, with the same value",
+   "files": [
+    {
+     "name": "a.csv",
+     "last_day": "2026-11-22",
+     "heat": "2.81"
+    },
+    {
+     "name": "b.csv",
+     "last_day": "2026-11-22",
+     "heat": "2.81"
+    }
+   ],
+   "counts": "2.81"
+  }
+ ]
+}

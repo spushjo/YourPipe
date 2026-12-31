@@ -131,7 +131,7 @@ Parts 4 to 6 stand in [Meters that count otherwise](other-meters.md#the-order-of
 | What | Where it comes |
 | --- | --- |
 | Open systems, hot water, recorded masses, running totals, readings by hand | [Meters that count otherwise](other-meters.md) |
-| Many files at once, reminders to read a meter | `many-buildings` |
+| Many files at once, reminders to read a meter | [Many buildings](many-buildings.md), [What people are told](told-unasked.md) |
 | Adding a meter, verification dates (D-46), contract data | `first-day` |
 | Hourly archives | [not in the first version](README.md#what-it-leaves-out); such a file waits and says so |
 

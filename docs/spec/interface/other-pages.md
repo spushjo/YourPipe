@@ -1,15 +1,9 @@
 # The other pages
 
-Summary: files, buildings and meters, the organisation, the subscription, signing in, the pages for platform administrators, and where smaller actions are.
+Summary: buildings and meters, the organisation, the subscription, signing in, the pages for platform administrators, and where smaller actions are.
 Read this when: you design or build one of these pages, or look for the place of an action.
 
 What holds on every page is in [Working pages](../working-pages.md).
-
-## Files
-
-`/o/<id>/files`. C-05, C-06. The page of one file is in [What a file has done](../month.md#what-a-file-has-done).
-
-- **List:** file, when and by whom, building and meter if found, days, state, and the result, one line for each number: what needs a person first, with its sign, then "29 новых, 2 без изменений". The changed periods come from `GET /periods/corrections`: a period counts for a file that brought new or changed values if one of its differing days lies between the first and last day of the file, for the same point. So the line says what is still open and is gone once the period was closed again. Filter "Ждут решения" with its number. "Загрузить файлы" and dropping anywhere.
 
 ## Buildings and meters
 

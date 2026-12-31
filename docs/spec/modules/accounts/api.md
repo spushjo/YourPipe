@@ -23,7 +23,7 @@ What concerns signing in, members, support and the record of changes is in [Acce
 | `GET /accounts/buildings?organisation_id=&archived=` | AKV | buildings, each with `locked` and `locked_points` | |
 | `POST /accounts/buildings`; `PATCH /accounts/buildings/{id}` | A | id, organisation, address, name | `unit_limit`, `no_subscription`, `address_taken`, `building` |
 | `POST /accounts/buildings/{id}/archiving`; `POST /accounts/buildings/{id}/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
-| `GET /accounts/notifications`; `POST /accounts/notifications/reading` | U | own messages of all organisations and about the own subscription, [grouped](messages.md#what-people-are-told), and `unread`, the number of groups with a new one; the id of the newest one seen: it and all older ones are read | `notification` |
+| `GET /accounts/notifications`; `POST /accounts/notifications/reading` | U | own messages of all organisations and about the own subscription, [grouped](../../told-unasked.md#messages-and-the-mail-of-the-morning), and `unread`, the number of groups with a new one; the id of the newest one seen: it and all older ones are read | `notification` |
 | `GET /accounts/exports?organisation_id=`; `POST /accounts/exports`; `GET /accounts/exports/{id}`; `GET /accounts/exports/{id}/file` | AKV, not support | own ones of the last 7 days; id, organisation, `with_addresses` (A only); state; the ZIP | `export`, `export_not_ready` |
 
 ### Subscription and payment
@@ -124,8 +124,8 @@ What concerns signing in, members, support and the record of changes is in [Acce
 | `accounts.clear_notice` | `kind`, `subject_ids` | nothing | | `periods`, `journals` |
 | `accounts.add_export_files` | `export_id`, `module`, `files[]` with `path` and `bytes`; `last`, `failed` | nothing. With `last` from all five it is `ready`, with `failed` from one it is `failed`, and later files are ignored | `accounts.export` | all |
 
-- **When the mail goes:** `now` for `journals_due`, `readings_missing` and `journal_returned`; for `correction_found` `next_morning` if a journal of the period was sent, otherwise `none`.
-- **`notify`** knows the roles that get a [kind](messages.md#what-people-are-told). It stores a row for each member with one of them and for each item, unless this organisation has a message with the same kind, subject and day already, whoever has it: so a keeper who joined yesterday isn't told of everything old. An older message with the same kind and subject and another day is cleared in the same step. `now` also stores one mail for each member that names all new items; `next_morning` leaves that to `accounts.daily`.
+- **When the mail goes:** everything about work goes into [the one mail of the morning](../../told-unasked.md#messages-and-the-mail-of-the-morning).
+- **`notify`** knows the roles that get a [kind](../../told-unasked.md#messages-and-the-mail-of-the-morning). It stores a row for each member with one of them and for each item, unless this organisation has a message with the same kind, subject and day already, whoever has it: so a keeper who joined yesterday isn't told of everything old. An older message with the same kind and subject and another day is cleared in the same step.
 - **`clear_notice`** marks the messages about these subjects as cleared, for everybody. A mail that waits for the morning isn't sent then. A cleared message stays stored for 90 days, so that the same news doesn't come twice.
 - **Sizes:** one call of `add_export_files` carries at most 20 MB. A table that would be larger is handed over in parts, `<name> 2.csv` and so on, each with its head.
 

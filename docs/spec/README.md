@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Eight are written. The ones in folders still hold what the other five areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Nine are written. The ones in folders still hold what the other four areas need, and shrink with each.
 
 ## The problem
 
@@ -48,9 +48,9 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. | **written** |
 | **[Hard months](hard-months.md)** | The meter stood still, failed, was replaced or reset, or more than 15 days were not read. Which days a period has, moving its end, splitting it. | **written** |
 | **[Other meters and other forms](new-meter.md)** | A second meter model or journal form without a release; XLS and XLSX; one device with two inputs. Beside it, [Meters that count otherwise](other-meters.md): open systems, running totals, meters read by hand. | **written** |
-| `many-buildings` | The round of someone with 50 buildings: what needs them first, many files at once, what the product tells them unasked. | [The month](interface/month.md) · [Messages and mail](modules/accounts/messages.md) |
-| `first-day` | From sign-up to the first journal: organisation, buildings, meters, contract data, old journals. | [Signing up, consent](modules/accounts/users.md) · [Organisations and buildings](modules/accounts/organisations.md) · [Meters](modules/metering/meters.md) · [Suppliers, contract data, old journals](modules/journals/making-and-sending.md) |
-| `paying-and-leaving` | Trial, subscription and payment, and what lapsing stops. Taking everything out, closing an organisation, removing an account. | [Closing](modules/accounts/organisations.md#organisations) · [Account and personal data](modules/accounts/users.md#removing-an-account) · [Subscription](modules/accounts/subscription.md) · [Payment](modules/accounts/payment.md) · [Full download](modules/accounts/full-download.md) |
+| **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. | **written** |
+| `first-day` | From sign-up to the first journal: organisation, buildings, meters, contract data, old journals. | [The first steps](interface/month.md) · [Signing up, consent](modules/accounts/users.md) · [Organisations and buildings](modules/accounts/organisations.md) · [Meters](modules/metering/meters.md) · [Suppliers, contract data, old journals](modules/journals/making-and-sending.md) |
+| `paying-and-leaving` | Trial, subscription and payment, and what lapsing stops. Taking everything out, closing an organisation, removing an account. | [Closing](modules/accounts/organisations.md#organisations) · [Account and personal data](modules/accounts/users.md#removing-an-account) · [Subscription](modules/accounts/subscription.md) · [Payment](modules/accounts/payment.md) · [Messages about it](modules/accounts/messages.md) · [Full download](modules/accounts/full-download.md) |
 | `public-site` | The pages for people without an account. | [Public site](#public-site) |
 | `operations` | Running it: releases, backups, limits, what wakes a person up. | [Operations](#operations) |
 
@@ -100,7 +100,7 @@ What the pages of the areas still to come show. What holds on all of them is in 
 
 | Document | Settles |
 | --- | --- |
-| [The month](interface/month.md) · [The other pages](interface/other-pages.md) | what each page shows; those of one period are in [A month](month.md#the-pages) |
+| [The first day](interface/month.md) · [The other pages](interface/other-pages.md) | what each page shows; those of one period are in [A month](month.md#the-pages), the page of the month in [Many buildings](many-buildings.md#the-page-of-the-month) |
 | [Texts](interface/texts.md) | strips, consent and offer, hints beside fields, dialogs before what can't be undone |
 
 ## Public site
