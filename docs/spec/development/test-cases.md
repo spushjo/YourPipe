@@ -31,6 +31,7 @@ Choices without a source are mine.
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
 | `month_round.json` | [many buildings](../many-buildings.md): made-up periods with their groups, what an upload leaves missing, which of two files counts, and the mornings of the [reminder](../told-unasked.md#the-reminder-before-the-date) |
+| `first_day.json` | [the first day](../first-day.md#the-opening-day): first periods, opening readings as typed, what the last old sheet holds; [days without a valid verification](../buildings-and-meters.md#verification) (partly made up) |
 | `water.json` | the made-up water meter of S-10 |
 
 ### A reference file against the program
@@ -101,7 +102,7 @@ The tests are named after the invariant (`TestI04_ClosingCarriesOver`), so that 
 | I-12 | `ingestion`: the process dies in a file of 1 000 days |
 | I-13 | `accounts`: `server -remove-closed` a day early, on the day, and with a stop in between |
 | I-14 | `accounts`: notification twice, late, for an abandoned payment; the timer twice; another administrator |
-| I-17 | `accounts`: a sign-up and an accepted invitation without the consent, a payment without the offer; the stored versions |
+| I-17 | `accounts`: a sign-up and an accepted invitation without the consent, an organisation and a payment without the offer; the stored versions |
 
 ## Which test holds each capability
 
@@ -109,7 +110,8 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 
 | Capability | Journey ends when |
 | --- | --- |
-| C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, and has archived the building and brought it back |
+| [the first day](../first-day.md#good-when) | a stranger has signed up, dropped `history.csv`, added the building and the meter from it, and October is `form_october.json` |
+| [buildings and meters](../buildings-and-meters.md#good-when) | a serial number is corrected and its days have gone to the right meter; a verification runs out and is renewed; the building is archived and brought back |
 | [letting in and out](../access.md#letting-a-colleague-in-and-out) | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
 | [many files](../many-buildings.md#many-files-at-once) | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
 | typing and origins ([a day](../month.md#a-day)) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
@@ -117,7 +119,7 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | October ([the journey](../month.md#the-journey)) | October 2026 is closed, both files are downloaded, and the journal is marked as sent |
 | November | its file arrives, October stays as it is, November is closed with the line; and once with a corrected October |
 | [many buildings](../many-buildings.md#good-when) | 300 buildings: the groups, the search, closing three at once, one PDF of them, one date |
-| C-18 | an old journal is uploaded and comes back byte for byte |
+| [old journals](../buildings-and-meters.md#old-journals) | one is uploaded and comes back byte for byte |
 | [the mail of the morning](../told-unasked.md#good-when) | the clock goes through the end of a month, and each mail names the right buildings, once |
 | C-20 | trial, payment, more units, renewal by the timer, fewer units, a failed charge, 14 days, lapse, payment |
 | C-21 | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |

@@ -12,7 +12,7 @@ A step that reads something and then writes because of what it read takes a lock
 | Lock | Taken by | Protects |
 | --- | --- | --- |
 | `metering.point` | `accept`, typing, taking back, choosing, answering a check, everything that changes a meter or point | the number of the next revision; `seen` and what is stored belong together |
-| `metering.serial`, over organisation and number in lower case | adding, correcting, replacing, restoring | one device for each serial number |
+| `metering.serial`, over organisation and number in lower case | adding, correcting, replacing, restoring | one device for each [serial number and model](../buildings-and-meters.md#the-place-and-the-device) |
 | `periods.point` | closing, settling, moving, splitting, naming a cause, supplier's heat, making periods | the chain of periods and their statements |
 | `journals.period` | ordering a journal, marks, `journals.make` when it writes | `correction_number`, the state of the newest journal |
 | `ingestion.import` | reading, reading again, dropping | the state of an import |

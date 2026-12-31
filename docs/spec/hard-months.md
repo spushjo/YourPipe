@@ -101,7 +101,7 @@ Another cause or figure changes no later period, because the closing reading sta
 D-17, a default until the contract answers Q-03; D-35.
 
 - A building has a **closing day**: 1 to 28, or the last day of the month. A new building is offered [the 23rd](../research/metering-rules.md#reading-window-deadline-and-missing-days). An administrator sets it.
-- **The first period** of a meter starts the day after its opening readings and ends on the first closing day from there on.
+- **The first period** of a meter starts the day after its opening readings and ends on the first closing day that leaves it [at least 4 days](first-day.md#the-opening-day).
 - **Each further one** starts the day after the one before ended, and ends on the next closing day after that period's own, whether or not that end was moved, but never before its own first day. So a moved end changes one period and the start of the next. June 2026 ended on the 22nd instead of the 23rd; July began on 23 June and belongs to 23 July.
 - **The last** ends with the meter.
 - A period has the name of the month of its closing day, also after a move, and all parts of a split one have the same: `10.25` ends on 29 September and says October.
@@ -125,7 +125,7 @@ Among 323 pairs of days this happens on 2: 29.09.2025, 1.38 to 2.28 Gcal (+65 %)
 
 D-35. In spring 2026 the sample's totals began again under the same serial number, after 63 days without a journal (E-07). A file without totals doesn't show it, so the keeper has to know.
 
-The keeper says whether it is another device or the same one, and gives the reason, the last whole day the old one measured, and the new opening readings with their date and [where they were read](modules/metering/meters.md#adding-a-meter); for another device also number and model.
+The keeper says whether it is another device or the same one, and gives the reason, the last whole day the old one measured, and the new opening readings with their date and [where they were read](first-day.md#the-opening-readings); for another device also number and model.
 
 - **The period with the old meter's last day ends on it.** The new one's first period starts the day after its opening day. Neither journal waits for the other.
 - **Nothing is carried over.** The new chain opens with the typed readings, its tonnes with 0 (D-19).
@@ -181,7 +181,7 @@ Where a picture differs, this text counts.
 
 | What | Where it comes |
 | --- | --- |
-| Adding a meter, correcting its number, archiving, verification dates (D-46) | `first-day`; until then [Meters](modules/metering/meters.md) |
+| Adding a meter; correcting its number, archiving, verification dates (D-46) | [The first day](first-day.md); [Buildings and meters](buildings-and-meters.md) |
 | Running totals that show a reset; constants for a failed sensor; splitting for a meter read by hand (D-47) | [Meters that count otherwise](other-meters.md) |
 
 ## Not known

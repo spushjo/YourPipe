@@ -1,16 +1,12 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md) and [many buildings](../many-buildings.md), and how its success is measured.
+Summary: what the first version can do beyond [the first day](../first-day.md), [buildings and meters](../buildings-and-meters.md), [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md) and [many buildings](../many-buildings.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
 
 | No. | Who can do what | One sees that it works when |
 | --- | --- | --- |
-| C-01 | Anyone signs up, starts a trial, and gets back in after forgetting the password | a stranger has an organisation and one building without our help |
-| C-03 | An administrator adds and archives buildings, with contract data, the last day of the period, and the day the supplier wants the journal | an archived building no longer counts, and its journals can be read |
-| C-04 | A keeper adds a meter with opening readings | its first period starts the day after them |
-| C-18 | A keeper stores old journals with a building | the file comes back byte for byte |
 | C-20 | Whoever pays does so by card, adds units, renews for fewer, and cancels | access follows the payment without our help, and nobody else can charge the card |
 | C-21 | Any member downloads what they may read; an administrator closes the organisation and keeps access to its data for 3 years | one download holds every reading, uploaded file, journal and record of changes of the organisation, also after the subscription lapsed |
 | C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |

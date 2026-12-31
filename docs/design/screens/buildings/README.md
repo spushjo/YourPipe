@@ -1,6 +1,6 @@
 # Pictures: buildings and meters
 
-What stands on them is specified in [Buildings and meters](../../../spec/interface/other-pages.md#buildings-and-meters); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages), adding one in [The first day](../../../spec/first-day.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

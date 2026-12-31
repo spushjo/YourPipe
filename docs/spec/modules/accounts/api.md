@@ -9,7 +9,7 @@ What concerns signing in, members, support and the record of changes is in [Acce
 
 | Request | Who | Does | Codes |
 | --- | --- | --- | --- |
-| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with, the length of the trial, whether [sign-up is open](users.md#before-the-site-is-open), `consent_version` and `offer_version` that [hold](users.md#versions-of-the-legal-texts), and the prices of now (`counts`, `length`, `amount`), those that are set; may be cached for 5 minutes | |
+| `GET /accounts/site` | – | name of the product, version, email of support, whether a card can be paid with, the length of the trial, whether [sign-up is open](../../first-day.md#signing-up), `consent_version` and `offer_version` that [hold](../../first-day.md#what-one-agrees-to), and the prices of now (`counts`, `length`, `amount`), those that are set; may be cached for 5 minutes | |
 | `POST /accounts/sign-ups` | – | name, email, `consent_version`, `came_from` ([what it holds](../../public-site/pages.md#what-we-measure)); sends a letter; whether the address has an account makes no difference to the answer | `text_changed`, `not_open` |
 | `POST /accounts/link-views` | – | token of any mailed link; says what it is for, and for an invitation the organisation's name, the role and whether the address has an account | `link_expired` |
 | `POST /accounts/sign-up-answers` | – | token, password; makes the account and signs in | `link_expired`, `password` |

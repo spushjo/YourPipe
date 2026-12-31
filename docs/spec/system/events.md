@@ -97,7 +97,7 @@ Within one consumer, the events of an organisation are handled one after another
 | `accounts.building_restored.v1` | with the reason `accounts.building_archived` |
 | `accounts.units_changed.v1` | with the reason `accounts.unit_locked` |
 
-An import that still can't be read goes back to waiting with the reason of now. Serial numbers are compared [without regard to case](../modules/metering/meters.md#adding-a-meter).
+An import that still can't be read goes back to waiting with the reason of now. Serial numbers are compared [without regard to case](../buildings-and-meters.md#the-place-and-the-device).
 
 ## Changing a contract
 

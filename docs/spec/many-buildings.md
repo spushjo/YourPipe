@@ -29,7 +29,7 @@ Read this when: you build or judge the page of the month, an upload of several f
 - Those that carry the month's name ([rule](hard-months.md#which-days-a-period-has)). Two parts of a split month, or two meters, are two rows.
 - **Before them, with their month written out, periods of earlier months that aren't finished.** So the work is in one place, and October's returned journal isn't forgotten in November.
 - **It opens on the newest month in which a period has ended.** Once nothing in it or before it is left to do, on the running one.
-- **A building without a period this month is named too**, below the groups: no meter yet, or days between two meters. Otherwise nobody would miss it. An archived building isn't shown and gets no message; what it still owes is said before archiving (`first-day`).
+- **A building without a period this month is named too**, below the groups: no meter yet, or days between two meters. Otherwise nobody would miss it. An archived building isn't shown and gets no message; what it still owes is [said before archiving](buildings-and-meters.md#archiving-and-bringing-back).
 
 ### The groups
 
@@ -164,7 +164,8 @@ With 300 buildings the page keeps [its two seconds](working-pages.md#speed-and-b
 
 | What | Where it comes |
 | --- | --- |
-| The first steps on an empty page, archiving, due day and supplier, dates of verification | `first-day` |
+| The first steps on an empty page | [The first day](first-day.md#the-first-steps) |
+| Archiving, due day and supplier, dates of verification | [Buildings and meters](buildings-and-meters.md) |
 | Buildings locked by the subscription | `paying-and-leaving` |
 | Fetching archives without a person | after launch (D-11) |
 
