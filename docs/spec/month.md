@@ -59,7 +59,7 @@ The keeper gives only a file: no building, model or dates. What a file may be is
 3. **Day and month.** The same program writes `10/20/2026` or `20.10.2026`, and `11/5/2026` alone can be either. The order that fits most lines counts; if two fit equally, the one in which more lines follow each other day by day. If that doesn't decide, as with a single line, the keeper chooses.
 4. **Whatever [can be read](numbers.md#from-a-cell-to-a-value) is taken**, however it is written, and good lines although others are bad. A line is bad if a value or its day can't be read, if two lines give one day different values, or if a [check](numbers.md#checks) refuses it. It is named with its number, text and fault, and its day is missing until completed. A line with 0 hours of work is never bad: [the meter stood still](numbers.md#a-day-on-which-the-meter-stood-still) (D-44).
 5. **Nothing is taken** if more than half of the lines are bad or most days stand on several lines, as in an hourly archive (our choice). The file waits and says why.
-6. **The same file again changes nothing.** Between two files with the same day the one uploaded later counts (D-31), whichever was read first. Two in one upload: [Many files](many-buildings.md#many-files-at-once).
+6. **The same file again changes nothing.** Between two files with the same day the one uploaded later counts (D-31), whichever was read first. In one upload: [Many files](many-buildings.md#many-files-at-once).
 
 <!-- BEGIN GENERATED: elf-import -->
 Result: 34 readings, 20.10.2026 to 22.11.2026, heat 100.80 Gcal, supply 7 167.20 m³, return 7 107.00 m³, 815.88 hours. Line 3 is 20.10.2026: 2.88 Gcal, 296 and 294.6 m³, 75.45 and 65.54 °C, 24 hours.
@@ -145,7 +145,7 @@ The approved pictures show look and parts; where one differs, this text counts.
 
 ### The period
 
-**Job:** see whether the month is finished, what is missing, and whether the figures can be right; then close it. Before [the month's page](many-buildings.md#the-page-of-the-month) exists, the product opens on the earliest unfinished one.
+**Job:** see whether the month is finished, what is missing, and whether the figures can be right; then close it. Until [the month's page](many-buildings.md#the-page-of-the-month) exists, one lands on the earliest unfinished period.
 
 **Must be visible** in the first screen, 1100 by 530 pixels in the owner's browser: address, days, state, the period's heat, and the next thing to do. The chart starts folded, [so that it doesn't push the days away](../research/working-pages.md#seeing-what-needs-me). Then what keeps the period open, the days as on the form with a word for each mark, the line for October under the sum, the totals, the journal.
 
