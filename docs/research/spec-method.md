@@ -70,7 +70,7 @@ The idea was: an area has a goal, fixed rules, how one sees that it is good, wha
 - **A journey hides what never happens in it.** Another organisation's data, a request sent twice, two people at once: no step of "a month" mentions them, and unstated prohibitions and invariants are where generated code fails most [1]. So `invariants` is an area of its own, one short table that every feature reads.
 - **Areas alone hide the whole.** Whoever builds the first area without knowing that corrections, several buildings or a second form will come, closes the door on them. In [8], designs revealed bit by bit were built less faithfully than designs known from the start. Hence point 5.
 - **Silence is ambiguous.** An empty spot can mean "you choose" or "we forgot". So the guide says that what is left open is the builder's, except numbers, stored data, access, law and money, which remain a blocker.
-- **Six thousand words has no source, and words are the wrong measure.** In [15], a file of 25 or of 500 lines made no measurable difference to whether one instruction in it was followed. What costs is text that doesn't concern the task [16], and the number of instructions that must all hold at once: the best models of 2025 followed nearly all of 150, and at most about two thirds of 500 [17]. We keep 6 000 as a ceiling, because it is two documents at our limit of 3 000 words, and expect most features to need less. For comparison, "closing several periods" today needs 13 documents with 21 944 words. The trial counts what its builder really opened; correct the ceiling then.
+- **Six thousand words has no source, and words are the wrong measure.** In [15], a file of 25 or of 500 lines made no measurable difference to whether one instruction in it was followed. What costs is text that doesn't concern the task [16], and the number of instructions that must all hold at once: the best models of 2025 followed nearly all of 150, and at most about two thirds of 500 [17]. We keep 6 000 as a ceiling, because it is two documents at our limit of 3 000 words, and expect most features to need less. For comparison, "closing several periods" today needs 13 documents with 21 944 words. The trial's builder needed four documents, about 8 100 words, for all six parts of the month, so 6 000 for a single feature stands; `make backlog-check` counts them, by heading.
 
 ## What the sources say
 
@@ -229,6 +229,8 @@ Missing nearly everywhere: whose job it is, how one sees that it is good, and a 
 
 ## What the checks expect
 
+**All of this is done** (31 December 2026). What the checks ask for now stands in `tools/kit/check.py` and `tools/kit/spec_lists.py`; the lists below are kept as the plan they were.
+
 Branches named `spec/` can't change `tools/kit/` or `.claude/`. So everything up to the end of the rebuild is changed already.
 
 ### Changed now, in this pull request
@@ -250,6 +252,8 @@ Branches named `spec/` can't change `tools/kit/` or `.claude/`. So everything up
 - **Step 3:** if the owner changes the order or an area's name, the decision counts at once. A new name for an area also needs `AREAS` and `documents.md`, on a `kit/` branch.
 
 ### Step 6, last session, on `kit/spec-rebuilt`
+
+Two things came out otherwise. The capabilities are gone; the journeys in `development/test-cases` took their place. And `system/scenarios` stays a document, because the architecture has no room for it and no feature has to read it.
 
 - `check.py`: remove `OLD`, `left_from_before` and the topics of old documents from `TOPICS`; let `/screens` need `month` and `working-pages`; check for each feature that the documents in its `spec_refs` stay within the ceiling the trial confirmed.
 - `spec_lists.py`: remove the comparison of requests, events, error codes, recorded actions, locks and texts. Keep only what still exists: capabilities and invariants, each with a test. `uncovered()` in `check.py` rests on the same lists: after the rebuild, a backlog covers headings and invariants.

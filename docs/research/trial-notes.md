@@ -137,7 +137,7 @@ October and November went through in Chrome, from the file to "sent" and "accept
 On 30 December 2026, after trying the app:
 
 1. **The reader is too strict.** A line whose format it doesn't like is thrown away; it should work harder to find the right value. I had put reading the file under "Fine", and that was wrong: the text said "no number", and I built the narrowest thing that satisfies it. Tried afterwards with one untidy line between two good ones, the app loses the day for `1 292.3`, `2.81 Гкал`, `'2.81`, `24:00`, `2026-10-21`, `10/21/26` and Excel's day number, and calls a line `Итого` bad. For a title with a space too many, a Cyrillic `Т` in `T1_под` or a line of text above the titles it refuses the whole file. The rule is now in [Numbers](../spec/numbers.md#from-a-cell-to-a-value), its case is `export_messy.csv`; a throwaway reader written from the rule alone got all 204 values right. The app was not changed.
-2. **The screens should be drawn anew once the text and its rules for pages are.** That agrees with P4. When is in [the plan](../prompts/spec-rebuild/README.md).
+2. **The screens should be drawn anew once the text and its rules for pages are.** That agrees with P4. That comes before the first feature with a page: no feature is built from a picture older than its text.
 
 ## How it was read
 

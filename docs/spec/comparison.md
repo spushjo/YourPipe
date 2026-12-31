@@ -3,9 +3,9 @@
 Summary: the 13 sheets of the customer beside the periods the platform would have made, and the finding that explains each difference.
 Read this when: you change a rule of the calculation, or somebody asks why our figures differ from the old journal.
 
-Every number here comes from `tools/reference/`. The findings are those of [evidence.md](../../../discovery/evidence.md).
+Every number here comes from `tools/reference/`. The findings are those of [evidence.md](../discovery/evidence.md).
 
-The scripts make the 13 periods of the workbook as the platform would have, with the readings there were then, and `heat_off` for every day that needs a cause, since the old journal corrects nothing. No estimate is settled here: each period is compared as its journal would have gone out. The chain starts in May, so `10.26 2` closes at 194.261; [the month](../../month.md#the-journey) starts from the readings typed on 5 October.
+The scripts make the 13 periods of the workbook as the platform would have, with the readings there were then, and `heat_off` for every day that needs a cause, since the old journal corrects nothing. No estimate is settled here: each period is compared as its journal would have gone out. The chain starts in May, so `10.26 2` closes at 194.261; [the month](month.md#the-journey) starts from the readings typed on 5 October.
 
 <!-- BEGIN GENERATED: periods-table -->
 | Sheet | Period | Days | Estimated days | Heat, Gcal | Closing heat | Supply, t | Mean t1 | Mean t2 |
@@ -60,4 +60,4 @@ A cell can have two findings. All differences are explained:
 
 The scripts check both sides of each difference: that the sheet shows what the finding says, and that ours follows from the sheet's own real days. Ten rules broken on purpose, such as a misprinted density or running totals that start one too high, each make them fail, and the masses are compared with a density table that is not made from the formula.
 
-Not compared: columns that the sample fills with 0 and the platform leaves empty, because nobody measured them ([list](../../printed-journal.md#the-form)). In all 13 sheets the daily heat, volumes and temperatures of the real days are the same in both.
+Not compared: columns that the sample fills with 0 and the platform leaves empty, because nobody measured them ([list](printed-journal.md#the-form)). In all 13 sheets the daily heat, volumes and temperatures of the real days are the same in both.

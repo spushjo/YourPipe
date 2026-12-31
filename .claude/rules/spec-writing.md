@@ -20,9 +20,9 @@ After: "What was sent never changes; the corrected journal stands beside it (D-2
 
 ## Form
 
-- A new document lies directly in `docs/spec/`, is an area of `.claude/skills/spec/documents.md`, and stands on the map. It starts with a title, `Summary:` and `Read this when:`, each on its own line. Then: whose job, rules, example, good when, what is not here and where it comes instead, what is not known (`Q-NN`).
-- At most 3 000 words, so that a feature needs two documents and not thirteen.
-- Documents in folders are from before the rebuild. Take from them, shorten them, add none. Where one contradicts a new document, the new one counts.
+- A document lies directly in `docs/spec/`, is an area of `.claude/skills/spec/documents.md` or stands there beside one, and is on the map. Only what says how we build lies in a folder, `system/` or `development/`. It starts with a title, `Summary:` and `Read this when:`, each on its own line. Then: whose job, rules, example, good when, what is not here and where it comes instead, what is not known (`Q-NN`).
+- At most 3 000 words. A feature names at most 6 000 altogether, so give what is read apart a heading of its own.
+- A new invariant, and a new "Good when", gets its row in `docs/spec/development/test-cases.md`; `make spec-check` asks for it.
 - A fact has one home; elsewhere, link to its heading. A heading names what a reader looks for and stays once merged, because features link to it.
 - Numbers come from `tools/reference/`, between `<!-- BEGIN GENERATED: name -->` and `<!-- END GENERATED -->`, never typed.
 - A rule that rests on a default decision cites it under the same heading: that is how it is found when the answer changes.

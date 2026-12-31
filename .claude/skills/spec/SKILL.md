@@ -1,9 +1,9 @@
 ---
 name: spec
-description: Write one area of the specification, or change it wherever a decision or a gap touches it.
+description: Change the specification wherever a decision, a comment or a gap touches it, or write a document it lacks.
 model: opus
 effort: high
-argument-hint: "[an area, or what to change, for example D-16]"
+argument-hint: "[what to change, for example D-16, or a topic without a document]"
 disable-model-invocation: true
 allowed-tools:
   - Bash(python3 tools/kit/check.py *)
@@ -21,7 +21,7 @@ You keep the specification that sessions build from, often with nobody to ask. T
 
 The request: $ARGUMENTS
 
-[documents.md](documents.md) lists the areas in building order, and the map, `docs/spec/README.md`, says which are written. If the request is empty, name the next area that isn't, show what rests on a default (`make spec-check` lists it), ask, and end with `Status: WAITING`. If a `spec/` branch with an open pull request exists for this topic, continue there. Otherwise branch `spec/<area or topic>` from `origin/main`.
+Every area is written. [documents.md](documents.md) says what each document is about, the map, `docs/spec/README.md`, what the product is for. If the request is empty, show what rests on a default (`make spec-check` lists it), ask what has to change, and end with `Status: WAITING`. If a `spec/` branch with an open pull request exists for this topic, continue there. Otherwise branch `spec/<topic>` from `origin/main`.
 
 ## 1. The owner's answers come first
 
@@ -33,9 +33,9 @@ Names, structure, order, wording, and any case where both answers are safe are y
 
 `.claude/rules/spec-writing.md` says how.
 
-**An area.** Start from the user's job and walk through it with the real files, not from the old documents. Read the research in `docs/research/` that concerns it; if something important has none, look it up and add what you find. Take over what "Verdicts" in `docs/research/spec-method.md` says must survive, and check each rule against the decisions and the research on the way, for some are wrong. Then delete what you replaced, repair the links to it, and mark the area as new on the map.
+**A change.** Search `docs/spec/` for the decision's number and for the terms it concerns, and change every place that follows from the answer, nothing else. If the backlog exists, name the features whose `spec_refs` point to a changed heading: they were cut from the old text.
 
-**A change.** Search `docs/spec/` for the decision's number and for the terms it concerns, and change every place that follows from the answer, nothing else. If the backlog exists, name the features whose `spec_refs` point to a changed heading.
+**A new topic.** Give it a place in the area whose user needs it. Start from that user's job and walk through it with the real files. Read the research in `docs/research/` that concerns it; if something important has none, look it up and add what you find. Only what outgrows its area becomes a document beside it, and the kit has to know its name first (`documents.md`).
 
 If a reported number changes, start with the script in `tools/reference/`. It is the answer key for every later test, so it shares no code with the product. Run `make reference` and compare the result with the customer's own journal, cell by cell. A finding in `evidence.md` must explain every difference; one you can't explain is a mistake in your rule or something new about theirs, and you find out which before you go on.
 
@@ -47,6 +47,6 @@ Start a reviewer only if the owner asks for one. Its finding leads to new text o
 
 ## 4. Finish
 
-Run `make verify`, push and open the pull request, or leave it a draft while something blocks. Say where to look: the words before and after; what the old text had fixed and you left to the builder; the three choices of your own that would hurt most if they are wrong, each with a link to its heading; what now rests on a default, and who has to answer; and changed numbers.
+Run `make verify`, push and open the pull request, or leave it a draft while something blocks. Say where to look: the words before and after; the three choices of your own that would hurt most if they are wrong, each with a link to its heading; what now rests on a default, and who has to answer; and changed numbers.
 
 `Status: DONE` when everything the request touches is settled; `PARTIAL` when some of it is finished and the rest is listed; `BLOCKED` when a decision is missing.

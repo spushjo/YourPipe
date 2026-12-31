@@ -164,7 +164,7 @@ If a scene doesn't fit, the scene gets simpler.
 | What a person can tell us | Until then, a session checks |
 | --- | --- |
 | Somebody from a managing company says after a minute what it does, what it doesn't, and what their buildings would cost | at 1100 by 530 the first window says what one gets from what; the way to the price for 34 buildings, 5 100 ₽ a month, is two clicks |
-| Whoever asked about point 61 has a right answer and has seen the prices (C-26) | a journey from the article to the prices, the offer and a finished sign-up, counted under that article |
+| Whoever asked about point 61 has a right answer and has seen the prices | a journey from the article to the prices, the offer and a finished sign-up, counted under that article |
 | Nobody writes "you promised" | each row of [the claims](#what-may-be-claimed) is found on its pages, "30 дней" on none; every number with a unit equals `site.json`, `density.json` or a rule named in that table |
 | Yandex shows our pages for the words they were written for | with scripts off each address has headline, text and links; no link leads nowhere, no page is missing from the sitemap |
 | Nobody meets a broken page | the program stopped, or slow, or without a price: all is readable, and the place of the price says how to reach us |

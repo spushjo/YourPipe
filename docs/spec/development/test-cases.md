@@ -1,7 +1,7 @@
 # Test cases
 
-Summary: where expected numbers come from, the sample as a customer, the cases every release must pass, and which test holds each invariant and capability.
-Read this when: you look for an expected number, or for the test that a rule or a capability needs.
+Summary: where expected numbers come from, the sample as a customer, the cases every release must pass, which test holds each invariant, and the journeys through the whole product.
+Read this when: you look for an expected number, or for the test that a rule or a step of a user needs.
 
 Choices without a source are mine.
 
@@ -105,27 +105,33 @@ The tests are named after the invariant (`TestI04_ClosingCarriesOver`), so that 
 | I-14 | `accounts`: notification twice, late, for an abandoned payment; the timer twice; another administrator |
 | I-17 | `accounts`: a sign-up and an accepted invitation without the consent, an organisation and a payment without the offer; the stored versions |
 
-## Which test holds each capability
+## The journeys
 
-One journey in `tests/e2e/` for each row; the modules' own tests stand behind it.
+One journey in `tests/e2e/` for each row; the modules' own tests stand behind it. A feature names the row it makes work by the words of its first cell.
 
-| Capability | Journey ends when |
+| Journey | Ends when |
 | --- | --- |
 | [the first day](../first-day.md#good-when) | a stranger has signed up, dropped `history.csv`, added the building and the meter from it, and October is `form_october.json` |
 | [buildings and meters](../buildings-and-meters.md#good-when) | a serial number is corrected and its days have gone to the right meter; a verification runs out and is renewed; the building is archived and brought back |
 | [letting in and out](../access.md#letting-a-colleague-in-and-out) | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
+| [a new administrator](../no-administrator.md#good-when) | the only administrator doesn't answer: the clock goes over days 1, 7, 13 and 15, and the keeper invites a colleague; once more, refused from the mail |
 | [many files](../many-buildings.md#many-files-at-once) | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
-| typing and origins ([a day](../month.md#a-day)) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
+| [typing a day](../month.md#a-day) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
+| [October](../month.md#the-journey) | October 2026 is closed, both files are downloaded, and the journal is marked as sent |
+| [November](../month.md#readings-that-arrive-after-sending) | its file arrives, October stays as it is, November is closed with the line; and once with a corrected October |
 | [hard months](../hard-months.md#good-when) | June 2026 from the reset to its journal, once with each cause; October with a broken meter, and with 16 missing days and the supplier's figure |
-| October ([the journey](../month.md#the-journey)) | October 2026 is closed, both files are downloaded, and the journal is marked as sent |
-| November | its file arrives, October stays as it is, November is closed with the line; and once with a corrected October |
 | [many buildings](../many-buildings.md#good-when) | 300 buildings: the groups, the search, closing three at once, one PDF of them, one date |
 | [old journals](../buildings-and-meters.md#old-journals) | one is uploaded and comes back byte for byte |
 | [the mail of the morning](../told-unasked.md#good-when) | the clock goes through the end of a month, and each mail names the right buildings, once |
 | [paying](../paying-and-leaving.md#good-when) | trial, payment, more buildings, renewal by the timer, fewer of them, a failed charge, the days after, reading only, payment |
+| [an invoice](../paying-and-leaving.md#by-invoice), [money back](../leaving.md#money-back) | a customer asks for an invoice, it is entered as paid, they leave, and the sum is noted |
 | [leaving](../leaving.md#good-when) | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
 | [support](../access.md#support-looks-into-an-organisation) | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |
 | [a second model](../new-meter.md#a-model-nobody-has-set-up-yet) | `export_second_model.csv` waits, is handed over, gets a profile in the interface, and is read with it |
+| [a meter read by hand](../other-meters.md#a-meter-read-by-hand) | the two readings of October 2026 are typed, the month is split, and its second part is `form_read_by_hand.json` |
 | [a second form](../new-meter.md#a-second-form) | it is uploaded, tried, published, and a journal comes out in it |
-| [an invoice](../paying-and-leaving.md#by-invoice), [money back](../leaving.md#money-back) | a customer asks for an invoice, it is entered as paid, they leave, and the sum is noted |
 | [the public pages](../public-site.md#good-when) | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |
+
+What no browser can go through is tried on servers and by scripts: [Operations](../operations.md#good-when), [The installation](../installation.md#good-when), [The launch](../launch.md#good-when).
+
+D-49 speaks of C-01 to C-26. That list is gone; the areas took all 26 over, and these journeys show them.

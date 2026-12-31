@@ -13,7 +13,7 @@
       "items": { "$ref": "#/$defs/feature" }
     },
     "left_out": {
-      "description": "What the specification has and no feature delivers: a heading that demands nothing, or something for later. `what` is a name from a list of the spec, a document, or a heading in the form of spec_refs. The check fails on anything that is neither covered nor here.",
+      "description": "What the specification has and no feature delivers: a heading that demands nothing, or something for later. `what` is an invariant, a journey, a document, or a heading in the form of spec_refs. The check fails on anything that is neither covered nor here.",
       "type": "array",
       "items": {
         "type": "object",
@@ -71,12 +71,12 @@
           }
         },
         "covers": {
-          "description": "What this feature delivers from the lists of the spec, by the name it has there: a capability (C-05), an invariant (I-04), a request (POST /ingestion/imports), an event, consumer or operation, a table, an address (/o/:organisation/files). Empty only for tooling.",
+          "description": "The invariants this feature puts in place (I-04) and the journeys it completes, by the words in the first column of 'The journeys' in docs/spec/development/test-cases.md (October). Often empty: most features build a part of a journey.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
         "spec_refs": {
-          "description": "Paths from the repository root to Markdown files, with a heading anchor where one section is meant.",
+          "description": "What the session reads before it builds: paths from the repository root to Markdown files, with a heading anchor where one section is meant. With the sources of the criteria they come to at most 6 000 words of the specification; a heading counts with those below it, a file without an anchor counts whole.",
           "type": "array",
           "minItems": 1,
           "items": { "type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.md(#[^\\s#]+)?$" }

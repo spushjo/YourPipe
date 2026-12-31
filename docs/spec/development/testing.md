@@ -12,7 +12,7 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Reference | a rule that no longer gives the numbers of the customer's files | `tools/reference/`, `make reference-check` | 5 s |
 | Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min |
 | Isolation | anything of an organisation that reaches somebody else | `backend/tests/isolation/`, the same target | within these 2 min |
-| Contract | an event or operation that has other fields than [Events and operations](../system/events.md), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
+| Contract | an event without a row under [Events](../system/architecture.md#events), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
 | Concurrent | two requests that undo each other ([list](../invariants.md#two-at-once), [the last administrator](../access.md#letting-a-colleague-in-and-out)) | the module's folder: twenty at once, a hundred rounds | the same |
 | Crash | half a step after the process died, a second effect of news that came twice | the module's folder; `world` stops the program between two steps | the same |
 | Form | a cell, line or format of the printed journal that is not the expected one | `backend/tests/journals/`, with the real `pdf` | the same |
@@ -64,7 +64,7 @@ Beside the real files, `backend/tests/ingestion/` makes these and expects a reas
 Nobody looks at the screen while it is built, so the proof has to be in the pull request.
 
 1. **Stories** for each state the part can have: loading, empty, failed, refused, and [no value](../working-pages.md#what-every-page-shows), with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
-2. **A journey** in `tests/e2e/` that does what the capability says, as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
+2. **A journey** in `tests/e2e/` that goes a row of [the journeys](test-cases.md#the-journeys), as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
 3. **By keyboard alone,** once for each page, and once at a width of 320 px. What [Working pages](../working-pages.md#good-when) lists for a session is checked with the first page that has it, and again when it changes.
 4. **Pictures:** `make screens` runs the journeys at 1280 and, for what is done [on a phone](../working-pages.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request.
 5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.

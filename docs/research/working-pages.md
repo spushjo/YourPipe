@@ -168,7 +168,7 @@ Confidence: high for the source; how long 40 take is not measured.
 **After closing, the same way for downloading and marking.**
 Source: our count on the approved pages; NN/g, [Data tables](https://www.nngroup.com/articles/data-tables/), on acting on several records.
 What it says: ticks are specified for closing only. For each journal a keeper opens the period, downloads the PDF, marks it as sent, confirms, and goes back: 5 clicks, 250 for 50 buildings, and 50 files to print one by one. A corrected journal takes 7, because it is closed again first.
-For us: the aim is a median of [4 minutes](../spec/product/capabilities.md#measures-of-success) a building. Nothing else in the month is as repetitive.
+For us: the aim is a median of [4 minutes](../spec/launch.md#whether-it-succeeds) a building. Nothing else in the month is as repetitive.
 Do: **For the owner:** in "Не отправлены" let several be ticked: one PDF with all journals in the order of the list, for the printer; a folder with all Excel files, sorted by supplier; and "Отметить отправку" with one date for all. The supplier filter is already there, and one goes to a supplier with all their journals at once. Each journal keeps its own mark, and one that has changed since stays unmarked, with its reason, as in closing.
 Confidence: high for the count. That journals are handed over in one pile is a guess; ask.
 

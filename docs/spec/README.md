@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. All thirteen are written. The ones in folders say how we build; those in `system/` are still to be shortened.
+What the product is for, and what it must do. The documents directly in this folder are thirteen areas, cut by what a user gets done ([why](../research/spec-method.md)). Those in the folders say how we build. What none of them says is the builder's to choose, except a number, stored data, access, the contract between modules, law and money.
 
 ## The problem
 
@@ -38,26 +38,25 @@ When two good answers compete, these decide, the first before the second:
 
 A feature needs its area and what that links to; every feature reads [What always holds](invariants.md).
 
-| Area | What it is about | Until it is written |
-| --- | --- | --- |
-| **[A month](month.md)** | A keeper takes one building from the meter's file to the sent journal, and the next month settles what was estimated. | **written** |
-| **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. | **written** |
-| **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. | **written** |
-| **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. | **written** |
-| **[Access](access.md)** | Who may see and do what, signing in, support's view and its trace, the record of changes, a building that changes hands. Beside it, [No administrator](no-administrator.md): how a company gets a new one when the only one is gone. Before a second organisation has data here. | **written** |
-| **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. | **written** |
-| **[Hard months](hard-months.md)** | The meter stood still, failed, was replaced or reset, or more than 15 days were not read. Which days a period has, moving its end, splitting it. | **written** |
-| **[Other meters and other forms](new-meter.md)** | A second meter model or journal form without a release; XLS and XLSX; one device with two inputs. Beside it, [Meters that count otherwise](other-meters.md): open systems, running totals, meters read by hand. | **written** |
-| **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. | **written** |
-| **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. | **written** |
-| **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. | **written** |
-| **[Public site](public-site.md)** | The pages for people without an account: what they may claim, every address, figures and prices, how they are found. | **written** |
-| **[Operations](operations.md)** | Keeping it running: what makes a phone ring, releases, backups, the spare server, a leak. Beside it, [The installation](installation.md): the servers, files from outside, limits, headers, log, mail, settings. And [The launch](launch.md): what has to be true before real people come in, and whether it succeeds. | **written** |
+| Area | What it is about |
+| --- | --- |
+| **[A month](month.md)** | A keeper takes one building from the meter's file to the sent journal, and the next month settles what was estimated. |
+| **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. Beside it, [the comparison](comparison.md): why our figures differ from the customer's old journal. |
+| **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. |
+| **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. |
+| **[Access](access.md)** | Who may see and do what, signing in, support's view and its trace, the record of changes, a building that changes hands. Beside it, [No administrator](no-administrator.md): how a company gets a new one when the only one is gone. Before a second organisation has data here. |
+| **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. |
+| **[Hard months](hard-months.md)** | The meter stood still, failed, was replaced or reset, or more than 15 days were not read. Which days a period has, moving its end, splitting it. |
+| **[Other meters and other forms](new-meter.md)** | A second meter model or journal form without a release; XLS and XLSX; one device with two inputs. Beside it, [Meters that count otherwise](other-meters.md): open systems, running totals, meters read by hand. |
+| **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. |
+| **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. |
+| **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. |
+| **[Public site](public-site.md)** | The pages for people without an account: what they may claim, every address, figures and prices, how they are found. |
+| **[Operations](operations.md)** | Keeping it running: what makes a phone ring, releases, backups, the spare server, a leak. Beside it, [The installation](installation.md): the servers, files from outside, limits, headers, log, mail, settings. And [The launch](launch.md): what has to be true before real people come in, and whether it succeeds. |
 
 They are built in this order (D-50), all of them before the product opens (D-49).
 
-Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures and components in [docs/design](../design/README.md). Why our figures differ from the customer's old journal is in [the comparison](modules/periods/comparison.md).
-
+Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures and components in [docs/design](../design/README.md). 
 ## What it leaves out
 
 | Left out | Prepared, so that it can be added without rebuilding? |
@@ -76,15 +75,12 @@ Decisions of the owner are in [decisions.md](../discovery/decisions.md), names i
 
 ## System
 
-What holds for the whole program, and how its parts work together. Tables and requests are the builder's.
+How the parts of the program work together. Tables and requests are the builder's.
 
 | Document | Settles |
 | --- | --- |
-| [Architecture](system/architecture.md) | the modules, the path of a request and of an event, adding a module and taking one out |
-| [Architecture scenarios](system/scenarios.md) | the twelve situations by which the architecture was chosen |
-| [Storage](system/storage.md) | locks and their order |
-| [API](system/api.md) | conventions of all requests and errors |
-| [Events and operations](system/events.md) | every event and what each module does with it |
+| [Architecture](system/architecture.md) | the modules and what belongs to which, the path of a request and of an event, who reacts to what, locks, adding a module |
+| [Architecture scenarios](system/scenarios.md) | the twelve situations by which the architecture was chosen, and is judged when it changes |
 
 ## Interface
 
@@ -97,4 +93,4 @@ What holds on all pages for signed-in people is in [Working pages](working-pages
 | [Repository](development/repository.md) | folders, Make targets, pinned versions |
 | [Git and CI](development/git-and-ci.md) | branches, pull requests, checks |
 | [Testing](development/testing.md) | the kinds of tests, isolation, proving a screen |
-| [Test cases](development/test-cases.md) | expected numbers, the cases of every release, which test holds what |
+| [Test cases](development/test-cases.md) | expected numbers, the cases of every release, the test of each invariant, the journeys |

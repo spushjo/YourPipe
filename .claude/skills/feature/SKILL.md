@@ -38,7 +38,7 @@ The request, empty for the next feature: $ARGUMENTS
    - a branch without a pull request: a session ran out of budget. Go on from its work if it is sound.
 3. `git switch -c feat/F-NNN-<short-title> origin/main`, or `fix/<topic>` for a fix.
 4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, `main` is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
-5. Read the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
+5. Read `docs/spec/invariants.md`, which holds for every feature, the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
 
 ## 2. Build it, test first
 
@@ -51,7 +51,7 @@ Two kinds of tests. A guard test stays: it drives the product from outside, as a
 5. Build what the feature asks for. An option or layer for later is a finding in review.
 6. Commit after each step that works, and push the branch. If you run out of budget, that is all the next session can go on from.
 
-When the spec leaves something open, settle it yourself if either answer is safe, and list it in the pull request. If it changes a reported number, stored data, who can see what, the API contract, a price or a promise to the customer, it is a blocker: finish what does not depend on it, then stop as section 5 says.
+What the spec leaves open is yours to choose, on purpose: tables, requests, codes, timings, layout, most wording. List in the pull request only the choices somebody could object to. A gap is something else: if the answer changes a reported number, stored data, who can see what, the API contract, a price or a promise to the customer, it is a blocker: finish what does not depend on it, then stop as section 5 says.
 
 ## 3. Prove it
 

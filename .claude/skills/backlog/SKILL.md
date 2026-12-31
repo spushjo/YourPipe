@@ -27,8 +27,8 @@ Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list
 
 The specification and the design together nearly fill a context, so the work takes several short sessions, each with only its own part in view:
 
-1. **First session.** Read the map, `docs/spec/README.md`, then `product/`, `system/`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and cut M0. Open a draft pull request whose description holds the milestones, the order of the parts below, the gaps found so far, and which part is next.
-2. **Each further session,** one or two parts: the modules, those first that others build on, each with the pages of `interface/` that show it; then `operations/` with the rest of `development/` and `interface/`; then `public-site/`. Read the part, write its features while the text is in front of you, commit, push, and bring the description up to date.
+1. **First session.** Read the map, `docs/spec/README.md`, then `invariants.md`, `month.md`, `system/architecture.md`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and cut M0. Open a draft pull request whose description holds the milestones, the order of the areas, the gaps found so far, and which area is next.
+2. **Each further session,** one or two areas in building order, as the map lists them, each with the documents beside it and the pictures that show it. Many areas end with "The order of building": start from it. `development/` comes with the last area. Write the features while the text is in front of you, commit, push, and bring the description up to date.
 3. **Last session.** `make backlog-check` lists what no feature covers. Trust that list over your memory, open the document again for each entry, and go on to [Check](#check).
 
 End each session but the last with `Status: WAITING` and the line to type: `/clear`, then `/backlog`. In an unattended run, go straight on to the next part.
@@ -38,11 +38,14 @@ End each session but the last with `Status: WAITING` and the line to type: `/cle
 - `depends_on` lists only what must exist first. Every needless entry removes work that could run in parallel. From the second milestone on, each milestone starts with at least three ready features in different modules.
 - `risk` is `high` for anything that touches reported numbers, isolation between organisations, access, money, migrations or stored data.
 - **Nothing is made up here.** Each criterion has a `source`, the heading that demands it, and says nothing that isn't there. If you miss a heading for something the product needs, or have to choose between two behaviours, that is a gap in the specification: go on as under [Gaps](#gaps).
-- `covers` names what the feature delivers from the lists of the specification: capabilities, invariants, requests, events, consumers, operations, tables, addresses. A thing two features share stands in the one that makes it.
+- `covers` names the invariants the feature has to hold in place (`I-04`) and the journeys it completes, in the words of the first column of "The journeys" in `development/test-cases.md`. An invariant stands in the feature that builds what holds it, a journey in the last feature it needs.
+- `spec_refs` name headings, not whole documents, and with the sources of the criteria they come to at most 6 000 words, which `make backlog-check` counts. A feature that needs more is two features, or names too much.
+- Requests, tables, events, texts and layout that the specification leaves open are the builder's. Don't settle them in a criterion, and don't take them for a gap.
+- A picture can be older than the text. `docs/design/README.md` and the lists in its folders say which wait to be drawn again; where they differ, the text counts. Name in the pull request the pages that `/screens` has to draw first, and give their features no place among the first of a milestone.
 - Each criterion names an input, an action and a result one can watch fail. Expected numbers are named by their place in `tools/reference/expected/`, not copied.
 - Put what is most uncertain early. Here that is the numbers and isolation, not the screens.
 
-Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/operations/environments.md#the-test-server). Its first features carry over from WTrain what `docs/spec/development/repository.md` lists under "What the first features take from WTrain". After M0 the workflow itself is proven, before much is built on it.
+Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/installation.md#the-test-server). Its first features carry over from WTrain what `docs/spec/development/repository.md` lists under "What the first features take from WTrain". After M0 the workflow itself is proven, before much is built on it.
 
 ## Gaps
 
@@ -55,7 +58,7 @@ A sentence written into a feature is built at night by a session that takes it f
 ## Check
 
 1. `make backlog-check` passes, and shows how many features are ready in how many modules.
-2. The same check fails while anything the specification lists, or any heading of it, is neither covered nor in `left_out` with a reason, and when a feature covers something no document lists. A heading that demands nothing, such as how to read a table, may stand in `left_out`; one that demands something may only if a document says it comes later. Put `left_out` in the pull request, without the headings that demand nothing.
+2. The same check fails while an invariant, a journey or a heading is neither covered nor in `left_out` with a reason, and when a feature covers something no document has. A heading that demands nothing, such as how to read a table, may stand in `left_out`; one that demands something may only if a document says it comes later. Put `left_out` in the pull request, without the headings that demand nothing.
 3. Give the `spec-critic` agent four features with the files their `spec_refs` name: the first, the riskiest, the one with the most dependencies, and one screen. If any is NOT READY, the gap is usually in the spec: fix it there in the same pull request if it is small, otherwise end with `Status: BLOCKED` and say which document needs `/spec` again.
 
 ## Finish

@@ -13,18 +13,18 @@ One Go program made of modules. The map and the paths of a request and an event 
 - One file per topic, with handler, rule and SQL together. No layers, no `utils`, no interface with one implementation.
 - `internal/platform` knows no word of the business, and features don't change it: every module depends on it.
 - `internal/app/app.go` changes only when a module is added.
-- A reported number is computed in `periods/calc` and nowhere else. That package is pure: days and values come in as parameters. A change to a rule raises `calc.Version`.
+- A reported number is computed in `periods/calc` and nowhere else; only the density of water comes from the contract of `metering`. That package is pure: days and values come in as parameters. A change to a rule raises `calc.Version`.
 - No branch on a meter's model or serial number outside a device profile or a driver.
 
 ## Other modules
 
 - Import only their `contract`, and only along the arrows in ADR-0001. A new arrow needs an ADR.
 - Never name another module's table, not in a join and not in a foreign key. Its role in the database would refuse it anyway.
-- Read-then-write takes a lock first, `tx.Lock(name, id)`; the names and their order are in the specification under "Who waits for whom".
+- Read-then-write takes a lock first, `tx.Lock(name, id)`; the names and their order are in `docs/spec/system/architecture.md`, "Who waits for whom".
 - Call other modules before or between transactions, never inside `Store.Tx`. It is refused at run time: a waiting transaction holds a connection.
 - A contract operation that changes something takes an id from its caller and may be repeated. One that serves lists takes many ids.
 - In a contract, add; never rename, remove or change the meaning of a field. A new meaning is a new operation or an event `.v2`.
-- Every event and what reacts to it stands in the specification under "Events" and "Consumers"; a new one gets its row in the same pull request.
+- Every event and what follows from it stands in the same document under "Events"; a new one gets its row in the same pull request.
 - An event carries ids, dates and serial numbers, never readings, and names its organisation. The consumer asks for the values of now.
 - `fault.Unavailable` goes back to the caller as it is: the event worker waits for the other process without counting an attempt.
 - Reactions that must not overtake each other share one consumer: only within a consumer are an organisation's events handled one at a time.
@@ -40,7 +40,7 @@ One Go program made of modules. The map and the paths of a request and an event 
 - "Not yours" is answered exactly like "does not exist": `fault.NotFound`, same code.
 - `Store.Unscoped` only for tables on the list in the table test. Background work acts for one organisation, `scope.System(organisation)`.
 - Migrations: next number in your module, forward only, never edit a released one, and the version now running must still work on the result. Remove a column one release after its last use.
-- Quantities, volumes and hours are `decimal.Decimal`, `numeric` or `jsonb`, never `float64`: sums would depend on the order. Round only where the specification says, under "Units, precision and rounding".
+- Quantities, volumes and hours are `decimal.Decimal`, `numeric` or `jsonb`, never `float64`: sums would depend on the order. Round only where the specification says, in `docs/spec/numbers.md`, "Units and rounding".
 - Nothing is deleted that another module may point to; archive it.
 
 ## Routes and errors
