@@ -8,7 +8,7 @@ What stands on them is specified in [A period](../../../spec/month.md#the-pages)
 | --- | --- |
 | October 2026, can be closed, two days estimated | [computer](period.png), [phone](period-phone.png), [computer, dark](period-dark.png), [phone, dark](period-phone-dark.png) |
 | Closing it | [computer](period-close.png), [computer, dark](period-close-dark.png) |
-| Closed, its journal ready | [computer](period-closed.png), [phone](period-closed-phone.png) |
+| Closed, its journal ready | [computer](period-closed.png), [phone](period-closed-phone.png), [320 px](period-closed-320.png) |
 | Marking the journal as sent | [part](sent-dialog.png), [phone](journal-sent-phone.png) |
 | Sent, only the supplier's answer is open | [computer](period-sent.png), [phone](period-sent-phone.png) |
 | November 2026, the line for October under the sum | [computer](period-november.png), [phone](period-november-phone.png), [computer, dark](period-november-dark.png) |

@@ -4,6 +4,11 @@ What stands on them is specified in [Working pages](../../../spec/working-pages.
 
 | Screen or state | Pictures |
 | --- | --- |
+| The owner's window, 1100 by 530: a period | [open](low-period.png), [with something in the way](low-blocked.png), [a day opened from there, its row in view](low-day.png) |
+| No connection, and nobody knows whether the period is closed | [computer](period-checking.png), [320 px](period-checking-phone.png) |
+| How that ends, and the same for a mark on a journal | [part](period-answered.png) |
+| Signed out while something is typed | [part](session-ended.png) |
+| Two people changed one day | [part](day-both.png) |
 | Messages | [computer](messages.png), [phone](messages-phone.png), [computer, dark](messages-dark.png) |
 | Menu of organisations | [computer](org-menu.png) |
 | Account menu | [computer](account-menu.png) |
