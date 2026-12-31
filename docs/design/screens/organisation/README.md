@@ -1,11 +1,16 @@
 # Pictures: organisation
 
-What stands on them is specified in [Access](../../../spec/access.md#the-pages), [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Access](../../../spec/access.md#the-pages), [No administrator](../../../spec/no-administrator.md#the-pages), [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
 | General | [computer](org-general.png) |
 | Members | [computer](org-members.png), [phone](org-members-phone.png), [computer, dark](org-members-dark.png) |
+| Members, with the advice to name a second administrator | [computer](org-members-one.png) |
+| Members, as a journal keeper sees them | [computer](org-members-keeper.png) |
+| Asking for the administrator's role | [part](role-ask.png) |
+| The request runs, seen by who asked | [computer](role-running.png) |
+| The request runs, seen by an administrator | [computer](role-running-admin.png), [phone](role-running-admin-phone.png) |
 | Suppliers | [computer](org-suppliers.png) |
 | A new supplier, its form chosen by its look | [part](supplier-dialog.png) |
 | Support, access open | [computer](org-support.png), [phone](org-support-phone.png) |
@@ -13,5 +18,6 @@ What stands on them is specified in [Access](../../../spec/access.md#the-pages),
 | Record of changes | [computer](org-history.png), [computer, dark](org-history-dark.png) |
 | Inviting | [part](invite-dialog.png) |
 | Removing a member | [part](remove-member.png) |
+| Removing the member who pays | [part](remove-payer.png) |
 | Opening an access | [part](open-support.png) |
 | Closing the organisation | [part](close-org.png) |

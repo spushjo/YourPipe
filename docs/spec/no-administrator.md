@@ -57,14 +57,14 @@ In the organisation's [record of changes](access.md#the-record-of-changes): who 
 
 ## The pages
 
-No picture shows any of this yet.
+Where a picture differs, this text counts.
 
-| Page | What is on it |
-| --- | --- |
-| Members | asking, the running request with its day, withdrawing and refusing |
-| Behind the link in the mail | who asks, for which organisation, what happens without an answer, one button |
-| Forgotten password | what to do if the mailbox is gone too: a colleague asks for the role, or the head writes to us, with what the letter needs |
-| Ours, for a letter | the INN, the organisation, the day from which one can invite |
+| Page | What is on it | Pictures |
+| --- | --- | --- |
+| Members | asking, the running request with its day, withdrawing and refusing | [asking](../design/screens/organisation/role-ask.png), running: [who asked](../design/screens/organisation/role-running.png), [an administrator](../design/screens/organisation/role-running-admin.png) |
+| Behind the link in the mail | who asks, for which organisation, what happens without an answer, one button | [asked](../design/screens/account/role-refuse.png), [refused](../design/screens/account/role-refused.png) |
+| Forgotten password | what to do if the mailbox is gone too: a colleague asks for the role, or the head writes to us, with what the letter needs | [the two ways](../design/screens/account/forgot-no-mail.png) |
+| Ours, for a letter | the INN, the organisation, the day from which one can invite | [new](../design/screens/platform/company-letter-new.png), [doesn't fit](../design/screens/platform/company-letter-no.png), [three days](../design/screens/platform/company-letter.png) |
 
 ## Good when
 

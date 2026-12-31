@@ -137,13 +137,13 @@ D-29. Another company takes over a building, and its history goes along.
 
 ## The pages
 
-Where a picture differs, this text counts. The pictures lack the second factor, the advice to name a second administrator, and handing over a building.
+Where a picture differs, this text counts. Handing over a building has none before its ADR.
 
 | Page | Pictures |
 | --- | --- |
-| Signing in | [sign in](../design/screens/account/sign-in.png), [forgotten](../design/screens/account/forgot.png), [new password](../design/screens/account/new-password.png), [invitation](../design/screens/account/invitation.png) |
+| Signing in | [sign in](../design/screens/account/sign-in.png), [forgotten](../design/screens/account/forgot.png), [new password](../design/screens/account/new-password.png), [too many attempts](../design/screens/account/sign-in-locked.png), [invitation](../design/screens/account/invitation.png), [for another address](../design/screens/account/invitation-other.png), second factor: [setup](../design/screens/account/code-setup.png), [code](../design/screens/account/sign-in-code.png) |
 | Account | [account](../design/screens/account/account.png) |
-| Members | [members](../design/screens/organisation/org-members.png), [inviting](../design/screens/organisation/invite-dialog.png), [removing](../design/screens/organisation/remove-member.png) |
+| Members | [members](../design/screens/organisation/org-members.png), [only one administrator](../design/screens/organisation/org-members-one.png), [inviting](../design/screens/organisation/invite-dialog.png), [removing](../design/screens/organisation/remove-member.png), [removing who pays](../design/screens/organisation/remove-payer.png) |
 | Support | [open](../design/screens/organisation/org-support.png), [opening](../design/screens/organisation/open-support.png), [what support sees](../design/screens/frame/support-view.png), [our list](../design/screens/platform/accesses.png) |
 | History, by building and person | [history](../design/screens/organisation/org-history.png) |
 

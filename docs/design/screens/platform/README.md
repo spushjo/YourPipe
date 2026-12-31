@@ -1,6 +1,6 @@
 # Pictures: platform administration
 
-What stands on them is specified in [Other meters and other forms](../../../spec/new-meter.md#the-pages), [Paying](../../../spec/paying-and-leaving.md#the-pages) and [Access](../../../spec/access.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Other meters and other forms](../../../spec/new-meter.md#the-pages), [Paying](../../../spec/paying-and-leaving.md#the-pages) [Access](../../../spec/access.md#the-pages) and [No administrator](../../../spec/no-administrator.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
@@ -12,4 +12,7 @@ What stands on them is specified in [Other meters and other forms](../../../spec
 | A form, tried | [computer](form-tried.png) |
 | Payments | [computer](payments.png) |
 | A payment by invoice | [part](invoice-dialog.png) |
-| Accesses | [computer](accesses.png) |
+| Accesses, and letters from companies | [computer](accesses.png) |
+| A letter from the head of a company, new | [computer](company-letter-new.png) |
+| A letter that doesn't fit | [computer](company-letter-no.png) |
+| A letter, during the three working days | [computer](company-letter.png) |
