@@ -132,6 +132,7 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Russian | Meaning | Name |
 | --- | --- | --- |
 | Счёт | What a company pays by bank transfer (D-27) | invoice |
+| Запрос роли администратора | A member asks for the role because no administrator answers; silence for 14 days means yes (D-58) | role request |
 | Запасной сервер | The second machine, always rented, on which backups are rehearsed and which can take over (D-54) | spare server |
 | - | What one needs to restore everything without the first server (D-54) | rescue kit |
 

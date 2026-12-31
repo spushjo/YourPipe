@@ -26,7 +26,7 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 
 ## Customers and money
 
-- **Q-42 (D-24, D-28, D-52, D-53). What does the lawyer say?** Licence or service comes first, because VAT, refunds and the closing document depend on it. The offer can't be finished before. The message is below.
+- **Q-42 (D-24, D-28, D-52, D-53, D-59). What does the lawyer say?** Licence or service comes first, because VAT, refunds and the closing document depend on it. The offer can't be finished before. The message is below.
 - **Q-43 (D-27, D-28, D-57). What does the accountant say?** Tax system, VAT, how many receipts a prepaid year needs, the УПД. Until then nobody can pay by card.
 - **Q-44 (D-54, D-55). Whose phone rings from the 23rd to the 26th, and what does the second server cost?** The rule stands. The name and the hosting companies are due before the first customer. For the owner.
 - **Q-41 (D-27). A company that pays by invoice adds one building in mid-year. Card or invoice?** It is less than 1 530 ₽, below the limit of 5 000 ₽. We suggest an invoice of any size for units added to a term that was paid by invoice, because such a company may have no card. For the owner, before `paying-and-leaving` is written.
@@ -87,6 +87,7 @@ The two journals of [the second visit](evidence.md#two-more-buildings) are not i
 > 6. Как подтверждать уничтожение персональных данных: хватит ли в выгрузке номера пользователя без имени, и можно ли составлять один акт за месяц? Могут ли удалённые данные до 60 дней оставаться в зашифрованных резервных копиях, если после восстановления мы удаляем их снова?
 > 7. У нас четвёртый уровень защищённости. Нужны ли сертифицированные средства защиты?
 > 8. Вход на сайт только по почте и паролю, владелец сайта — ИП, гражданин РФ без второго гражданства. Выполняем ли мы статью 8 закона 149-ФЗ?
+> 9. Единственный администратор компании уволился, его почта недоступна. По письму руководителя мы хотим дать доступ другому человеку. Сверяем руководителя с ЕГРЮЛ или ЕГРИП, а ИНН с тем, с которого платили. Достаточно ли скана письма с подписью? Что записать в оферте, чтобы мы имели на это право?
 
 **To the accountant.**
 
