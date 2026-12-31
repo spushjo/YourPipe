@@ -51,8 +51,7 @@ Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), 
 
 ## For platform administrators
 
-- **"Приборы"** (`/admin/devices`): models with their other names; for each the versions of its profile with state and use. The **profile page** has the sample at the left, as rows of cells, and the fields at the right: clicking a column's title in the sample puts it into the field. "Проверить на образце" shows what an import would give: number, days, values, codes, refused lines, checks. "Опубликовать" is active after a trial of exactly this version. C-23.
-- **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the three made-up journals, "Опубликовать". C-24.
+- **"Приборы"** and **"Формы"**: in [Other meters and other forms](../new-meter.md#the-pages).
 - **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked about a payment without a result, or settle it by hand. C-25.
 - **"Доступы"** (`/admin/support`): in [Access](../access.md#support-looks-into-an-organisation).
 - A new administrator on a signed letter: in [No administrator](../no-administrator.md#the-company-writes-to-us).

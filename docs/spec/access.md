@@ -80,7 +80,7 @@ The figures meet OWASP's first level; [the research](../research/accounts-and-la
 
 ## Support looks into an organisation
 
-I-15: without open access a platform administrator sees nothing of an organisation, except its name on [a letter](no-administrator.md#the-company-writes-to-us), and every use is listed (D-22).
+I-15: without open access a platform administrator sees nothing of an organisation, except its name on [a letter](no-administrator.md#the-company-writes-to-us) and [a file handed over](new-meter.md#a-model-nobody-has-set-up-yet); every use is listed (D-22).
 
 1. **An administrator opens it** for 1 to 7 days, 3 proposed, and writes what it is about. The other administrators are told, and every member sees until when it is open. Opening again sets a new end, at most 7 days from then.
 2. It is opened for our support, not for a named person; the list says who used it.
@@ -104,7 +104,7 @@ Whoever runs the server can reach the database. So no text promises that nobody 
 | People | invited, invitation withdrawn, joined, role, removed or left; [role asked for](no-administrator.md#what-is-recorded); support's access opened and ended |
 | Building | added, changed, archived, restored, handed over; locked and unlocked by the subscription |
 | Meter | added, corrected, replaced, reset, a replacement taken back; a metering point renamed, archived, restored |
-| Readings | a file uploaded, read again, dropped; a day typed, taken back, chosen; a check answered |
+| Readings | a file uploaded, read again, handed over, dropped; a day typed, taken back, chosen; a check answered |
 | Period | closing day, end moved, split, cause, supplier's heat, note, closed and closed anew with its heat; that readings changed after closing |
 | Journal | supplier and contract data; made, sent, accepted, returned, a mark taken back; an old journal added or hidden |
 

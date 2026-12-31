@@ -73,7 +73,7 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 | `github.com/jackc/pgx/v5` | 5.14.0 |
 | `github.com/shopspring/decimal` | 1.6.0, with `github.com/jackc/pgx-shopspring-decimal` 0.0.0-20220624020537-1d36b5a1853e |
 | `github.com/xuri/excelize/v2` | 2.11.1 |
-| The reader for XLS | to be chosen by the feature that builds it, by the [test in ingestion.md](../modules/ingestion/files.md#formats) |
+| The reader for XLS | to be chosen by the feature that builds it, by the [test in Other meters](../new-meter.md#files-as-programs-write-them) |
 | PDF | `gotenberg/gotenberg:9.8.0-libreoffice` ([ADR-0009](../../adr/0009-pdf-from-the-excel-file.md)) |
 | golangci-lint, govulncheck, actionlint | 2.16.0, 1.11.0, 1.7.12 |
 | `typescript`, `vue-tsc`, `typescript-eslint` | 6.0.3, 3.4.5, 8.77.0; not TypeScript 7, see [ADR-0006](../../adr/0006-what-comes-from-wtrain.md#decision-kept) |

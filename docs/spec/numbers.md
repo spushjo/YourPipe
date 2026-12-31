@@ -60,13 +60,14 @@ A line with 0 hours worked is a reading, whatever else in it is empty (D-44): it
 
 D-16, a default until a supplier answers Q-01; days inside a period D-43.
 
-A **full day** has a real or typed reading, 24 hours of work, and water that flowed. Only full days feed an estimate, never another estimate. They may lie in the neighbouring period of the same meter, never further away and never at another meter.
+A **full day** has a real or typed reading, 24 hours of work, water that flowed, and no [constant in place of a sensor](other-meters.md#a-value-the-meter-put-in-itself). Only full days feed an estimate, never another estimate. They may lie in the neighbouring period of the same meter, never further away and never at another meter.
 
 - **At the end of what is known:** each missing day is the mean of the last three full days before the gap. If there are only one or two, their mean.
 - **With full days on both sides:** each missing day is the mean of the nearest full day before and the nearest after.
 - With no full day before the gap, nothing is estimated and a person types the day.
 - The mean is taken for every value, masses and temperatures too. t1 − t2 and V1 − V2 are the differences of these rounded means, not means of their own, so that the printed row is right by calculator (our choice). An estimated day has 24 hours, no status codes and no cause, and carries the mark "расчёт" and the days it was made from.
 - Only days up to today can be missing; later ones are empty.
+- **A supplier may want the last full days repeated instead of their mean** (D-16). That is [a setting of the form](new-meter.md#a-second-form) and applies only at the end of what is known.
 - At most 15 days of a period are estimated. If more are missing, none is, and [the supplier's figure](hard-months.md#the-suppliers-figure) stands for them.
 - Next to a day on which the meter stood still or no water flowed, the estimate waits for [an answer](hard-months.md#a-broken-meter-often-has-no-lines-at-all).
 
@@ -91,13 +92,13 @@ D-18 and D-42, defaults until a supplier answers Q-05 and Q-25. When each applie
 
 > correction = measured heat ÷ hours worked × lost hours of the days with the cause `meter_failed`
 
-- This is point 61 of the methodology, which the form quotes. Measured heat and hours worked are sums over the days with a real or typed reading, these days included. Estimates are left out, or they would multiply themselves.
+- This is point 61 of the methodology, which the form quotes. Measured heat and hours worked are sums over the days with a real or typed reading and those that were [spread](other-meters.md#what-running-totals-are-good-for), these days included. Estimates are left out, or they would multiply themselves.
 - Only days that lost more than 1 hour have a cause; of such a day all lost hours count. Without one the correction is 0.
 - The supplier's figure for the failed days replaces the correction. The figure for unread days is added beside it.
 
 ## Mass
 
-D-19, a default until a supplier objects (Q-06). The Эльф-03 measures cubic metres, and the old journals print them under "тонны" unchanged (E-06). The mass of a day is its volume times the density of water at that day's temperature in the same pipe (point 22 of the methodology), supply with t1, return with t2. A mass that a meter records itself is printed as recorded: `new-meter`.
+D-19, a default until a supplier objects (Q-06). The Эльф-03 measures cubic metres, and the old journals print them under "тонны" unchanged (E-06). The mass of a day is its volume times the density of water at that day's temperature in the same pipe (point 22 of the methodology), supply with t1, return with t2. A mass that a meter records itself is [printed as recorded](other-meters.md#what-the-meter-measures).
 
 Density in kg/m³ for t from 0 to 150 °C, after G. S. Kell (J. Chem. Eng. Data 20, 1975, 97, equation 16). The methodology names no table, so the formula is our choice:
 
@@ -123,7 +124,7 @@ Density in kg/m³ for t from 0 to 150 °C, after G. S. Kell (J. Chem. Eng. Data 
 ## Sums and means
 
 - **Sums** of heat, volumes, masses, hours worked and hours lost go over all days of the period, estimated ones included.
-- **Means** of t1, t2, t1 − t2 and V1 − V2 are plain means over the days with a real or typed reading on which water flowed (D-34, a default until a supplier answers Q-21). Estimated days, days with 0 hours and days without flow are left out. The mean difference is the mean of the daily differences. Without such a day the mean is empty, not 0. The old sheets counted empty rows as 0: 42.70 °C in October instead of 75.91 (E-03).
+- **Means** of t1, t2, t1 − t2 and V1 − V2 are plain means over the days with a real or typed reading on which water flowed (D-34, a default until a supplier answers Q-21). Estimated days, days with 0 hours and days without flow are left out. The mean difference is the mean of the daily differences. Without such a day the mean is empty, not 0. The old sheets counted empty rows as 0: 42.70 °C in October instead of 75.91 (E-03). In an open system the temperatures are [weighted by mass](other-meters.md#what-the-meter-measures) (D-45).
 
 ## Running totals and the heat of the period
 
@@ -155,9 +156,10 @@ A check finds a reading that can't be right. It never changes a value. **Refuse:
 | `negative` | refuse | heat or a volume below 0 | a sum would hide it |
 | `temperature_range` | refuse | below 0 or above 150 °C, on a day with hours | the density holds from 0 to 150 °C; the sample has 18.30 to 105.41 |
 | `future_day` | refuse | the day is after the day of the upload | the meter's clock, or day and month exchanged |
-| `heat_mismatch` | ask | heat differs from supply mass × (t1 − t2) ÷ 1000 by more than 3 % of the metered heat **and** by more than 0.03 Gcal | a wrong column, unit or digit. Only for a closed system (D-45); if nobody knows which it is, the check is silent |
-| `mass_balance` | ask, note | the masses of the two pipes differ by more than 4 % of the supply; above 2 % a note | the methodology (points 92 and 115) lets a supplier throw out the period [if more comes back than two flow meters can err](../research/readings-quality.md#our-checks-tried-on-real-days) |
+| `heat_mismatch` | ask | heat differs from supply mass × (t1 − t2) ÷ 1000 by more than 3 % of the metered heat **and** by more than 0.03 Gcal | a wrong column, unit or digit. For a closed system; an open one has [its own formula](other-meters.md#what-the-meter-measures) (D-45) |
+| `mass_balance` | ask, note | over the days of the period with readings and flow, the masses of the two pipes differ by more than 4 % of the supply: asks once the period's last day has come. A single day above 4 % is a note | the supplier may throw out the period if more comes back than two flow meters can err, and the methodology (point 92) [judges that over the period](../research/readings-quality.md#the-balance-is-judged-over-the-period). A question for each day would come on 50 of the ТВ-7's 373 days |
 | `heat_without_hours` | ask | 0 hours, but heat or a volume above 0 | |
+| `total_restarted`, `total_mismatch` | ask | only for files with [running totals](other-meters.md#what-running-totals-are-good-for) | |
 | `repeated_day` | ask | heat above 0, and heat, volumes and temperatures equal to those of one of the 31 days before | a copied day: all 19 of the sample, and no real one (E-01) |
 
 The limits are [our own trial](../research/readings-quality.md#our-checks-tried-on-real-days) on one closed building. An answer holds for the day's values and is asked again only when they change.
@@ -165,7 +167,7 @@ The limits are [our own trial](../research/readings-quality.md#our-checks-tried-
 <!-- BEGIN GENERATED: heat-check -->
 Over 338 days with readings and heat the largest difference is 0.03 Gcal (16.01.2026: meter 6.43, computed 6.4) and the largest share 2.2 % (04.08.2026: 0.82 against 0.8). On 09.11.2026 it is 0.01 Gcal (3.2 against 3.19). On 11.11.2026 it is 0 Gcal (2.68 against 2.68).
 
-More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most, and less by 0.70 % at most: `mass_balance` asks on 0 days and notes 0.
+More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most, and less by 0.70 % at most, so `mass_balance` notes 0 days. Over each of the 14 periods the balance lies between −0.45 and +0.10 %, and it asks in 0.
 
 | If a profile | `heat_mismatch` asks on, of 338 days | Then |
 | --- | --- | --- |
@@ -179,4 +181,4 @@ More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most
 
 ## Not here
 
-Who names a cause and when a figure is needed: [Hard months](hard-months.md). Running totals in a file, which make an exact share out of a gap (D-43), recorded masses, open systems, meters read by hand (D-47): `new-meter`.
+Who names a cause and when a figure is needed: [Hard months](hard-months.md). Open systems, recorded masses, running totals in a file, meters read by hand (D-43, D-45, D-47): [Meters that count otherwise](other-meters.md).

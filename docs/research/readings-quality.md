@@ -162,7 +162,7 @@ Do: **For the owner:** let a gap with real days on both sides take the mean of b
 Confidence: medium; one building, and none of its real gaps lies in the middle.
 
 **With running totals there is nothing to estimate in the middle.**
-Source: Schaffer and others as above; our [data rules](../spec/system/data.md#quantities).
+Source: Schaffer and others as above; our data rules of that day, now [What running totals are good for](../spec/other-meters.md#what-running-totals-are-good-for).
 What it says: the Danish authors knew what a gap had used, because the total after it includes it. They only spread it over the days.
 For us: our rule says a day whose predecessor has no total has no value and counts as missing. So it would be estimated, although the period's sum is known exactly.
 Do: take the difference of the totals for the whole gap, spread it evenly, mark the days as "spread" and not as estimates. Nothing needs settling later. The ВКТ-7, the ТВ7 and the ТСРВ-026М keep such totals.
@@ -229,7 +229,7 @@ Source: the three reports above; the manuals named above, of the ТВ7's program
 
 | What the file has | Where | Our profile today |
 | --- | --- | --- |
-| tonnes and no cubic metres | heating input of the ВКТ-7 reports; an Эльф set to mass | can't be published: volumes are required, and a mass is [never read](../spec/system/data.md#quantities) |
+| tonnes and no cubic metres | heating input of the ВКТ-7 reports; an Эльф set to mass | can't be published: volumes are required, and a mass was never read |
 | two heat inputs, heating and hot water, one table each, with the same serial number and the same titles | ВКТ-7, ТВ7 | one file is one meter; the first title counts, so the second input is lost silently |
 | one column of codes for each quantity | the ВКТ-7's text report | one status column |
 | hours without counting (ВОС) beside hours worked (ВНР) | ВКТ-7, ТВ7 | ignored |
@@ -258,6 +258,41 @@ What it says: letters such as `b`, `c`, `d` name channels that measure only a vo
 For us: this answers most of Q-15. Which water it is (cold, hot or make-up) isn't in the manual; at 0 to 0.1 m³ it is hardly used.
 Do: ask the keeper what hangs on the second input. Go on leaving the columns out.
 Confidence: high for the meaning, from a manual of 2009.
+
+## Added while writing about other meters
+
+Read on 31 December 2026, in the texts themselves.
+
+### The balance is judged over the period
+
+Source: [the methodology](https://files.stroyinf.ru/Data2/1/4293768/4293768408.htm), point 92.
+What it says: M1 − M2 is formed "за отчетный период" and held against the errors of both flow meters. If more came back than those allow, the flow meters are checked and the heat of "этот период" is calculated.
+For us: the proposal [above](#our-checks-tried-on-real-days) to ask about single days has no source, and it would ask on 50 of 373 days of the [ТВ-7's journal](../discovery/evidence.md#two-more-buildings). Over whole periods the sample lies between −0.45 and +0.10 %.
+Do: ask once for the period, above 4 %; a single day is a note.
+Confidence: high for the text. For the ТВ-7's building we haven't computed the periods, because its file isn't in the repository.
+
+### What the program of the ТВ7 writes
+
+Source: the maker's manuals of [Архиватор](https://termotronic.ru/upload/po-arkhivator-rukovodstvo-polzovatelya/), 5.1 to 5.6, and of the [ТВ7](https://storage.ua.prom.st/424882_tv7_rukovodstv__i_red.2.03.pdf), edition 2.03, tables 2 and 4, 2.8, 3.4.7.
+What it says:
+- Reports are `.xls` and PDF. Each input has its own file, named `…_ТВ7-№…_АС_…_ТВ1(2)`: `АС` is daily, `АЧ` hourly, `АМ` monthly. The user chooses the columns and their order for each input.
+- `Qтв` is all the heat of the input, `Q12` that of pipes 1 and 2, `Qг` hot water. Heat is in Gcal or GJ, by a setting of the device.
+- Codes of abnormal situations stand beside each value or not at all, by the template; a star always says that there was one.
+- Volumes, masses, heat and hours exist as running totals at the end of each day, in an archive of their own of 180 days. They aren't among the columns the manual lists for the daily report.
+- The cold water temperature is not used (0), a constant, or measured. Temperatures of a day are weighted by mass.
+- With some settings the archive holds constants in place of a temperature or a volume, and equal masses in place of the measured ones. The volumes stay.
+
+For us: XLS and one file for each input are the normal case for one of the two commonest meters. Whether its files bring running totals depends on what the service downloads.
+Do: see [Other meters and other forms](../spec/new-meter.md). An untouched file is still needed: the manual shows no sheet as text.
+Confidence: high for the manuals, medium that the service's website gives out the same files.
+
+### Megawatt-hours
+
+Source: the maker's manual of the [КАРАТ-Компакт](https://www.logika-consortium.ru/wp-content/uploads/2016/03/Rukovodstvo-po-ekspluatatsii-3.pdf), which shows MWh; our [evidence](../discovery/evidence.md#two-more-buildings).
+What it says: MWh × 0.8598 = Gcal. That is 1 ÷ 1.163, rounded. The journal of the building read by hand uses 0.86, which is 0.02 % more: 71.15 Gcal would be 71.14.
+For us: we found no rule that names a factor. The methodology allows Gcal, GJ and MWh and gives none.
+Do: divide by 1.163. **For the owner:** whether the second supplier's form keeps its 0.86.
+Confidence: high for the arithmetic, low that no supplier prescribes a factor.
 
 ## Assumed so far without a source
 

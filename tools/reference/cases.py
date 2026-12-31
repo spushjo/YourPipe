@@ -50,6 +50,8 @@ def journals() -> dict[str, Period]:
 
 def day_json(d) -> dict:
     out = {"day": d.day.isoformat(), "source": "hand" if d.typed else d.source}
+    if d.span:
+        out["spread_over"] = [d.span.first.isoformat(), d.span.last.isoformat()]
     if d.estimated_from:
         out["estimated_from"] = [x.isoformat() for x in d.estimated_from]
     if d.source == "missing":
@@ -57,10 +59,13 @@ def day_json(d) -> dict:
     if d.counting_cause():
         out["cause"] = d.cause
     r = d.reading
+    t1, t2 = (None, None) if d.span else (r.t1, r.t2)  # nobody read a temperature for a share
     out |= {"status": list(r.status) if d.source == "reading" else [], "hours_worked": text(r.hours), "hours_lost": text(d.value("lost")),
             "supply_volume": text(r.v1), "return_volume": text(r.v2), "supply_mass": text(d.value("m1")), "return_mass": text(d.value("m2")),
-            "flow_difference": text(r.v1 - r.v2), "supply_temperature": text(r.t1), "return_temperature": text(r.t2),
-            "temperature_difference": text(None if r.t1 is None else r.t1 - r.t2), "heat": text(r.heat)}
+            "flow_difference": text(None if r.v1 is None or r.v2 is None else r.v1 - r.v2), "supply_temperature": text(t1), "return_temperature": text(t2),
+            "temperature_difference": text(None if t1 is None or t2 is None else t1 - t2), "heat": text(r.heat)}
+    if r.constant:
+        out["constant"] = r.constant
     return out
 
 
@@ -77,8 +82,8 @@ def period_json(p: Period) -> dict:
 
 
 def means(p: Period) -> dict:
-    return {"supply_temperature": text(p.mean(lambda r: r.t1)), "return_temperature": text(p.mean(lambda r: r.t2)),
-            "temperature_difference": text(p.mean(lambda r: r.t1 - r.t2)), "flow_difference": text(p.mean(lambda r: r.v1 - r.v2))}
+    t1, t2, apart = map(text, p.mean_temperatures())
+    return {"supply_temperature": t1, "return_temperature": t2, "temperature_difference": apart, "flow_difference": text(p.mean(lambda r: r.v1 - r.v2))}
 
 
 def first_opening() -> dict[str, Decimal]:
@@ -233,8 +238,9 @@ def heat_check() -> dict:
     warm = [r for r in rows if r.hours and r.heat]
     flowing = [r for r in rows if r.v1 and r.v2]
     fixed = next(r for r in rows if r.day == dt.date(2026, 10, 21))
+    balances = [p.balance() for p in [*journals().values(), november(october()[0])]]
     sizes = {"rows": len(rows), "warm": len(warm), "asks_as_it_is": sum(asks(r.heat, r.v1, r.t1, r.t2) for r in warm),
-             "asks_volumes_exchanged": sum(asks(r.heat, r.v2, r.t1, r.t2) for r in warm), "flowing": len(flowing), "balance_asks": sum(abs(apart(r, r.v1, r.v2)) > 4 for r in flowing), "balance_notes": sum(abs(apart(r, r.v1, r.v2)) > 2 for r in flowing),
+             "asks_volumes_exchanged": sum(asks(r.heat, r.v2, r.t1, r.t2) for r in warm), "flowing": len(flowing), "balance_notes": sum(abs(apart(r, r.v1, r.v2)) > 4 for r in flowing), "balance_periods": len(balances), "balance_asks": sum(abs(x) > 4 for x in balances), "balance_lowest": text(min(balances)), "balance_highest": text(max(balances)),
              "asks_temperatures_exchanged": sum(asks(r.heat, r.v1, r.t2, r.t1) for r in warm), "asks_gigajoules": sum(asks(r.heat * D("4.1868"), r.v1, r.t1, r.t2) for r in warm),
              "return_above": sum(apart(r, r.v1, r.v2) < 0 for r in flowing), "return_above_percent": text(rounded(-min(apart(r, r.v1, r.v2) for r in flowing))), "supply_above_percent": text(rounded(max(apart(r, r.v1, r.v2) for r in flowing))),
              "gigajoules_example": text(rounded(fixed.heat * D("4.1868"))), "computed_example": text(rounded(mass(fixed.v1, fixed.t1) * (fixed.t1 - fixed.t2) / 1000))}

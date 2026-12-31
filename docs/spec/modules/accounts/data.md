@@ -3,7 +3,7 @@
 Summary: the tables of `accounts` for areas still to come, with their fields.
 Read this when: you write a migration or a query in `accounts`.
 
-Those of [Access](../../access.md) are the builder's: sessions, members, invitations, support and the record of changes. How to read the table is in [Data](../../system/data.md#how-to-read-the-tables), unique keys and indexes are in [Storage](../../system/storage.md).
+Those of [Access](../../access.md) are the builder's: sessions, members, invitations, support and the record of changes. `created_at` and `created_by` are in every table and not repeated. **Kind**: `organisation` has row security, `fixed` is never changed or deleted, `open` belongs to no organisation, and the reason stands beside it. `?` may be null, `→` points to another entity. Unique keys and indexes are in [Storage](../../system/storage.md).
 
 ## Tables
 

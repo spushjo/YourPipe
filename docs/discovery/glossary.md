@@ -130,6 +130,10 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Перерасчёт за прошлый период | The line in a journal that settles an estimate of an earlier one (D-41). "Correction" stays the word for a corrected journal | settlement |
 | Распределено | A day whose value is its share of a sum that was measured (D-43, D-47); not an estimate | spread |
 | Снимается вручную | A meter whose readings somebody writes down once a month (D-47) | manual reading |
+| Горячее водоснабжение, ГВС | Hot water with its own pipes and its own heat input (D-45) | hot water |
+| Температура холодной воды, tх | The one an open system's meter computes heat with; often a constant set in it (D-45) | cold water temperature |
+| Повторены последние дни | The other way to estimate: the last full days once more, in their order (D-16) | repeated days |
+| Образец | A meter's file that a keeper hands to us so that its model gets a profile | sample |
 | Нет расхода | A day on which no water flowed, whatever hours the meter reports (D-34) | no flow |
 | Заметка | A line on a period for colleagues; never printed (D-48) | note |
 

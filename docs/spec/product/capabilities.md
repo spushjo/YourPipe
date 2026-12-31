@@ -1,6 +1,6 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md) and [access](../access.md), and how its success is measured.
+Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md), [access](../access.md) and [other meters and forms](../new-meter.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
@@ -17,8 +17,6 @@ Read this when: you want to know whether something belongs to the first version,
 | C-19 | Members are told by email and on the page what needs them | two days before the supplier wants the journal, the keepers have an email naming each building without one |
 | C-20 | Whoever pays does so by card, adds units, renews for fewer, and cancels | access follows the payment without our help, and nobody else can charge the card |
 | C-21 | Any member downloads what they may read; an administrator closes the organisation and keeps access to its data for 3 years | one download holds every reading, uploaded file, journal and record of changes of the organisation, also after the subscription lapsed |
-| C-23 | A platform administrator makes a device profile and tries it on a file | a second model is read without a release |
-| C-24 | A platform administrator makes a journal template and tries it on a made-up period that comes with the platform | a second form is printed without a release, and nobody's data was opened for it |
 | C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |
 | C-26 | Anyone finds us with a search engine, sees what the product does, what it costs and who sells it, and signs up ([public site](../public-site/pages.md)) | a stranger who asked about point 61 has read the answer, seen the prices and started a trial |
 

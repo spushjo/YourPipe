@@ -43,7 +43,7 @@ The one mistake that can't be taken back (S-03). It has two worlds with the same
 - **Every event.** An event that names organisation B and an id of A changes nothing in A.
 - **Every link sent by mail:** the token of an invitation to A opens nothing of B, and a used one opens nothing.
 - **Every file:** uploads, journals in both formats, old journals, exports. The ZIP of B is searched for a word that stands in each text field of A.
-- **Every table** has row security, or stands on the list of open tables with the reason of [How to read the tables](../system/data.md#how-to-read-the-tables). A table with `organisation_id` that is on neither fails.
+- **Every table** has row security, or stands on the list of open tables with the reason, as in [the tables of `accounts`](../modules/accounts/data.md#tables). A table with `organisation_id` that is on neither fails.
 - **Support:** without an open access, with one, after its end, and from a second session of the same person.
 - **Counts.** What a payer sees of organisations they don't belong to is their name and the number of units.
 

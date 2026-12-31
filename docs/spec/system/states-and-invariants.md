@@ -18,6 +18,5 @@ Who or what moves a thing, and what can't be undone. "Lapsed", "open" and simila
 | building, metering point | active ↔ archived; a building by an administrator, a point by a keeper too | |
 | meter | in use → ended with a last day, by a replacement or reset; back, by [taking it back](../hard-months.md#a-meter-that-is-replaced-or-reset) | the last day, once a period that ends there is closed |
 | payment | `created` → `paid`, `failed`, by the provider's message or an answer to our question, or by a platform administrator who looked at the bank; `created` → `failed` also when it could not be started; → `abandoned`, by a newer one; `failed`, `abandoned` → `paid`, if the provider says so later; `paid` → `withdrawn`, only an invoice, by a platform administrator | withdrawn; a paid card payment |
-| device profile, journal template | `draft` → `published`, by a platform administrator; → `replaced`, by the next version; → `withdrawn`, by a platform administrator | published: a version never changes again. Withdrawn: it doesn't return, and neither does the version before it; a new one can be made |
 | mail | `waiting` → `sent`, or `failed` after the last attempt | sent, failed |
 | full download | `received` → `ready`, or `failed` if a module failed eight times; then its files are deleted after 7 days, and the row after 30 | both |
