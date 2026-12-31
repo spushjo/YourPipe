@@ -28,7 +28,7 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 
 | Event | Fields | Published when | Consumers |
 | --- | --- | --- | --- |
-| `accounts.day_started.v1` | `day`, `closed` | it is past 9:00 in the organisation's time zone, once a day | `accounts.daily`, `periods.begin`, `periods.remind`, `periods.measure`, `journals.notices`, `journals.measure` |
+| `accounts.day_started.v1` | `day`, `closed` | it is past 9:00 in the organisation's time zone, once a day | `accounts.daily`, `periods.begin`, `periods.remind`, `journals.notices` |
 | `accounts.building_archived.v1` | `building_id` | a building was archived | `periods.remind`, `journals.notices` |
 | `accounts.building_restored.v1` | `building_id` | a building was restored | `ingestion.import`, `periods.begin` |
 | `accounts.units_changed.v1` | `locked`, `unlocked`: ids | units of the organisation were locked or unlocked | `accounts.notices`, `ingestion.import` |
@@ -47,7 +47,7 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 | `periods.correction_found.v1` | `period_id` | a closed period [needs a corrected journal](../month.md#readings-that-arrive-after-sending), and didn't before | `journals.notices` |
 | `periods.correction_settled.v1` | `period_id` | such a period differs no more: it was closed again, or the change was undone | `journals.notices` |
 | `journals.journal_requested.v1` | `journal_id`, `period_id`, `month`: the one its period is named after | a journal was ordered | `journals.make`, `journals.notices`, `accounts.trial` |
-| `journals.journal_marked.v1` | `journal_id`, `period_id` | a person set or took back a mark: sent, accepted, returned | `journals.notices`, `journals.measure` |
+| `journals.journal_marked.v1` | `journal_id`, `period_id` | a person set or took back a mark: sent, accepted, returned | `journals.notices` |
 
 An event tells that something changed and not what holds now: a consumer asks for that. So an event that comes late, or after the opposite has happened, does no harm.
 
@@ -67,11 +67,10 @@ Within one consumer, the events of an organisation are handled one after another
 | `periods.begin` | makes the [periods that should exist](../hard-months.md#which-days-a-period-has): on `day_started` for all points of the organisation, otherwise for the points concerned. Does nothing for a closed organisation | periods by meter and first day |
 | `periods.settle` | compares closed periods with what holds now ([rule](../month.md#readings-that-arrive-after-sending)): on `period_closed` this one and the next of the same meter; otherwise those from the first day concerned on | corrections by statement, kind, day and `key`; `outdated_since` |
 | `periods.remind` | on `day_started`: a message `readings_missing` for each period of an active point that has ended, is open and [lacks days at its end](../told-unasked.md#messages-and-the-mail-of-the-morning). On `periods_changed`: clears those of all periods named, because their day is the last day; one that is due again comes the next morning. On `readings_accepted`, `period_closed`, `building_archived`, `point_archived`: clears those whose cause is gone | messages by kind, period and last day |
-| `periods.measure`, `journals.measure` | the [measures of success](../operations/monitoring.md#measures-of-success) | rows by organisation, month, name and period |
 | `journals.make` | [makes both files](../month.md#closing) | files by journal and format, and the mark `ready` or `failed`, only while the journal has no mark |
 | `journals.notices` | on `day_started`: the [reminder before the date](../told-unasked.md#the-reminder-before-the-date). On `correction_found`: a message, and a line in the next mail if a journal of the period was sent and that mark was not taken back. On `journal_marked`: a message for `returned`, except to whoever marked it; clears `journals_due` once the newest journal is sent, and `journal_returned` once it is not returned any more. On `journal_requested`: clears `journal_returned`. On `correction_settled`: clears `correction_found`. On `building_archived`, `point_archived`: clears `journals_due` of these places; on `periods_changed`: of the periods that were removed | messages by kind, period and day |
 
-- A consumer that is told of its last attempt (`Delivery.Last`) writes the failure where a person looks for it: `ingestion.import` and `journals.make` into their record, the five for the full download into the export. For the others the event is [parked](../operations/monitoring.md#what-wakes-a-person-up), and nothing else waits for it.
+- A consumer that is told of its last attempt (`Delivery.Last`) writes the failure where a person looks for it: `ingestion.import` and `journals.make` into their record, the five for the full download into the export. For the others the event is [parked](../operations.md#the-list-of-the-morning), and nothing else waits for it.
 - A consumer that needs today's date takes `day` from the event. After an outage it so works with the day the event was made for, and the next one follows.
 - `accounts.day`, `accounts.mail`, `accounts.payments` and `accounts.clean` are [timers](../../adr/0008-work-at-a-set-time.md), not consumers.
 

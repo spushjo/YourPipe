@@ -29,7 +29,7 @@ D-22. A role holds in one organisation; the same person can have another one els
 - **Who pays needs no role**, and an administrator may not pay in their place (D-36). [Paying](paying-and-leaving.md#who-pays) says what the payer may do and [what still works after a lapse](paying-and-leaving.md#what-stops-when-nobody-has-paid). Removing a member, opening access for support and [getting a new administrator](no-administrator.md) always work (D-38).
 - An action that isn't in the table goes with the one most like it, else to administrators only, and the pull request says so.
 
-**A platform administrator** works for us and keeps device profiles, journal templates, prices and invoices. That opens no organisation. They find a payer only by the exact email, and see name, company and payments, not the organisations, except on [a letter](no-administrator.md#the-company-writes-to-us). The mark is [set on the server](operations/releasing.md#the-first-platform-administrator), never by a request.
+**A platform administrator** works for us and keeps device profiles, journal templates, prices and invoices. That opens no organisation. They find a payer only by the exact email, and see name, company and payments, not the organisations, except on [a letter](no-administrator.md#the-company-writes-to-us). The mark is [set on the server](installation.md#settings), never by a request.
 
 ## Letting a colleague in and out
 
@@ -166,7 +166,8 @@ The table [Who may do what](#who-may-do-what) is tried for every request with ea
 | --- | --- |
 | Signing up, the consent and the offer, creating an organisation, adding buildings | [The first day](first-day.md) |
 | Closing an organisation, removing an account, how long we keep what about people | [Leaving](leaving.md) |
-| Scanning uploads for viruses, being told when somebody tries many foreign ids, handling a leak | `operations`; [the research](../research/accounts-and-law.md#security) says why |
+| Scanning uploads for viruses | [The installation](installation.md#viruses) |
+| Being told when somebody tries many foreign ids, handling a leak | [Operations](operations.md#what-makes-the-phone-ring) |
 
 ## Not known
 

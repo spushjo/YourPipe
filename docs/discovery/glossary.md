@@ -165,6 +165,15 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Запрос счёта | What a payer sends to get an invoice, with its price | invoice request |
 | Возврат | Money for the days of a paid year that weren't used (D-28) | refund |
 
+## From the specification of operations
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Дни сдачи | The 20th to the 27th of a month, in which nothing of ours changes and no subscription ends (D-23) | due days |
+| - | A made-up archive that production turns into a journal every 15 minutes, to see that it can | probe |
+| Репетиция восстановления | The monthly restoring on the spare server, from the kit alone | rehearsal |
+| Утренняя сводка | The one silent message each morning with everything that needn't wake anybody | list of the morning |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |

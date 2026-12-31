@@ -24,7 +24,7 @@ Points 1 to 3 touch D-27, D-28 and D-36, so the owner decides them.
 | An account needs a consent (I-17) | [perhaps not](#consent-or-contract): a contract is a basis of its own |
 | Removing the account withdraws the consent, and everything is gone at once | the period is right, [the proof is missing](#deleting-has-to-be-proven) |
 | The name stays in the organisation's records | [fits](#the-company-is-the-operator-we-act-for-it) if the company instructs us |
-| 24 and 72 hours for a leak ([monitoring](../spec/operations/monitoring.md#what-wakes-a-person-up)) | right, but [two addressees are missing](#a-leak-has-four-addressees) |
+| 24 and 72 hours for a leak ([Operations](../spec/operations.md#data-was-shown-to-somebody-else)) | right, but [two addressees are missing](#a-leak-has-four-addressees) |
 | Payments are kept for 5 years after the payment | [too short](#payments-are-kept-until-the-end-of-the-fifth-year) |
 | One receipt, made from `Init` (our old text on [paying](../spec/paying-and-leaving.md#paying-by-card)) | [probably incomplete](#a-prepaid-term-needs-a-second-receipt) |
 | "Продлевать автоматически" is ticked at first | [avoid](#renewal-has-to-be-chosen) |
@@ -80,14 +80,20 @@ Source: 152-FZ, article 21, part 3.1; [article 19](https://www.consultant.ru/doc
 What it says: 24 hours for the fact, the supposed cause, the harm and a contact person; 72 hours for the result. Not reporting costs a company 1 to 3 million ₽. The fines for the leak itself begin at 1 000 people, with 3 to 5 million ₽.
 For us: with a few hundred users the silence would cost more than the leak. Our text names only Roskomnadzor. To say whom it concerned, we need the log of requests, which lies for 30 days on the machine that was broken into.
 Do: add the other addressees and a prepared letter to the runbook. Copy the log to another place every day, for example with the backup.
-Confidence: high for the duties; how ГосСОПКА is told was not looked up.
+Confidence: high for the duties.
+
+**One form serves the first two.**
+Source, looked up on the evening of 31 December 2026: the FSB's order 77 of 13.02.2023, as [Kaspersky's collection of rules](https://regulhub.kaspersky.ru/decrees/prikaz-77) explains it.
+What it says: an operator that isn't part of the critical infrastructure fills in the notice on Roskomnadzor's website, within 24 hours, and the result there within 72. Writing to the state's centre itself is a way to ask for help, not a duty. One [consultant](https://www.credos.ru/articles-info/gossopka-nkcki-chto-eto/) advises to tell both.
+For us: we are such an operator, so one form is enough. The companies concerned we tell ourselves.
+Confidence: medium. The order itself was not read, and a [letter of the centre](https://www.garant.ru/products/ipo/prime/doc/413381036/) of January 2026 could not be opened in a readable form.
 
 ### Before the first real person
 
 **The notice to Roskomnadzor comes before the first real name, not before the launch.**
 Source: 152-FZ, [article 22](https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/) and [article 18.1](https://www.consultant.ru/document/cons_doc_LAW_61801/eeeebe22bf738fd65bb66b95cc278911ae2525ee/); article 13.11, part 10.
 What it says: the notice goes in before processing begins; changes follow by the 15th of the next month. A company also names a responsible person, writes its internal rules, and assesses the harm a breach could do. No or a late notice costs 100 000 to 300 000 ₽.
-For us: a keeper who tries the product before launch is already a real person. Our [list](../spec/operations/releasing.md#before-the-first-customer) has the notice, but not the rest.
+For us: a keeper who tries the product before launch is already a real person. Our old list had the notice, but not the rest; [the new one](../spec/launch.md#before-the-first-real-person) has both.
 Do: add to the list: the responsible person, the internal rules, the assessment of harm, the level of protection with its threats, the list of who may see the data, and the contracts with hosting, backup and mail. Tie it to the first real person.
 Confidence: high.
 
@@ -209,7 +215,7 @@ For us: we hold no card numbers and few personal data. The damage we fear is a s
 | Membership is read with each request, so a removed member is out at once (V7.4.2) | [Access](../spec/access.md#letting-a-colleague-in-and-out) |
 | Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [Access](../spec/access.md#signing-in) |
 | Changing the email needs the password (V7.5.1) | [Access](../spec/access.md#signing-in) |
-| Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/operations/proxy-and-limits.md#files-from-outside) |
+| Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/installation.md#files-from-outside) |
 | Answers of the API aren't cached (V14.3.2) | [API](../spec/system/api.md) |
 
 Carry these over into the new areas word for word; they were hard to get right.
@@ -225,6 +231,14 @@ Carry these over into the new areas word for word; they were hard to get right.
 | Platform administrators sign in with a password only, and one wrong profile changes everybody's numbers | V6.3.3, level 2 | a second factor by app for them. For customers later, if they ask |
 | A session that is used every month never ends | V7.3.2, level 2 | an end after a fixed time as well, for example 90 days |
 | No virus scan, though colleagues download each other's files | V5.4.3, level 2; FSTEC's order 21, measures АВЗ.1 and АВЗ.2 | scan uploads and old journals before anybody else may fetch them. Check first which scanner gets its updates in Russia |
+
+**A free scanner exists, and its maker refuses Russian addresses.**
+Source, looked up on the evening of 31 December 2026: a [report to ClamAV's developers](https://github.com/Cisco-Talos/clamav/issues/1996) of 18 December 2026; [instructions](https://sysadministrator.ru/clamav-ru/) by administrators; ClamAV's [requirements](https://docs.clamav.net/) and [release notes of 1.5](https://blog.clamav.net/2025/10/clamav-150-released.html); order 21 in a [copy](https://data-sec.ru/laws/order-21-protection-measures/).
+What it says: the servers for the lists of viruses answer Russian addresses with 403, since March 2022 and still this month. People use mirrors, which ClamAV provides for in its settings. The lists are signed. The scanner wants 3 GB of memory and more. Order 21 has both measures, the scanner and its updates, in the set for level 4.
+For us: a mirror could hold a list back, but probably not forge one, as we read the notes on signatures; so the age of the list has to be watched. Our server of 8 GB would be too small with it.
+Do: try the mirrors from the test server. Read files also while the scanner is down, or a virus list stops a journal on the last evening.
+Order 21 may have been replaced: a [draft](https://regulation.gov.ru/projects/169583/) of July 2026 named 1 September, and we found no number of a new order. The question to the lawyer about assessed tools has to name the order in force.
+Confidence: high for the refusal, medium for the way round it, which we haven't tried.
 
 **A stranger can lock a keeper out on the last evening.**
 Source: OWASP's [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), on account lockout.

@@ -22,7 +22,7 @@ What a page is for stands in its area, how it looks in [the design](../design/RE
 
 An address names the organisation, the thing, and what is open in it: the day, the tab, the filter. So a link shows a colleague the same, "back" leads to where one was, and two windows can show two organisations. Links stand in mails that people open weeks later: an address once released goes on working (our choice).
 
-The [proxy](operations/proxy-and-limits.md#what-the-proxy-answers) opens the product for these, and a public page or "not found" for others: `/start`, `/sign-in`, `/sign-up`, `/forgotten-password`, `/link`, `/account`, `/messages`, `/subscription`, and everything below `/subscription/`, `/organisations/`, `/o/` and `/admin/`.
+The [proxy](installation.md#what-the-proxy-answers) opens the product for these, and a public page or "not found" for others: `/start`, `/sign-in`, `/sign-up`, `/forgotten-password`, `/link`, `/account`, `/messages`, `/subscription`, and everything below `/subscription/`, `/organisations/`, `/o/` and `/admin/`.
 
 ## Figures and dates
 

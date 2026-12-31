@@ -139,7 +139,7 @@ Where a picture differs, this text counts.
 | A new telephone number is on the next journal and on no earlier one | change it, make a journal, compare the files from before byte for byte |
 | Whoever archives a building isn't called by the supplier a month later | archive one with a journal not handed in and two estimated days; bring it back after three months |
 
-Tests ask a [stand-in](operations/environments.md#stand-ins) of the register, never the register itself.
+Tests ask a [stand-in](installation.md#stand-ins) of the register, never the register itself.
 
 ## The order of building
 

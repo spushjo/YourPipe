@@ -147,7 +147,7 @@ Nothing under `backend/` changes. What still works while one of the two is down:
 | `ingestion` | everything in the other modules | uploading and looking at imports. The `Caddyfile` answers 503 with the usual body, kind `unavailable` and code `platform.unavailable`, whose text is in `common.json` |
 | `server` | drivers go on fetching, and what they fetch is stored | every page. The `Caddyfile` gives the same 503 for every address under `/api/` whose process is down, and `ingestion` can't recognise a user without `accounts` and answers `unavailable`. Sessions are not cached, so that a revoked one ends at once |
 
-Events wait as long as it takes. An unreachable process is not a failed attempt ([ADR-0002](../../adr/0002-contracts-and-events.md#decision)), so an outage parks nothing. All of `backend/tests` runs in this layout in every `make verify`, so it can't rot.
+Events wait as long as it takes. An unreachable process is not a failed attempt ([ADR-0002](../../adr/0002-contracts-and-events.md#decision)), so an outage parks nothing. Running and testing this layout is built with our own fetching (D-56, D-11); until then only the rule that calls go through contracts keeps it possible.
 
 Two later steps are possible, and neither is prepared further than this:
 
@@ -161,7 +161,7 @@ Two later steps are possible, and neither is prepared further than this:
 - How the PDF is made: [ADR-0009](../../adr/0009-pdf-from-the-excel-file.md).
 - Addresses, and why they keep the module's name: [API](api.md).
 - What the subscription counts and what its limit stops: [Paying](../paying-and-leaving.md#what-is-counted). Which facts are recorded: [The record of changes](../access.md#the-record-of-changes).
-- Deployment: [Releasing](../operations/releasing.md). Backups, and how long done events are kept: [Data, backups and mail](../operations/data-and-backups.md).
+- Deployment and backups: [Operations](../operations.md). `platform/event` deletes done events after 14 days.
 - Which event carries what: [Events and operations](events.md). Keys, locks and shapes: [Storage](storage.md). What holds on every page: [Working pages](../working-pages.md).
 - Which test proves what, and where expected numbers come from: [Test cases](../development/test-cases.md).
 - Branches, pull requests, which CI job runs which target, and what GitHub enforces: [Git and CI](../development/git-and-ci.md).

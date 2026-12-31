@@ -112,7 +112,7 @@ Through T-Bank; other banks can be added (D-27). Card data never touches our ser
 
 1. Beside the sum stand the days and the sentence on [the offer](first-day.md#what-one-agrees-to) (I-17).
 2. **Two equal choices, none made beforehand**: "Продлевать автоматически" and "Оплатить один раз" (D-28). Beside the first stand sum, day and how to stop. **Only the first stores the card** (our choice): then units can be added with one click on a sum one sees. Otherwise one goes to the bank's page.
-3. **A payment ends only by the bank's final answer.** Silence, an error and "in progress" are none. We go on asking; after 24 hours [one of us looks](operations/monitoring.md#what-wakes-a-person-up) and settles it by hand, with a reason. Only one that couldn't be started has failed at once.
+3. **A payment ends only by the bank's final answer.** Silence, an error and "in progress" are none. We go on asking; after 24 hours [one of us looks](operations.md#the-list-of-the-morning) and settles it by hand, with a reason. Only one that couldn't be started has failed at once.
 4. **While one is unanswered, nothing else is charged** for this subscription: no term, no units, no renewal. One can go on with it or, once the bank has said that nothing was charged, begin anew.
 5. **"Paid" may come twice or late.** Twice changes nothing. Late, for a payment given up or failed, it still buys what it was for; if those days are covered by now, the days after them. One of us is told, for the payer may want it back.
 6. A message from the bank counts only with its valid signature and the sum we asked for.
@@ -203,7 +203,7 @@ The names are those of `money.json`.
 
 1. Counting and dates: the trial ends, reading only begins (`trials`, `works_until`).
 2. Invoice, the way that needs no bank (`terms`, `invoice_from`, `inn`).
-3. Card, against a [stand-in](operations/environments.md#stand-ins) of the bank (`charged`).
+3. Card, against a [stand-in](installation.md#stand-ins) of the bank (`charged`).
 4. Renewal: the clock through a year, fewer buildings. Then [Leaving](leaving.md#the-order-of-building).
 
 ## Not known

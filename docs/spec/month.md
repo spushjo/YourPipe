@@ -44,7 +44,7 @@ Lost hours: 0.12 on 26.10.2026, below the hour that asks for a cause.
 
 ## Reading the file
 
-The keeper gives only a file: no building, model or dates. What a file may be is in [Files from outside](operations/proxy-and-limits.md#files-from-outside).
+The keeper gives only a file: no building, model or dates. What a file may be is in [Files from outside](installation.md#files-from-outside).
 
 1. **The meter is found by the number inside the file**, `Эльф (19503113)` in its first line, never by the file's name. If no meter has it, the file waits, says why, and is read by itself once the meter is there.
 2. **Columns are found by their titles**, here in the second line:
