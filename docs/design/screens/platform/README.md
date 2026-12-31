@@ -1,6 +1,6 @@
 # Pictures: platform administration
 
-What stands on them is specified in [For platform administrators](../../../spec/interface/other-pages.md#for-platform-administrators); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Other meters and other forms](../../../spec/new-meter.md#the-pages), [Paying](../../../spec/paying-and-leaving.md#the-pages) and [Access](../../../spec/access.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

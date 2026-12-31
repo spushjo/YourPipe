@@ -12,8 +12,8 @@ D-24: server, database, files and backups are in Russia, and so are the mail ser
 | Data | Until |
 | --- | --- |
 | Everything of an organisation: readings, files, statements, journals, records | 3 years after it was closed |
-| Users, mails, sessions, invitations | as in [Personal data](../modules/accounts/users.md#personal-data) |
-| Payments, subscriptions, prices | 5 years after the payment, because of bookkeeping; to be confirmed by an accountant |
+| Users, mails, sessions, invitations | as in [What we keep about people](../leaving.md#what-we-keep-about-people) |
+| Payments, subscriptions, prices | the end of the [fifth year after the year of payment](../leaving.md#what-we-keep-about-people); to be confirmed by an accountant (Q-43) |
 | Backups | 30 days |
 | Logs of the program, of Caddy | 30 days, 14 days |
 | Done events | 14 days; `platform/event` deletes them |
@@ -22,7 +22,7 @@ What the owner has to settle before launch is in the [list](releasing.md#before-
 
 ## Removing a closed organisation
 
-`server -remove-closed` runs every night with the database owner's rights, because the program itself may not delete such rows. For each organisation, from its day `remove_after` on, it deletes, module by module, every row with its `organisation_id`, then the organisation. The tables are found by their column, so a new table is not forgotten; a test compares the list with the `data.md` of each module. If it is interrupted, the next night goes on. Then the names of removed users whom no organisation has in its records any more are erased. It logs the id and the number of rows. Backups forget the data 30 days later.
+Built before 2030 (D-56). Nothing removes an organisation by itself (D-24): the platform lists those whose day `remove_after` has come, a person of ours confirms each by name, and only then `server -remove-closed` works, with the database owner's rights, because the program itself may not delete such rows. It deletes, module by module, every row with its `organisation_id`, then the organisation. The tables are found by their column, so a new table is not forgotten; a test compares the list with the tables in the database. If it is interrupted, it is started again and goes on. Then the names of removed users whom no organisation has in its records any more are erased. It leaves the [proof of erasure](../leaving.md#what-we-keep-about-people). Backups forget the data 30 days later.
 
 ## Backups
 
@@ -38,6 +38,6 @@ What the owner has to settle before launch is in the [list](releasing.md#before-
 
 ## Mail
 
-Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Texts are in [Texts](../modules/accounts/messages.md#texts). Each mail is plain text with one link at most and never carries a reading, a file or a password.
+Sent by SMTP with TLS through a Russian mail service, from an address of our own domain with SPF, DKIM and DMARC. Each mail is plain text with one link at most and never carries a reading, a file or a password.
 
 While mail can't be sent, everything goes on except what needs a link: signing up, a forgotten password, a new address and accepting an invitation. Messages on the page appear anyway. Mails wait and are tried again after 1, 5, 15 and 60 minutes, then every 6 hours for 3 days, and are then `failed`. The [mail about work](../told-unasked.md#messages-and-the-mail-of-the-morning) isn't sent after its day.

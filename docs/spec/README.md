@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Ten are written. The ones in folders still hold what the other three areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Eleven are written. The ones in folders still hold what the other two areas need, and shrink with each.
 
 ## The problem
 
@@ -50,7 +50,7 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[Other meters and other forms](new-meter.md)** | A second meter model or journal form without a release; XLS and XLSX; one device with two inputs. Beside it, [Meters that count otherwise](other-meters.md): open systems, running totals, meters read by hand. | **written** |
 | **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. | **written** |
 | **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. | **written** |
-| `paying-and-leaving` | Trial, subscription and payment, and what lapsing stops. Taking everything out, closing an organisation, removing an account. | [Closing](modules/accounts/organisations.md#organisations) · [Account and personal data](modules/accounts/users.md#removing-an-account) · [Subscription](modules/accounts/subscription.md) · [Payment](modules/accounts/payment.md) · [Messages about it](modules/accounts/messages.md) · [Full download](modules/accounts/full-download.md) |
+| **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. | **written** |
 | `public-site` | The pages for people without an account. | [Public site](#public-site) |
 | `operations` | Running it: releases, backups, limits, what wakes a person up. | [Operations](#operations) |
 
@@ -82,25 +82,19 @@ Decisions of the owner are in [decisions.md](../discovery/decisions.md), names i
 
 ## System
 
-What holds for the whole program, and how its parts work together. The tables and requests of the month are the builder's; those of `accounts` stand in [data](modules/accounts/data.md) and [api](modules/accounts/api.md) until their areas are written.
+What holds for the whole program, and how its parts work together. Tables and requests are the builder's.
 
 | Document | Settles |
 | --- | --- |
 | [Architecture](system/architecture.md) | the modules, the path of a request and of an event, adding a module and taking one out |
 | [Architecture scenarios](system/scenarios.md) | the twelve situations by which the architecture was chosen |
-| [States](system/states-and-invariants.md) | the states of accounts, meters, payments, profiles and templates |
 | [Storage](system/storage.md) | locks and their order |
 | [API](system/api.md) | conventions of all requests and errors |
 | [Events and operations](system/events.md) | every event and what each module does with it |
 
 ## Interface
 
-What the pages of the areas still to come show. What holds on all of them is in [Working pages](working-pages.md).
-
-| Document | Settles |
-| --- | --- |
-| [The other pages](interface/other-pages.md) | the organisation, the subscription, the account, the pages for platform administrators |
-| [Texts](interface/texts.md) | strips about payment, the offer when paying, dialogs before what can't be undone |
+What holds on all pages for signed-in people is in [Working pages](working-pages.md). What each has to show stands in its area, under "The pages".
 
 ## Public site
 

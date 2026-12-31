@@ -20,13 +20,13 @@ Points 1 to 3 touch D-27, D-28 and D-36, so the owner decides them.
 
 | Our text | Verdict |
 | --- | --- |
-| Consent has to stand apart from every other text ([users](../spec/modules/accounts/users.md#consent-and-offer)) | right, article 9 |
+| Consent has to stand apart from every other text ([First day](../spec/first-day.md#what-one-agrees-to)) | right, article 9 |
 | An account needs a consent (I-17) | [perhaps not](#consent-or-contract): a contract is a basis of its own |
 | Removing the account withdraws the consent, and everything is gone at once | the period is right, [the proof is missing](#deleting-has-to-be-proven) |
 | The name stays in the organisation's records | [fits](#the-company-is-the-operator-we-act-for-it) if the company instructs us |
 | 24 and 72 hours for a leak ([monitoring](../spec/operations/monitoring.md#what-wakes-a-person-up)) | right, but [two addressees are missing](#a-leak-has-four-addressees) |
 | Payments are kept for 5 years after the payment | [too short](#payments-are-kept-until-the-end-of-the-fifth-year) |
-| One receipt, made from `Init` ([payment](../spec/modules/accounts/payment.md#by-card)) | [probably incomplete](#a-prepaid-term-needs-a-second-receipt) |
+| One receipt, made from `Init` (our old text on [paying](../spec/paying-and-leaving.md#paying-by-card)) | [probably incomplete](#a-prepaid-term-needs-a-second-receipt) |
 | "Продлевать автоматически" is ticked at first | [avoid](#renewal-has-to-be-chosen) |
 | The password rules and the figures for Argon2id | the figures are [OWASP's minimum](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html); a check against common passwords is missing |
 
@@ -129,7 +129,7 @@ Confidence: high for the receipt between companies; medium that a sentence in an
 
 **Customers expect to pay by invoice and to get a closing document without asking.**
 Source: МойСклад's offer; [Битрикс24](https://helpdesk.bitrix24.ru/open/28080580/); the law on bookkeeping, [article 9](https://www.consultant.ru/document/cons_doc_LAW_122855/b24121ba7152f33673608559f2ca844ef5b6a74c/).
-What it says: each business event needs a document with its name, date, both sides, what and how much, and signatures. Both services take cards and transfers. МойСклад puts a universal transfer document (УПД) into the account two working days after a tariff counts as delivered, and sends it by electronic exchange (ЭДО) on request. Битрикс24 sends its documents within 1 to 5 working days, by exchange or into the account.
+What it says: each business event needs a document with its name, date, both sides, what and how much, and signatures. Both services take cards and transfers. Битрикс24 gives an invoice [10 calendar days](https://helpdesk.bitrix24.ru/open/27017682/) to be paid and warns that a transfer takes some (read as a search excerpt on 31 December 2026). МойСклад puts a universal transfer document (УПД) into the account two working days after a tariff counts as delivered, and sends it by electronic exchange (ЭДО) on request. Битрикс24 sends its documents within 1 to 5 working days, by exchange or into the account.
 For us: D-27 has the invoice as the way out for whoever can't pay by card, "outside the platform". Nothing on the page asks for one, and no text mentions a closing document. A managing company with 100 buildings pays 15 000 ₽ a month. We expect most to want an invoice, but found nobody who says so.
 Do: beside "Оплатить картой" stands "Получить счёт". It takes the company's details and the number of units and tells a platform administrator. The invoice and the УПД may be made in our bookkeeping program at first. On the page of the subscription each payment shows its receipt or its documents, or says when they will come. **For the owner:** whether this is in the first version, and which service exchanges the documents.
 Confidence: high for what others do, medium for our customers. Ask the first three.
@@ -156,7 +156,7 @@ Confidence: high for the law on consumers, medium for our case.
 
 **The first receipt says that money came in advance, the second that the service was given.**
 Source: 54-FZ, [article 1.2](https://www.consultant.ru/document/cons_doc_LAW_42359/d2fc933bc5ec367e9a8713330510af5d9e1a3fe4/), point 2.1; the tax service's [letter AS-4-20/16571@](https://www.b-uchet.ru/ndoc/385741/) of 21.08.2019; T-Bank, [SendClosingReceipt](https://developer.tbank.ru/eacq/api/send-closing-receipt), read as a search excerpt only, because the page didn't open from here.
-What it says: setting off an advance is a settlement of its own. For services in electronic form, bought by private people, one receipt a month may cover all set-offs, within 10 days after the month and without sending it to anybody. The tax code's [list of such services](https://www.consultant.ru/document/cons_doc_LAW_28165/ae4f89299a9012dee14fc5628d79101eb39263f8/) includes remote access to programs. Between companies, says the letter, a set-off is no payment by card, so it needs no receipt. A [reseller of Контур](https://kontur.esfin.ru/news/1126) reads the rules differently if the advance came by card. T-Bank asks for a second receipt even after full prepayment, and marks a receipt as "full payment" unless told otherwise.
+What it says: setting off an advance is a settlement of its own. For services in electronic form, bought by private people, one receipt a month may cover all set-offs, within 10 days after the month and without sending it to anybody. The tax code's [list of such services](https://www.consultant.ru/document/cons_doc_LAW_28165/ae4f89299a9012dee14fc5628d79101eb39263f8/) includes remote access to programs. Between companies, says the letter, a set-off is no payment by card, so it needs no receipt. A [reseller of Контур](https://kontur.esfin.ru/news/1126) reads the rules differently if the advance came by card. T-Bank asks for a second receipt even after full prepayment. It takes one only for a confirmed payment whose first receipt was marked `full_prepayment`, `prepayment` or `advance`, says an excerpt of the same page (31 December 2026). It asks for the first in `Init` and marks a receipt as "full payment" unless told otherwise.
 For us: our text sends one receipt and says nothing about how it is marked. Unmarked, it would claim that a year of service has already been given.
 Do: mark the first as prepaid. Keep for each payment whether the second is due, when, and whether it went out; the timer sends it. With a company as the buyer the second may not be needed. **Accountant:** when a year counts as delivered, monthly or at its end, and whether the second receipt is due for a company's card.
 Confidence: high that there are two for a private person, low for a company that pays by card.
@@ -273,7 +273,7 @@ Confidence: high.
 - A judgment about refunding a prepaid program to a company, or about renewal boxes.
 - A word of the ministry that email and password count as "another system", or of Roskomnadzor that an offer accepted online is enough as an instruction.
 - What managing companies themselves say about paying for programs by card or by invoice.
-- T-Bank's documentation: the site didn't open from here. Look up the marks on receipts, the closing receipt and how a stored card is forgotten when the payment is built.
+- T-Bank's documentation: the site didn't open from here, also on the second try. Whether `RemoveCard` ends the repeated charges with this card is unknown, so we erase our own token as well. Look up the marks on receipts, the closing receipt and how a stored card is forgotten when the payment is built.
 - Payment systems' own rules for repeated charges.
 
 ## Who can answer the rest

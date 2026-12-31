@@ -31,10 +31,10 @@ One folder for each group of pages. Its list says which state each picture shows
 | [A period](screens/period/README.md) | the days, one day, closing, the line for the month before, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
 | [Files](screens/files/README.md) | what a file has done and what it waits for, the list | [What a file has done](../spec/month.md#what-a-file-has-done), [Many files at once](../spec/many-buildings.md#many-files-at-once) |
 | [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/buildings-and-meters.md#the-pages) |
-| [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Organisation](../spec/interface/other-pages.md#organisation) |
-| [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Subscription](../spec/interface/other-pages.md#subscription) |
-| [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Account and signing in](../spec/interface/other-pages.md#account-and-signing-in) |
-| [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [For platform administrators](../spec/interface/other-pages.md#for-platform-administrators) |
+| [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Access](../spec/access.md#the-pages), [Leaving](../spec/leaving.md#the-pages), [Suppliers](../spec/buildings-and-meters.md#the-pages) |
+| [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Paying](../spec/paying-and-leaving.md#the-pages) |
+| [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Access](../spec/access.md#the-pages), [The first day](../spec/first-day.md#the-pages), [Leaving](../spec/leaving.md#the-pages) |
+| [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [Other meters and other forms](../spec/new-meter.md#the-pages), [Paying](../spec/paying-and-leaving.md#the-pages), [Access](../spec/access.md#the-pages) |
 | [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [Working pages](../spec/working-pages.md) |
 | [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Look of the public pages](../spec/public-site/look.md) |
 

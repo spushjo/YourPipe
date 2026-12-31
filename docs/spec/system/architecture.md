@@ -160,7 +160,7 @@ Two later steps are possible, and neither is prepared further than this:
 - How a missing day is estimated and a difference settled: [Numbers](../numbers.md#days-without-readings). The spike copied days as the old journal does, only to have a number.
 - How the PDF is made: [ADR-0009](../../adr/0009-pdf-from-the-excel-file.md).
 - Addresses, and why they keep the module's name: [API](api.md).
-- What the subscription counts and what its limit stops: [Subscription](../modules/accounts/subscription.md). Which facts are recorded: [The record of changes](../access.md#the-record-of-changes).
+- What the subscription counts and what its limit stops: [Paying](../paying-and-leaving.md#what-is-counted). Which facts are recorded: [The record of changes](../access.md#the-record-of-changes).
 - Deployment: [Releasing](../operations/releasing.md). Backups, and how long done events are kept: [Data, backups and mail](../operations/data-and-backups.md).
 - Which event carries what: [Events and operations](events.md). Keys, locks and shapes: [Storage](storage.md). What holds on every page: [Working pages](../working-pages.md).
 - Which test proves what, and where expected numbers come from: [Test cases](../development/test-cases.md).

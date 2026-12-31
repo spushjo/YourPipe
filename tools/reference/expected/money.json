@@ -1,10 +1,193 @@
 {
- "price_building_month": "500",
- "price_building_year": "5000",
- "ten_buildings_year": "50000",
- "eleventh_from_2027-06-15": "2739.73",
- "eleventh_days_left": "200",
- "eleventh_term_days": "365",
- "one_more_in_june_on_the_last_day": "16.67",
- "three_more_on_the_first_day": "1500"
+ "trials": [
+  {
+   "about": "October and November are made",
+   "first_day": "2026-10-01",
+   "journals": [
+    {
+     "made": "2026-10-24",
+     "month": "2026-10"
+    },
+    {
+     "made": "2026-11-24",
+     "month": "2026-11"
+    }
+   ],
+   "last_day": "2026-11-24",
+   "works_until": "2026-12-08"
+  },
+  {
+   "about": "October is split, two journals on one day",
+   "first_day": "2026-10-01",
+   "journals": [
+    {
+     "made": "2026-10-24",
+     "month": "2026-10"
+    },
+    {
+     "made": "2026-10-24",
+     "month": "2026-10"
+    },
+    {
+     "made": "2026-11-24",
+     "month": "2026-11"
+    }
+   ],
+   "last_day": "2026-11-24",
+   "works_until": "2026-12-08"
+  },
+  {
+   "about": "October is corrected before November is made",
+   "first_day": "2026-10-01",
+   "journals": [
+    {
+     "made": "2026-10-24",
+     "month": "2026-10"
+    },
+    {
+     "made": "2026-11-24",
+     "month": "2026-10"
+    },
+    {
+     "made": "2026-11-25",
+     "month": "2026-11"
+    }
+   ],
+   "last_day": "2026-11-25",
+   "works_until": "2026-12-09"
+  },
+  {
+   "about": "only October is made",
+   "first_day": "2026-10-01",
+   "journals": [
+    {
+     "made": "2026-10-24",
+     "month": "2026-10"
+    }
+   ],
+   "last_day": "2026-12-15",
+   "works_until": "2026-12-29"
+  }
+ ],
+ "works_until": [
+  {
+   "paid_until": "2026-10-04",
+   "works_until": "2026-10-18"
+  },
+  {
+   "paid_until": "2026-10-05",
+   "works_until": "2026-10-27"
+  },
+  {
+   "paid_until": "2026-10-11",
+   "works_until": "2026-10-27"
+  },
+  {
+   "paid_until": "2026-10-13",
+   "works_until": "2026-10-27"
+  },
+  {
+   "paid_until": "2026-12-31",
+   "works_until": "2027-01-14"
+  }
+ ],
+ "terms": [
+  {
+   "about": "in the trial, which ends on 24.11.2026",
+   "paid_on": "2026-11-10",
+   "length": "year",
+   "first_day": "2026-11-25",
+   "last_day": "2027-11-24"
+  },
+  {
+   "about": "paid until 11.10.2026, everything still works",
+   "paid_on": "2026-10-26",
+   "length": "month",
+   "first_day": "2026-10-12",
+   "last_day": "2026-11-11"
+  },
+  {
+   "about": "paid until 11.10.2026, reading only",
+   "paid_on": "2026-10-28",
+   "length": "month",
+   "first_day": "2026-10-28",
+   "last_day": "2026-11-27"
+  },
+  {
+   "about": "the first payment of all",
+   "paid_on": "2027-01-31",
+   "length": "month",
+   "first_day": "2027-01-31",
+   "last_day": "2027-02-27"
+  },
+  {
+   "about": "its renewal",
+   "paid_on": "2027-02-27",
+   "length": "month",
+   "first_day": "2027-02-28",
+   "last_day": "2027-03-30"
+  }
+ ],
+ "charged": {
+  "price_month": "150",
+  "price_year": "1530",
+  "ten_for_a_year": "15300",
+  "one_more": {
+   "day": "2027-06-15",
+   "days_left": 200,
+   "days": 365,
+   "amount": "838.36"
+  },
+  "last_day_of_june": "5",
+  "three_from_the_first_of_june": "450"
+ },
+ "returned": {
+  "after_100_days": {
+   "last_day": "2027-04-10",
+   "days_left": 265,
+   "amount": "11108.22"
+  },
+  "with_one_more": {
+   "last_day": "2027-08-31",
+   "days_left": 122,
+   "of_the_ten": "5113.97",
+   "of_the_eleventh": "511.4"
+  }
+ },
+ "invoice_from": {
+  "month": {
+   "units": 34,
+   "amount": "5100"
+  },
+  "year": {
+   "units": 4,
+   "amount": "6120"
+  }
+ },
+ "inn": [
+  {
+   "typed": "7707329152",
+   "is": "company"
+  },
+  {
+   "typed": "7707329125",
+   "is": null
+  },
+  {
+   "typed": "500100732259",
+   "is": "sole trader"
+  },
+  {
+   "typed": "500100732295",
+   "is": null
+  },
+  {
+   "typed": "0000000000",
+   "is": null
+  },
+  {
+   "typed": "770732915",
+   "is": null
+  }
+ ]
 }

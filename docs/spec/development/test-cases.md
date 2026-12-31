@@ -12,7 +12,7 @@ Choices without a source are mine.
 - A test about a figure of a journal reads the expected value from there and never contains a number of its own. If the number isn't there, a case is added to `cases.py` first.
 - Everything is compared exactly, as decimal numbers, not within a tolerance.
 - If the product and the reference differ, one of the two misreads the spec. Find out which; the reference is changed only together with the sentence of the spec that was read wrongly, and the pull request says so.
-- Money is computed there too (`money.json`), and so are the density (`density.json`) and the limits of the checks (`heat_check.json`, which holds on how many days each check asks).
+- Money is computed there too (`money.json`: [when a trial and a term end, what is charged and given back](../paying-and-leaving.md)), and so are the density (`density.json`) and the limits of the checks (`heat_check.json`, which holds on how many days each check asks).
 
 | File | Holds |
 | --- | --- |
@@ -100,7 +100,7 @@ The tests are named after the invariant (`TestI04_ClosingCarriesOver`), so that 
 | I-08 | `accounts`: 200 additions at once in two organisations of one subscription |
 | I-09 | `periods` and `journals`: each consumer gets each event twice, and dies after each step |
 | I-12 | `ingestion`: the process dies in a file of 1 000 days |
-| I-13 | `accounts`: `server -remove-closed` a day early, on the day, and with a stop in between |
+| I-13 | `accounts`: the program's role can delete none of it; once the removal is built (D-56), it is tried a day early, on the day, and with a stop in between |
 | I-14 | `accounts`: notification twice, late, for an abandoned payment; the timer twice; another administrator |
 | I-17 | `accounts`: a sign-up and an accepted invitation without the consent, an organisation and a payment without the offer; the stored versions |
 
@@ -121,10 +121,10 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | [many buildings](../many-buildings.md#good-when) | 300 buildings: the groups, the search, closing three at once, one PDF of them, one date |
 | [old journals](../buildings-and-meters.md#old-journals) | one is uploaded and comes back byte for byte |
 | [the mail of the morning](../told-unasked.md#good-when) | the clock goes through the end of a month, and each mail names the right buildings, once |
-| C-20 | trial, payment, more units, renewal by the timer, fewer units, a failed charge, 14 days, lapse, payment |
-| C-21 | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
+| [paying](../paying-and-leaving.md#good-when) | trial, payment, more buildings, renewal by the timer, fewer of them, a failed charge, the days after, reading only, payment |
+| [leaving](../leaving.md#good-when) | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
 | [support](../access.md#support-looks-into-an-organisation) | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |
 | [a second model](../new-meter.md#a-model-nobody-has-set-up-yet) | `export_second_model.csv` waits, is handed over, gets a profile in the interface, and is read with it |
 | [a second form](../new-meter.md#a-second-form) | it is uploaded, tried, published, and a journal comes out in it |
-| C-25 | prices are set, an invoice is entered for a customer, a refund is noted |
+| [an invoice](../paying-and-leaving.md#by-invoice), [money back](../leaving.md#money-back) | a customer asks for an invoice, it is entered as paid, they leave, and the sum is noted |
 | C-26 | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |

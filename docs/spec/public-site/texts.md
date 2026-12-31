@@ -74,7 +74,7 @@ The first answer follows the list of models: when a profile is published with th
 | Возврат | Оплаченный срок действует до конца, деньги за него не возвращаются, кроме случаев, которые требует закон. Подробнее в оферте. |
 | Если перестать платить | the answer to the last question of the first page |
 
-Sources: D-05, D-23, D-26 to D-28, D-36 to D-38 and [Subscription](../modules/accounts/subscription.md). "Included" is C-01 to C-21.
+Sources: D-05, D-23, D-26 to D-28, D-36 to D-38 and [Paying](../paying-and-leaving.md). "Included" is C-01 to C-21.
 
 ## What the other pages say
 

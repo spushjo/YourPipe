@@ -153,6 +153,18 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Запасной сервер | The second machine, always rented, on which backups are rehearsed and which can take over (D-54) | spare server |
 | - | What one needs to restore everything without the first server (D-54) | rescue kit |
 
+## From the specification of paying and leaving
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Пробный период | The free time of D-26, for one building | trial |
+| Плательщик | The user whose subscription it is; pays for a named company (D-52) | payer |
+| Только просмотр | What is left when nobody has paid and the days after are over (D-23) | reading only; the state is `lapsed`, that of the days before `overdue` |
+| Заблокирован | A building beyond the paid number: read-only (D-37) | locked |
+| Перевести на мою подписку | An administrator puts an organisation under their own subscription (D-36) | takeover |
+| Запрос счёта | What a payer sends to get an invoice, with its price | invoice request |
+| Возврат | Money for the days of a paid year that weren't used (D-28) | refund |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |

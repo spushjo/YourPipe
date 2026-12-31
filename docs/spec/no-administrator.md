@@ -28,7 +28,7 @@ D-58. In the trial, in a paid term and after a lapse (D-38), but not in a closed
 | until the end of 14 October | a refusal ends it |
 | 15 October, 0:00 | the keeper is administrator too |
 
-Meanwhile keepers close and send as always. The subscription stays with whoever pays it, until the new administrator [takes the organisation over](modules/accounts/subscription.md#which-organisations-a-subscription-covers) (D-36).
+Meanwhile keepers close and send as always. The subscription stays with whoever pays it, until the new administrator [takes the organisation over](paying-and-leaving.md#who-covers-an-organisation) (D-36).
 
 ## The company writes to us
 

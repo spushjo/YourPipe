@@ -1,15 +1,12 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the first day](../first-day.md), [buildings and meters](../buildings-and-meters.md), [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md) and [many buildings](../many-buildings.md), and how its success is measured.
+Summary: what the first version can do beyond [the first day](../first-day.md), [buildings and meters](../buildings-and-meters.md), [the month](../month.md), [hard months](../hard-months.md), [access](../access.md), [other meters and forms](../new-meter.md), [many buildings](../many-buildings.md), [paying](../paying-and-leaving.md) and [leaving](../leaving.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
 
 | No. | Who can do what | One sees that it works when |
 | --- | --- | --- |
-| C-20 | Whoever pays does so by card, adds units, renews for fewer, and cancels | access follows the payment without our help, and nobody else can charge the card |
-| C-21 | Any member downloads what they may read; an administrator closes the organisation and keeps access to its data for 3 years | one download holds every reading, uploaded file, journal and record of changes of the organisation, also after the subscription lapsed |
-| C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |
 | C-26 | Anyone finds us with a search engine, sees what the product does, what it costs and who sells it, and signs up ([public site](../public-site/pages.md)) | a stranger who asked about point 61 has read the answer, seen the prices and started a trial |
 
 ## Measures of success

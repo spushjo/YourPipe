@@ -1,6 +1,6 @@
 # Pictures: organisation
 
-What stands on them is specified in [Organisation](../../../spec/interface/other-pages.md#organisation); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Access](../../../spec/access.md#the-pages), [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

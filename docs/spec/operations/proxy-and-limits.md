@@ -51,7 +51,7 @@ An uploaded file is the one thing a stranger can make as they like. Before `inge
 
 - XML is read without external entities. Macros, links and pictures in a workbook are never opened.
 - An old journal is stored and handed out, never read.
-- **What we write into a CSV** may be a text somebody typed. In the [full download](../modules/accounts/full-download.md#what-is-inside), a text that begins with `=`, `+`, `-`, `@`, a tab or a line break gets an apostrophe before it, because Excel would run it as a formula. Numbers and days are not touched. In a journal, texts are written as cells of the type text.
+- **What we write into a CSV** may be a text somebody typed. In the [full download](../leaving.md#the-full-download), a text that begins with `=`, `+`, `-`, `@`, a tab or a line break gets an apostrophe before it, because Excel would run it as a formula. Numbers and days are not touched. In a journal, texts are written as cells of the type text.
 
 ## Limits
 
@@ -71,6 +71,6 @@ They protect the others from one heavy organisation (S-09) and are far above ord
 | Members and open invitations of an organisation | 200 | `accounts.too_many_members` |
 | Metering points of a building that are not archived | 50 | `metering.too_many_points` |
 | Old journals of an organisation | 5 GB | `journals.old_journals_full` |
-| Full downloads being made for one member | 1 | the [one being made](../modules/accounts/full-download.md#how-it-is-made) is the answer |
+| Full downloads being made for one member | 1 | the [one being made](../leaving.md#the-full-download) is the answer |
 
 Background work is shared fairly without a limit: organisations take turns, and each consumer works on one event at a time ([ADR-0002](../../adr/0002-contracts-and-events.md#decision)). The queue of `journals.make` runs beside the others, so 300 journals of one organisation don't delay another one's import.

@@ -47,12 +47,12 @@ What holds for a building afterwards is in [Buildings and meters](buildings-and-
 - Beside the consent stands a link to the policy, which says what we store. All three texts open in a new window, or what was typed would be lost.
 - **What is stored is the version the person saw.** A version is the day from which a text holds, and the newest holds. If it changed while the page was open, nothing is made: the page shows the new text and empties the box.
 - The pages and the program have the versions from the same files, `frontend/src/site/legal/<consent, offer or policy>/<date>.md`. A date in the future is refused by `make verify`; such a text is merged on its day.
-- A new version asks nobody by itself (our choice). Whoever withdraws the consent [removes the account](modules/accounts/users.md#removing-an-account).
+- A new version asks nobody by itself (our choice). Whoever withdraws the consent [removes the account](leaving.md#removing-an-account).
 
 ## The organisation
 
 - **Name**, 1 to 200 characters, as it is to stand on the journal. **Time zone**, proposed from the browser and shown with the time it is there now: it decides [from when a period can be closed](numbers.md#what-a-day-is), and when the mail comes.
-- Any user can create one, also a second. The first starts [the trial](modules/accounts/subscription.md#the-trial), if they never had one: one building, no card, until the second journal is made, at the latest 75 days (D-26). Any further one joins the creator's subscription.
+- Any user can create one, also a second. The first starts [the trial](paying-and-leaving.md#the-trial), if they never had one: one building, no card, until a journal of a second month is made, at the latest 75 days (D-26). Any further one joins the creator's subscription.
 - An administrator can change both. Journals that exist keep the old name.
 - Nothing about the company is asked here. INN and address come before the first payment (D-52).
 
@@ -178,7 +178,7 @@ What follows for buildings that exist is in [Buildings and meters](buildings-and
 | --- | --- |
 | Passwords, letters and their limits, inviting | [Access](access.md) |
 | A model or a form we don't have | [Other meters and other forms](new-meter.md), [Supplier and contract data](buildings-and-meters.md#supplier-and-contract-data) |
-| When the trial ends, paying, removing an account, how long personal data is kept | `paying-and-leaving`; until then [Subscription](modules/accounts/subscription.md), [Users](modules/accounts/users.md) |
+| When the trial ends, paying, removing an account, how long personal data is kept | [Paying](paying-and-leaving.md), [Leaving](leaving.md) |
 | The pages that lead here | `public-site` |
 
 ## Not known

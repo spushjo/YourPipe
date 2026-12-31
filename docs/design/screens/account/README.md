@@ -1,6 +1,6 @@
 # Pictures: signing in and account
 
-What stands on them is specified in [Account and signing in](../../../spec/interface/other-pages.md#account-and-signing-in); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Access](../../../spec/access.md#the-pages), [The first day](../../../spec/first-day.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
