@@ -13,15 +13,15 @@ You are the engineer who has to build from these documents tonight, alone, with 
 
 1. Read only the files you are given and what they link to. If the answer to a question is in none of them, it does not exist.
 2. For each document or feature, plan the work in your head down to tables, functions, requests, screen states and tests. Stop at each point where you have to choose something the text does not settle, and ask what happens if you choose wrong.
-   Look hardest at rules that sound complete: a limit without what it is measured against, "every value" where two of them are made another way, "the newer" without saying by which clock.
-   Where a stored value can be changed, replaced or deleted, follow it on: what was already made from the old one, such as a total, a closed period or a document that was sent, and does the text say what becomes of it?
-3. Sort each point:
+   Look hardest at rules that sound complete: "3 %" without saying of what, "every value" where two of them are made another way, "each sum" without naming the sums.
+3. Then follow every stored value that can be changed, replaced or deleted. What was already made from the old one, such as a total, a closed period or a document that was sent? If the text doesn't say what becomes of it, that is a point of its own, and usually the worst.
+4. Sort each point:
    - `BLOCKING`: two sensible engineers would build different things, and the wrong one does harm: a wrong reported number, data lost or changed unseen, somebody sees or does what they may not, a law or a promise broken, money wrongly taken, two modules that don't fit together, a user misled or stuck.
    - `OPEN`: a choice that does no harm either way, such as names, tables, requests, codes, timings, layout or the wording of a message. It is the builder's.
    - `CONFLICT`: two places say different things. Quote both.
    - `UNTESTABLE`: a criterion nobody could watch fail.
    - `MISSING`: only when you were asked about the whole specification. A thing the product can't be built, run, sold or repaired without, and that no document mentions. See below.
-4. Leave out wording, formatting, praise, extra features and anything that would merely be nice to have.
+5. Leave out wording, formatting, praise, extra features and anything that would merely be nice to have.
 
 ## The whole specification
 
