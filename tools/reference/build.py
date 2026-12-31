@@ -9,7 +9,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from cases import all_cases, failing, history, june, june_corrected, messy, missing, november, october, other_file
+from cases import all_cases, failing, history, june, june_corrected, messy, missing, november, october, other_file, settled_with_lost_hours
 from compare import codes_without_mark, compare, prove
 from form import form
 from read import ROOT
@@ -32,7 +32,14 @@ def main(check: bool) -> int:
               "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_june": form(june("meter_failed"), **about_june),
               "form_june_corrected": form(june_corrected(), dt.date(2026, 7, 6), replaces=(june("heat_off"), 1, dt.date(2026, 6, 23)), **about_june),
-              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "31.50"), document=document, splits=split), "form_failed_16_days": form(failing(16), document=document, splits=split)}
+              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "40.00"), document=document, splits=split),
+              "form_supplier_heat_corrected": form(october()[1], dt.date(2026, 11, 24), replaces=(missing(dt.date(2026, 10, 8), "40.00"), 1, dt.date(2026, 11, 2)), splits=split),
+              "form_failed_10_days": form(failing(dt.date(2026, 10, 14)), **start),
+              "form_failed_10_days_supplier": form(failing(dt.date(2026, 10, 14), supplier="26.40", typed="прибор снят в ремонт"), document=document, **start),
+              "form_failed_16_days": form(failing(dt.date(2026, 10, 8), supplier="41.00"), document=document, **start),
+              "form_november_lost_hours": form(settled_with_lost_hours()[0]),
+              "form_october_lost_hours": form(settled_with_lost_hours()[1], dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
+              "form_october_last_of_meter": form(october()[1], dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start)}
     files = {EXPECTED / f"{name}.json": json.dumps(value, ensure_ascii=False, indent=1) + "\n" for name, value in cases.items()}
     files[EXPECTED / "history.csv"] = history()
     files[EXPECTED / "export_messy.csv"] = messy()

@@ -114,7 +114,7 @@ Whoever runs the server can reach the database. So no text promises that nobody 
 
 D-29. Another company takes over a building, and its history goes along.
 
-1. **It moves on the first day of its earliest open period.** Every period before that is closed, for all its metering points. For another day somebody first [splits the period](modules/periods/dates.md#moving-an-end-and-splitting) there.
+1. **It moves on the first day of its earliest open period.** Every period before that is closed, for all its metering points. For another day somebody first [splits the period](hard-months.md#which-days-a-period-has) there.
 2. An administrator of both organisations moves it at once. Otherwise an administrator of the old one offers it to an email address, and an administrator of the new one accepts. The answer to an offer is the same whether or not the address is known. Before accepting, one sees the address, the meters, the first day and who offers, no readings.
 3. An offer ends when it is accepted or withdrawn, or when its first day no longer fits because another period was closed.
 4. It is refused, with the reason, if the new organisation has the address or a serial number already, or no room in its subscription. Then nothing has moved.
@@ -128,7 +128,7 @@ D-29. Another company takes over a building, and its history goes along.
 | 24 October 2026 | reads October with 48.00 Gcal | opens November at 194.22 and has the line of +0.09 for October (D-41) |
 | 11 October 2026, after a split | hands in 6 to 10 October, 14.51 Gcal | hands in 11 to 23 October, 33.49 Gcal |
 
-**Built last, and after an ADR:** [ADR-0007](../adr/0007-users-and-organisations.md#consequences) only names a way to give rows another organisation, which would take them from the old one. Moving within a month also waits for `hard-months`, the room in the subscription for `paying-and-leaving`.
+**Built last, and after an ADR:** [ADR-0007](../adr/0007-users-and-organisations.md#consequences) only names a way to give rows another organisation, which would take them from the old one. The room in the subscription for `paying-and-leaving`.
 
 ## Must never happen
 

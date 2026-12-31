@@ -24,7 +24,7 @@ What holds on every page is in [Working pages](../working-pages.md).
   - old journals: upload, list, download;
   - history.
 - **Adding a building** is one page in three parts, saved one after another: the building with its closing day; the meter (may be skipped); supplier and contract data (may be skipped). The opening readings have a hint for people with an Excel journal: which cell each figure stands in, that the date is the last day of the old journal, and that its "tonnes" go into the fields for volume (E-06).
-- **Replacing or resetting:** first the question "Поставили другой прибор" or "Тот же прибор начал счёт заново", then dates and readings. Beside the form it shows what follows: the period that ends, the gap with its days, the new first period. "Отменить замену" takes one back that was a mistake, as long as [nothing rests on it](../modules/periods/closing.md#a-meter-that-is-replaced-or-reset).
+- **Replacing or resetting a meter, another closing day:** in [Hard months](../hard-months.md#the-pages).
 
 ## Organisation
 
@@ -61,13 +61,10 @@ Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), 
 
 | Action | Where | Label |
 | --- | --- | --- |
-| Move the end of a period, undo it; split, undo it | period, "Ещё" | "Перенести конец", "Вернуть конец"; "Разделить", "Соединить части" |
 | Take a typed value back | the day | "Убрать введённое" |
-| Change or take back the supplier's heat | period, totals, beside the figure | "Изменить", "Убрать" |
 | Take a mark back | period, beside the newest mark | "Снять отметку" |
 | Add a second metering point; rename or archive one | building, below and beside the points | "Добавить ввод"; "Переименовать", "В архив" |
 | Restore a building or point | its page, in the strip that says it is archived | "Вернуть из архива" |
-| Take a replacement back | building, line of time, beside the newest replacement | "Отменить замену" |
 | Hide an old journal | building, in the list | "Скрыть" |
 | Stop covering an organisation | subscription, beside its name | "Больше не оплачивать" |
 | Swap kept and locked units | subscription, while it is [possible](../modules/accounts/subscription.md#renewing-for-fewer-units) | "Выбрать, что оставить" |

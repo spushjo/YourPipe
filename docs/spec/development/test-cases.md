@@ -24,7 +24,8 @@ Choices without a source are mine.
 | `october_remade.json`, `november_after_remade.json` | the same if October was not handed over and is closed anew |
 | `october_corrected.json`, `november_after_corrected.json` | the same if the later file has another value for 21 October (made up) |
 | `october_gap_inside.json` | a gap with full days on both sides |
-| `june_heat_off.json`, `june_meter_failed.json`, `june_corrected.json`, `exactly_15_days.json`, `over_15_days.json`, `failed_15_days.json`, `failed_16_days.json` | further periods, day by day |
+| `june_*.json`, `september_*.json`, `failed_*.json`, `exactly_15_days.json`, `over_15_days.json`, `*_lost_hours.json` | [hard months](../hard-months.md), day by day. `waits_for_supplier_heat` names the figure a period can't be closed without |
+| `heat_jumps.json` | the days on which the page [offers to split](../hard-months.md#which-days-a-period-has) |
 | `form_*.json` | what stands in the cells and on the second sheet ([which journal](../printed-journal.md#the-form)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
@@ -44,7 +45,7 @@ The names inside the files are the reference's own. A test compares through one 
 4. Upload `history.csv`. All its days are taken and no check asks.
 5. Name `heat_off` for every day that needs a cause, and close the 13 periods in their order. The figures equal `journals.json`.
 
-That needs `hard-months`. Until then, and for every test of the month, `world.October` starts as [the journey](../month.md#the-journey) does: opening readings of 5 October 2026, then `history.csv` on 24 October. Then comes `docs/discovery/sources/one_input_example1.csv` on 23 November.
+That needs [hard months](../hard-months.md). Until then, and for every test of the month, `world.October` starts as [the journey](../month.md#the-journey) does: opening readings of 5 October 2026, then `history.csv` on 24 October. Then comes `docs/discovery/sources/one_input_example1.csv` on 23 November.
 
 ## Cases from the real files
 
@@ -64,13 +65,15 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | June 2026 with each cause | `june_heat_off.json`, `june_meter_failed.json`; seven idle days are in no mean, and none feeds an estimate |
 | June sent with the wrong cause, then the causes and one day corrected by hand | `june_corrected.json`, `form_june_corrected.json` |
 | 15 and 16 days without readings | `exactly_15_days.json`, `over_15_days.json` |
-| 15 and 16 days of a failed meter | `failed_15_days.json`, `failed_16_days.json` |
+| The meter fails for 360 and for 384 hours; for 192 hours on 16 days | `failed_15_days.json`, `failed_16_days.json`, which waits for the supplier's figure, `failed_16_half_days.json` |
+| It fails on 14 October, with and without the supplier's figure; the file ends on the 21st and it ran again | `failed_10_days.json`, `failed_10_days_supplier.json`, `failed_then_unread.json` |
+| An estimated day turns out to have lost 14 hours, with each cause | `november_lost_hours.json`; `october_lost_hours.json`, `november_after_lost_hours.json` |
 | All 13 periods | `journals.json`, every value of every day |
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
 | A water meter with running totals | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
 | `water.json` |
-| The closing day changes from 23 to 28 while nothing is closed and October is split | the [example](../modules/periods/dates.md#making-periods-anew): the first part keeps its id, the second is void, its messages are gone, and no mail goes twice for the same day |
+| The closing day changes from 23 to 28 while nothing is closed and October is split | opening readings of 23 September 2026, split on 6 October. The part from 24 September stays the same period and ends on the 28th; the other is gone with its messages; the next is 29 September to 28 October ([rule](../hard-months.md#which-days-a-period-has)). No mail goes twice for the same day |
 | The page offers a consent or offer that was replaced meanwhile | `accounts.text_changed`, nothing stored, and the right version after the second try |
 | `SIGN_UP` holds addresses | another address gets `accounts.not_open` and no mail, an invited one gets in; with `open` and a draft in production the program doesn't start |
 
@@ -100,11 +103,11 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 
 | Capability | Journey ends when |
 | --- | --- |
-| C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, has replaced the meter, and has archived the building and brought it back |
+| C-01, C-03, C-04 | a stranger has signed up, created an organisation, a building and a meter, has signed in again with a new password, and has archived the building and brought it back |
 | [letting in and out](../access.md#letting-a-colleague-in-and-out) | an invited keeper has uploaded a file, is removed, and their next click asks them to sign in or shows nothing of the organisation |
 | C-05, C-06 | five files are dropped: two accepted, one repeated, one of an unknown meter that is solved by adding it, one unreadable |
 | typing and origins ([a day](../month.md#a-day)) | a day is corrected by hand, a file disagrees, the keeper chooses, and the day's panel names every origin |
-| C-09, C-11, C-12 | June 2026 from the reset to its journal, once with each cause; October with 16 missing days and the supplier's heat |
+| [hard months](../hard-months.md#good-when) | June 2026 from the reset to its journal, once with each cause; October with a broken meter, and with 16 missing days and the supplier's figure |
 | October ([the journey](../month.md#the-journey)) | October 2026 is closed, both files are downloaded, and the journal is marked as sent |
 | November | its file arrives, October stays as it is, November is closed with the line; and once with a corrected October |
 | C-17 | 300 buildings: the groups, the search, closing three at once |

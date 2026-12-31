@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Six are written. The ones in folders still hold what the other seven areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Seven are written. The ones in folders still hold what the other six areas need, and shrink with each.
 
 ## The problem
 
@@ -41,12 +41,12 @@ A feature needs its area and what that links to; every feature reads [What alway
 | Area | What it is about | Until it is written |
 | --- | --- | --- |
 | **[A month](month.md)** | A keeper takes one building from the meter's file to the sent journal, and the next month settles what was estimated. | **written** |
-| **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. What `hard-months` adds is not in it yet. | **written** |
+| **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. | **written** |
 | **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. | **written** |
 | **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. | **written** |
 | **[Access](access.md)** | Who may see and do what, signing in, support's view and its trace, the record of changes, a building that changes hands. Beside it, [No administrator](no-administrator.md): how a company gets a new one when the only one is gone. Before a second organisation has data here. | **written** |
 | **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. | **written** |
-| `hard-months` | The meter stood still, was replaced or reset, or was missing for more than 15 days. A period that is moved or split. | [Lost hours, the supplier's heat](modules/periods/calculation.md) · [First and last day](modules/periods/dates.md) · [Replaced meters, more reasons to correct](modules/periods/closing.md) |
+| **[Hard months](hard-months.md)** | The meter stood still, failed, was replaced or reset, or more than 15 days were not read. Which days a period has, moving its end, splitting it. | **written** |
 | `new-meter` | A second meter model or journal form without a release; meters read by hand; open systems. | [Files](modules/ingestion/files.md) · [Device profiles](modules/ingestion/device-profiles.md) · [Journal templates](modules/journals/templates.md) · [Quantities](system/data.md) |
 | `many-buildings` | The round of someone with 50 buildings: what needs them first, many files at once, what the product tells them unasked. | [The month](interface/month.md) · [Messages and mail](modules/accounts/messages.md) |
 | `first-day` | From sign-up to the first journal: organisation, buildings, meters, contract data, old journals. | [Signing up, consent](modules/accounts/users.md) · [Organisations and buildings](modules/accounts/organisations.md) · [Meters](modules/metering/meters.md) · [Suppliers, contract data, old journals](modules/journals/making-and-sending.md) |
@@ -78,7 +78,7 @@ Decisions of the owner are in [decisions.md](../discovery/decisions.md), names i
 
 | Document | Settles |
 | --- | --- |
-| [Journeys](product/journeys.md) | three journeys that aren't written anew yet, step by step |
+| [Journeys](product/journeys.md) | two journeys that aren't written anew yet, step by step |
 | [Capabilities](product/capabilities.md) | what the first version can do beyond the month; how success is measured |
 
 ## System

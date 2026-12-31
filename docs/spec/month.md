@@ -84,7 +84,7 @@ All of it is shown at once, with its days and the way out.
 | a day that has no reading, and no [full day](numbers.md#days-without-readings) to estimate it from, is typed | D-16 |
 | the keeper has chosen, where a typed value and a file's differ, here or in the period before | D-31 |
 | every [check](numbers.md#checks) that asks is answered: right, with a note, or corrected. Also for days outside the period that the settlement or an estimate uses | our choice |
-| each day with more than 1 lost hour has a cause: `hard-months`. None in this journey | D-18 |
+| what [a hard month](hard-months.md) asks is answered: causes, the supplier's figure, days beside a standstill. None in this journey | D-18, D-16, D-42 |
 | a corrected journal for the period before is marked as sent | D-25 |
 | a returned journal of the period before is replaced | our choice |
 
@@ -207,7 +207,7 @@ Each part ends with something one can see and a file in `tools/reference/expecte
 
 | What | Where it comes |
 | --- | --- |
-| Causes of lost hours, a failed or replaced meter, more than 15 estimated days (D-16), an estimated day whose real reading lost hours | `hard-months` |
+| Lost hours, a failed or replaced meter, more than 15 missing days, splitting | [Hard months](hard-months.md) |
 | Several buildings or files at once, reminders | `many-buildings` |
 | Adding the building and the meter, verification dates (D-46), contract data, old journals | `first-day` |
 | XLS and XLSX, other models, open systems, meters read by hand, the second form | `new-meter` |
