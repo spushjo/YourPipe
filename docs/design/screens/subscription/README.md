@@ -1,6 +1,6 @@
 # Pictures: subscription
 
-What stands on them is specified in [Paying](../../../spec/paying-and-leaving.md#the-pages) and [Leaving](../../../spec/leaving.md#money-back); if the two differ, the text counts. Prices and sums are those of the reference; company, payer and addresses are made up. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [The subscription](../../../spec/customers/subscription.md#pages) and [Leaving](../../../spec/customers/leaving.md#money-back); if the two differ, the text counts. Prices and sums are those of the reference; company, payer and addresses are made up. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

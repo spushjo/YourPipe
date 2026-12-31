@@ -1,6 +1,6 @@
 # Pictures: files
 
-What a file has done is specified in [The month](../../../spec/month.md#what-a-file-has-done), the list in [Many files at once](../../../spec/many-buildings.md#many-files-at-once); if a picture differs, the text counts.
+What a file has done is specified in [A month](../../../spec/journal/month.md#what-a-file-has-done), the list in [Many files at once](../../../spec/journal/many-buildings.md#many-files-at-once); if a picture differs, the text counts.
 
 | Screen or state | Pictures |
 | --- | --- |

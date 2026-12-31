@@ -1,4 +1,4 @@
-"""The cases of docs/spec/new-meter.md: a second meter model, a meter read by hand, an open system, a supplier who wants days repeated. What is made up says so."""
+"""The cases of docs/spec/meters/models-and-forms.md: a second meter model, a meter read by hand, an open system, a supplier who wants days repeated. What is made up says so."""
 from __future__ import annotations
 
 import csv

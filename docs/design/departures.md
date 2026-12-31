@@ -21,7 +21,7 @@ What is not listed here is DTF's own, taken from its files and compared with it 
 | A round button that can't be used fades to half | DTF draws none; its other buttons do it this way |
 | Numbers in badges instead of a dot | a dot says by its colour alone that something waits, and not how much |
 
-The arrangement of the pages is decided in the documents of the [interface](../spec/README.md#interface), not by DTF:
+The arrangement of the pages is decided under "Pages" in the [specification](../spec/README.md#what-the-product-must-do), not by DTF:
 
 | What | Why |
 | --- | --- |

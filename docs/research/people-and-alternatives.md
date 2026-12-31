@@ -171,7 +171,7 @@ Confidence: low to medium; few voices, seven years old. Элдис advertises su
 **The time saved doesn't pay for us.**
 Source: the owner's estimate of 4 to 10 minutes a journal; the mean wage in Primorye, 108 800 ₽ in June 2026, as [reported by a regional site](https://kprim.ru/soczialno-ekonomicheskoe-polozhenie-primorya-v-yanvare-iyule/); our own sum with 164.4 hours a month.
 What it says: 44 to 110 ₽ of wages a journal, before the employer's contributions. For 50 buildings at 4 minutes that is 3 hours and 20 minutes a month.
-For us: our main measure of success is working time ([The launch](../spec/launch.md#whether-it-succeeds)). It says whether they stay, but not why they would pay. Nobody has timed the parts outside the four minutes: fetching the archive, signing, delivering, answering questions.
+For us: our main measure of success is working time ([The launch](../spec/operations/launch.md#whether-it-succeeds)). It says whether they stay, but not why they would pay. Nobody has timed the parts outside the four minutes: fetching the archive, signing, delivering, answering questions.
 Do: have the whole way timed once. Measure also what the keeper was saved from: days found, dates kept, returns avoided.
 Confidence: high for the sum, low for the four minutes, which nobody has measured.
 

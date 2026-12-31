@@ -1,92 +1,91 @@
 # The specification
 
-What the product is for, and what it must do. The documents directly in this folder are thirteen areas, cut by what a user gets done ([why](../research/spec-method.md)). Those in the folders say how we build. What none of them says is the builder's to choose, except a number, stored data, access, the contract between modules, law and money.
+What the product must do, and how it is built. This page is the way in: it says where to begin, what each document settles, and how to read one.
 
-## The problem
+## Where to begin
 
-In October 2026 one person makes the heat journal for a building in Vladivostok. They export the archive of the heat meter, paste it into a copy of last month's Excel sheet, type the opening readings from the old sheet, print the form, and have it signed for the heat supplier. That takes 4 minutes on average and up to 10, by the owner's estimate. The supplier bills by this paper, and the residents pay the bill.
+| You | Read, in this order |
+| --- | --- |
+| are new, or want to know what this is | [Overview](overview.md), then [A month](journal/month.md): the one journey everything else hangs on |
+| build a feature | [What always holds](invariants.md), the headings your feature names, [Data model](system/data-model.md) |
+| want the technical side | [Architecture](system/architecture.md), [Data model](system/data-model.md), [Requests](system/api.md), [Technical targets](system/targets.md), then [Repository](development/repository.md) |
+| draw or judge a page | [Working pages](pages/working-pages.md) or [Public site](pages/public-site.md), then "Pages" in the document of that topic |
+| check a number | [Numbers](numbers.md), then [Test cases](development/test-cases.md) |
+| run it | [Running the platform](operations/running.md), [Backups and recovery](operations/recovery.md) |
 
-The archive ends on 21 October, the period on the 23rd. So the last two rows are copies of the days before, and nothing on the paper says so. This is the rule, not a slip: 19 days in 13 sheets are such copies, with 7.0 % of all the heat reported ([evidence](../discovery/evidence.md#what-is-wrong-in-the-journal), E-01 and E-02). Means count empty rows as zero (E-03), two sheets open in the wrong month (E-04), and 184 hours in which the meter stood still are not mentioned (E-05).
+## What the product must do
 
-So residents can pay for heat that nobody measured. The managing company signs a paper it can't defend. The supplier can't see which numbers to question.
+### For everything
 
-## Who uses it
-
-| Who | Wants to be finished with | Fears |
+| Document | Settles | Rules |
 | --- | --- | --- |
-| **Journal keeper**, in a larger company for many buildings | every journal of the month, before the supplier's date | a mistake found by others, a file that doesn't load on the last day |
-| **Who signs** for the managing company; needs no login | one signature on a paper they can explain | answering for a number nobody can trace |
-| **Administrator** of an organisation | staff, buildings and payment in order, without thinking of them each month | someone who left still has access; a late payment stops the journals |
-| **Platform administrator**, who works for us | a new meter model or form set up without a developer | a profile that reads wrong numbers for everybody at once |
-| **Heat supplier**, who only receives the journal | a form they know, complete and in time | a made-up number, or a journal that changes after the bill |
+| [Overview](overview.md) | the problem, who uses it, the promise, what is left out | |
+| [What always holds](invariants.md) | what no feature may break: a repeat, two people at once, another organisation's data | `I`, `INV` |
+| [Numbers](numbers.md) | how readings become the figures residents pay by, and which readings can't be right | `NUM` |
 
-**Viewers** read and download (D-22). One user can belong to several organisations, with another role in each.
+### journal/: from the meter's file to the accepted journal
 
-## The promise
+| Document | Settles | Rules |
+| --- | --- | --- |
+| [A month](journal/month.md) | one building, from the file to the sent journal: missing days, closing, marks | `MONTH` |
+| [Corrections after sending](journal/corrections.md) | readings that come after the journal: a line in the next one, or a corrected journal | `CORR` |
+| [Hard months](journal/hard-months.md) | the meter stood still or failed, or more than 15 days were not read | `HARD` |
+| [The days of a period](journal/period-days.md) | closing day, moving an end, splitting, a meter that is replaced or reset | `DAYS` |
+| [Many buildings](journal/many-buildings.md) | the monthly round of someone with 50: many files, closing, printing and marking many | `MANY` |
+| [Messages and reminders](journal/notifications.md) | the mail of the morning, the reminder before the date | `MSG` |
+| [The printed journal](journal/printed-journal.md) | what the supplier reads, cell by cell, and what the two files must be | `FORM` |
+| [Comparison with the customer's journal](journal/comparison.md) | why our figures differ from the customer's old journal | |
 
-**From the meter's file to the finished journal in minutes, and every number on it can be explained.**
+### meters/: other devices, other forms
 
-When two good answers compete, these decide, the first before the second:
+| Document | Settles | Rules |
+| --- | --- | --- |
+| [Meter models and journal forms](meters/models-and-forms.md) | a second model or form without a release; one device with two inputs | `MODEL` |
+| [Kinds of metering](meters/kinds-of-metering.md) | open systems, running totals, meters read by hand | `KIND` |
 
-1. **An estimate is always recognisable, even if the journal looks worse.** It costs questions from a supplier who never knew that days were filled in.
-2. **What was sent never changes.** It costs a line in the next journal for an estimate that was off, and a second paper when a reading was.
-3. **Where a number depends on something the platform can't know, it asks a person and doesn't guess.** It costs a period that waits until somebody answers.
-4. **Every number leads back to its file and line, to the person who typed it, or to the rule that made it.** It costs a reason typed for each change by hand.
-5. **A new meter model, form or price is a setting, not a program.** It costs more building now, and an unusual format still needs a developer.
+### customers/: people, companies, buildings, money
 
-## The areas
+| Document | Settles | Rules |
+| --- | --- | --- |
+| [The first day](customers/first-day.md) | from sign-up to the first journal, and the forty-nine buildings after it | `START` |
+| [Buildings and meters](customers/buildings-and-meters.md) | correcting what was typed, verification, contract data, old journals, archiving | `BLDG` |
+| [Access](customers/access.md) | who may see and do what, support's view, the record of changes, a building that changes hands | `ACC` |
+| [Signing in](customers/signing-in.md) | passwords, links by mail, sessions, the second factor | `SIGN` |
+| [Getting a new administrator](customers/new-administrator.md) | what happens when the only one is gone | `ADMIN` |
+| [The subscription](customers/subscription.md) | what is counted, the trial, terms, what stops when nobody pays | `SUB` |
+| [Paying](customers/paying.md) | prices, card, renewal, invoice | `PAY` |
+| [Leaving](customers/leaving.md) | money back, taking everything out, closing, removing an account, what we keep about people | `LEAVE` |
 
-A feature needs its area and what that links to; every feature reads [What always holds](invariants.md).
+### pages/: what holds on every page
 
-| Area | What it is about |
-| --- | --- |
-| **[A month](month.md)** | A keeper takes one building from the meter's file to the sent journal, and the next month settles what was estimated. |
-| **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. Beside it, [the comparison](comparison.md): why our figures differ from the customer's old journal. |
-| **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. |
-| **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. |
-| **[Access](access.md)** | Who may see and do what, signing in, support's view and its trace, the record of changes, a building that changes hands. Beside it, [No administrator](no-administrator.md): how a company gets a new one when the only one is gone. Before a second organisation has data here. |
-| **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. |
-| **[Hard months](hard-months.md)** | The meter stood still, failed, was replaced or reset, or more than 15 days were not read. Which days a period has, moving its end, splitting it. |
-| **[Other meters and other forms](new-meter.md)** | A second meter model or journal form without a release; XLS and XLSX; one device with two inputs. Beside it, [Meters that count otherwise](other-meters.md): open systems, running totals, meters read by hand. |
-| **[Many buildings](many-buildings.md)** | The round of someone with 50 buildings: what needs them first, many files at once, closing, printing and marking many. Beside it, [What people are told unasked](told-unasked.md): messages, the mail of the morning, the reminder before the date. |
-| **[The first day](first-day.md)** | From sign-up to the first journal: account, consent and offer, organisation, the first building and the forty-nine after it. Beside it, [Buildings and meters](buildings-and-meters.md): correcting what was typed, verification dates, contract data, old journals, archiving. |
-| **[Paying](paying-and-leaving.md)** | Trial, subscription, card and invoice, renewal, and what stops when nobody pays. Beside it, [Leaving](leaving.md): money back, taking everything out, closing an organisation, removing an account, what we keep about people. |
-| **[Public site](public-site.md)** | The pages for people without an account: what they may claim, every address, figures and prices, how they are found. |
-| **[Operations](operations.md)** | Keeping it running: what makes a phone ring, releases, backups, the spare server, a leak. Beside it, [The installation](installation.md): the servers, files from outside, limits, headers, log, mail, settings. And [The launch](launch.md): what has to be true before real people come in, and whether it succeeds. |
+| Document | Settles | Rules |
+| --- | --- | --- |
+| [Working pages](pages/working-pages.md) | for signed-in people: figures and dates, wording, what is never lost, keyboard, phone, motion | `PAGE` |
+| [Public site](pages/public-site.md) | for everybody else: addresses, the first page, being found, look and weight | `SITE` |
+| [What the public pages say](pages/public-content.md) | what it may claim, the articles, where its figures come from | `CLAIM` |
 
-They are built in this order (D-50), all of them before the product opens (D-49).
+### operations/: keeping it running
 
-Decisions of the owner are in [decisions.md](../discovery/decisions.md), names in the [glossary](../discovery/glossary.md), reasons for the architecture in [docs/adr](../adr/README.md), pictures and components in [docs/design](../design/README.md). 
-## What it leaves out
+| Document | Settles | Rules |
+| --- | --- | --- |
+| [Running the platform](operations/running.md) | service targets, alarms, the list of the morning, releases, the daily check | `OPS` |
+| [Backups and recovery](operations/recovery.md) | backups, the rehearsal, a lost server, a leak | `REC` |
+| [The installation](operations/installation.md) | servers, files from outside, limits, headers, log, mail, settings | `INST` |
+| [The launch](operations/launch.md) | what has to be true before real people come in, and whether it succeeds | `LAUNCH` |
 
-| Left out | Prepared, so that it can be added without rebuilding? |
-| --- | --- |
-| Fetching readings from meters over a network | yes: what is fetched goes the way of an uploaded file. It is the first thing after launch (D-11) |
-| Water and electricity | yes: they can be stored and totalled; estimates, checks and forms for them are missing (D-13) |
-| Hourly archives | no: only files with one row per day are read |
-| Forms beyond the first two | yes: a form is a template (D-12) |
-| Sending to the supplier, electronic signatures | yes: people do both outside and record it (D-20) |
-| A login for the supplier | no: they could be invited as a viewer, but would see all buildings |
-| Calculating heat from weather and contract load | no: a person enters the supplier's figure (D-16) |
-| Reading numbers out of old journals | on purpose: their errors would come along (D-30) |
-| Dividing the heat among residents, or their bills | on purpose: the product ends with the accepted journal |
-| Reading a file on the public page without an account | yes ([why not now](public-site.md#not-here)) |
-| Other payment providers than T-Bank | yes: they share one payment part (D-27) |
+## How it is built
 
-## System
-
-How the parts of the program work together. Tables and requests are the builder's.
+### system/: how the parts work together
 
 | Document | Settles |
 | --- | --- |
-| [Architecture](system/architecture.md) | the modules and what belongs to which, the path of a request and of an event, who reacts to what, locks, adding a module |
+| [Architecture](system/architecture.md) | the modules and what belongs to which, the path of a request and of an event, locks |
+| [Data model](system/data-model.md) | the main records, how they hang together, what may never change, the states of a file, a period and a journal |
+| [Requests](system/api.md) | what every request shares, and the few whose behaviour is fixed |
+| [Technical targets](system/targets.md) | every speed, size and time we hold ourselves to, on one page |
 | [Architecture scenarios](system/scenarios.md) | the twelve situations by which the architecture was chosen, and is judged when it changes |
 
-## Interface
-
-What holds on all pages for signed-in people is in [Working pages](working-pages.md). What each has to show stands in its area, under "The pages".
-
-## Development
+### development/: how we work
 
 | Document | Settles |
 | --- | --- |
@@ -94,3 +93,38 @@ What holds on all pages for signed-in people is in [Working pages](working-pages
 | [Git and CI](development/git-and-ci.md) | branches, pull requests, checks |
 | [Testing](development/testing.md) | the kinds of tests, isolation, proving a screen |
 | [Test cases](development/test-cases.md) | expected numbers, the cases of every release, the test of each invariant, the journeys |
+
+## How to read a document
+
+Every document of what the product must do has the same parts in the same order, and leaves out those it doesn't need: **Purpose**, **Out of scope**, the rules by topic, **Must never happen**, **Pages**, **Good when**, **Build order**, **Open questions**.
+
+- **A numbered rule is binding**, such as `MONTH-10`. So is a table of rules, and so are the invariants (`I-04`). Examples, reasons and generated tables explain. A test, a review or a pull request names a rule by its number.
+- **must** and **must never** leave no choice, and so does a rule in the present tense. **should** is left only for a reason that stands in the pull request. **may** and **can** give the user or the builder a freedom.
+- **Must never happen** lists what is forbidden, also where no other rule mentions it.
+- **`D-NN`** is a decision of the owner, **`E-NN`** a finding in the customer's files, **`Q-NN`** a question somebody still has to answer. "Our choice" marks a rule without any other source: change it if you know better.
+- **`Status: waiting for Q-01`** means that the document can be built as it stands, on a default, and that an answer to Q-01 changes it. `settled` means that no numbered question touches it.
+- **What no document says is the builder's to choose**, except a number, stored data, access, the contract between modules, law and money. For those, ask.
+
+## The order of building
+
+All of it is built before the product opens (D-49), in this order (D-50). What stands in brackets is built with what stands before it.
+
+1. [A month](journal/month.md) ([Corrections after sending](journal/corrections.md))
+2. [Numbers](numbers.md)
+3. [The printed journal](journal/printed-journal.md)
+4. [What always holds](invariants.md)
+5. [Access](customers/access.md) ([Signing in](customers/signing-in.md), [Getting a new administrator](customers/new-administrator.md)), before a second organisation has data here
+6. [Working pages](pages/working-pages.md)
+7. [Hard months](journal/hard-months.md) ([The days of a period](journal/period-days.md))
+8. [Meter models and journal forms](meters/models-and-forms.md) ([Kinds of metering](meters/kinds-of-metering.md))
+9. [Many buildings](journal/many-buildings.md) ([Messages and reminders](journal/notifications.md))
+10. [The first day](customers/first-day.md) ([Buildings and meters](customers/buildings-and-meters.md))
+11. [The subscription](customers/subscription.md) ([Paying](customers/paying.md), [Leaving](customers/leaving.md))
+12. [Public site](pages/public-site.md) ([What the public pages say](pages/public-content.md))
+13. [Running the platform](operations/running.md) ([Backups and recovery](operations/recovery.md), [The installation](operations/installation.md), [The launch](operations/launch.md))
+
+## What stands elsewhere
+
+The owner's decisions are in [decisions.md](../discovery/decisions.md), what the customer's files show in [evidence.md](../discovery/evidence.md), open questions in [questions.md](../discovery/questions.md), names in the [glossary](../discovery/glossary.md), the reasons for the architecture in [docs/adr](../adr/README.md), pictures and components in [docs/design](../design/README.md), and why the specification looks like this in [spec-method.md](../research/spec-method.md).
+
+If two sources disagree, the first of these counts: decisions, ADRs, this specification, the design, the code. Whoever finds it says so.

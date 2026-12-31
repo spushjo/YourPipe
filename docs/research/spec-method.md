@@ -7,6 +7,30 @@ Written on 30 December 2026, before the rebuild of the specification. It answers
 - [What the sources say](#what-the-sources-say), and [where the evidence is thin](#where-the-evidence-is-thin)
 - [Verdicts](#verdicts) on all 62 documents
 - [What the checks expect](#what-the-checks-expect), step by step
+- [How large companies order theirs](#how-large-companies-order-theirs): added on 31 December 2026, and what we changed after it
+
+## How large companies order theirs
+
+Added on 31 December 2026. The owner found the specification hard to find one's way in, and too much about the product beside the technical side. So we looked at what large companies publish about their own. Where this section and the older text below differ, this one counts. The names of documents below are the old ones; the present ones are in `.claude/skills/spec/documents.md`.
+
+**No large company publishes a product specification of its own as an example.** What is public are technical design documents, change proposals and rules. So they show how to order and phrase, not how much to say about a user's job.
+
+| Who | What they do | Taken |
+| --- | --- | --- |
+| Google, [design docs](https://www.industrialempathy.com/posts/design-docs-at-google/), told by one who worked there | context, goals and **non-goals** first; no copied schemas or requests; 10 to 20 pages for a large project, 1 to 3 for a small one | "Out of scope" stands near the top; the data model has no columns; one page of design before a feature of high risk |
+| Google, [AIP-8](https://google.aip.dev/8) and [AIP-1](https://google.aip.dev/1) | one topic for each document, about two pages; must, should and may; the reasons apart from the rule; a state on each | split by topic; binding words; a status line |
+| Microsoft, [Open Specifications](https://learn.microsoft.com/en-us/openspecs/) | the same numbered parts in each document, which says of itself which parts are binding | one order for all, held by a check; the contents page says what is binding |
+| Microsoft, [engineering playbook](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/templates/feature-story-design-review/) | a short design for each feature before its code | `docs/backlog/design-template.md` |
+| Kubernetes, [enhancement proposals](https://github.com/kubernetes/enhancements/tree/master/keps) | a folder for each group of topics; goals and non-goals; how it fails | folders by topic; "When something goes wrong" in the template |
+| [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) | must and should only where a difference does harm | not every sentence became a rule |
+
+**Where ours was behind:** 21 documents in one folder, with names such as `told-unasked`; the parts in another order in each; rules, reasons and examples in one stream; nothing that shows the records, the states or the speeds in one place. The median of 14 AIPs is about 1 300 words, that of our documents was about 2 350; it is 1 700 now.
+
+**Where ours was ahead, and stays:** the numbers come from a script; each rule names the decision behind it; "Must never happen"; "Good when", which one can try.
+
+**Not taken.** Rows of approvers and tables of changes: Git and the pull request hold both. A section on alternatives in each document: the ADRs have them. A copy of the database and of all requests: the code holds them exactly.
+
+**Numbered rules after all.** [Below](#what-we-left-out) we refused numbered requirements, because numbers invite completeness for its own sake. What we took now is the address, not the count: a test or a review can say `MONTH-10` instead of quoting a sentence. Nothing counts them, and no feature has to cover them one by one. If rules begin to appear only to have a number, this was a mistake.
 
 ## One example, before and after
 

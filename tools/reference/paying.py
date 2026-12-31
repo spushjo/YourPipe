@@ -1,4 +1,4 @@
-"""The rules of docs/spec/paying-and-leaving.md: when a trial and a subscription end, from which day to which a term runs, what is charged and given back, and which INN is one."""
+"""The rules of docs/spec/customers/paying.md: when a trial and a subscription end, from which day to which a term runs, what is charged and given back, and which INN is one."""
 from __future__ import annotations
 
 import calendar

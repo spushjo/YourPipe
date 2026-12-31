@@ -1,4 +1,4 @@
-"""The rules of docs/spec/working-pages.md for figures and dates: what a field makes of what is typed, and how a page writes a value. All cases are made up."""
+"""The rules of docs/spec/pages/working-pages.md for figures and dates: what a field makes of what is typed, and how a page writes a value. All cases are made up."""
 from __future__ import annotations
 
 import datetime as dt

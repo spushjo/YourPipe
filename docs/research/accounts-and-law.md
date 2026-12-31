@@ -20,13 +20,13 @@ Points 1 to 3 touch D-27, D-28 and D-36, so the owner decides them.
 
 | Our text | Verdict |
 | --- | --- |
-| Consent has to stand apart from every other text ([First day](../spec/first-day.md#what-one-agrees-to)) | right, article 9 |
+| Consent has to stand apart from every other text ([First day](../spec/customers/first-day.md#consent-and-offer)) | right, article 9 |
 | An account needs a consent (I-17) | [perhaps not](#consent-or-contract): a contract is a basis of its own |
 | Removing the account withdraws the consent, and everything is gone at once | the period is right, [the proof is missing](#deleting-has-to-be-proven) |
 | The name stays in the organisation's records | [fits](#the-company-is-the-operator-we-act-for-it) if the company instructs us |
-| 24 and 72 hours for a leak ([Operations](../spec/operations.md#data-was-shown-to-somebody-else)) | right, but [two addressees are missing](#a-leak-has-four-addressees) |
+| 24 and 72 hours for a leak ([Backups and recovery](../spec/operations/recovery.md#when-data-has-leaked)) | right, but [two addressees are missing](#a-leak-has-four-addressees) |
 | Payments are kept for 5 years after the payment | [too short](#payments-are-kept-until-the-end-of-the-fifth-year) |
-| One receipt, made from `Init` (our old text on [paying](../spec/paying-and-leaving.md#paying-by-card)) | [probably incomplete](#a-prepaid-term-needs-a-second-receipt) |
+| One receipt, made from `Init` (our old text on [paying](../spec/customers/paying.md#paying-by-card)) | [probably incomplete](#a-prepaid-term-needs-a-second-receipt) |
 | "Продлевать автоматически" is ticked at first | [avoid](#renewal-has-to-be-chosen) |
 | The password rules and the figures for Argon2id | the figures are [OWASP's minimum](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html); a check against common passwords is missing |
 
@@ -93,7 +93,7 @@ Confidence: medium. The order itself was not read, and a [letter of the centre](
 **The notice to Roskomnadzor comes before the first real name, not before the launch.**
 Source: 152-FZ, [article 22](https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/) and [article 18.1](https://www.consultant.ru/document/cons_doc_LAW_61801/eeeebe22bf738fd65bb66b95cc278911ae2525ee/); article 13.11, part 10.
 What it says: the notice goes in before processing begins; changes follow by the 15th of the next month. A company also names a responsible person, writes its internal rules, and assesses the harm a breach could do. No or a late notice costs 100 000 to 300 000 ₽.
-For us: a keeper who tries the product before launch is already a real person. Our old list had the notice, but not the rest; [the new one](../spec/launch.md#before-the-first-real-person) has both.
+For us: a keeper who tries the product before launch is already a real person. Our old list had the notice, but not the rest; [the new one](../spec/operations/launch.md#before-the-first-real-person) has both.
 Do: add to the list: the responsible person, the internal rules, the assessment of harm, the level of protection with its threats, the list of who may see the data, and the contracts with hosting, backup and mail. Tie it to the first real person.
 Confidence: high.
 
@@ -212,10 +212,10 @@ For us: we hold no card numbers and few personal data. The damage we fear is a s
 | --- | --- |
 | Isolation between tenants, held by the database, with a role that can't bypass it, set for one transaction, tested by breaking it (V8.4.1; tenants, 2) | [ADR-0007](../adr/0007-users-and-organisations.md), I-01 |
 | Work in the background keeps its organisation (tenants, 5) | [ADR-0007](../adr/0007-users-and-organisations.md) |
-| Membership is read with each request, so a removed member is out at once (V7.4.2) | [Access](../spec/access.md#letting-a-colleague-in-and-out) |
-| Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [Access](../spec/access.md#signing-in) |
-| Changing the email needs the password (V7.5.1) | [Access](../spec/access.md#signing-in) |
-| Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/installation.md#files-from-outside) |
+| Membership is read with each request, so a removed member is out at once (V7.4.2) | [Access](../spec/customers/access.md#members-and-invitations) |
+| Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [Signing in](../spec/customers/signing-in.md#signing-in) |
+| Changing the email needs the password (V7.5.1) | [Signing in](../spec/customers/signing-in.md#signing-in) |
+| Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/operations/installation.md#files-from-outside) |
 | Answers of the API aren't cached (V14.3.2) | [Architecture](../spec/system/architecture.md#the-path-of-a-request) |
 
 Carry these over into the new areas word for word; they were hard to get right.

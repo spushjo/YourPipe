@@ -1,6 +1,6 @@
 # Pictures: organisation
 
-What stands on them is specified in [Access](../../../spec/access.md#the-pages), [No administrator](../../../spec/no-administrator.md#the-pages), [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Access](../../../spec/customers/access.md#pages), [Getting a new administrator](../../../spec/customers/new-administrator.md#pages), [Buildings and meters](../../../spec/customers/buildings-and-meters.md#pages) and [Leaving](../../../spec/customers/leaving.md#pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

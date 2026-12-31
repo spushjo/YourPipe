@@ -1,4 +1,4 @@
-"""The rules of docs/spec/numbers.md, docs/spec/hard-months.md and docs/spec/new-meter.md, written a second time and independently, so that the product can be checked against them."""
+"""The rules of docs/spec/numbers.md, docs/spec/journal/hard-months.md and docs/spec/meters/models-and-forms.md, written a second time and independently, so that the product can be checked against them."""
 from __future__ import annotations
 
 import datetime as dt

@@ -1,4 +1,4 @@
-"""The rules of docs/spec/many-buildings.md: which group a period is in, what an upload leaves missing, which of two files counts, and on which mornings a mail names a journal. All cases are made up."""
+"""The rules of docs/spec/journal/many-buildings.md: which group a period is in, what an upload leaves missing, which of two files counts, and on which mornings a mail names a journal. All cases are made up."""
 from __future__ import annotations
 
 import datetime as dt

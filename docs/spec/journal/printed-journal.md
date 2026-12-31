@@ -2,10 +2,15 @@
 
 Summary: what the supplier reads: the sample's form cell by cell, the words that mark a day, the second sheet, and what the Excel and PDF files must be.
 Read this when: you make, change or check anything that is printed.
+Status: waiting for Q-05, Q-06, Q-21, Q-24
 
-**Who reads it.** The supplier's inspector, who checks the dates, the running totals and the difference between the pipes, often with a calculator, and signs. Then somebody bills by it. They never see the platform, so the paper has to explain itself. There is [no national form](../research/metering-rules.md#what-suppliers-ask-for); this one is the sample's.
+## Purpose
 
-The journal computes nothing: every figure is one that was frozen when the period was closed. "Our choice" marks a rule that has no other source.
+**The problem.** On the old paper copied days look like readings, cubic metres stand in the columns for tonnes, and lost hours are printed as 0 (E-01, E-06, E-05). Whoever signs it can't explain it, and the supplier can't see what to question.
+
+**Who reads it.** The supplier's inspector, who checks the dates, the running totals and the difference between the pipes, often with a calculator, and signs. Then somebody bills by it. They never see the platform, so the paper has to explain itself. There is [no national form](../../research/metering-rules.md#what-suppliers-ask-for); this one is the sample's.
+
+The journal must compute nothing: every figure is one that was frozen when the period was closed.
 
 ## The form
 
@@ -29,19 +34,19 @@ Sheet `10.26 2` of `docs/discovery/sources/journal_reports_example.xlsx`, cells 
 | M; N, O, P | V1 − V2; t1, t2, dt | the same |
 | T | heat | the same |
 | B49 and E, F, I to L, T of row 49 | `ИТОГО:` and the sums of the days | I and J are 0 |
-| M49 to P49 | [means](numbers.md#sums-and-means) | means that count empty rows (E-03) |
-| B50 and E, I to L, T of row 50 | `Перерасчёт за октябрь 2026:` and the [settlement](numbers.md#settling-an-estimate) with its sign; for several months `Перерасчёт за прошлые периоды:` and their sum. Without one the row is empty | nothing |
+| M49 to P49 | [means](../numbers.md#sums-and-means) | means that count empty rows (E-03) |
+| B50 and E, I to L, T of row 50 | `Перерасчёт за октябрь 2026:` and the [settlement](../numbers.md#settling-an-estimate) with its sign; for several months `Перерасчёт за прошлые периоды:` and their sum. Without one the row is empty | nothing |
 | B51 (merged to M51) | `Есть пояснения, см. лист 2`, if there is a second sheet | nothing |
 | C52, F53, K53, C55, G56, K56 | the lines for both signatures | the same |
 | R52, T55 | the quotation of point 61 with its formula; the correction for lost hours, 0 without one | the same, always 0 |
 | R57, T57 | `Рассчитано поставщиком, Гкал` and [the figure](hard-months.md#the-suppliers-figure), the sum if there are two; otherwise empty | nothing |
-| R58, T58 | `Тепло за период всего, Гкал` and the [heat of the period](numbers.md#running-totals-and-the-heat-of-the-period) | nothing |
+| R58, T58 | `Тепло за период всего, Гкал` and the [heat of the period](../numbers.md#running-totals-and-the-heat-of-the-period) | nothing |
 
-- **The paper adds up.** Rows 49 and 50 together give row 11, and row 9 plus row 11 gives row 10, in every column. [November](month.md#the-journey) shows it. T58 is T49, T50, T55 and T57 together. That is why the settlement stands under the sum and not only on the second sheet (D-41, a default until a supplier answers Q-24; the place is our choice).
-- **What nobody measured stays empty**, where the sample prints 0: Ти, ДС, V3, М3, t3, Qг and their boxes, and Qот in rows 9 to 11. A 0 would say that somebody measured it.
-- **Volume and mass both stand there**, each under its own unit (D-19, a default until a supplier objects, Q-06).
-- Empty contract data leave an empty place and stop nothing (D-20, a default until a supplier answers).
-- Numbers have 2 decimals, days are `ДД.ММ.ГГГГ`. At most 34 days; unused rows stay empty.
+- `FORM-01` **The paper must add up.** Rows 49 and 50 together give row 11, and row 9 plus row 11 gives row 10, in every column. [November](month.md#the-journey) shows it. T58 is T49, T50, T55 and T57 together. That is why the settlement stands under the sum and not only on the second sheet (D-41, a default until a supplier answers Q-24; the place is our choice).
+- `FORM-02` **What nobody measured must stay empty**, where the sample prints 0: Ти, ДС, V3, М3, t3, Qг and their boxes, and Qот in rows 9 to 11. A 0 would say that somebody measured it.
+- `FORM-03` **Volume and mass must both stand there**, each under its own unit (D-19, a default until a supplier objects, Q-06).
+- `FORM-04` Empty contract data must leave an empty place and stop nothing (D-20, a default until a supplier answers).
+- `FORM-05` Numbers must have 2 decimals, and days are `ДД.ММ.ГГГГ`. At most 34 days; unused rows stay empty.
 
 ## Marks
 
@@ -51,7 +56,7 @@ Column G, headed НС. The sample prints 0 there on all days, also where the arc
 | --- | --- |
 | estimated | `расчёт` (D-02) |
 | typed | `вручную` (D-31) |
-| its share of a sum the meter counted | `распределено` ([D-43, D-47](other-meters.md#what-running-totals-are-good-for)); temperatures empty |
+| its share of a sum the meter counted | `распределено` ([D-43, D-47](../meters/kinds-of-metering.md#spreading-a-gap-with-running-totals)); temperatures empty |
 | without readings and not estimated | `нет данных`; its cells are empty, not 0 |
 | more than 1 hour lost: heat was off; the meter failed | `отключено`; `отказ` (D-18, a default until a supplier answers Q-05) |
 
@@ -81,10 +86,10 @@ Two marks are joined by a comma: a day of which a keeper said that the meter did
 
 Against the last journal of the period that was sent: only what is printed otherwise, each on its own line, in this order.
 
-1. `Последний день периода: 23.10.2026 → 20.10.2026.` Days that left the period have no line.
-2. The days: `22.10.2026 (расчёт → показания): Q 2,75 → 2,78 Гкал; V1 294,83 → 271,90 м³; …`. The words in brackets only if the day's origin changed. If nothing else did, `значения те же` follows. Another cause of lost hours has a line after its day.
-3. The sums, which are rows 9, 10 and 11 of the paper, so `За период` includes the settlement. Then the line for the earlier month, the correction for lost hours, the supplier's heat, and the heat of the period.
-4. `Показания за период не изменились.` if there is none of these, as after a journal that was returned for its contract data.
+- `FORM-06` `Последний день периода: 23.10.2026 → 20.10.2026.` Days that left the period have no line.
+- `FORM-07` The days: `22.10.2026 (расчёт → показания): Q 2,75 → 2,78 Гкал; V1 294,83 → 271,90 м³; …`. The words in brackets only if the day's origin changed. If nothing else did, `значения те же` follows. Another cause of lost hours has a line after its day.
+- `FORM-08` The sums, which are rows 9, 10 and 11 of the paper, so `За период` includes the settlement. Then the line for the earlier month, the correction for lost hours, the supplier's heat, and the heat of the period.
+- `FORM-09` `Показания за период не изменились.` if there is none of these, as after a journal that was returned for its contract data.
 
 A line names its quantities in the order Q, V1, V2, М1, М2, t1, t2, Тш, Тн. V1 − V2, dt and the means are left out, because they follow from the others (our choice).
 
@@ -102,19 +107,13 @@ November was sent with the line for October, and then October is corrected (made
 
 ## The files
 
-- **Excel and PDF of every journal** (D-12, D-20), made together from one filled workbook ([ADR-0009](../adr/0009-pdf-from-the-excel-file.md)), so that they can't differ. The form is one A4 page, the explanations follow on their own.
-- Cells hold values, not formulas: the file is what was signed. Numbers are numbers and days are dates, so that the supplier can add them up.
-- The workbook is **built from an empty file**, not from an old journal. Deleted sheets leave their texts inside, and each sheet of the sample carries eight days of another table (E-09): somebody else's data would be sent along.
-- Dates need the explicit format `DD.MM.YYYY`, numbers `[$-419]0.00`, because the PDF is made on a system that isn't Russian. Excel's own short date came out as `10/5/2026`, and a plain `0.00` as `2.76`, beside `2,75` on the second sheet.
-- No person's name in the file's properties.
-- Name: `Журнал ул. Барбюса 18 2026-10 (06.10–23.10) 19503113.pdf`: address, month, days, meter; a corrected one ends in ` исправленный 1`.
-- The form is a template with values put into it, not a page drawn in code, because a second form follows (D-12). What a template can say is in [A second form](new-meter.md#a-second-form).
-
-## Good when
-
-- The supplier's inspector, with the paper and a calculator, gets every sum, and answers from the second sheet alone why November is more than the sum of its days.
-- Somebody who has never seen the platform points at the estimated days on a black and white copy.
-- The supplier who knows the old form finds every figure at its old place.
+- `FORM-10` **Excel and PDF of every journal** (D-12, D-20), made together from one filled workbook ([ADR-0009](../../adr/0009-pdf-from-the-excel-file.md)), so that they can't differ. The form is one A4 page, the explanations follow on their own.
+- `FORM-11` Cells must hold values, not formulas: the file is what was signed. Numbers are numbers and days are dates, so that the supplier can add them up.
+- `FORM-12` The workbook must be **built from an empty file**, not from an old journal. Deleted sheets leave their texts inside, and each sheet of the sample carries eight days of another table (E-09): somebody else's data would be sent along.
+- `FORM-13` Dates must have the explicit format `DD.MM.YYYY`, numbers `[$-419]0.00`, because the PDF is made on a system that isn't Russian. Excel's own short date came out as `10/5/2026`, and a plain `0.00` as `2.76`, beside `2,75` on the second sheet.
+- `FORM-14` No person's name may stand in the file's properties.
+- `FORM-15` Name: `Журнал ул. Барбюса 18 2026-10 (06.10–23.10) 19503113.pdf`: address, month, days, meter; a corrected one ends in ` исправленный 1`.
+- `FORM-16` The form must be a template with values put into it, not a page drawn in code, because a second form follows (D-12). What a template can say is in [A second form](../meters/models-and-forms.md#a-second-form).
 
 ## What a test compares
 
@@ -129,13 +128,19 @@ Every cell of B1 to U58 and every line of the second sheet, with `tools/referenc
 | `form_june.json`, `form_june_corrected.json` | June with a failed meter and a moved end; then with a typed day, after it was sent with the other cause |
 | `form_failed_10_days.json`, `form_failed_10_days_supplier.json`, `form_failed_16_days.json` | a broken meter: by the formula; typed, with the supplier's figure; above 360 hours |
 | `form_supplier_heat.json`, `form_supplier_heat_corrected.json` | 16 days not read; their readings come later |
-| `form_second_model.json`, `form_hot_water.json` | [a second model](new-meter.md#good-when): spread days, recorded masses, a constant; hot water with weighted means |
+| `form_second_model.json`, `form_hot_water.json` | [a second model](../meters/models-and-forms.md#good-when): spread days, recorded masses, a constant; hot water with weighted means |
 | `form_read_by_hand.json` | the second part of a split month, read by hand |
 | `form_october_repeated.json` | October for a supplier who wants days repeated |
 | `form_november_lost_hours.json`, `form_october_lost_hours.json` | an estimated day that turns out to have lost hours, with each cause |
 
 They hold numbers, dates, marks and lines. Texts such as the address come from the test itself. The look is compared with the sample's sheet; allowed differences are those of this document.
 
-## Not known
+## Good when
+
+- The supplier's inspector, with the paper and a calculator, gets every sum, and answers from the second sheet alone why November is more than the sum of its days.
+- Somebody who has never seen the platform points at the estimated days on a black and white copy.
+- The supplier who knows the old form finds every figure at its old place.
+
+## Open questions
 
 - What this supplier says to the settlement line, the tonnes that suddenly are tonnes, and the plain means: Q-24, Q-06, Q-21.

@@ -3,7 +3,7 @@
 Summary: every motion of the product with its time and curve, the boards on which it can be played, and what is made up on them.
 Read this when: you build something that moves and want to see it first.
 
-What motion is for, and what must never move, is in [Working pages](../spec/working-pages.md#motion). On the page [Motion](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-motion) of the design it can be played on the approved screens. Press the small triangle above a board, and the board reacts to clicks; then "Play" inside it runs the whole scene, "5× slower" shows how it is made, and most of what one would click there can be clicked. Nothing starts by itself. There are no pictures of these boards here, because a still picture shows nothing of them.
+What motion is for, and what must never move, is in [Working pages](../spec/pages/working-pages.md#motion). On the page [Motion](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#page-motion) of the design it can be played on the approved screens. Press the small triangle above a board, and the board reacts to clicks; then "Play" inside it runs the whole scene, "5× slower" shows how it is made, and most of what one would click there can be clicked. Nothing starts by itself. There are no pictures of these boards here, because a still picture shows nothing of them.
 
 | Board | Plays |
 | --- | --- |
@@ -69,7 +69,7 @@ The owner found an early version clunky and distracting (28 December 2026). Henc
 1. **By itself only one thing moves, once:** the archives of scene 1 are read when the page opens. Nothing is bound to scrolling, and nothing appears because one scrolls.
 2. **Everything else answers a press**, and only what was asked for changes.
 3. **Straight, short and flat.** Nothing turns, bounces or flies.
-4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [the product](../spec/working-pages.md#motion). The label of a button changes without motion.
+4. **Numbers and text stand still.** They fade in at their place, and no digit runs, as in [the product](../spec/pages/working-pages.md#motion). The label of a button changes without motion.
 5. **What changes keeps its room:** the button of scene 1 is as wide as its longest label, both cards of scene 2 as high as the highest step, whichever is open, and the table keeps its columns while the panel stands beside it.
 
 | Name | What one sees | ms | Curve | Where |

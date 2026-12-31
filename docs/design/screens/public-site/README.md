@@ -1,6 +1,6 @@
 # Pictures: public pages
 
-What they have to do and may claim is in [Public site](../../../spec/public-site.md); if a picture differs, the text counts. Drawn again on 31 December 2026 after the text had changed: trial, price, seller, the last days, step 4. Whole pages are 2 200 to 11 000 pixels high: cut out the part you need, or the text can't be read.
+What they have to do and may claim is in [Public site](../../../spec/pages/public-site.md); if a picture differs, the text counts. Drawn again on 31 December 2026 after the text had changed: trial, price, seller, the last days, step 4. Whole pages are 2 200 to 11 000 pixels high: cut out the part you need, or the text can't be read.
 
 All can be played in the design: the [first page](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-Home), [prices](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PagePrices), [an article](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageArticle), [the guide](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageGuide), [a legal text](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageLegal), and the first page [on a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-HomePhone). "Play" in the dark bar switches the motion on where the computer has it switched off, and the design remembers it. The bar belongs to the design, not to the site. The key Escape leaves the playing there, so close the journal with its cross.
 
@@ -31,6 +31,6 @@ The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1
 
 - The month, 24.10 to 23.11.2026, of ул. Садовая, 12: organisation, building, serial number, person, telephone, file and all readings, also on the journal. Totals, masses, estimated days and the difference in December are those of `tools/reference/expected/site.json`.
 - The five other buildings of scene 1 with their heat, the files of step 1, the three rows of step 2, the 120 buildings of the first card with their groups, and the people. Above the window stands "Дома и числа выдуманы".
-- The prices are not made up: 150 ₽ a month and 1 530 ₽ a year for a building (D-28). The page gets them [from the server](../../../spec/public-site.md#prices-on-a-page).
+- The prices are not made up: 150 ₽ a month and 1 530 ₽ a year for a building (D-28). The page gets them [from the server](../../../spec/pages/public-content.md#prices-on-a-page).
 - The seller, a sole trader, and its numbers are placeholders. So are the dates of the offer and of the article, and the words of the offer: a lawyer writes them.
 - The mistakes on the guide's clips: the right figures are those of ул. Садовая, 12, the wrong ones were made from them.

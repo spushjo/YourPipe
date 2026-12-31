@@ -37,7 +37,7 @@ With central files, 3 of the 14 pairs of spike features from different modules c
 
 ## Decision: left behind
 
-SQLite, the single owner, the private base path and the installer (`WTrain 0003`, `0010`, `0016`), the offline queue (`WTrain 0007`), backups made by the program itself, and everything about training. The database is backed up with PostgreSQL's own means; [Operations](../spec/operations.md#backups) says how.
+SQLite, the single owner, the private base path and the installer (`WTrain 0003`, `0010`, `0016`), the offline queue (`WTrain 0007`), backups made by the program itself, and everything about training. The database is backed up with PostgreSQL's own means; [Backups and recovery](../spec/operations/recovery.md#backups) says how.
 
 ## Consequences
 

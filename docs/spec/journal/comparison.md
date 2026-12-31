@@ -2,8 +2,15 @@
 
 Summary: the 13 sheets of the customer beside the periods the platform would have made, and the finding that explains each difference.
 Read this when: you change a rule of the calculation, or somebody asks why our figures differ from the old journal.
+Status: settled
 
-Every number here comes from `tools/reference/`. The findings are those of [evidence.md](../discovery/evidence.md).
+## Purpose
+
+**The problem.** Our figures differ from the customer's old journal in about a quarter of the cells. Somebody will ask why, and each difference needs a reason.
+
+Every number here comes from `tools/reference/`. The findings are those of [evidence.md](../../discovery/evidence.md).
+
+## How it is compared
 
 The scripts make the 13 periods of the workbook as the platform would have, with the readings there were then, and `heat_off` for every day that needs a cause, since the old journal corrects nothing. No estimate is settled here: each period is compared as its journal would have gone out. The chain starts in May, so `10.26 2` closes at 194.261; [the month](month.md#the-journey) starts from the readings typed on 5 October.
 
