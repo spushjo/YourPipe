@@ -140,18 +140,37 @@ def june(c: dict) -> str:
         row("Mean t1 over the 21 days the meter worked, °C", lambda p: n(p["means"]["supply_temperature"]))])
 
 
-def limit(c: dict) -> str:
-    many, some = c["over_15_days"], c["exactly_15_days"]
-    a, b = c["failed_15_days"], c["failed_16_days"]
-    sources = next(d["estimated_from"] for d in some["days"] if d["source"] == "estimate")
-    lost = lambda p: n(str(sum(D(d["hours_lost"]) for d in p["days"] if d.get("cause") == "meter_failed")))  # noqa: E731
-    return table(["October 2026, 6 to 23", "15 days missing (from 9 October)", "16 days missing (from 8 October)"], [
-        ["Missing days", f"each the mean of {date(sources[0])[:5]}, {date(sources[1])[:5]} and {date(sources[2])}", "left empty; none is estimated"],
-        ["Heat measured and estimated, Gcal", n(some["totals"]["heat"]), n(many["totals"]["heat"])],
-        ["Closing heat reading", n(some["closing"]["heat"], 3), n(many["closing"]["heat"], 3)],
-        ["Heat of the period, Gcal", n(some["period_heat"]), f"{n(many['period_heat'])}, typed from the supplier's document (made-up figure)"]]) + "\n\n" + table(["Made up: every day has readings, and on the last days the meter failed for 12 of 24 hours", "15 such days", "16 such days"], [
-        ["Lost hours of these days", lost(a), lost(b)], ["Correction, Gcal", n(a["correction"]), f"{n(b['correction'])}, because the supplier's heat takes its place"],
-        ["Heat of the period, Gcal", n(a["period_heat"]), f"{n(b['period_heat'])}, typed from the supplier's document"]])
+def hard_october(c: dict) -> str:
+    """October 2026 in every hard way: what was measured stays, and one figure is added to it."""
+    def row(label: str, name: str) -> list[str]:
+        p = c[name]
+        guessed = [d for d in p["days"] if d["source"] == "estimate"]
+        estimated = sum((D(d["heat"]) for d in guessed), D(0))
+        waits, given = p.get("waits_for_supplier_heat"), p["supplier_heat"]
+        return [label, n(str(D(p["totals"]["heat"]) - estimated)), n(str(estimated)) if guessed else "", n(p["correction"]) if D(p["correction"]) else "",
+                n(str(sum(map(D, given.values())))) if given else "asked for" if waits else "", f"**{n(p['period_heat'])}**" if p["period_heat"] else "not known yet", n(p["closing"]["heat"])]
+    lost = lambda name: n(c[name]["totals"]["hours_lost"], 0)  # noqa: E731
+    return table(["6 to 23 October 2026", "Measured", "Estimated", "Point 61", "Supplier's figure", "Heat of the period", "Closes at"], [
+        row(f"broken from the 14th, {lost('failed_10_days')} lost hours", "failed_10_days"), row("the same, with the supplier's figure", "failed_10_days_supplier"),
+        row("the file ends on the 21st, and the keeper says it ran again", "failed_then_unread"),
+        row(f"broken on 15 whole days, {lost('failed_15_days')} hours", "failed_15_days"), row(f"broken on 16 whole days, {lost('failed_16_days')} hours", "failed_16_days"),
+        row(f"broken for half of each of 16 days, {lost('failed_16_half_days')} hours", "failed_16_half_days"),
+        row("15 days not read", "exactly_15_days"), row("16 days not read", "over_15_days"), row("their readings come after all", "october_remade")])
+
+
+def heat_jumps(c: dict) -> str:
+    j = c["heat_jumps"]
+    days = [f"{date(x['day'])}, {n(x['before'])} to {n(x['heat'])} Gcal ({difference(x['percent'], 0)} %)" for x in j["jumps"]]
+    return f"Among {j['pairs']} pairs of days this happens on {len(days)}: {'; '.join(days)}."
+
+
+def late_lost_hours(c: dict) -> str:
+    sent, line, fixed, after = c["october"], c["november_lost_hours"], c["october_lost_hours"], c["november_after_lost_hours"]
+    d = day(fixed, "2026-10-22")
+    return table([f"22 October 2026: {d['hours_worked']} hours worked, {n(d['heat'])} Gcal", "The heat was off", "The meter failed"], [
+        ["October", f"stays as it was sent, {n(sent['period_heat'])}", f"corrected journal, {n(fixed['period_heat'])}, of it {n(fixed['correction'])} by point 61"],
+        ["Line in November", difference(line["settlements"][0]["difference"]["heat"]), "none"],
+        ["Heat of November", n(line["period_heat"]), n(after["period_heat"])], ["November closes at", n(line["closing"]["heat"]), n(after["closing"]["heat"])]])
 
 
 def heat_check(c: dict) -> str:
@@ -193,7 +212,11 @@ def money(c: dict) -> str:
 
 def codes(c: dict) -> str:
     k = c["comparison"]["codes"]
-    return f"Of {k['days']} days with real readings in the 13 sheets {k['with_lost_hours']} have lost hours, and only {k['above_one_hour']} of them more than one hour."
+    p, failed = c["september_heat_off"], c["september_meter_failed"]
+    lost = [d for d in p["days"] if D(d["hours_lost"])]
+    asked = [d for d in lost if D(d["hours_lost"]) > 1]
+    return (f"Of {k['days']} days with real readings in the 13 sheets {k['with_lost_hours']} have lost hours, and only {k['above_one_hour']} of them more than one hour. "
+            f"{date(p['first_day'])} to {date(p['last_day'])} lost {n(p['totals']['hours_lost'])} hours on {len(lost)} days. Only {', '.join(date(d['day']) for d in asked)} needs a cause, and \"the meter failed\" adds {n(failed['correction'])} Gcal to {n(p['period_heat'])}.")
 
 
 def screen(c: dict) -> str:
@@ -207,4 +230,4 @@ def screen(c: dict) -> str:
 
 
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "limit-15-days": limit, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "screen": screen}
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "screen": screen}

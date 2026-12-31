@@ -60,17 +60,19 @@ def day_json(d) -> dict:
     out |= {"status": list(r.status) if d.source == "reading" else [], "hours_worked": text(r.hours), "hours_lost": text(d.value("lost")),
             "supply_volume": text(r.v1), "return_volume": text(r.v2), "supply_mass": text(d.value("m1")), "return_mass": text(d.value("m2")),
             "flow_difference": text(r.v1 - r.v2), "supply_temperature": text(r.t1), "return_temperature": text(r.t2),
-            "temperature_difference": text(r.t1 - r.t2), "heat": text(r.heat)}
+            "temperature_difference": text(None if r.t1 is None else r.t1 - r.t2), "heat": text(r.heat)}
     return out
 
 
 def period_json(p: Period) -> dict:
+    waits = [x for x in p.needs_supplier() if x not in p.supplier]
     totals = lambda d: {NAMES[q]: text(d[q]) for q in QUANTITIES}  # noqa: E731
     return {"first_day": p.first.isoformat(), "last_day": p.last.isoformat(), "opening": totals(p.opening), "closing": totals(p.closing()),
             "totals": totals({q: p.total(q) for q in QUANTITIES}) | {"hours_lost": text(p.total("lost"))},
             "settlements": [{"first_day": s.first.isoformat(), "last_day": s.last.isoformat(), "days": [x.isoformat() for x in s.days], "estimated": totals(s.estimated), "measured": totals(s.measured),
                              "difference": totals({q: s.difference(q) for q in QUANTITIES})} for s in p.settled],
-            "means": means(p), "correction": text(p.correction()), "supplier_heat": text(p.supplier_heat), "period_heat": text(p.heat()),
+            "means": means(p), "correction": text(p.correction()), "supplier_heat": {x: text(v) for x, v in p.supplier.items()} or None, "period_heat": text(p.heat()),
+            **({"waits_for_supplier_heat": waits} if waits else {}),
             "days": [day_json(d) for d in p.days]}
 
 
@@ -126,21 +128,50 @@ def june_corrected() -> Period:
     return replace(p, days=[*p.days[:7], typed, *p.days[8:]])
 
 
-def missing(first_missing: dt.date, supplier_heat: str | None = None) -> Period:
+def missing(first_missing: dt.date, supplier: str | None = None) -> Period:
     """October 2026 with no readings from a day on; the days before may come from the period before."""
-    made = journals()
-    p, prev = made["10.26 2"], made["10.26"]
+    p, prev = october()[0], journals()["10.26"]
     real = [d.reading for d in p.days if d.source == "reading" and d.day < first_missing]
-    return period(p.first, p.last, real, p.opening, before=[d.reading for d in prev.days if d.source == "reading"],
-                  supplier_heat=D(supplier_heat) if supplier_heat else None)
+    return period(p.first, p.last, real, p.opening, before=[d.reading for d in prev.days if d.source == "reading"], supplier={"unread": D(supplier)} if supplier else None)
 
 
-def failing(days: int) -> Period:
-    """Made up: October 2026 with all its days read, but on its last days the meter failed for 12 of 24 hours."""
-    p, opened = october()[1], journals()["10.26 2"].opening
-    rows = [d.reading for d in p.days]
-    rows = [replace(r, hours=D(12)) if r in rows[-days:] else r for r in rows]
-    return period(p.first, p.last, rows, opened, {r.day: "meter_failed" for r in rows}, supplier_heat=D("61.00") if days > 15 else None)
+def still(day: dt.date) -> Reading:
+    """The line of a meter that stood still, with nothing in it but the hours (D-44)."""
+    return Reading(day, (), D(0), D(0), D(0), D(0), None, None)
+
+
+def half(r: Reading) -> Reading:
+    """Made up: the meter failed for 12 of the day's 24 hours."""
+    return replace(r, hours=D(12), heat=rounded(r.heat / 2), v1=rounded(r.v1 / 2), v2=rounded(r.v2 / 2))
+
+
+def failing(first: dt.date, broken=lambda r: still(r.day), last: dt.date = LAST, supplier: str | None = None, typed: str | None = None) -> Period:
+    """Made up: October 2026 with every day read, but from a day on the meter stood still, or worked as `broken` says. Days after `last` have no reading."""
+    rows = [d.reading for d in october()[1].days]
+    rows = [r if r.day < first else broken(r) for r in rows if r.day <= last]
+    p = period(FIRST, LAST, rows, first_opening(), {r.day: "meter_failed" for r in rows}, supplier={"failed": D(supplier)} if supplier else None)
+    return replace(p, days=[replace(d, typed=typed) if d.failed_day() else d for d in p.days]) if typed else p
+
+
+def september(cause: str) -> Period:
+    """24 September to 5 October 2026: 2.54 lost hours on six days, and only one of them lost more than an hour."""
+    p = journals()["10.26"]
+    days = [d.reading for d in p.days]
+    return period(p.first, p.last, days, p.opening, {r.day: cause for r in days})
+
+
+def lost_hours_file() -> list[Reading]:
+    """Made up: the meter's file, but on 22 October, which October's journal had estimated, the meter worked for 10 of 24 hours."""
+    return [replace(r, hours=D(10), heat=D("1.18"), v1=D("113.2"), v2=D("113.3")) if r.day == dt.date(2026, 10, 22) else r for r in export()]
+
+
+def settled_with_lost_hours() -> tuple[Period, Period, Period]:
+    """The same day with each cause: the heat was off, and November's line settles it; or the meter failed, and October is corrected, with the November after it."""
+    file, sent, day = lost_hours_file(), october()[0], dt.date(2026, 10, 22)
+    off = replace(november(sent, file), settled=[settle(sent, file, {day: "heat_off"})])
+    rows = [d.reading for d in october(file)[1].days]
+    corrected = period(FIRST, LAST, rows, first_opening(), {day: "meter_failed"})
+    return off, corrected, november(corrected, file)
 
 
 def history() -> str:
@@ -210,6 +241,14 @@ def heat_check() -> dict:
     return {"days": out, "sizes": sizes, "largest_difference": max(out, key=lambda x: abs(D(x["difference"]))), "largest_percent": max(out, key=lambda x: abs(D(x["percent"])))}
 
 
+def heat_jumps() -> dict:
+    """Days whose heat differs by more than half from the day before, neither of which lost more than an hour: the start or the end of heating."""
+    rows = {r.day: r for p in journals().values() for r in (d.reading for d in p.days if d.source == "reading")} | {r.day: r for r in export()}
+    pairs = [(rows[d - DAY1], r) for d, r in sorted(rows.items()) if d - DAY1 in rows and all(normal(x) and x.v1 > 0 for x in (r, rows[d - DAY1]))]
+    found = [(a, b) for a, b in pairs if abs(b.heat - a.heat) > a.heat / 2]
+    return {"pairs": len(pairs), "jumps": [{"day": b.day.isoformat(), "before": text(a.heat), "heat": text(b.heat), "percent": text(rounded((b.heat / a.heat - 1) * 100, D(1)))} for a, b in found]}
+
+
 def volume_as_mass() -> dict:
     v = m = D(0)
     for cells in workbook().values():
@@ -244,7 +283,9 @@ def all_cases() -> dict[str, object]:
     sent, remade = october()
     corrected = october(other_file())[1]
     off, failed = june("heat_off"), june("meter_failed")
-    many = missing(dt.date(2026, 10, 8), "31.50")
+    many = missing(dt.date(2026, 10, 8), "40.00")
+    failed_from = lambda day, **about: period_json(failing(dt.date(2026, 10, day), **about))  # noqa: E731
+    lost_settled, lost_corrected, after_corrected = settled_with_lost_hours()
     some = missing(dt.date(2026, 10, 9))
     return {
         "readings_export": [day_json(Day_from(r)) for r in export()],
@@ -253,9 +294,12 @@ def all_cases() -> dict[str, object]:
         "november": period_json(november(sent)), "november_after_remade": period_json(november(remade)), "november_after_corrected": period_json(november(corrected, other_file())),
         "june_heat_off": period_json(off), "june_meter_failed": period_json(failed), "june_corrected": period_json(june_corrected()),
         "over_15_days": period_json(many), "exactly_15_days": period_json(some),
-        "failed_15_days": period_json(failing(15)), "failed_16_days": period_json(failing(16)),
+        "failed_10_days": failed_from(14), "failed_10_days_supplier": failed_from(14, supplier="26.40"), "failed_then_unread": failed_from(14, last=dt.date(2026, 10, 21)),
+        "failed_15_days": failed_from(9), "failed_16_days": failed_from(8), "failed_16_half_days": failed_from(8, broken=half),
+        "september_heat_off": period_json(september("heat_off")), "september_meter_failed": period_json(september("meter_failed")),
+        "november_lost_hours": period_json(lost_settled), "october_lost_hours": period_json(lost_corrected), "november_after_lost_hours": period_json(after_corrected),
         "density": [{"temperature": t, "density": text(density(D(t)))} for t in ("0", "20", "50", "65.54", "75.45", "90", "105.41", "150")],
-        "estimate_error": estimate_error(), "heat_check": heat_check(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(), "screen": screen(),
+        "estimate_error": estimate_error(), "heat_check": heat_check(), "heat_jumps": heat_jumps(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(), "screen": screen(),
     }
 
 

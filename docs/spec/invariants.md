@@ -18,7 +18,7 @@ No step of a journey mentions these rules, and [that is where generated code fai
 | I-07 | Every value that counts, and every one it replaced, names its file and line, or its person, moment and reason | import, correct, import again; ask for the origin of each |
 | I-08 | Used units never exceed the paid number because of something added | two hundred additions at once at the limit |
 | I-09 | One new fact changes the figures once, however often its news arrives: one settlement or one corrected journal, never both. A change that was undone leaves nothing | the same file twice, the process killed between two steps, a day changed and changed back |
-| I-10 | No period is closed while something [keeps it open](month.md#what-keeps-a-period-open) | for each row of that table a period with exactly this one missing |
+| I-10 | No period is closed while something [keeps it open](month.md#what-keeps-a-period-open) | for each row of that table, and each question of a [hard month](hard-months.md), a period with exactly this one missing |
 | I-11 | A mean counts only days with real or typed readings on which water flowed (D-34) | June 2026 with its idle days and October with its estimated ones, against `tools/reference/expected/` |
 | I-12 | A file is taken whole or not at all | kill the process in the middle of a file of 1 000 days |
 | I-13 | No reading, file, closed period, journal or record of an organisation is deleted before 3 years after it was closed (D-24), nor while another organisation may still read it (D-29) | run the removal a day early |

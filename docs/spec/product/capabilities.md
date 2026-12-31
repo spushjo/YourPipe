@@ -1,6 +1,6 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the month](../month.md) and [access](../access.md), and how its success is measured.
+Summary: what the first version can do beyond [the month](../month.md), [hard months](../hard-months.md) and [access](../access.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
@@ -9,12 +9,9 @@ Read this when: you want to know whether something belongs to the first version,
 | --- | --- | --- |
 | C-01 | Anyone signs up, starts a trial, and gets back in after forgetting the password | a stranger has an organisation and one building without our help |
 | C-03 | An administrator adds and archives buildings, with contract data, the last day of the period, and the day the supplier wants the journal | an archived building no longer counts, and its journals can be read |
-| C-04 | A keeper adds a meter with opening readings, and records that it was replaced or reset | each journal names one device, days between them show as a gap, and the building still counts one meter |
+| C-04 | A keeper adds a meter with opening readings | its first period starts the day after them |
 | C-05 | A keeper uploads one or many meter files, CSV, XLS or XLSX | each file finds its meter, and the same file twice changes nothing |
 | C-06 | A keeper sees why an import waits, and settles it | no file ends without a result or a reason |
-| C-09 | A keeper moves the end of a period or splits it, with a reason | every day belongs to one period or to a visible gap |
-| C-11 | A keeper names the cause of lost hours | 26 May to 22 June 2026 gives 23.30 or 32.12 Gcal, by the cause |
-| C-12 | A keeper enters the heat the supplier calculated when 15 days are exceeded | the period's total is this heat, and the journal names the document |
 | C-17 | A keeper sees all buildings of a month, problems first, and filters them | with 300 buildings, those that need a decision come first, then those that wait for readings, then the finished ones, each group with its number |
 | C-18 | A keeper stores old journals with a building | the file comes back byte for byte |
 | C-19 | Members are told by email and on the page what needs them | two days before the supplier wants the journal, the keepers have an email naming each building without one |

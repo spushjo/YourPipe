@@ -65,6 +65,8 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | - | The day on which a period ends unless somebody moved its end: a closing day in a certain month | closing date |
 | Срок сдачи | The day of the month on which the supplier wants the journal | due day |
 | Причина потери часов | Why a meter lost more than an hour: the heat was off, or the meter failed | cause (`heat_off`, `meter_failed`) |
+| Двусторонний акт | The paper on which both sides say why a meter lost hours; kept with the period (D-18) | act of failure |
+| Прибор не работал | What a keeper says of a day without a line; it then counts like one with 0 hours worked | stood still |
 | Расчёт поставщика | The heat the supplier calculated for days that weren't read (D-16) or on which the meter failed (D-42), with its document | supplier's heat |
 | Проверка | A rule that finds suspicious readings; its severity is refuse, ask or note | check |
 | Значение из файла | A file's value for a day that a person typed: waits for a choice | offer |

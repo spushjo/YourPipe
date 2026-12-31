@@ -34,10 +34,10 @@ Sheet `10.26 2` of `docs/discovery/sources/journal_reports_example.xlsx`, cells 
 | B51 (merged to M51) | `Есть пояснения, см. лист 2`, if there is a second sheet | nothing |
 | C52, F53, K53, C55, G56, K56 | the lines for both signatures | the same |
 | R52, T55 | the quotation of point 61 with its formula; the correction for lost hours, 0 without one | the same, always 0 |
-| R57, T57 | `Рассчитано поставщиком, Гкал` and the figure, only where it applies | nothing |
+| R57, T57 | `Рассчитано поставщиком, Гкал` and [the figure](hard-months.md#the-suppliers-figure), the sum if there are two; otherwise empty | nothing |
 | R58, T58 | `Тепло за период всего, Гкал` and the [heat of the period](numbers.md#running-totals-and-the-heat-of-the-period) | nothing |
 
-- **The paper adds up.** Rows 49 and 50 together give row 11, and row 9 plus row 11 gives row 10, in every column. [November](month.md#the-journey) shows it. That is why the settlement stands under the sum and not only on the second sheet (D-41, a default until a supplier answers Q-24; the place is our choice).
+- **The paper adds up.** Rows 49 and 50 together give row 11, and row 9 plus row 11 gives row 10, in every column. [November](month.md#the-journey) shows it. T58 is T49, T50, T55 and T57 together. That is why the settlement stands under the sum and not only on the second sheet (D-41, a default until a supplier answers Q-24; the place is our choice).
 - **What nobody measured stays empty**, where the sample prints 0: Ти, ДС, V3, М3, t3, Qг and their boxes, and Qот in rows 9 to 11. A 0 would say that somebody measured it.
 - **Volume and mass both stand there**, each under its own unit (D-19, a default until a supplier objects, Q-06).
 - Empty contract data leave an empty place and stop nothing (D-20, a default until a supplier answers).
@@ -54,7 +54,7 @@ Column G, headed НС. The sample prints 0 there on all days, also where the arc
 | without readings and not estimated | `нет данных`; its cells are empty, not 0 |
 | more than 1 hour lost: heat was off; the meter failed | `отключено`; `отказ` (D-18, a default until a supplier answers Q-05) |
 
-Two marks are joined by a comma. An estimated row is also in italics on light grey, so that it can be told apart on a black and white copy.
+Two marks are joined by a comma: a day of which a keeper said that the meter did not work is `вручную, отказ`. An estimated row is also in italics on light grey, so that it can be told apart on a black and white copy.
 
 ## The second sheet
 
@@ -64,17 +64,15 @@ Two marks are joined by a comma. An estimated row is also in italics on light gr
 | --- | --- |
 | a corrected journal | `Исправленный журнал № 1. Заменяет журнал, переданный 24.10.2026.`, then [what changed](#what-changed) |
 | estimated days | `22.10–23.10.2026: показаний нет. Расчёт: среднее за 19.10, 20.10 и 21.10.2026.` |
-| a settlement | `Перерасчёт за октябрь 2026: 22.10–23.10.2026 в журнале стоял расчёт, теперь есть показания.` Then a line for Q, V1, V2, М1, М2 each, and for Тш if it differs: `Q: расчёт 5,50, показания 5,59, разница +0,09 Гкал.` Last `Тепло за период с перерасчётом: 93,04 + 0,09 = 93,13 Гкал.` |
+| a settlement | `Перерасчёт за октябрь 2026: 22.10–23.10.2026 в журнале стоял расчёт, теперь есть показания.` Then a line for Q, V1, V2, М1, М2 each, and for Тш if it differs: `Q: расчёт 5,50, показания 5,59, разница +0,09 Гкал.` Then `Тепло за период с перерасчётом: 93,04 + 0,09 = 93,13 Гкал.` Last, if such a day lost more than an hour, `22.10.2026: потеряно 14,00 ч. Причина: тепло было отключено.` |
 | typed days | `22.10.2026: значения введены вручную. Причина: <reason>.` |
 | days without values | `08.10–23.10.2026: показаний нет, значения не рассчитаны.` |
 | causes | `26.05–02.06.2026: потеряно 184,48 ч. Причина: тепло было отключено.`, or `… отказ прибора.` |
 | a correction for lost hours | `Корректировка по п. 61: 23,30 Гкал ÷ 487,52 ч × 184,48 ч = 8,82 Гкал.` |
-| the supplier's heat | `Тепло за период рассчитано поставщиком: 31,50 Гкал. Документ: <document>.` |
+| the supplier's figure, a line for each | `Рассчитано поставщиком за 08.10–23.10.2026, показаний нет: 40,00 Гкал. Документ: <document>.`, or `…, отказ прибора: …`. Then the line of point 61 is left out |
 | not every day is in the means | `Средние температуры — по 16 дням с показаниями, в которые шла вода.` |
 | a moved end; a split | `Конец периода перенесён с 23.06.2026 на 22.06.2026. Причина: <reason>.`; `Месяц разделён с 06.10.2026. Причина: <reason>.` |
 | the first journal of a meter | `Показания на начало 05.10.2026: <where they were read>. Масса считается с 0 от этой даты.` |
-
-The rows on causes, lost hours, the supplier's heat and splits belong to `hard-months`, which may still change them.
 
 ### What changed
 
@@ -124,8 +122,11 @@ Every cell of B1 to U58 and every line of the second sheet, with `tools/referenc
 | `form_october.json`, `form_november.json` | October as sent on 24 October, and November with the settlement |
 | `form_october_corrected.json` | October corrected on 24 November, because the file has another value for the 21st (made up) |
 | `form_november_corrected.json` | November corrected on 25 November, because October was |
-| `form_october_shortened.json` | October corrected because the meter ended on the 20th: `hard-months` |
-| `form_june.json`, `form_june_corrected.json`, `form_supplier_heat.json`, `form_failed_16_days.json` | causes, a typed day, the supplier's heat: `hard-months` |
+| `form_october_shortened.json`, `form_october_last_of_meter.json` | October corrected because the meter ended on the 20th; because its last days were read and it has no next journal |
+| `form_june.json`, `form_june_corrected.json` | June with a failed meter and a moved end; then with a typed day, after it was sent with the other cause |
+| `form_failed_10_days.json`, `form_failed_10_days_supplier.json`, `form_failed_16_days.json` | a broken meter: by the formula; typed, with the supplier's figure; above 360 hours |
+| `form_supplier_heat.json`, `form_supplier_heat_corrected.json` | 16 days not read; their readings come later |
+| `form_november_lost_hours.json`, `form_october_lost_hours.json` | an estimated day that turns out to have lost hours, with each cause |
 
 They hold numbers, dates, marks and lines. Texts such as the address come from the test itself. The look is compared with the sample's sheet; allowed differences are those of this document.
 

@@ -189,6 +189,13 @@ For us: after a meter is replaced (D-35), the days until the new act are calcula
 Do: store the acts as files with the unit, with date and number: admission and yearly check. Remind before the heating season. No blocking.
 Confidence: high for the duty.
 
+**A new device counts from the day its act is signed, and there is no rule of its own for replacing one.**
+Source: the decree, points 61 to 73 and 86, in our [copy](https://files.stroyinf.ru/Data2/1/4293776/4293776970.htm), read on 31.12.2026 through a summary with short quotations.
+What it says: the act of admission is the ground for commercial metering from the date it is signed (68). A unit with faults doesn't count until they are gone (72). From the moment a meter fails, the heat is calculated (86). After a repair or a verification the unit is checked again, with an act (73). How the readings of the old and the new device are joined isn't said.
+For us: the days between two devices belong to the supplier's calculation, as D-35 leaves them out of our journals. The 63 days of spring 2026 (E-07) are such a case, and nobody has told us what was billed for them.
+Do: advise to take the opening readings on the day of the act, and name the gap's days so that the keeper can ask the supplier for their heat.
+Confidence: medium; we haven't read the act of a real replacement.
+
 **The same data goes into ГИС ЖКХ.**
 Source: [Minstroy's order 79/пр of 07.02.2024](https://www.garant.ru/products/ipo/prime/doc/408533791/), chapter XI, in force until 01.09.2030.
 What it says: the managing company posts for each building meter its serial number, type, state (working, faulty, away for verification), date of the last verification and act of admission, by the 1st of the month after a change.

@@ -1,6 +1,6 @@
 # Metering points and meters
 
-Summary: adding a metering point and its meter, opening readings, correcting them, replacing or resetting a device, and archiving.
+Summary: adding a metering point and its meter, opening readings, correcting them, and archiving. A meter that is replaced or reset is in [Hard months](../../hard-months.md#a-meter-that-is-replaced-or-reset).
 Read this when: you change anything about a metering point or a meter.
 
 A rule without a source is my own choice.
@@ -37,29 +37,7 @@ If the last journal by hand has cubic metres under the heading of tonnes, as the
 
 - **Serial number and model** can be corrected at any time, with a reason. They belong to the device, so all rows with its `device_id` change together. A number that another device of the organisation has or ever had is refused (`metering.serial_taken`). The event `metering.meter_changed.v1` carries the new number ([ADR-0010](../../../adr/0010-a-serial-number-can-be-corrected.md)), and files that waited for it are taken up. **What files brought under the wrong number was measured by another device.** So a corrected number takes all of it away in the same step, with a revision without values for each such day, and `ingestion` reads those files again: they go to the meter that has their number, or wait for it. Typed days stay, because a person meant this place. Before it is confirmed, the dialog says how many days will go. A number that differs only in the case of its letters is the same number, and nothing goes. Journals that exist keep the old one; a journal made or made again afterwards prints the new one ([what a journal freezes](../../month.md#closing)).
 - **Opening readings** can be corrected at any time, with a reason. In a closed period this changes printed numbers and leads to a correction (D-25). The event is the same.
-- **The opening day** can be corrected only through `periods`, because it moves the edge of a period: as long as the meter's first period is open ([rule](../periods/closing.md#a-meter-that-is-replaced-or-reset)).
-
-## Replacing or resetting a meter
-
-D-35. The keeper names what happened: another device, or the same one whose totals began again, as in spring 2026 (E-07).
-
-| Asked | Rule |
-| --- | --- |
-| Last day of the old meter | the last whole day it measured; not before its opening day |
-| Opening day of the new one | the date of its opening readings: not before that last day, not after today |
-| Opening readings, and where they were read | as for a first meter |
-| Serial number and model | only for another device |
-| Reason | 1 to 500 characters |
-
-- The new row starts a new chain: the closing reading of the old one is not carried over, and **the tonnes start at 0 again**, like every first journal of a chain. A total that goes on over a reset would match nothing on the device.
-- **The days of a meter** are those after its opening day, up to and including its last day. The opening day itself is not one of them: its readings close what was before.
-- The days after the last day of the old meter, up to and including the opening day of the new one, are a **gap**: visible, without a journal, never estimated. If both dates are the same, there is none. A device that was changed at noon has no whole day then, so that day is a gap.
-- A stored reading counts only on a day of a meter with the same device (`device_id`). So after a replacement nothing of the old device counts any more after its last day. After a reset the readings after the new opening day count for the new meter, because the device is the same. Files that waited for the new serial number are taken up.
-- No unit of the subscription is claimed or released.
-- A replacement entered by mistake can be [taken back](../periods/closing.md#a-meter-that-is-replaced-or-reset) as long as no journal rests on it; then it is entered again.
-- The request goes to `periods`, which refuses it when closed periods stand in the way ([rule](../periods/closing.md#a-meter-that-is-replaced-or-reset)) and then calls `metering.replace_meter`. `metering` alone could not know.
-
-**Example.** Reset: last day 23 March 2026, opening day 25 May 2026, heat 17.551, supply volume 525.491, reason "после ремонта". The 63 days from 24 March to 25 May are a gap, and the next period starts on 26 May.
+- **The opening day** can be corrected only through `periods`, because it moves the edge of a period: as long as the meter's first period is open ([rule](../../hard-months.md#a-meter-that-is-replaced-or-reset)).
 
 ## Archiving a metering point
 

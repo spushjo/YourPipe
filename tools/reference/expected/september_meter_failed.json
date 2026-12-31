@@ -1,0 +1,247 @@
+{
+ "first_day": "2026-09-24",
+ "last_day": "2026-10-05",
+ "opening": {
+  "supply_volume": "25749.581",
+  "return_volume": "25735.785",
+  "supply_mass": "24608.3",
+  "return_mass": "24663.66",
+  "heat": "130.761",
+  "hours_worked": "2884.89"
+ },
+ "closing": {
+  "supply_volume": "30127.181",
+  "return_volume": "30119.585",
+  "supply_mass": "28874.19",
+  "return_mass": "28944.82",
+  "heat": "146.261",
+  "hours_worked": "3170.35"
+ },
+ "totals": {
+  "supply_volume": "4377.6",
+  "return_volume": "4383.8",
+  "supply_mass": "4265.89",
+  "return_mass": "4281.16",
+  "heat": "15.5",
+  "hours_worked": "285.46",
+  "hours_lost": "2.54"
+ },
+ "settlements": [],
+ "means": {
+  "supply_temperature": "75.3",
+  "return_temperature": "71.58",
+  "temperature_difference": "3.72",
+  "flow_difference": "-0.52"
+ },
+ "correction": "0.06",
+ "supplier_heat": null,
+ "period_heat": "15.56",
+ "days": [
+  {
+   "day": "2026-09-24",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "188.5",
+   "return_volume": "188.3",
+   "supply_mass": "183.96",
+   "return_mass": "184.42",
+   "flow_difference": "0.2",
+   "supply_temperature": "73.24",
+   "return_temperature": "67.09",
+   "temperature_difference": "6.15",
+   "heat": "1.14"
+  },
+  {
+   "day": "2026-09-25",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "287.9",
+   "return_volume": "288",
+   "supply_mass": "281.17",
+   "return_mass": "281.93",
+   "flow_difference": "-0.1",
+   "supply_temperature": "71.96",
+   "return_temperature": "67.93",
+   "temperature_difference": "4.03",
+   "heat": "1.15"
+  },
+  {
+   "day": "2026-09-26",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "352.3",
+   "return_volume": "354.3",
+   "supply_mass": "343.81",
+   "return_mass": "346.47",
+   "flow_difference": "-2",
+   "supply_temperature": "73.25",
+   "return_temperature": "69.75",
+   "temperature_difference": "3.5",
+   "heat": "1.22"
+  },
+  {
+   "day": "2026-09-27",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "363.2",
+   "return_volume": "363.9",
+   "supply_mass": "354.59",
+   "return_mass": "356.05",
+   "flow_difference": "-0.7",
+   "supply_temperature": "72.55",
+   "return_temperature": "68.84",
+   "temperature_difference": "3.71",
+   "heat": "1.33"
+  },
+  {
+   "day": "2026-09-28",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "382.9",
+   "return_volume": "383.6",
+   "supply_mass": "373.71",
+   "return_mass": "375.15",
+   "flow_difference": "-0.7",
+   "supply_temperature": "73.07",
+   "return_temperature": "69.66",
+   "temperature_difference": "3.41",
+   "heat": "1.29"
+  },
+  {
+   "day": "2026-09-29",
+   "source": "reading",
+   "status": [],
+   "hours_worked": "24",
+   "hours_lost": "0",
+   "supply_volume": "403",
+   "return_volume": "402.9",
+   "supply_mass": "392.2",
+   "return_mass": "392.94",
+   "flow_difference": "0.1",
+   "supply_temperature": "77.73",
+   "return_temperature": "74.29",
+   "temperature_difference": "3.44",
+   "heat": "1.37"
+  },
+  {
+   "day": "2026-09-30",
+   "source": "reading",
+   "cause": "meter_failed",
+   "status": [
+    "Vпод_min",
+    "Vобр_min"
+   ],
+   "hours_worked": "22.85",
+   "hours_lost": "1.15",
+   "supply_volume": "390.2",
+   "return_volume": "390.3",
+   "supply_mass": "379.2",
+   "return_mass": "380.09",
+   "flow_difference": "-0.1",
+   "supply_temperature": "80",
+   "return_temperature": "76.67",
+   "temperature_difference": "3.33",
+   "heat": "1.28"
+  },
+  {
+   "day": "2026-10-01",
+   "source": "reading",
+   "status": [
+    "Tпод_Тобр"
+   ],
+   "hours_worked": "23.82",
+   "hours_lost": "0.18",
+   "supply_volume": "412.1",
+   "return_volume": "412.4",
+   "supply_mass": "400.28",
+   "return_mass": "401.27",
+   "flow_difference": "-0.3",
+   "supply_temperature": "80.78",
+   "return_temperature": "78.02",
+   "temperature_difference": "2.76",
+   "heat": "1.12"
+  },
+  {
+   "day": "2026-10-02",
+   "source": "reading",
+   "status": [
+    "Tпод_Тобр"
+   ],
+   "hours_worked": "23.98",
+   "hours_lost": "0.02",
+   "supply_volume": "416.4",
+   "return_volume": "416.8",
+   "supply_mass": "404.62",
+   "return_mass": "405.73",
+   "flow_difference": "-0.4",
+   "supply_temperature": "80.14",
+   "return_temperature": "77.33",
+   "temperature_difference": "2.81",
+   "heat": "1.15"
+  },
+  {
+   "day": "2026-10-03",
+   "source": "reading",
+   "status": [
+    "Tпод_Тобр"
+   ],
+   "hours_worked": "23.38",
+   "hours_lost": "0.62",
+   "supply_volume": "395.9",
+   "return_volume": "396.5",
+   "supply_mass": "385.86",
+   "return_mass": "386.98",
+   "flow_difference": "-0.6",
+   "supply_temperature": "75.37",
+   "return_temperature": "73.05",
+   "temperature_difference": "2.32",
+   "heat": "0.91"
+  },
+  {
+   "day": "2026-10-04",
+   "source": "reading",
+   "status": [
+    "Tпод_Тобр"
+   ],
+   "hours_worked": "23.6",
+   "hours_lost": "0.4",
+   "supply_volume": "389.2",
+   "return_volume": "389.6",
+   "supply_mass": "380.1",
+   "return_mass": "381.19",
+   "flow_difference": "-0.4",
+   "supply_temperature": "71.97",
+   "return_temperature": "68.88",
+   "temperature_difference": "3.09",
+   "heat": "1.19"
+  },
+  {
+   "day": "2026-10-05",
+   "source": "reading",
+   "status": [
+    "Tпод_Тобр"
+   ],
+   "hours_worked": "23.83",
+   "hours_lost": "0.17",
+   "supply_volume": "396",
+   "return_volume": "397.2",
+   "supply_mass": "386.39",
+   "return_mass": "388.94",
+   "flow_difference": "-1.2",
+   "supply_temperature": "73.5",
+   "return_temperature": "67.45",
+   "temperature_difference": "6.05",
+   "heat": "2.35"
+  }
+ ]
+}

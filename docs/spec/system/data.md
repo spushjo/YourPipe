@@ -33,7 +33,7 @@ The list ships with `metering` ([ADR-0004](../../adr/0004-configuration-and-driv
 - **sum**: the period's value is the sum of its days. **mean**: the plain mean over the days that count for it (D-34). **total**: a running total at the end of the day.
 - **A total is stored as it was read,** never a difference. `metering.days` computes the value of the day each time: this total minus the one of the day before, and gives it under the name in `total_of`. For the first day of a meter, the opening reading is the day before. A value the file gives for the day itself wins over a difference.
 - The totals of a day are always the file's, also while a typed value counts for it, because nobody types totals.
-- **`total_restarted`**, a check that asks: a running total is lower than the last one before it, the opening reading included. The device was reset or changed, and the answer is usually to [record it](../modules/metering/meters.md#replacing-or-resetting-a-meter). The Эльф-03's file has no totals, so there the keeper has to know. A water meter has only this check, `negative` and `future_day` of [the checks](../numbers.md#checks).
+- **`total_restarted`**, a check that asks: a running total is lower than the last one before it, the opening reading included. The device was reset or changed, and the answer is usually to [record it](../hard-months.md#a-meter-that-is-replaced-or-reset). The Эльф-03's file has no totals, so there the keeper has to know. A water meter has only this check, `negative` and `future_day` of [the checks](../numbers.md#checks).
 - A cold water meter whose file has only running totals, made up for S-10:
 
 <!-- BEGIN GENERATED: water -->

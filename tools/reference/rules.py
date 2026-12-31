@@ -1,4 +1,4 @@
-"""The rules of docs/spec/numbers.md, and of docs/spec/modules/periods/calculation.md for lost hours and the supplier's heat, written a second time and independently, so that the product can be checked against them."""
+"""The rules of docs/spec/numbers.md and docs/spec/hard-months.md, written a second time and independently, so that the product can be checked against them."""
 from __future__ import annotations
 
 import datetime as dt
@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal, getcontext
 from read import Reading
 
 getcontext().prec = 50
-CENT, DAY_HOURS, LIMIT_DAYS = Decimal("0.01"), Decimal(24), 15
+CENT, DAY_HOURS, LIMIT_DAYS, LIMIT_HOURS = Decimal("0.01"), Decimal(24), 15, 360
 D = Decimal
 KELL = [D("999.83952"), D("16.945176"), D("-7.9870401e-3"), D("-46.170461e-6"), D("105.56302e-9"), D("-280.54253e-12")]
 QUANTITIES = ("v1", "v2", "m1", "m2", "heat", "hours")
@@ -26,8 +26,8 @@ def density(t: Decimal) -> Decimal:
     return rounded(value / (1 + D("16.879850e-3") * t))
 
 
-def mass(volume: Decimal, t: Decimal) -> Decimal:
-    return rounded(volume * density(t) / 1000)
+def mass(volume: Decimal, t: Decimal | None) -> Decimal:
+    return rounded(volume * density(t) / 1000) if volume else D("0.00")
 
 
 @dataclass
@@ -50,6 +50,9 @@ class Day:
             return self.masses[name == "m2"]
         return {"m1": lambda: mass(r.v1, r.t1), "m2": lambda: mass(r.v2, r.t2), "lost": lambda: DAY_HOURS - r.hours}.get(name, lambda: getattr(r, name))()
 
+    def failed_day(self) -> bool:
+        return self.counting_cause() == "meter_failed"
+
     def counting_cause(self) -> str | None:
         """A cause counts only while the day has a reading that lost more than an hour; late readings can make it void."""
         return self.cause if self.source == "reading" and not normal(self.reading) else None
@@ -64,6 +67,7 @@ class Settlement:
     days: tuple[dt.date, ...]
     estimated: dict[str, Decimal]
     measured: dict[str, Decimal]
+    explained: tuple[Day, ...] = ()  # those of the days that lost more than an hour, with their cause
 
     def difference(self, name: str) -> Decimal:
         return self.measured[name] - self.estimated[name]
@@ -75,7 +79,7 @@ class Period:
     last: dt.date
     opening: dict[str, Decimal]
     days: list[Day] = field(default_factory=list)
-    supplier_heat: Decimal | None = None
+    supplier: dict[str, Decimal] = field(default_factory=dict)  # "unread": for the days nobody read (D-16); "failed": for those on which the meter failed (D-42)
     settled: list[Settlement] = field(default_factory=list)
 
     def settlement(self, name: str) -> Decimal:
@@ -96,25 +100,31 @@ class Period:
         return rounded(sum((value(d.reading) for d in days), D(0)) / len(days)) if days else None
 
     def failed(self) -> list[Day]:
-        return [d for d in self.days if d.counting_cause() == "meter_failed"]
+        return [d for d in self.days if d.failed_day()]
 
     def failed_hours(self) -> Decimal:
         return self.total("lost", self.failed())
 
     def correction(self) -> Decimal:
-        """Point 61: measured heat / hours worked x hours lost, for the days whose cause is a failed meter (D-18). None beside the supplier's heat (D-16)."""
-        if self.needs_supplier():
+        """Point 61: measured heat / hours worked x hours lost, for the days whose cause is a failed meter (D-18), until the supplier's figure for them takes its place (D-42)."""
+        if "failed" in self.supplier or "failed" in self.needs_supplier():
             return D("0.00")
         real = [d for d in self.days if d.source == "reading"]
         return rounded(self.total("heat", real) * self.failed_hours() / self.total("hours", real)) if self.failed() else D("0.00")
 
-    def needs_supplier(self) -> bool:
-        """More than 15 days without readings, more than 15 days of failure, or a failure in a period without an hour of work."""
-        return sum(d.source != "reading" for d in self.days) > LIMIT_DAYS or too_much_failure([d.reading for d in self.days if d.source == "reading"], {d.day: d.cause for d in self.days})
+    def unread(self) -> list[Day]:
+        return [d for d in self.days if d.source == "missing"]
 
-    def heat(self) -> Decimal:
-        """The heat a journal reports for the period (D-16, D-33, D-41)."""
-        return (self.supplier_heat if self.needs_supplier() else self.total("heat") + self.correction()) + self.settlement("heat")
+    def needs_supplier(self) -> list[str]:
+        """What the period waits for: a figure for days that are neither read nor estimated, and one for a failure of more than 360 hours, or in a period without an hour of work."""
+        worked = self.total("hours", [d for d in self.days if d.source == "reading"])
+        return ["unread"] * bool(self.unread()) + ["failed"] * bool(self.failed_hours() > LIMIT_HOURS or self.failed() and not worked)
+
+    def heat(self) -> Decimal | None:
+        """The heat a journal reports for the period (D-16, D-33, D-41, D-42): what was measured always stays. None while a figure is missing."""
+        if set(self.needs_supplier()) - set(self.supplier):
+            return None
+        return self.total("heat") + self.settlement("heat") + self.correction() + sum(self.supplier.values(), D(0))
 
 
 def normal(r: Reading) -> bool:
@@ -135,29 +145,25 @@ def estimate(day: dt.date, sources: list[Reading]) -> Day:
     return Day(day, "estimate", Reading(day, (), **values), tuple(r.day for r in sources), (mean(lambda r: mass(r.v1, r.t1)), mean(lambda r: mass(r.v2, r.t2))))
 
 
-def settle(earlier: Period, readings: list[Reading]) -> Settlement | None:
-    """What a later file says about the days that an earlier journal estimated (D-41)."""
-    real = {r.day: Day(r.day, "reading", r) for r in readings}
+def settle(earlier: Period, readings: list[Reading], causes: dict[dt.date, str] | None = None) -> Settlement | None:
+    """What a later file says about the days that an earlier journal estimated (D-41). A failed meter among them adds heat to the earlier period, so that one is corrected instead (D-25)."""
+    real = {r.day: Day(r.day, "reading", r, cause=(causes or {}).get(r.day)) for r in readings}
+    assert not any(real[d.day].counting_cause() == "meter_failed" for d in earlier.days if d.source == "estimate" and d.day in real)
     days = [d for d in earlier.days if d.source == "estimate" and d.day in real]
     total = lambda found: {q: sum((d.value(q) for d in found), D(0)) for q in QUANTITIES}  # noqa: E731
-    return Settlement(earlier.first, earlier.last, tuple(d.day for d in days), total(days), total([real[d.day] for d in days])) if days else None
-
-
-def too_much_failure(readings: list[Reading], causes: dict[dt.date, str]) -> bool:
-    """D-16 counts days, not hours: a day that lost 2 hours because the meter failed is a day of failure."""
-    failed = [r for r in readings if causes.get(r.day) == "meter_failed" and not normal(r)]
-    return len(failed) > LIMIT_DAYS or bool(failed and not sum(r.hours for r in readings))
+    return Settlement(earlier.first, earlier.last, tuple(d.day for d in days), total(days), total([real[d.day] for d in days]),
+                      tuple(real[d.day] for d in days if real[d.day].counting_cause())) if days else None
 
 
 def period(first: dt.date, last: dt.date, readings: list[Reading], opening: dict[str, Decimal], causes: dict[dt.date, str] | None = None,
-           before: list[Reading] = (), after: list[Reading] = (), supplier_heat: Decimal | None = None, settled: Settlement | None = None) -> Period:
+           before: list[Reading] = (), after: list[Reading] = (), supplier: dict[str, Decimal] | None = None, settled: Settlement | None = None) -> Period:
     """Fill the days: readings, and estimates. A gap with full days on both sides is the mean of the nearest on each side (D-43), any other the mean of the last three before it (D-16).
 
     `before` and `after` hold the real readings of the periods beside this one, of the same meter."""
     known = {r.day: r for r in [*before, *readings, *after]}
     wanted = [first + dt.timedelta(days=i) for i in range((last - first).days + 1)]
-    p = Period(first, last, opening, supplier_heat=supplier_heat, settled=[settled] if settled else [])
-    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS and not too_much_failure(readings, causes or {})
+    p = Period(first, last, opening, supplier=supplier or {}, settled=[settled] if settled else [])
+    estimating = sum(d not in known for d in wanted) <= LIMIT_DAYS
     i = 0
     while i < len(wanted):
         if wanted[i] in known:

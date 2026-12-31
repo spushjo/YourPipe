@@ -28,8 +28,8 @@ class Reading:
     heat: Decimal
     v1: Decimal
     v2: Decimal
-    t1: Decimal
-    t2: Decimal
+    t1: Decimal | None  # None: the meter stood still and its line says nothing (D-44)
+    t2: Decimal | None
     line: int = 0
 
 

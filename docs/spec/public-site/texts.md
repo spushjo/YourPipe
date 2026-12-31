@@ -78,7 +78,7 @@ Sources: D-05, D-23, D-26 to D-28, D-36 to D-38 and [Subscription](../modules/ac
 
 ## What the other pages say
 
-Each row is a part of its page. The builder writes it out in the words of its source and adds no claim. Points of the methodology are quoted only as far as [evidence.md](../../discovery/evidence.md) and [Calculation](../modules/periods/calculation.md) quote them; anything more has to be read in the order itself first (99/пр), and the article links to it.
+Each row is a part of its page. The builder writes it out in the words of its source and adds no claim. Points of the methodology are quoted only as far as [evidence.md](../../discovery/evidence.md) and [Numbers](../numbers.md#lost-hours-and-the-suppliers-figure) quote them; anything more has to be read in the order itself first (99/пр), and the article links to it.
 
 ### `/vozmozhnosti/`
 
@@ -88,8 +88,8 @@ Each row is a part of its page. The builder writes it out in the words of its so
 | --- | --- | --- |
 | Загрузите архивы | many files at once, each finds its meter by the serial number, the same file twice changes nothing | C-05, C-06 |
 | Проверьте то, что требует решения | what is checked, with two examples; a change of mode raises no alarm; a day can be typed with a reason | C-07, C-08 |
-| Пропущенные дни рассчитаны и отмечены | the last days are repeated, never without a mark | C-10 |
-| Назовите причину потерянных часов | the heat was off, or the meter failed; what each does | C-11 |
+| Пропущенные дни рассчитаны и отмечены | each is the mean of the last three full days, never without a mark | [Days without readings](../numbers.md#days-without-readings) |
+| Назовите причину потерянных часов | the heat was off, or the meter failed; what each does | [The cause](../hard-months.md#the-cause-of-lost-hours) |
 | Закройте период и скачайте журнал | PDF and Excel in the form of the heat journal. That it is the only form so far is said here too | C-13, C-14 |
 | Показания изменились: исправленный журнал | the sent one stays | C-15 |
 | Для организации | roles, several organisations, messages before the due day, record of changes, access for support only when it is opened | [Access](../access.md), C-19 |
@@ -123,11 +123,11 @@ Each article: the answer in its first paragraph, "Обновлено {date}" wit
 
 | Article | First paragraph | Then | From |
 | --- | --- | --- | --- |
-| Нет показаний за последние дни | Если архив сняли до конца периода, за последние дни показаний нет. Их можно рассчитать, но в журнале должно быть видно, что это расчёт. Когда показания появятся, разницу нужно исправить. | why it happens; the example; what happens if one just copies the rows | [A day without readings](../numbers.md#days-without-readings), E-01, E-02. That the estimate repeats the last days is our rule until a supplier confirms it (D-16), and the article says so |
-| Пункт 61 | Корректировка добавляет тепло за часы, когда прибор не работал, а тепло шло. Если тепло было отключено, добавлять нечего. | the formula of the form; the example with both causes; the limit of 15 days | [Lost hours and their cause](../modules/periods/calculation.md#lost-hours-and-their-cause), D-18. Which hours count as which is our reading until a supplier confirms it (Q-05), and the article says so |
+| Нет показаний за последние дни | Если архив сняли до конца периода, за последние дни показаний нет. Их можно рассчитать, но в журнале должно быть видно, что это расчёт. Когда показания появятся, разницу нужно исправить. | why it happens; the example; what happens if one just copies the rows | [A day without readings](../numbers.md#days-without-readings), E-01, E-02. That the estimate is a mean of three days is our rule until a supplier confirms it (D-16), and the article says so |
+| Пункт 61 | Корректировка добавляет тепло за часы, когда прибор не работал, а тепло шло. Если тепло было отключено, добавлять нечего. | the formula of the form; the example with both causes; the limit of 360 hours and the supplier's figure | [Lost hours](../numbers.md#lost-hours-and-the-suppliers-figure), D-18, D-42. Which hours count as which is our reading until a supplier confirms it (Q-05), and the article says so |
 | Кубометры и тонны | Теплосчётчик измеряет объём, а в форме стоит масса. Кубометр горячей воды весит меньше тонны: при 76 °C около 974 кг. | the density table; the example for one day; how to go on after an old journal with m³ | [Mass](../numbers.md#mass), D-19. The figure in the first paragraph comes from `expected/density.json` |
 | Средняя температура | Среднюю температуру считают по-разному. Мы берём простую среднюю за дни, в которые прибор работал и есть показания. Пустая строка, посчитанная как ноль, занижает среднюю при любом способе. | the example with and without empty rows; how to write the formula in Excel (`СРЗНАЧЕСЛИ`) | [Totals, means and the carry-over](../numbers.md#sums-and-means), D-34, E-03. The article says that this is our rule until a supplier confirms it, that point 20 of the methodology weights by mass, and that one should ask the supplier which mean they expect (Q-21) |
-| Замена или сброс прибора | Запишите последний полный день старого прибора и показания нового на начало. Дни между ними не считаются. | the example; two journals in one month; the tonnes begin at 0 | [A meter that is replaced or reset](../modules/periods/closing.md#a-meter-that-is-replaced-or-reset), D-35 |
+| Замена или сброс прибора | Запишите последний полный день старого прибора и показания нового на начало. Дни между ними не считаются. | the example; two journals in one month; the tonnes begin at 0 | [A meter that is replaced or reset](../hard-months.md#a-meter-that-is-replaced-or-reset), D-35 |
 
 The first article has the parts "Почему их нет", "Как рассчитать", "Если просто скопировать строки", "Что делает платформа", "Откуда это"; the others are divided in the same way. "Откуда это" says what is law, what is only our rule and whom to ask, and ends with "Пример посчитан по тем же правилам, по которым считает платформа." At the end of every article "Читайте также" with three links, and before it: "Это объяснение, а не юридическая консультация. Порядок расчёта согласуйте с поставщиком тепла."
 

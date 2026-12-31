@@ -1,6 +1,6 @@
 # Numbers
 
-Summary: how a meter's readings become the figures of a journal: which value counts, missing days, mass, sums, means, running totals, the settlement of an estimate, rounding, and the checks.
+Summary: how a meter's readings become the figures of a journal: which value counts, missing days, lost hours, mass, sums, means, running totals, the settlement of an estimate, rounding, and the checks.
 Read this when: you compute, store, compare or show any figure, or one differs from what somebody expected.
 
 Residents pay by these figures. Every number here is computed from the customer's files by `tools/reference/`, whose results in `tools/reference/expected/` are what the product must match exactly, not within a tolerance. "Our choice" marks a rule that has no other source. "The methodology" is order 99/пр.
@@ -54,7 +54,7 @@ Every value a day ever had is kept, with its origin. Nothing is overwritten.
 
 ## A day on which the meter stood still
 
-A line with 0 hours worked is a reading, whatever else in it is empty (D-44): its heat and volumes are 0, its temperatures stay empty if they were. It is never estimated. In October 2026 an estimate would have invented 2.75 Gcal for each such day. It leads to the question for the cause of the lost hours, which comes with `hard-months`.
+A line with 0 hours worked is a reading, whatever else in it is empty (D-44): its heat and volumes are 0, its temperatures stay empty if they were. It is never estimated. In October 2026 an estimate would have invented 2.75 Gcal for each such day. It leads to the question for [the cause](hard-months.md#the-cause-of-lost-hours). A keeper can also say it of a day without a line.
 
 ## Days without readings
 
@@ -67,7 +67,8 @@ A **full day** has a real or typed reading, 24 hours of work, and water that flo
 - With no full day before the gap, nothing is estimated and a person types the day.
 - The mean is taken for every value, masses and temperatures too. t1 − t2 and V1 − V2 are the differences of these rounded means, not means of their own, so that the printed row is right by calculator (our choice). An estimated day has 24 hours, no status codes and no cause, and carries the mark "расчёт" and the days it was made from.
 - Only days up to today can be missing; later ones are empty.
-- At most 15 days of a period are estimated. Above that see [When a person must enter the supplier's heat](modules/periods/calculation.md#when-a-person-must-enter-the-suppliers-heat).
+- At most 15 days of a period are estimated. If more are missing, none is, and [the supplier's figure](hard-months.md#the-suppliers-figure) stands for them.
+- Next to a day on which the meter stood still or no water flowed, the estimate waits for [an answer](hard-months.md#a-broken-meter-often-has-no-lines-at-all).
 
 <!-- BEGIN GENERATED: october -->
 | October 2026 | Heat, Gcal | Supply, m³ | Supply, t | t1, °C |
@@ -83,6 +84,16 @@ Sixteen days read give 42.50 Gcal, the period 48.00. If 12 and 13 October were m
 <!-- END GENERATED -->
 
 **No weather in the estimate.** For single days it makes the error [two to four times as large](../research/readings-quality.md#estimating-a-missing-day).
+
+## Lost hours and the supplier's figure
+
+D-18 and D-42, defaults until a supplier answers Q-05 and Q-25. When each applies is in [Hard months](hard-months.md).
+
+> correction = measured heat ÷ hours worked × lost hours of the days with the cause `meter_failed`
+
+- This is point 61 of the methodology, which the form quotes. Measured heat and hours worked are sums over the days with a real or typed reading, these days included. Estimates are left out, or they would multiply themselves.
+- Only days that lost more than 1 hour have a cause; of such a day all lost hours count. Without one the correction is 0.
+- The supplier's figure for the failed days replaces the correction. The figure for unread days is added beside it.
 
 ## Mass
 
@@ -118,7 +129,7 @@ Density in kg/m³ for t from 0 to 150 °C, after G. S. Kell (J. Chem. Eng. Data 
 
 - **Closing reading = opening reading + sum of the days + [settlement](#settling-an-estimate)**, for heat, both volumes, both masses and hours worked.
 - The first period opens with the typed readings and 0 t, every other one with the closing reading of the one before.
-- **The heat of the period** is the sum of the days, plus the settlement, plus the correction for lost hours. That correction is shown apart and is not part of the closing reading, so that the reading stays comparable with the meter (D-33, a default until a supplier answers Q-20). In this journey it is 0; its formula is in [Lost hours and their cause](modules/periods/calculation.md#lost-hours-and-their-cause).
+- **The heat of the period** is the sum of the days, plus the settlement, plus the [correction for lost hours and the supplier's figures](#lost-hours-and-the-suppliers-figure). These two are shown apart and are not part of the closing reading, so that it stays comparable with the meter (D-33, a default until a supplier answers Q-20). While a needed figure is missing, the heat of the period is not known, and no sum pretends to be it.
 - The total is what the building took at the meter. A supplier may add losses in the pipe from the contract, so never call it the amount billed.
 
 ## Settling an estimate
@@ -168,4 +179,4 @@ More mass came back than went in on 188 of 338 days with flow, by 1.31 % at most
 
 ## Not here
 
-Causes of lost hours, failed and replaced meters and the supplier's figure: `hard-months`, until then [Calculation](modules/periods/calculation.md). Running totals in a file, which make an exact share out of a gap (D-43), recorded masses, open systems, meters read by hand (D-47): `new-meter`.
+Who names a cause and when a figure is needed: [Hard months](hard-months.md). Running totals in a file, which make an exact share out of a gap (D-43), recorded masses, open systems, meters read by hand (D-47): `new-meter`.
