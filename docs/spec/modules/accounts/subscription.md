@@ -87,7 +87,7 @@ A payer sees units of organisations they don't belong to only as a number, so th
 | Uploading, entering, closing, sending, marking | yes | yes | no: `accounts.subscription_lapsed` |
 | Adding a building or metering point; creating an organisation | up to the limit | up to the limit | no |
 | Paying, also with a takeover; stopping to cover an organisation | yes | yes | yes |
-| Removing members, leaving; own name, password, email, account; access for support; archiving, also what is locked; closing the organisation (D-38) | yes | yes | yes |
+| Removing members, leaving; own name, password, email, account; access for support; archiving, also what is locked; closing the organisation; [a new administrator when none answers](../../no-administrator.md), also accepting that invitation (D-38) | yes | yes | yes |
 | Inviting members, accepting an invitation, changing roles, restoring, name and time zone, buildings, contract data | yes | yes | no |
 
 - An organisation is lapsed when its subscription is, or when it has been without one for 14 days. A user who only had a trial is lapsed 14 days after it, also if they gave up every organisation meanwhile.

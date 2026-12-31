@@ -55,6 +55,7 @@ Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), 
 - **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the three made-up journals, "Опубликовать". C-24.
 - **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked about a payment without a result, or settle it by hand. C-25.
 - **"Доступы"** (`/admin/support`): in [Access](../access.md#support-looks-into-an-organisation).
+- A new administrator on a signed letter: in [No administrator](../no-administrator.md#the-company-writes-to-us).
 
 ## Where smaller actions are
 
