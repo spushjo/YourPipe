@@ -36,15 +36,29 @@ What stands on them is specified in [A period](../../../spec/month.md#the-pages)
 | Typed, and a check asks before saving | [part](day-entry-asks.png) |
 | In a closed period, with what is known now | [part](day-closed.png) |
 
-## Not redrawn yet
+## A hard month
 
-They wait for the areas `hard-months` and `many-buildings`. Only figures and the arrangement around them are new.
+What stands on them is specified in [Hard months](../../../spec/hard-months.md#the-pages). October's broken meter and the supplier's figures are made up, as its table is.
 
 | Screen or state | Pictures |
 | --- | --- |
 | June 2026 with lost hours to explain | [computer](period-causes.png) |
-| Naming a cause | [part](cause-dialog.png) |
-| Splitting a period | [part](split-dialog.png) |
-| Heat from the supplier | [part](supplier-heat.png) |
+| Naming a cause, with the act | [computer](cause-dialog.png), [phone](cause-dialog-phone.png) |
+| The meter failed: where 8.82 Gcal come from | [computer](period-failed.png), [phone](period-failed-phone.png) |
+| A cause that is asked for after the journal was sent | [part](late-cause.png) |
+| Ten days without a line | [computer](period-no-lines.png) |
+| "The meter did not work" for such days | [part](no-lines-dialog.png), [phone](no-lines-dialog-phone.png) |
+| The meter stood still, then the file ends | [computer](period-stood.png), [the question](beside-dialog.png) |
+| Sixteen days unread, a figure is needed | [computer](period-unread.png), [phone](period-unread-phone.png) |
+| The supplier's figure for unread days | [part](supplier-heat.png), [phone](supplier-heat-phone.png) |
+| The supplier's figure in place of the formula | [part](supplier-failed.png) |
+| What was measured and the supplier's figure | [computer](period-supplied.png) |
+| The heat jumps: an offer to split | [computer](period-jump.png) |
+| Splitting, and joining the parts again | [splitting](split-dialog.png), [joining](join-dialog.png) |
+
+## Beside the period
+
+| Screen or state | Pictures |
+| --- | --- |
 | States of a journal | [part](journal-states.png) |
-| The menu of a period | [part](period-more.png) |
+| The menu of a period, and that of a split one with a failed meter | [part](period-more.png) |

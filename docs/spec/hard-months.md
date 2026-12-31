@@ -153,10 +153,10 @@ Where a picture differs, this text counts.
 
 | Job | Must be visible | Pictures |
 | --- | --- | --- |
-| Name causes for many days | per day the lost hours, both temperatures, the codes in words; what each cause makes of the heat; the act | [June](../design/screens/period/period-causes.png), [dialog](../design/screens/period/cause-dialog.png); without the act and the days without a line |
-| Enter the supplier's figure | for which days it is; measured + figure = heat of the period; what these days measured themselves | [dialog](../design/screens/period/supplier-heat.png), which is wrong: it asks for the heat of the whole period |
-| Move an end, split | the days and heat of both periods as they would be, and the days that fit | [moving](../design/screens/period/move-end.png), [splitting](../design/screens/period/split-dialog.png) |
-| Record another meter | what follows: the period that ends, the gap, the new first period, a journal that needs correcting | [reset](../design/screens/buildings/meter-reset.png), [taking back](../design/screens/buildings/undo-replace.png), [closing day](../design/screens/buildings/closing-day.png) |
+| Name causes for many days | per day the lost hours, both temperatures, the codes in words; what each cause makes of the heat; the act | [June](../design/screens/period/period-causes.png), [dialog](../design/screens/period/cause-dialog.png), [explained](../design/screens/period/period-failed.png), [too late](../design/screens/period/late-cause.png); [no lines](../design/screens/period/no-lines-dialog.png), [beside it](../design/screens/period/period-stood.png), [the file](../design/screens/files/import-stood.png) |
+| Enter the supplier's figure | for which days it is; measured + figure = heat of the period; what these days measured themselves | [unread days](../design/screens/period/period-unread.png), [their figure](../design/screens/period/supplier-heat.png); [a failed meter](../design/screens/period/supplier-failed.png) |
+| Move an end, split | the days and heat of both periods as they would be, and the days that fit | [moving](../design/screens/period/move-end.png), [splitting](../design/screens/period/split-dialog.png), [the offer](../design/screens/period/period-jump.png) |
+| Record another meter | what follows: the period that ends, the gap, the new first period, a journal that needs correcting | [reset](../design/screens/buildings/meter-reset.png), [another device](../design/screens/buildings/meter-replace.png), [taking back](../design/screens/buildings/undo-replace.png), [closing day](../design/screens/buildings/closing-day.png) |
 
 ## Good when
 
