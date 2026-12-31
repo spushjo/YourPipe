@@ -10,7 +10,7 @@ One name for each thing, in documents, code and database. The Russian words are 
 | Управляющая организация | A company that manages buildings | organisation |
 | Участник | That a user belongs to an organisation, and their role there | membership |
 | Подписка | What a user pays for; covers one or more organisations | subscription |
-| Заказчик, клиент | The user who pays for a subscription. "Customer" in this folder means them; it is a word for talking to people, not for code. In the older ADRs read "organisation" (ADR-0007) | - |
+| Заказчик, клиент | The user who pays for a subscription, on behalf of a named company (D-52). "Customer" in this folder means them; it is a word for talking to people, not for code. In the older ADRs read "organisation" (ADR-0007) | - |
 | Администратор платформы | A user who works for us and keeps device profiles and journal templates; that opens no organisation | platform administrator |
 | Дом, объект | The place that is heated | building |
 | Узел учёта | The point where heat enters a building and is measured; it stays when the device is replaced | metering point |
@@ -65,7 +65,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | - | The day on which a period ends unless somebody moved its end: a closing day in a certain month | closing date |
 | Срок сдачи | The day of the month on which the supplier wants the journal | due day |
 | Причина потери часов | Why a meter lost more than an hour: the heat was off, or the meter failed | cause (`heat_off`, `meter_failed`) |
-| Расчёт поставщика | The heat the supplier calculated for a whole period, with its document | supplier's heat |
+| Расчёт поставщика | The heat the supplier calculated for days that weren't read (D-16) or on which the meter failed (D-42), with its document | supplier's heat |
 | Проверка | A rule that finds suspicious readings; its severity is refuse, ask or note | check |
 | Значение из файла | A file's value for a day that a person typed: waits for a choice | offer |
 | Перерыв | Days between two meters that belong to no period | gap |
@@ -82,7 +82,7 @@ Names the architecture uses that the tables above lack. Users have not seen them
 | Образец | A file on which a profile is tried | sample |
 | - | Which figures somebody saw before they closed a period, as one short text | fingerprint |
 | Согласие | What a person agrees to before we store their name and email | consent |
-| Оферта | The conditions a payer accepts by paying | offer (`offer_version`); in the tables "offer" alone is the file's value above |
+| Оферта | The conditions a company accepts when its organisation is created, and again with each payment (D-53) | offer (`offer_version`); in the tables "offer" alone is the file's value above |
 | Политика | What we store about people, why and how long | policy |
 | - | The pages for whoever isn't signed in | public site |
 | - | Programs that play the mail server and the bank for tests and the test server | stand-ins |
@@ -126,6 +126,14 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Снимается вручную | A meter whose readings somebody writes down once a month (D-47) | manual reading |
 | Нет расхода | A day on which no water flowed, whatever hours the meter reports (D-34) | no flow |
 | Заметка | A line on a period for colleagues; never printed (D-48) | note |
+
+## From the decisions of 31 December 2026
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Счёт | What a company pays by bank transfer (D-27) | invoice |
+| Запасной сервер | The second machine, always rented, on which backups are rehearsed and which can take over (D-54) | spare server |
+| - | What one needs to restore everything without the first server (D-54) | rescue kit |
 
 ## Status codes seen
 
