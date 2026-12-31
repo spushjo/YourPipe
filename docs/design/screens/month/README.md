@@ -21,6 +21,7 @@ What stands on them is specified in [Many buildings](../../../spec/many-building
 | Nothing in this group | [computer](month-empty.png) |
 | Before the first period | [computer](month-before.png) |
 | First steps without an organisation, `/start` | [computer](start.png), [phone](start-phone.png), [computer, dark](start-dark.png) |
-| The first day, with an organisation | [computer](month-first.png), [phone](month-first-phone.png) |
+| The first day, with an organisation and nothing else | [computer](month-first.png) |
+| The archive is there and waits for its building | [computer](month-first-file.png), [phone](month-first-phone.png) |
 | Loading | [computer](month-loading.png) |
 | Error | [computer](month-error.png) |

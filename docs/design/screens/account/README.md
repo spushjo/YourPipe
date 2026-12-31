@@ -7,6 +7,7 @@ What stands on them is specified in [Access](../../../spec/access.md#the-pages),
 | Signing in | [computer](sign-in.png), [phone](sign-in-phone.png), [computer, dark](sign-in-dark.png) |
 | Signing up | [part](sign-up.png) |
 | Signing up with an unreadable address and without the consent | [part](sign-up-error.png), [part, dark](sign-up-error-dark.png) |
+| Before the launch, for an address that isn't on the list | [part](sign-up-closed.png) |
 | After signing up | [part](letter-sent.png) |
 | Forgotten password | [part](forgot.png) |
 | New password | [part](new-password.png) |

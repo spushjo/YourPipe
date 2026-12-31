@@ -123,11 +123,12 @@ Where a picture differs, this text counts.
 
 | Job | Must be visible | Pictures |
 | --- | --- | --- |
-| Find a building, and see which lacks something | address, number, supplier, due day, what is missing; archived ones on request | [list](../design/screens/buildings/buildings.png), which can't show verification dates |
-| Know a building | what is missing first; each point with its meters and gaps in time; verification; contract data; periods with their journals; old journals; [history](access.md#the-record-of-changes) | [building](../design/screens/buildings/building.png), [phone](../design/screens/buildings/building-phone.png); without devices and dates |
-| Correct a slip | what follows, before it is saved | none yet |
-| Archive | what is left undone | [dialog](../design/screens/buildings/archive-dialog.png), which doesn't say it |
-| Suppliers | form, number of buildings | [suppliers](../design/screens/organisation/org-suppliers.png); without the look of a form |
+| Find a building, and see which lacks something | address, number, supplier, due day, what is missing; archived ones on request | [list](../design/screens/buildings/buildings.png), [phone](../design/screens/buildings/buildings-phone.png) |
+| Know a building | what is missing first; each point with its meters and gaps in time; verification; contract data; periods with their journals; old journals; [history](access.md#the-record-of-changes) | [building](../design/screens/buildings/building.png), [phone](../design/screens/buildings/building-phone.png); [contract data](../design/screens/buildings/contract-dialog.png) |
+| Correct a slip | what follows, before it is saved | [number](../design/screens/buildings/correct-number.png), [reading](../design/screens/buildings/correct-opening.png), [day](../design/screens/buildings/correct-day.png) |
+| Keep verifications | what stays without one | [new date](../design/screens/buildings/verification-dialog.png); the register: [before](../design/screens/buildings/register-consent.png), [found](../design/screens/buildings/register-found.png); [the period](../design/screens/buildings/period-expired.png) |
+| Archive | what is left undone | [dialog](../design/screens/buildings/archive-dialog.png), [bringing back](../design/screens/buildings/restore-dialog.png) |
+| Suppliers | form, number of buildings | [suppliers](../design/screens/organisation/org-suppliers.png), [choosing a form](../design/screens/organisation/supplier-dialog.png) |
 
 ## Good when
 

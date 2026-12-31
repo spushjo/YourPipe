@@ -7,6 +7,7 @@ What stands on them is specified in [Access](../../../spec/access.md#the-pages),
 | General | [computer](org-general.png) |
 | Members | [computer](org-members.png), [phone](org-members-phone.png), [computer, dark](org-members-dark.png) |
 | Suppliers | [computer](org-suppliers.png) |
+| A new supplier, its form chosen by its look | [part](supplier-dialog.png) |
 | Support, access open | [computer](org-support.png), [phone](org-support-phone.png) |
 | Support, no access | [computer](org-support-none.png) |
 | Record of changes | [computer](org-history.png), [computer, dark](org-history-dark.png) |
