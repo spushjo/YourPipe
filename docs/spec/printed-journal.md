@@ -51,6 +51,7 @@ Column G, headed НС. The sample prints 0 there on all days, also where the arc
 | --- | --- |
 | estimated | `расчёт` (D-02) |
 | typed | `вручную` (D-31) |
+| its share of a sum the meter counted | `распределено` ([D-43, D-47](other-meters.md#what-running-totals-are-good-for)); temperatures empty |
 | without readings and not estimated | `нет данных`; its cells are empty, not 0 |
 | more than 1 hour lost: heat was off; the meter failed | `отключено`; `отказ` (D-18, a default until a supplier answers Q-05) |
 
@@ -63,16 +64,18 @@ Two marks are joined by a comma: a day of which a keeper said that the meter did
 | When | Text |
 | --- | --- |
 | a corrected journal | `Исправленный журнал № 1. Заменяет журнал, переданный 24.10.2026.`, then [what changed](#what-changed) |
-| estimated days | `22.10–23.10.2026: показаний нет. Расчёт: среднее за 19.10, 20.10 и 21.10.2026.` |
+| estimated days | `22.10–23.10.2026: показаний нет. Расчёт: среднее за 19.10, 20.10 и 21.10.2026.`, or `Расчёт: повторены 20.10 и 21.10.2026.` |
+| days that were spread | `06.10–23.10.2026: посуточных показаний нет. Измеренный расход за 24.09–23.10.2026 (30 дн.) распределён поровну: Q 71,15 Гкал; V1 7 100,00 м³; Тш 720,00 ч.` The sum is that of all days it was spread over, also outside this period |
+| a constant in place of a sensor | `16.10.2026: прибор считал по договорному значению вместо показаний датчика (код П).` |
 | a settlement | `Перерасчёт за октябрь 2026: 22.10–23.10.2026 в журнале стоял расчёт, теперь есть показания.` Then a line for Q, V1, V2, М1, М2 each, and for Тш if it differs: `Q: расчёт 5,50, показания 5,59, разница +0,09 Гкал.` Then `Тепло за период с перерасчётом: 93,04 + 0,09 = 93,13 Гкал.` Last, if such a day lost more than an hour, `22.10.2026: потеряно 14,00 ч. Причина: тепло было отключено.` |
 | typed days | `22.10.2026: значения введены вручную. Причина: <reason>.` |
 | days without values | `08.10–23.10.2026: показаний нет, значения не рассчитаны.` |
 | causes | `26.05–02.06.2026: потеряно 184,48 ч. Причина: тепло было отключено.`, or `… отказ прибора.` |
 | a correction for lost hours | `Корректировка по п. 61: 23,30 Гкал ÷ 487,52 ч × 184,48 ч = 8,82 Гкал.` |
 | the supplier's figure, a line for each | `Рассчитано поставщиком за 08.10–23.10.2026, показаний нет: 40,00 Гкал. Документ: <document>.`, or `…, отказ прибора: …`. Then the line of point 61 is left out |
-| not every day is in the means | `Средние температуры — по 16 дням с показаниями, в которые шла вода.` |
+| not every day is in the means | `Средние температуры — по 16 дням с показаниями, в которые шла вода.` In an open system always, as `Средние температуры, взвешенные по массе, — по …` |
 | a moved end; a split | `Конец периода перенесён с 23.06.2026 на 22.06.2026. Причина: <reason>.`; `Месяц разделён с 06.10.2026. Причина: <reason>.` |
-| the first journal of a meter | `Показания на начало 05.10.2026: <where they were read>. Масса считается с 0 от этой даты.` |
+| the first journal of a meter | `Показания на начало 05.10.2026: <where they were read>. Масса считается с 0 от этой даты.` The last sentence only if the tonnes opened with 0 |
 
 ### What changed
 
@@ -105,7 +108,7 @@ November was sent with the line for October, and then October is corrected (made
 - Dates need the explicit format `DD.MM.YYYY`, numbers `[$-419]0.00`, because the PDF is made on a system that isn't Russian. Excel's own short date came out as `10/5/2026`, and a plain `0.00` as `2.76`, beside `2,75` on the second sheet.
 - No person's name in the file's properties.
 - Name: `Журнал ул. Барбюса 18 2026-10 (06.10–23.10) 19503113.pdf`: address, month, days, meter; a corrected one ends in ` исправленный 1`.
-- The form is a template with values put into it, not a page drawn in code, because a second form follows (D-12). What a template can say is in `new-meter`.
+- The form is a template with values put into it, not a page drawn in code, because a second form follows (D-12). What a template can say is in [A second form](new-meter.md#a-second-form).
 
 ## Good when
 
@@ -126,6 +129,9 @@ Every cell of B1 to U58 and every line of the second sheet, with `tools/referenc
 | `form_june.json`, `form_june_corrected.json` | June with a failed meter and a moved end; then with a typed day, after it was sent with the other cause |
 | `form_failed_10_days.json`, `form_failed_10_days_supplier.json`, `form_failed_16_days.json` | a broken meter: by the formula; typed, with the supplier's figure; above 360 hours |
 | `form_supplier_heat.json`, `form_supplier_heat_corrected.json` | 16 days not read; their readings come later |
+| `form_second_model.json`, `form_hot_water.json` | [a second model](new-meter.md#good-when): spread days, recorded masses, a constant; hot water with weighted means |
+| `form_read_by_hand.json` | the second part of a split month, read by hand |
+| `form_october_repeated.json` | October for a supplier who wants days repeated |
 | `form_november_lost_hours.json`, `form_october_lost_hours.json` | an estimated day that turns out to have lost hours, with each cause |
 
 They hold numbers, dates, marks and lines. Texts such as the address come from the test itself. The look is compared with the sample's sheet; allowed differences are those of this document.

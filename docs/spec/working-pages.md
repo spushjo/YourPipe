@@ -163,11 +163,11 @@ The [table of motions](../design/motion.md#the-motions) has the values; each can
 | --- | --- |
 | Who may do what, signing in, where one lands, support's view | [Access](access.md) |
 | The page of the month, closing and marking many, the messages | `many-buildings` |
+| Readings from the basement: written down there, [typed upstairs](other-meters.md#a-meter-read-by-hand) | [Meters that count otherwise](other-meters.md) |
 | Hints beside fields, the first steps | `first-day` |
 | A strip about payment, and what lapsing stops | `paying-and-leaving` |
 | The public pages, which share the parts and may do more | `public-site` |
 
 ## Not known
 
-- Whether anybody writes readings down in the basement with a phone (D-47). There is no connection there, and a phone throws away pages in the background, so rule 7 of [What is never lost](#what-is-never-lost) would not hold. To be settled in `new-meter`.
 - What stands beside the browser on a keeper's screen, and how large that is. 1100 by 530 is the owner's window.

@@ -31,6 +31,9 @@ class Reading:
     t1: Decimal | None  # None: the meter stood still and its line says nothing (D-44)
     t2: Decimal | None
     line: int = 0
+    m1: Decimal | None = None  # recorded by the meter itself (D-19)
+    m2: Decimal | None = None
+    constant: str | None = None  # the code with which the meter says that it used a constant for a sensor
 
 
 def number(text: str | None) -> Decimal:

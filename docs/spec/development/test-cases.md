@@ -25,6 +25,7 @@ Choices without a source are mine.
 | `october_corrected.json`, `november_after_corrected.json` | the same if the later file has another value for 21 October (made up) |
 | `october_gap_inside.json` | a gap with full days on both sides |
 | `june_*.json`, `september_*.json`, `failed_*.json`, `exactly_15_days.json`, `over_15_days.json`, `*_lost_hours.json` | [hard months](../hard-months.md), day by day. `waits_for_supplier_heat` names the figure a period can't be closed without |
+| `export_second_model.csv`, `second_model.json`, `read_by_hand.json`, `october_gap_with_totals.json`, `november_spread_over_end.json`, `october_repeated.json`, `open_system.json` | [other meters](../new-meter.md#good-when), [counted otherwise](../other-meters.md), mostly made up. A spread day has the source `spread` and, in `spread_over`, the days it was spread over |
 | `heat_jumps.json` | the days on which the page [offers to split](../hard-months.md#which-days-a-period-has) |
 | `form_*.json` | what stands in the cells and on the second sheet ([which journal](../printed-journal.md#the-form)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
@@ -71,8 +72,12 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | All 13 periods | `journals.json`, every value of every day |
 | The printed forms | `form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
-| A water meter with running totals | `screen.json` | [figures and dates](../working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
-| `water.json` |
+| A second meter model is set up in the interface and its file is read | `second_model.json`, `form_second_model.json`, `form_hot_water.json` |
+| 12 and 13 October are missing, and the file has running totals; the same over the end of October | `october_gap_with_totals.json`, `november_spread_over_end.json` |
+| A month read by hand, whole and split | `read_by_hand.json`, `form_read_by_hand.json` |
+| An open system: the day of D-45, and the means weighted by mass | `open_system.json` |
+| A supplier who wants days repeated | `october_repeated.json`, `form_october_repeated.json` |
+| A water meter with running totals | `water.json` |
 | The closing day changes from 23 to 28 while nothing is closed and October is split | opening readings of 23 September 2026, split on 6 October. The part from 24 September stays the same period and ends on the 28th; the other is gone with its messages; the next is 29 September to 28 October ([rule](../hard-months.md#which-days-a-period-has)). No mail goes twice for the same day |
 | The page offers a consent or offer that was replaced meanwhile | `accounts.text_changed`, nothing stored, and the right version after the second try |
 | `SIGN_UP` holds addresses | another address gets `accounts.not_open` and no mail, an invited one gets in; with `open` and a draft in production the program doesn't start |
@@ -116,7 +121,7 @@ One journey in `tests/e2e/` for each row; the modules' own tests stand behind it
 | C-20 | trial, payment, more units, renewal by the timer, fewer units, a failed charge, 14 days, lapse, payment |
 | C-21 | the full download holds each kind of file; the organisation is closed, and its administrator still reads it |
 | [support](../access.md#support-looks-into-an-organisation) | an access is opened, support looks at two pages, both are listed, the access ends in mid-visit |
-| C-23 | a made-up second format gets a profile in the interface, and a waiting file is read with it |
-| C-24 | a second form is uploaded, tried, published, and a journal comes out in it |
+| [a second model](../new-meter.md#a-model-nobody-has-set-up-yet) | `export_second_model.csv` waits, is handed over, gets a profile in the interface, and is read with it |
+| [a second form](../new-meter.md#a-second-form) | it is uploaded, tried, published, and a journal comes out in it |
 | C-25 | prices are set, an invoice is entered for a customer, a refund is noted |
 | C-26 | a visitor without an account opens an article, goes from it to the prices, sees the ones that were set, reads the offer, signs up with the consent, and is counted under that article |

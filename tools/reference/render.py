@@ -180,7 +180,7 @@ def heat_check(c: dict) -> str:
     s = h["sizes"]
     return (f"Over {len(h['days'])} days with readings and heat the largest difference is {a['difference'].lstrip('-')} Gcal ({date(a['day'])}: meter {a['meter']}, computed {a['computed']}) and the largest share {b['percent'].lstrip('-')} % ({date(b['day'])}: {b['meter']} against {b['computed']}). "
             + " ".join(f"On {date(d['day'])} it is {d['difference'].lstrip('-')} Gcal ({d['meter']} against {d['computed']})." for d in nov)
-            + f"\n\nMore mass came back than went in on {s['return_above']} of {s['flowing']} days with flow, by {n(s['return_above_percent'])} % at most, and less by {n(s['supply_above_percent'])} % at most: `mass_balance` asks on {s['balance_asks']} days and notes {s['balance_notes']}.\n\n"
+            + f"\n\nMore mass came back than went in on {s['return_above']} of {s['flowing']} days with flow, by {n(s['return_above_percent'])} % at most, and less by {n(s['supply_above_percent'])} % at most, so `mass_balance` notes {s['balance_notes']} days. Over each of the {s['balance_periods']} periods the balance lies between {difference(s['balance_lowest'])} and {difference(s['balance_highest'])} %, and it asks in {s['balance_asks']}.\n\n"
             + table(["If a profile", f"`heat_mismatch` asks on, of {s['warm']} days", "Then"], [
                 ["is right", s["asks_as_it_is"], ""],
                 ["takes GJ for Gcal", s["asks_gigajoules"], f"21 October 2026 would be {s['gigajoules_example']} against {s['computed_example']}"],
@@ -199,6 +199,42 @@ def elf_import(c: dict) -> str:
 def water(c: dict) -> str:
     w = c["water"]
     return "```\n" + w["file"].replace("\r\n", "\n") + "```\n\n" + table(["Day", "Total in the file, m³", "Volume of the day, m³"], [[f"{date(w['opening_day'])}, opening reading", w["opening"], ""]] + [[date(d), t, v] for d, t, v in zip(w["days"], w["cold_water_total"], w["cold_water_volume"])])
+
+
+def shares(c: dict) -> str:
+    """12 and 13 October 2026 without lines, estimated and, if the file has running totals, spread."""
+    read, guess, share = c["october"], c["october_gap_inside"], c["october_gap_with_totals"]
+    late = c["november_spread_over_end"]
+    first = late["settlements"][0]["measured"]["heat"]
+    whole = str(D(first) + sum(D(d["heat"]) for d in late["days"] if d["source"] == "spread"))
+    row = lambda label, p: [label, *(n(day(p, f"2026-10-{x}")["heat"]) for x in (12, 13)), n(p["period_heat"])]  # noqa: E731
+    return (table(["Heat, Gcal", "12 October", "13 October", "October in all"], [row("the meter read", read), row("estimated: the mean of the 11th and the 14th", guess), row("spread: the file has running totals", share)])
+            + f"\n\nMade up: October was sent with {n(late['settlements'][0]['estimated']['heat'])} estimated for its last two days, and the next file has totals but begins on 27 October. The meter counted {n(whole)} Gcal from the 22nd to the 26th, {n(first)} of it for the 22nd and 23rd: November has the line {difference(late['settlements'][0]['difference']['heat'])}.")
+
+
+def hand(c: dict) -> str:
+    h = c["read_by_hand"]
+    span = lambda p: f"{date(p['first_day'])[:5]} to {date(p['last_day'])}"  # noqa: E731
+    row = lambda label, p: [label, span(p), n(p["opening"]["heat"]), n(p["closing"]["heat"]), f"**{n(p['period_heat'])}**"]  # noqa: E731
+    days = Counter(n(d["heat"]) for d in h["whole"]["days"])
+    lost = h["lost_20_hours_failed"]
+    return (table(["Heat, Gcal", "Period", "Opens at", "Closes at", "Heat of the period"], [
+        row("two readings", h["whole"]), row("split, nobody read on 5 October", h["first_part"]), row("", h["second_part"]), row("split, 1 221.38 read on 5 October", h["first_part_read"]), row("", h["second_part_read"])])
+        + f"\n\nIn the first row {' and '.join(f'{k} days have {v}' for v, k in sorted(days.items()))}. If the display had counted only {n(lost['totals']['hours_worked'], 0)} hours and the keeper said that the meter had failed, point 61 would add {n(lost['correction'])} Gcal.")
+
+
+def open_system(c: dict) -> str:
+    d, m = c["open_system"]["day"], c["open_system"]["november_means"]
+    row = lambda label, x: [label, n(x["supply_temperature"]), n(x["return_temperature"]), n(x["temperature_difference"])]  # noqa: E731
+    return (f"4 May 2023, a building in Vladivostok: {d['supply_mass']} t at {d['supply_temperature']} °C in, {d['return_mass']} t at {d['return_temperature']} °C back, cold water {d['cold_water_temperature']} °C. The meter says {n(d['heat'])} Gcal, the open formula {n(d['open_formula'])}, the closed one {n(d['closed_formula'])}.\n\n"
+            + table(["Means of November 2026 in the sample, °C", "t1", "t2", "t1 − t2"], [row("closed: plain", m["plain"]), row("if it were open: weighted by mass", m["weighted"])]))
+
+
+def second_model(c: dict) -> str:
+    p = c["second_model"]["1"]
+    sign = {"spread": "spread", "reading": ""}
+    rows = [[date(d["day"])[:5], n(d["heat"]), n(d["supply_volume"]), n(d["supply_mass"]), n(d["hours_worked"], 0), "used a constant for a sensor" if d.get("constant") else "stood still" if d["hours_worked"] == "0" else sign[d["source"]]] for d in p["days"]]
+    return table(["Input 1, October 2026", "Heat, Gcal", "Supply, m³", "Supply, t", "Hours", "The day"], rows)
 
 
 def money(c: dict) -> str:
@@ -230,4 +266,4 @@ def screen(c: dict) -> str:
 
 
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "screen": screen}
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen}

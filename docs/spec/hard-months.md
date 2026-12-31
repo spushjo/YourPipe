@@ -182,7 +182,7 @@ Where a picture differs, this text counts.
 | What | Where it comes |
 | --- | --- |
 | Adding a meter, correcting its number, archiving, verification dates (D-46) | `first-day`; until then [Meters](modules/metering/meters.md) |
-| Running totals that show a reset; constants for a failed sensor; hours by kind of fault; splitting for a meter read by hand (D-47) | `new-meter` |
+| Running totals that show a reset; constants for a failed sensor; splitting for a meter read by hand (D-47) | [Meters that count otherwise](other-meters.md) |
 
 ## Not known
 

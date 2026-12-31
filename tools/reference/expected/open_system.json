@@ -1,0 +1,25 @@
+{
+ "day": {
+  "day": "2023-05-04",
+  "supply_mass": "36.33",
+  "return_mass": "32.28",
+  "supply_temperature": "55.03",
+  "return_temperature": "48.87",
+  "cold_water_temperature": "5",
+  "heat": "0.4",
+  "open_formula": "0.4",
+  "closed_formula": "0.22"
+ },
+ "november_means": {
+  "plain": {
+   "supply_temperature": "77.49",
+   "return_temperature": "58.02",
+   "temperature_difference": "19.48"
+  },
+  "weighted": {
+   "supply_temperature": "76.87",
+   "return_temperature": "61.72",
+   "temperature_difference": "15.15"
+  }
+ }
+}

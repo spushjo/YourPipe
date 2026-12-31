@@ -99,7 +99,7 @@ Each row is a part of its page. The builder writes it out in the words of its so
 | Part | Says | From |
 | --- | --- | --- |
 | Поддерживаемые модели | a table: model, archive, formats | the published profiles that ship |
-| Другой прибор | what a file needs: one row per day with date, heat, volumes, temperatures and hours; upload it, it waits; we set it up without a new program | [What a device profile describes](../modules/ingestion/device-profiles.md#what-a-device-profile-describes) |
+| Другой прибор | what a file needs: one row per day with date, heat, volumes, temperatures and hours; upload it, it waits; we set it up without a new program | [What a profile has to be able to say](../new-meter.md#what-a-profile-has-to-be-able-to-say) |
 | Эльф-03: что в архиве | each column that is read, with its unit and its name on the form; the columns that aren't read | [profile](../month.md#reading-the-file) |
 | Эльф-03: коды | the four codes seen with their texts, and that their meaning is ours to confirm | [glossary](../../discovery/glossary.md#status-codes-seen) |
 | Эльф-03: даты | month before day in the file, and how one tells | [Dates in either order](../month.md#reading-the-file) |

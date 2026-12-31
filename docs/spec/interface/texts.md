@@ -1,7 +1,7 @@
 # Texts that other areas still need
 
 Summary: Russian texts for areas that aren't written yet: strips about payment, consent and offer, hints beside fields, and what follows from an action that can't be undone.
-Read this when: you write or build `first-day`, `new-meter` or `paying-and-leaving`.
+Read this when: you write or build `first-day` or `paying-and-leaving`.
 
 How the product speaks, and when it asks before an action, is in [Working pages](../working-pages.md#how-it-speaks). `{…}` is filled in; a part in braces with a condition, such as `{payer: …}`, appears only then. All wording is our own choice.
 
