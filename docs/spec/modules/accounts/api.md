@@ -1,9 +1,9 @@
 # accounts: requests, errors, operations
 
-Summary: every request of `accounts`, what each error holds and says, and what the other modules may ask.
+Summary: the requests of `accounts` that belong to areas still to come, what their errors hold and say, and what the other modules may ask.
 Read this when: you add or call a request of `accounts`, need an error code or its Russian text, or call `accounts` from another module.
 
-Conventions are in [API](../../system/api.md), those of the operations in [Events and operations](../../system/events.md#how-to-read-the-tables).
+What concerns signing in, members, support and the record of changes is in [Access](../../access.md); its requests are the builder's. Conventions are in [API](../../system/api.md), those of the operations in [Events and operations](../../system/events.md#how-to-read-the-tables).
 
 ## Requests
 
@@ -13,31 +13,18 @@ Conventions are in [API](../../system/api.md), those of the operations in [Event
 | `POST /accounts/sign-ups` | – | name, email, `consent_version`, `came_from` ([what it holds](../../public-site/pages.md#what-we-measure)); sends a letter; whether the address has an account makes no difference to the answer | `text_changed`, `not_open` |
 | `POST /accounts/link-views` | – | token of any mailed link; says what it is for, and for an invitation the organisation's name, the role and whether the address has an account | `link_expired` |
 | `POST /accounts/sign-up-answers` | – | token, password; makes the account and signs in | `link_expired`, `password` |
-| `POST /accounts/email-answers` | – | token; the new address counts from now on | `link_expired` |
-| `POST /accounts/sessions` | – | email, password; sets the cookie, gives `me` | `credentials`, `too_many_attempts` |
-| `GET /accounts/sessions`; `DELETE /accounts/sessions/{id}`; `DELETE /accounts/sessions/current` | U | own sessions; ends one; signs out | `session` |
-| `POST /accounts/password-links` | – | email; sends a link; always 200 | |
-| `POST /accounts/passwords` | – | token, password | `link_expired`, `password` |
 | `GET /accounts/me` | U | name, email, platform administrator or not, organisations with role and state, the open visit of support | |
 | `PATCH /accounts/me`; `PUT /accounts/me/password`; `POST /accounts/me/email`; `DELETE /accounts/me` | U | name; old and new password; new address, with password; removes the account, with password | `credentials`, `password`, `last_administrator` |
 | `GET /accounts/organisations/{id}` | AKV | name, time zone, `closed_at` and `remove_after`; the state of its subscription (`trial`, `paid`, `overdue`, `lapsed`, `none`) and, once it is overdue or missing, the day it lapses; `writable`, or the code that forbids changes; for A also paid and used units, paid date and the payer's name | `organisation` |
 | `POST /accounts/organisations` | U | id, name, time zone | `subscription_lapsed`, `time_zone` |
 | `PATCH /accounts/organisations/{id}` | A | name, time zone | `time_zone` |
 | `POST /accounts/organisations/{id}/closing` | A | its name, the user's password | `credentials`, `name_differs` |
-| `GET /accounts/members?organisation_id=` | AKV | members, and for A open invitations | |
-| `PATCH /accounts/members/{id}`; `DELETE /accounts/members/{id}` | A; for their own membership `DELETE` by AKV | role; removes | `member`, `last_administrator` |
 | `PUT /accounts/members/{id}/work-mail` | AKV, own | on or off | `member` |
-| `POST /accounts/invitations`; `POST /accounts/invitations/{id}/again`; `DELETE /accounts/invitations/{id}` | A | id, organisation, email, role; sends again; withdraws | `already_member`, `invitation`, `too_many_members` |
-| `POST /accounts/invitation-answers` | – or U | token; for an address without an account also name, password and `consent_version`, which makes it and signs in; joins | `link_expired`, `text_changed`, `invitation_other_email`, `password`, `already_member`, `too_many_members`, `subscription_lapsed` |
 | `GET /accounts/buildings?organisation_id=&archived=` | AKV | buildings, each with `locked` and `locked_points` | |
 | `POST /accounts/buildings`; `PATCH /accounts/buildings/{id}` | A | id, organisation, address, name | `unit_limit`, `no_subscription`, `address_taken`, `building` |
 | `POST /accounts/buildings/{id}/archiving`; `POST /accounts/buildings/{id}/restoring` | A | | `building`, `unit_limit`, `no_subscription` |
-| `GET /accounts/support-accesses?organisation_id=`; `POST /accounts/support-accesses`; `DELETE /accounts/support-accesses/{id}` | A | open and past ones; id, organisation, days, note; ends | `support_access`, `support_days` |
-| `GET /accounts/support-accesses/{id}/uses` | A | list of uses | `support_access` |
-| `GET /accounts/open-support-accesses`; `POST /accounts/support-visits`; `DELETE /accounts/support-visits/current` | PA | what is open now; enters; leaves | `support_access` |
 | `GET /accounts/notifications`; `POST /accounts/notifications/reading` | U | own messages of all organisations and about the own subscription, [grouped](messages.md#what-people-are-told), and `unread`, the number of groups with a new one; the id of the newest one seen: it and all older ones are read | `notification` |
 | `GET /accounts/exports?organisation_id=`; `POST /accounts/exports`; `GET /accounts/exports/{id}`; `GET /accounts/exports/{id}/file` | AKV, not support | own ones of the last 7 days; id, organisation, `with_addresses` (A only); state; the ZIP | `export`, `export_not_ready` |
-| `GET /accounts/changes?organisation_id=&building_id=&subject_id=&user_id=` | AKV | record of changes | |
 
 ### Subscription and payment
 
@@ -65,7 +52,7 @@ Conventions are in [API](../../system/api.md), those of the operations in [Event
 
 ## Errors
 
-`accounts.user`, `accounts.session`, `accounts.organisation`, `accounts.member`, `accounts.invitation`, `accounts.building`, `accounts.support_access`, `accounts.notification`, `accounts.export`, `accounts.payment`, `accounts.payer` (not found); `accounts.credentials`, `accounts.origin` (forbidden); `accounts.link_expired`, `accounts.last_administrator`, `accounts.already_member`, `accounts.invitation_other_email`, `accounts.address_taken`, `accounts.export_not_ready`, `accounts.text_changed`, `accounts.not_open`, `accounts.organisation_closed`, `accounts.building_archived` (conflict); `accounts.too_many_attempts`, `accounts.too_many_members` (limit); `accounts.password`, `accounts.name_differs`, `accounts.time_zone`, `accounts.support_days` (invalid). Those of paying are in [Errors of subscription and payment](#errors-of-subscription-and-payment).
+`accounts.user`, `accounts.organisation`, `accounts.building`, `accounts.notification`, `accounts.export`, `accounts.payment`, `accounts.payer` (not found); `accounts.credentials` (forbidden); `accounts.link_expired`, `accounts.last_administrator`, `accounts.address_taken`, `accounts.export_not_ready`, `accounts.text_changed`, `accounts.not_open`, `accounts.organisation_closed`, `accounts.building_archived` (conflict); `accounts.password`, `accounts.name_differs`, `accounts.time_zone` (invalid). Those of paying are in [Errors of subscription and payment](#errors-of-subscription-and-payment).
 
 ### Errors of subscription and payment
 
@@ -75,10 +62,7 @@ Conventions are in [API](../../system/api.md), those of the operations in [Event
 
 | Code | `data` | Variants |
 | --- | --- | --- |
-| `accounts.too_many_attempts` | `time`: the moment it opens again | |
 | `accounts.last_administrator` | `organisation`, `organisation_id` | |
-| `accounts.already_member` | `name` | |
-| `accounts.invitation_other_email` | `email`, `own` | |
 | `accounts.address_taken` | `building_id` | `active`, `archived` |
 | `accounts.building_archived` | `building_id` | |
 | `accounts.organisation_closed` | `date`, `remove_after` | |
@@ -99,23 +83,16 @@ Conventions are in [API](../../system/api.md), those of the operations in [Event
 
 | Code | Text |
 | --- | --- |
-| `accounts.credentials` | Неверный адрес или пароль. |
-| `accounts.too_many_attempts` | Слишком много попыток. Вход с этим адресом откроется в {time}. Или задайте новый пароль: «Забыли пароль?» |
 | `accounts.password` | Нужен пароль от 10 знаков, не совпадающий с адресом почты. |
-| `accounts.origin` | Запрос пришёл не с нашего сайта. Обновите страницу. |
 | `accounts.link_expired` | Ссылка уже не действует. Запросите новую. |
 | `accounts.name_differs` | Название введено не так, как в системе. |
 | `accounts.time_zone` | Выберите часовой пояс из списка. |
 | `accounts.last_administrator` | Вы единственный администратор «{organisation}». Сначала назначьте другого или закройте организацию. |
-| `accounts.already_member` | {name} уже в этой организации. |
-| `accounts.invitation_other_email` | Приглашение отправлено на {email}, а вы вошли как {own}. Выйдите и откройте ссылку снова. |
-| `accounts.too_many_members` | В организации уже 200 участников, больше добавить нельзя. |
 | `accounts.address_taken` | {active: Дом с таким адресом уже есть.}{archived: Дом с таким адресом уже есть, он в архиве. Его можно вернуть.} |
 | `accounts.building_archived` | Дом в архиве. Верните его, чтобы вносить изменения. |
 | `accounts.organisation_closed` | Организация закрыта {date}. Данные можно смотреть и скачивать до {remove_after}. |
-| `accounts.support_days` | Доступ можно открыть на срок от 1 до 7 дней. |
 | `accounts.export_not_ready` | Выгрузка ещё готовится. Мы напишем, когда её можно будет скачать. |
-| `accounts.user`, `session`, `organisation`, `member`, `invitation`, `building`, `support_access`, `notification`, `export` | Этого здесь нет или у вас нет доступа. |
+| `accounts.user`, `organisation`, `building`, `notification`, `export` | Этого здесь нет или у вас нет доступа. |
 | `accounts.unit_limit` | {numbers_payer: Оплачено: {paid}, занято: {used}. Чтобы добавить ещё, увеличьте подписку.}{numbers_administrator: Оплачено: {paid}, занято: {used}. Подписку оплачивает {payer}.}{others: В подписке нет места. Напишите администратору.} |
 | `accounts.unit_locked` | Сверх оплаченного числа, только просмотр. Плательщик может выбрать, что оставить, или докупить. |
 | `accounts.subscription_lapsed` | Подписка закончилась {date}. Всё можно смотреть и скачивать. Чтобы работать дальше, нужно оплатить. |
@@ -136,7 +113,7 @@ Conventions are in [API](../../system/api.md), those of the operations in [Event
 
 | Operation | Asked with | Answers | Faults | Called by |
 | --- | --- | --- | --- | --- |
-| `accounts.authenticate` | `token`, `method`, `path` | the scope: `user_id`, `platform_administrator`, `roles` (organisation and role), `support_access_id?`. Notes the use of the session at most once a minute. For a session tied to a support access it writes the [use](organisations.md#access-for-support), with the last id in the path as its object | `platform.sign_in` | `platform/web` |
+| `accounts.authenticate` | `token`, `method`, `path` | the scope: `user_id`, `platform_administrator`, `roles` (organisation and role), `support_access_id?`. Notes the use of the session at most once a minute. For a session tied to a support access it writes the [use](../../access.md#support-looks-into-an-organisation), with the last id in the path as its object | `platform.sign_in` | `platform/web` |
 | `accounts.organisation` | nothing else | `name`, `time_zone`, `closed_at?` | `accounts.organisation` | all |
 | `accounts.buildings` | `building_ids?`, all of the organisation if left out | for each: `building_id`, `address`, `name?`, `archived_at?`, `locked`, `locked_point_ids` | | all |
 | `accounts.check_write` | `building_id?`, `metering_point_id?` | nothing | the four of [the list](#what-the-operations-decide), `accounts.building` | all |

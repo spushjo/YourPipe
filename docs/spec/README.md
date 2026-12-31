@@ -1,6 +1,6 @@
 # The specification
 
-What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Five are written. The ones in folders still hold what the other eight areas need, and shrink with each.
+What the product is for, and what it must do. It is being rebuilt: from documents by module into thirteen areas by what a user gets done ([the method](../research/spec-method.md)). A document directly in this folder is new and counts over every one in a folder. Six are written. The ones in folders still hold what the other seven areas need, and shrink with each.
 
 ## The problem
 
@@ -44,13 +44,13 @@ A feature needs its area and what that links to; every feature reads [What alway
 | **[Numbers](numbers.md)** | How readings become the figures residents pay by, and which readings can't be right. What `hard-months` adds is not in it yet. | **written** |
 | **[The printed journal](printed-journal.md)** | What the supplier reads, cell by cell, and what the two files must be. | **written** |
 | **[What always holds](invariants.md)** | What no feature may break, whatever it does. Also a repeat, two people at once, another organisation's data. | **written** |
-| `access` | Who may see and do what, signing in, support's access and its trace. Before a second organisation has data here. | [Users](modules/accounts/users.md) · [Organisations, members, buildings](modules/accounts/organisations.md) · [Record of changes](modules/accounts/record-of-changes.md) |
+| **[Access](access.md)** | Who may see and do what, signing in, support's view and its trace, the record of changes, a building that changes hands. Before a second organisation has data here. | **written** |
 | **[Working pages](working-pages.md)** | What holds on every page for signed-in people: what stands first, figures and dates, how it speaks, what is never lost, keyboard, phone, motion. | **written** |
 | `hard-months` | The meter stood still, was replaced or reset, or was missing for more than 15 days. A period that is moved or split. | [Lost hours, the supplier's heat](modules/periods/calculation.md) · [First and last day](modules/periods/dates.md) · [Replaced meters, more reasons to correct](modules/periods/closing.md) |
 | `new-meter` | A second meter model or journal form without a release; meters read by hand; open systems. | [Files](modules/ingestion/files.md) · [Device profiles](modules/ingestion/device-profiles.md) · [Journal templates](modules/journals/templates.md) · [Quantities](system/data.md) |
 | `many-buildings` | The round of someone with 50 buildings: what needs them first, many files at once, what the product tells them unasked. | [The month](interface/month.md) · [Messages and mail](modules/accounts/messages.md) |
-| `first-day` | From sign-up to the first journal: organisation, buildings, meters, contract data, old journals. | [Meters](modules/metering/meters.md) · [Suppliers, contract data, old journals](modules/journals/making-and-sending.md) |
-| `paying-and-leaving` | Trial, subscription and payment, and what lapsing stops. Taking everything out and closing an organisation. | [Subscription](modules/accounts/subscription.md) · [Payment](modules/accounts/payment.md) · [Full download](modules/accounts/full-download.md) |
+| `first-day` | From sign-up to the first journal: organisation, buildings, meters, contract data, old journals. | [Signing up, consent](modules/accounts/users.md) · [Organisations and buildings](modules/accounts/organisations.md) · [Meters](modules/metering/meters.md) · [Suppliers, contract data, old journals](modules/journals/making-and-sending.md) |
+| `paying-and-leaving` | Trial, subscription and payment, and what lapsing stops. Taking everything out, closing an organisation, removing an account. | [Closing](modules/accounts/organisations.md#organisations) · [Account and personal data](modules/accounts/users.md#removing-an-account) · [Subscription](modules/accounts/subscription.md) · [Payment](modules/accounts/payment.md) · [Full download](modules/accounts/full-download.md) |
 | `public-site` | The pages for people without an account. | [Public site](#public-site) |
 | `operations` | Running it: releases, backups, limits, what wakes a person up. | [Operations](#operations) |
 

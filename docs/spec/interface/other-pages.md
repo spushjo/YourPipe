@@ -28,15 +28,12 @@ What holds on every page is in [Working pages](../working-pages.md).
 
 ## Organisation
 
-`/o/<id>/organisation`, with tabs. C-02, C-21, C-22.
+`/o/<id>/organisation`, with tabs. C-21. "Участники", "Поддержка" and "История" are in [Access](../access.md#the-pages). Under "Участники" one also switches one's own mails about work on or off.
 
 | Tab | Content |
 | --- | --- |
 | "Общее" | name, time zone, the full download, closing the organisation. For administrators who don't pay for it: paid number, used units and date, who pays, and "Перевести на мою подписку" |
-| "Участники" | members with role, invitations, the own switch for mails about work, "Выйти из организации" |
 | "Поставщики" | the list with form and number of buildings; add, rename, another form, archive |
-| "Поддержка" | open an access (days, note), end it, the list of its uses: when, who, and what was opened or downloaded, in words ([labels](../modules/accounts/record-of-changes.md#where-support-has-been)) |
-| "История" | record of changes: who, when, what, before and after; filter by building and person. Each module's part is loaded for itself and sorted into one list by time |
 
 ## Subscription
 
@@ -50,14 +47,14 @@ What holds on every page is in [Working pages](../working-pages.md).
 
 ## Account and signing in
 
-Sign in, sign up (name, email and the box for the [consent](texts.md#consent-and-offer), then the password after the letter), forgotten password, new password, accept an invitation (for a new account with the same box): each one form of 400 px in the middle of the page. The name of the product leads to the public first page. `/account`: name, email, password, open sessions, theme, removing the account. C-01.
+Sign up: name, email and the box for the [consent](texts.md#consent-and-offer), then the password after the letter. C-01. `/account` also has the theme and removing the account. Signing in, a forgotten password, invitations and the rest of the account are in [Access](../access.md#the-pages).
 
 ## For platform administrators
 
 - **"Приборы"** (`/admin/devices`): models with their other names; for each the versions of its profile with state and use. The **profile page** has the sample at the left, as rows of cells, and the fields at the right: clicking a column's title in the sample puts it into the field. "Проверить на образце" shows what an import would give: number, days, values, codes, refused lines, checks. "Опубликовать" is active after a trial of exactly this version. C-23.
 - **"Формы"** (`/admin/forms`): templates with versions; upload the workbook, fields, "Проверить" gives PDF and Excel of the three made-up journals, "Опубликовать". C-24.
 - **"Оплаты"** (`/admin/payments`): four prices with history; find a payer by email, see their terms and payments; enter an invoice; note a refund; have the bank asked about a payment without a result, or settle it by hand. C-25.
-- **"Доступы"** (`/admin/support`): organisations that opened access, with note and end; "Войти".
+- **"Доступы"** (`/admin/support`): in [Access](../access.md#support-looks-into-an-organisation).
 
 ## Where smaller actions are
 
@@ -71,7 +68,6 @@ Sign in, sign up (name, email and the box for the [consent](texts.md#consent-and
 | Restore a building or point | its page, in the strip that says it is archived | "Вернуть из архива" |
 | Take a replacement back | building, line of time, beside the newest replacement | "Отменить замену" |
 | Hide an old journal | building, in the list | "Скрыть" |
-| Leave an organisation | organisation, "Участники" | "Выйти из организации" |
 | Stop covering an organisation | subscription, beside its name | "Больше не оплачивать" |
 | Swap kept and locked units | subscription, while it is [possible](../modules/accounts/subscription.md#renewing-for-fewer-units) | "Выбрать, что оставить" |
 | Withdraw an invoice; ask the bank; settle by hand | "Оплаты", beside the payment | "Отозвать счёт"; "Спросить банк"; "Оплачен", "Не прошёл" |

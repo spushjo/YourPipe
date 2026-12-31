@@ -1,6 +1,6 @@
 # Capabilities
 
-Summary: what the first version can do beyond [the month](../month.md), and how its success is measured.
+Summary: what the first version can do beyond [the month](../month.md) and [access](../access.md), and how its success is measured.
 Read this when: you want to know whether something belongs to the first version, or write the area it belongs to.
 
 ## Capabilities of the first version
@@ -8,7 +8,6 @@ Read this when: you want to know whether something belongs to the first version,
 | No. | Who can do what | One sees that it works when |
 | --- | --- | --- |
 | C-01 | Anyone signs up, starts a trial, and gets back in after forgetting the password | a stranger has an organisation and one building without our help |
-| C-02 | An administrator invites members, gives roles, and removes someone | who was removed is out at once, and their work remains |
 | C-03 | An administrator adds and archives buildings, with contract data, the last day of the period, and the day the supplier wants the journal | an archived building no longer counts, and its journals can be read |
 | C-04 | A keeper adds a meter with opening readings, and records that it was replaced or reset | each journal names one device, days between them show as a gap, and the building still counts one meter |
 | C-05 | A keeper uploads one or many meter files, CSV, XLS or XLSX | each file finds its meter, and the same file twice changes nothing |
@@ -21,7 +20,6 @@ Read this when: you want to know whether something belongs to the first version,
 | C-19 | Members are told by email and on the page what needs them | two days before the supplier wants the journal, the keepers have an email naming each building without one |
 | C-20 | Whoever pays does so by card, adds units, renews for fewer, and cancels | access follows the payment without our help, and nobody else can charge the card |
 | C-21 | Any member downloads what they may read; an administrator closes the organisation and keeps access to its data for 3 years | one download holds every reading, uploaded file, journal and record of changes of the organisation, also after the subscription lapsed |
-| C-22 | An administrator opens and ends access for our support | each page and file that support opened is listed with name and time, and nothing opens after the end |
 | C-23 | A platform administrator makes a device profile and tries it on a file | a second model is read without a release |
 | C-24 | A platform administrator makes a journal template and tries it on a made-up period that comes with the platform | a second form is printed without a release, and nobody's data was opened for it |
 | C-25 | A platform administrator sets prices, enters payments by invoice, and notes refunds | a customer without a card is served for the paid time |
