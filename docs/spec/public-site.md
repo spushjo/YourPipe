@@ -5,7 +5,7 @@ Read this when: you build, change or judge a public page, or change a rule that 
 
 **Whose job.** Somebody in a managing company (D-51) who makes heat journals by hand, or answers for them. It is done when they know whether this fits their buildings, what it costs and who sells it, and have begun the trial. Whoever it doesn't fit learns that here, not after an evening of typing.
 
-These pages are the owner's main way to win customers (D-39). Look and motion are approved and [drawn](../design/screens/public-site/README.md); where they differ, this text counts ([what they have wrong](../design/screens/public-site/README.md#what-is-wrong-in-them)). How the pages are made is in [ADR-0011](../adr/0011-public-pages-as-finished-html.md). "Our choice" marks a rule that has no other source.
+These pages are the owner's main way to win customers (D-39). Look and motion are approved and [drawn](../design/screens/public-site/README.md); where they differ, this text counts. How the pages are made is in [ADR-0011](../adr/0011-public-pages-as-finished-html.md). "Our choice" marks a rule that has no other source.
 
 **One rule runs through all of it: nothing stands here that the product, or we, don't keep.**
 
