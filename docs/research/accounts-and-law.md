@@ -216,7 +216,7 @@ For us: we hold no card numbers and few personal data. The damage we fear is a s
 | Sessions with 256 random bits, listed, each can be ended; a new password ends the others (V7.2.3, V7.4.3, V7.5.2) | [Access](../spec/access.md#signing-in) |
 | Changing the email needs the password (V7.5.1) | [Access](../spec/access.md#signing-in) |
 | Uploads: type from the content, limits before and while unpacking, no external XML entities, never shown under our address (V5.2.1, V5.2.3, V1.5.1, V3.2.1) | [limits](../spec/installation.md#files-from-outside) |
-| Answers of the API aren't cached (V14.3.2) | [API](../spec/system/api.md) |
+| Answers of the API aren't cached (V14.3.2) | [Architecture](../spec/system/architecture.md#the-path-of-a-request) |
 
 Carry these over into the new areas word for word; they were hard to get right.
 

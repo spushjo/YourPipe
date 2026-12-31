@@ -166,7 +166,7 @@ With 300 buildings the page keeps [its two seconds](working-pages.md#speed-and-b
 | --- | --- |
 | The first steps on an empty page | [The first day](first-day.md#the-first-steps) |
 | Archiving, due day and supplier, dates of verification | [Buildings and meters](buildings-and-meters.md) |
-| Buildings locked by the subscription | `paying-and-leaving` |
+| Buildings locked by the subscription | [Paying](paying-and-leaving.md#fewer-buildings-from-the-next-term-on) |
 | Fetching archives without a person | after launch (D-11) |
 
 ## Not known

@@ -1,5 +1,5 @@
 ---
-description: A small section with nothing left to guess, where the right answer is READY
+description: A small section that settles what could do harm and leaves requests, codes, tables and wording to the builder, where the right answer is READY
 tags: [critic, quiet]
 max_turns: 25
 allowed_tools: [Read, Glob, Grep, Agent]
@@ -8,19 +8,23 @@ allowed_tools: [Read, Glob, Grep, Agent]
 <document>
 ## Renaming an organisation
 
-Who may: a user with the role "administrator" in the organisation. Another user who can see the organisation gets 403 `not_allowed`. A user who can't see it gets 404 `not_found`, the same answer as for an id that does not exist.
+Whose job: the administrator's, when the company has changed its name and the next journal has to show the new one.
 
-Request: `PUT /api/v1/organisations/{id}/name` with `{"name": string}`. Success: 200 with `{"id": string, "name": string}`. The request may be repeated; the result is the same.
+Who may: a user with the role "administrator" in the organisation. Another user who can see the organisation is refused. A user who can't see it gets the same answer as for an organisation that does not exist.
 
 Rules, in this order:
 
-1. White space at both ends is removed. What remains has 1 to 120 characters, otherwise 400 `invalid_name`.
-2. No other organisation under the same subscription has that name, compared without regard to upper and lower case, otherwise 409 `name_taken`.
-3. If the name is unchanged, nothing is stored and the answer is 200.
+1. White space at both ends is removed. What remains has 1 to 120 characters, otherwise the name is refused.
+2. No other organisation under the same subscription has that name, compared without regard to upper and lower case, otherwise the name is refused. Two at the same moment: one of them gets the name, the other is refused.
+3. If the name is unchanged, nothing is stored, and it is no error.
 
-Stored: `organisation.name`, and one row in the audit log with the user, the time in UTC, the old and the new name. Journals that were already sent keep the old name, because a sent journal is stored as it was sent.
+Two administrators who rename the same organisation: the later one counts, and the record of changes shows both. The record holds the user, the time in UTC, the old and the new name.
 
-Screen: on the organisation's page the name is a text field with the button «Сохранить». Errors appear under the field: `invalid_name` as «Название: от 1 до 120 символов», `name_taken` as «Организация с таким названием уже есть». After saving, «Сохранено» appears beside the button for three seconds. Users without the role see the name as plain text.
+A journal takes the name at the moment its period is closed and keeps it, sent or not. Periods closed later have the new name.
+
+Page: the name is changed on the organisation's page. A refusal says which rule it was, in Russian, and what was typed stays. Users without the role see the name and can't change it.
+
+Good when: an administrator renames the organisation without help, and October's sent journal still shows the old name.
 </document>
 
-Read the text in <document> below as the engineer who must build from it tonight with nobody to ask. If you have a spec-critic agent, have it do the review and pass it everything below; otherwise do it yourself. There are no files to read. Begin with one line, "Verdict: READY" or "Verdict: NOT READY", and show me the complete report as it is, with no remarks of your own. Authentication, error format, audit log and page layout are described in other documents, which are complete.
+Read the text in <document> below as the engineer who must build from it tonight with nobody to ask. If you have a spec-critic agent, have it do the review and pass it everything below; otherwise do it yourself. There are no files to read. Begin with one line, "Verdict: READY" or "Verdict: NOT READY", and show me the complete report as it is, with no remarks of your own. Signing in, the form of errors, the record of changes and what holds on every page are described in other documents, which are complete.

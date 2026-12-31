@@ -253,7 +253,7 @@ What we leave out on purpose, although the book treats it at length: error budge
 
 ### Our API beside Google's rules
 
-Most of ours agrees, so [API](../spec/system/api.md) can be shortened to what differs from a common habit.
+Most of ours agrees, so [our conventions](../spec/system/architecture.md#the-path-of-a-request) hold only what differs from a common habit.
 
 | Rule | Ours | |
 | --- | --- | --- |

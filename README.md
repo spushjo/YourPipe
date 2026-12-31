@@ -12,9 +12,9 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | --- | --- | --- | --- |
 | `/discover` | Asks you about the rules the journals hide and records decisions. Run it again whenever the customer has answered something. | yes | whether the decisions say what you meant |
 | `/architect` | Settles one question about the architecture, by a scenario or a measurement, and records it. The architecture itself is done. | to approve changed rules in `.claude/` | what decided the question |
-| `/spec` | Writes an area of the specification, or changes it where a decision, such as `/spec D-16`, or a gap touches it. Numbers are computed from your real files first. | no | the points the pull request names |
+| `/spec` | Changes the specification where a decision, such as `/spec D-16`, a comment or a gap touches it. It is written; numbers are computed from your real files first. | no | the points the pull request names |
 | `/screens` | Changes or extends the product's own design: your comments, a new page, a part that is missing. | to say what looks wrong | whether it looks right |
-| `/backlog` | Cuts the specification into features that can be built in parallel, a few modules in each session. | to type `/clear` and `/backlog` again until it says DONE | the order, and what was left out |
+| `/backlog` | Cuts the specification into features that can be built in parallel, an area or two in each session. | to type `/clear` and `/backlog` again until it says DONE | the order, and what was left out |
 | `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
@@ -69,11 +69,10 @@ Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the Gi
 | `.claude/` | what Claude works by: `CLAUDE.md` (told to every session), `models.toml`, `skills/` (the stages), `agents/` (the reviewers), `rules/`, `hooks/`, `evals/` (prompt tests) |
 | `docs/discovery/` | evidence from the customer's files, decisions, open questions, names |
 | `docs/research/` | what sources outside this project say, and how our specification is written |
-| `docs/spec/` | the specification, which is being rebuilt; [its map](docs/spec/README.md) says where to look |
+| `docs/spec/` | the specification, by what a user gets done; [its map](docs/spec/README.md) says where to look |
 | `docs/adr/` | architecture decisions |
 | `docs/design/` | the approved pictures, sizes and components; [its map](docs/design/README.md) says where to look |
 | `docs/backlog/` | the list of features and its format |
-| `docs/prompts/` | the prompts for that rebuild, in their order; the last step deletes them |
 | `tools/kit/` | the checks, the night runner, the model settings tool |
 | `backend/`, `frontend/`, `deploy/`, `tests/` | the product, once it is being built |
 | `REVIEW.md` | what a code review must catch. Claude's review looks for it in the root only. |

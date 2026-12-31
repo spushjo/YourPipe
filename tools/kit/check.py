@@ -27,44 +27,33 @@ from pathlib import Path
 
 import spec_lists
 
-# The specification is being rebuilt: docs/research/spec-method.md says why, and what changes here when it is finished.
-# A document directly in docs/spec is new. These are the areas it needs, in building order, as .claude/skills/spec/documents.md describes them.
-AREAS = ["month", "numbers", "printed-journal", "invariants", "access", "working-pages", "hard-months", "many-buildings", "first-day", "new-meter",
-         "paying-and-leaving", "public-site", "operations"]
-# What stays in its folder: the skills, the rules and this script name these documents.
-KEPT = ["system/architecture", *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
-# The other documents in folders, by topic, are from before the rebuild. One goes when an area replaces it; none is added.
-OLD = {
-    "product": ["product/overview", "product/journeys", "product/capabilities"],
-    "system": [f"system/{d}" for d in ("scenarios", "data", "states-and-invariants", "storage", "api", "events")],
-    "accounts": [f"modules/accounts/{d}" for d in ("users", "organisations", "subscription", "payment", "messages", "record-of-changes", "full-download", "data", "api")],
-    "metering": [f"modules/metering/{d}" for d in ("meters", "readings", "data", "api")],
-    "ingestion": [f"modules/ingestion/{d}" for d in ("files", "device-profiles", "data", "api")],
-    "periods": [f"modules/periods/{d}" for d in ("dates", "calculation", "closing", "comparison", "data", "api")],
-    "journals": [f"modules/journals/{d}" for d in ("making-and-sending", "form", "templates", "data", "api")],
-    "interface": [f"interface/{d}" for d in ("frame", "month", "period", "other-pages", "texts", "frontend", "motion", "motion-of-actions")],
-    "public-site": [f"public-site/{d}" for d in ("pages", "look", "inner-pages", "practices", "search", "texts")],
-    "operations": [f"operations/{d}" for d in ("environments", "releasing", "proxy-and-limits", "data-and-backups", "monitoring", "settings")],
-}
+# The areas of the specification in building order, each with the documents beside it, as .claude/skills/spec/documents.md describes them.
+AREAS = {"month": [], "numbers": ["comparison"], "printed-journal": [], "invariants": [], "access": ["no-administrator"], "working-pages": [], "hard-months": [],
+         "new-meter": ["other-meters"], "many-buildings": ["told-unasked"], "first-day": ["buildings-and-meters"], "paying-and-leaving": ["leaving"], "public-site": [],
+         "operations": ["installation", "launch"]}
+DOCUMENTS = [d for area, beside in AREAS.items() for d in (area, *beside)]
+# How we build. The skills, the rules and this script name these documents, and no other lies in a folder.
+KEPT = ["system/architecture", "system/scenarios", *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
 SPEC = "docs/spec"
 MAP = f"{SPEC}/README.md"
 DESIGN = "docs/design"
 DESIGN_MAP = f"{DESIGN}/README.md"
 PUBLIC_PICTURES = f"{DESIGN}/screens/public-site/README.md"  # specified after the other pictures had been approved
 WORDS = 3000  # a longer document is two topics, or is read by nobody
+READ = 6000  # what one feature may send its session to read of the specification: two documents, or the sections it needs of several
 STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
     "spec": [f"{SPEC}/system/architecture.md"],
-    "design": [MAP],
-    "backlog": [MAP, *[f"{SPEC}/{d}.md" for d in [*AREAS, *KEPT]], DESIGN_MAP],
+    "design": [MAP, f"{SPEC}/month.md", f"{SPEC}/working-pages.md"],
+    "backlog": [MAP, *[f"{SPEC}/{d}.md" for d in [*DOCUMENTS, *KEPT]], DESIGN_MAP],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
 DECISIONS = "docs/discovery/decisions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
-TOPICS = list(dict.fromkeys([*AREAS, *OLD, "development"]))  # what a decision can block besides a stage
+TOPICS = [*DOCUMENTS, "system", "development"]  # what a decision can block besides a stage
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
         "check.py backlog", "slice_check.py imports", "slice_check.py tables"]
@@ -114,7 +103,7 @@ def decisions(text: str | None) -> dict[str, dict]:
         blocks = [] if cells[3] in ("-", "") else [b.strip() for b in cells[3].split(",")]
         for b in blocks:
             if b not in STAGES and b not in TOPICS:
-                raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor an area or topic of the spec")
+                raise Broken(f"{DECISIONS}: {cells[0]} blocks '{b}', which is neither a stage nor a document of the spec")
         rows[cells[0]] = {"text": cells[1], "status": cells[2], "blocks": blocks}
     if not rows:
         raise Broken(f"{DECISIONS} has no decision rows")
@@ -131,10 +120,6 @@ def closed_by(stage: str, found: dict[str, dict], doc: str | None = None) -> lis
     return [f"{i}: {d['text']}" for i, d in found.items() if d["status"] == "open" and upto & set(d["blocks"])]
 
 
-def left_from_before(repo: Repo, ref: str) -> list[str]:
-    return [d for files in OLD.values() for d in files if repo.on(ref, f"{SPEC}/{d}.md") is not None]
-
-
 def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
     missing = [f"{p} is not on {ref}" for p in NEEDS[stage] if repo.on(ref, p) is None]
     if stage != "architecture" and not any("Status: Accepted" in (repo.on(ref, p) or "") for p in
@@ -142,8 +127,6 @@ def gate(repo: Repo, ref: str, stage: str, doc: str | None = None) -> list[str]:
         missing.append(f"no ADR on {ref} has the line 'Status: Accepted'")
     if stage == "backlog" and repo.on(ref, PUBLIC_PICTURES) is None:
         missing.append(f"{PUBLIC_PICTURES} is not on {ref}, so the public pages have no pictures; run /screens public pages")
-    if stage == "backlog" and (old := left_from_before(repo, ref)):
-        missing.append(f"the rebuild of the specification is not finished: {len(old)} documents from before it are still on {ref}, {old[0]} the first")
     return missing + [f"open decision {x}" for x in closed_by(stage, decisions(repo.on(ref, DECISIONS)), doc)]
 
 
@@ -165,9 +148,6 @@ def stage(repo: Repo, require: str | None, doc: str | None) -> int:
     for s in STAGES:
         shut = gate(repo, ref, s)
         print(f"{'open  ' if not shut else 'closed'} {s}" + (f": {shut[0]}" + (f" (and {len(shut) - 1} more)" if len(shut) > 1 else "") if shut else ""))
-    written = [a for a in AREAS if repo.on(ref, f"{SPEC}/{a}.md") is not None]
-    print(f"areas of the new specification on {ref}: {', '.join(written) or 'none'} ({len(written)} of {len(AREAS)}); "
-          f"documents from before the rebuild: {len(left_from_before(repo, ref))}")
     return 0
 
 
@@ -209,17 +189,14 @@ def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str
 
 
 def spec_files(repo: Repo) -> dict[str, Path]:
-    """Each document of the specification by its name, such as `modules/periods/closing`. The map is none of them."""
+    """Each document of the specification by its name, such as `month` or `system/architecture`. The map is none of them."""
     base = repo.root / SPEC
     return {p.relative_to(base).with_suffix("").as_posix(): p for p in sorted(base.rglob("*.md")) if p != repo.root / MAP}
 
 
 def documents(repo: Repo) -> dict[str, str]:
-    """The text of each document of the specification by its name, and the ADR that names the timers."""
-    docs = {name: p.read_text(encoding="utf-8") for name, p in spec_files(repo).items()}
-    for p in (repo.root / "docs/adr").glob("0008-*.md"):
-        docs["adr-0008"] = p.read_text(encoding="utf-8")
-    return docs
+    """The text of each document of the specification by its name."""
+    return {name: p.read_text(encoding="utf-8") for name, p in spec_files(repo).items()}
 
 
 def design(repo: Repo) -> list[str]:
@@ -276,8 +253,7 @@ def spec(repo: Repo) -> int:
         bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
         bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
                 if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
-    if all("/" in name for name in of_spec.values()):  # the lists are whole only until the first area takes a part of them away
-        bad += spec_lists.problems(documents(repo))
+    bad += spec_lists.problems(documents(repo))
     bad += design(repo)
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:
@@ -336,27 +312,44 @@ def ready(features: list[dict]) -> list[dict]:
     return [f for f in features if not f["passes"] and done.issuperset(f["depends_on"])]
 
 
-def uncovered(repo: Repo, data: dict) -> list[str]:
+def place(name: str, heading: str) -> str:
+    return f"{SPEC}/{name}.md#{next(iter(anchors('# ' + heading)))}"
+
+
+def uncovered(docs: dict[str, str], data: dict) -> list[str]:
     """What the specification demands and no feature delivers, and what a feature delivers and no document demands.
 
-    A thing on a list (a request, an event, a table, an address ...) needs a feature that names it in `covers`. A heading needs one that
-    names it as the source of a criterion or in `spec_refs`. Either may stand in `left_out` instead, with the reason."""
-    docs = documents(repo)
-    docs.pop("adr-0008", None)
+    An invariant or a journey needs a feature that names it in `covers`. A heading needs one that names it as the source of a
+    criterion or in `spec_refs`. Either may stand in `left_out` instead, with the reason."""
     demanded, features = spec_lists.required(docs), data["features"]
-    out = {x["what"]: x["why"] for x in data.get("left_out", [])}
+    out = {x["what"] for x in data.get("left_out", [])}
     covered = {c for f in features for c in f["covers"]}
-    bad = [f"{f['id']} covers {c!r}, which no document lists: it is invented, or misspelt" for f in features for c in f["covers"] if c not in demanded]
+    bad = [f"{f['id']} covers {c!r}, which is no invariant and no journey of the specification" for f in features for c in f["covers"] if c not in demanded]
     bad += [f"{n} ({d}) is covered by no feature and not in left_out" for n, d in demanded.items() if n not in covered and n not in out]
-    read = {r for f in features for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])]}
-    known = set(demanded)
+    read = {r for f in features for r in named(f)}
+    known = {*demanded, *(f"{SPEC}/{name}.md" for name in docs), *(place(d, h) for d, text in docs.items() for _, h, _ in spec_lists.sections(text))}
     for name, heading in spec_lists.headings(docs):
-        path = f"{SPEC}/{name}.md"
-        place = f"{path}#{next(iter(anchors('# ' + heading)))}"
-        known |= {path, place}
-        if place not in read and place not in out and path not in out:
-            bad.append(f"{place} is read by no feature and not in left_out")
-    return bad + [f"left_out names {w!r}, which the specification doesn't have" for w in out if w not in known]
+        if not {place(name, heading), f"{SPEC}/{name}.md"} & out and place(name, heading) not in read:
+            bad.append(f"{place(name, heading)} is read by no feature and not in left_out")
+    return bad + [f"left_out names {w!r}, which the specification doesn't have" for w in sorted(out - known)]
+
+
+def named(feature: dict) -> list[str]:
+    return [*feature["spec_refs"], *(a["source"] for a in feature["acceptance"])]
+
+
+def to_read(docs: dict[str, str], feature: dict) -> int:
+    """The words of the specification a feature names: the section where it names a heading, with those below it, else the whole document."""
+    total = 0
+    for name, text in docs.items():
+        wanted = {r.partition("#")[2] for r in named(feature) if r.partition("#")[0] == f"{SPEC}/{name}.md"}
+        inside = 0  # the level of the wanted heading we are below, 0 for none
+        for level, heading, body in spec_lists.sections(text) if "" not in wanted else ():
+            if not inside or level <= inside:
+                inside = level if place(name, heading).partition("#")[2] in wanted else 0
+            total += len(body.split()) if inside else 0
+        total += len(text.split()) if "" in wanted else 0
+    return total
 
 
 def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
@@ -373,10 +366,13 @@ def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
             if f["id"] in seen:
                 bad.append(f"{f['id']} appears twice")
             bad += [f"{f['id']} depends on {d}, which does not come before it" for d in f["depends_on"] if d not in seen]
-            bad += [f"{f['id']}: {e}" for r in [*f["spec_refs"], *(a["source"] for a in f["acceptance"])] if (e := broken_link(repo, repo.root, r))]
+            bad += [f"{f['id']}: {e}" for r in named(f) if (e := broken_link(repo, repo.root, r))]
             seen.add(f["id"])
         if not bad:
-            bad = uncovered(repo, json.loads(text))
+            docs = documents(repo)
+            bad = uncovered(docs, json.loads(text))
+            bad += [f"{f['id']} sends its session to {n} words of the specification, at most {READ}: name headings instead of documents, or cut it"
+                    for f in features if (n := to_read(docs, f)) > READ]
     branch = branch or repo.branch()
     before = repo.on(against, FEATURES) if against else None
     if before is not None and not branch.startswith("backlog/"):
