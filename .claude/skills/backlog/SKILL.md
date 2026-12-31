@@ -27,8 +27,8 @@ Branch `backlog/<topic>` from `origin/main` and write `docs/backlog/feature_list
 
 The specification and the design together nearly fill a context, so the work takes several short sessions, each with only its own part in view:
 
-1. **First session.** Read the map, `docs/spec/README.md`, then `invariants.md`, `month.md`, `system/architecture.md`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and cut M0. Open a draft pull request whose description holds the milestones, the order of the areas, the gaps found so far, and which area is next.
-2. **Each further session,** one or two areas in building order, as the map lists them, each with the documents beside it and the pictures that show it. Many areas end with "The order of building": start from it. `development/` comes with the last area. Write the features while the text is in front of you, commit, push, and bring the description up to date.
+1. **First session.** Read the contents page, `docs/spec/README.md`, then `overview.md`, `invariants.md`, `journal/month.md`, `system/architecture.md`, `system/data-model.md`, the ADRs, `development/repository.md` and `docs/design/README.md`. Settle the milestones and cut M0. Open a draft pull request whose description holds the milestones, the order of the documents, the gaps found so far, and which comes next.
+2. **Each further session,** one or two entries of "The order of building" on that page, each with the documents in brackets and the pictures that show it. Many documents have a "Build order": start from it. `development/`, `system/api.md` and `system/targets.md` come with the last one. Write the features while the text is in front of you, commit, push, and bring the description up to date.
 3. **Last session.** `make backlog-check` lists what no feature covers. Trust that list over your memory, open the document again for each entry, and go on to [Check](#check).
 
 End each session but the last with `Status: WAITING` and the line to type: `/clear`, then `/backlog`. In an unattended run, go straight on to the next part.
@@ -39,13 +39,14 @@ End each session but the last with `Status: WAITING` and the line to type: `/cle
 - `risk` is `high` for anything that touches reported numbers, isolation between organisations, access, money, migrations or stored data.
 - **Nothing is made up here.** Each criterion has a `source`, the heading that demands it, and says nothing that isn't there. If you miss a heading for something the product needs, or have to choose between two behaviours, that is a gap in the specification: go on as under [Gaps](#gaps).
 - `covers` names the invariants the feature has to hold in place (`I-04`) and the journeys it completes, in the words of the first column of "The journeys" in `development/test-cases.md`. An invariant stands in the feature that builds what holds it, a journey in the last feature it needs.
+- Name in a criterion the rules it shows by their numbers (`MONTH-10`), beside its `source`.
 - `spec_refs` name headings, not whole documents, and with the sources of the criteria they come to at most 6 000 words, which `make backlog-check` counts. A feature that needs more is two features, or names too much.
 - Requests, tables, events, texts and layout that the specification leaves open are the builder's. Don't settle them in a criterion, and don't take them for a gap.
 - A picture can be older than the text. `docs/design/README.md` and the lists in its folders say which wait to be drawn again; where they differ, the text counts. Name in the pull request the pages that `/screens` has to draw first, and give their features no place among the first of a milestone.
 - Each criterion names an input, an action and a result one can watch fail. Expected numbers are named by their place in `tools/reference/expected/`, not copied.
 - Put what is most uncertain early. Here that is the numbers and isolation, not the screens.
 
-Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/installation.md#the-test-server). Its first features carry over from WTrain what `docs/spec/development/repository.md` lists under "What the first features take from WTrain". After M0 the workflow itself is proven, before much is built on it.
+Milestone M0 is a walking skeleton: one of the real meter files goes in, one total of the journal comes out on a page, for one of two organisations, through CI and onto the [test server](../../../docs/spec/operations/installation.md#the-test-server). Its first features carry over from WTrain what `docs/spec/development/repository.md` lists under "What the first features take from WTrain". After M0 the workflow itself is proven, before much is built on it.
 
 ## Gaps
 

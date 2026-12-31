@@ -20,13 +20,22 @@ After: "What was sent never changes; the corrected journal stands beside it (D-2
 
 ## Form
 
-- A document lies directly in `docs/spec/`, is an area of `.claude/skills/spec/documents.md` or stands there beside one, and is on the map. Only what says how we build lies in a folder, `system/` or `development/`. It starts with a title, `Summary:` and `Read this when:`, each on its own line. Then: whose job, rules, example, good when, what is not here and where it comes instead, what is not known (`Q-NN`).
-- At most 3 000 words. A feature names at most 6 000 altogether, so give what is read apart a heading of its own.
+- A document lies in the folder of its topic, stands in `.claude/skills/spec/documents.md`, and is on the contents page. It starts with a title, `Summary:` and `Read this when:`, each on its own line. `docs/spec/README.md` tells readers how to read one; keep to it.
+- What says what the product must do has these parts in this order, and `make spec-check` refuses another. A part with nothing to say is left out, except the first:
+  1. `Status: settled`, or `Status: waiting for Q-NN, …` with every open question the text cites;
+  2. **Purpose**: the problem, whose job it is, when it is done. Two or three short paragraphs;
+  3. **Out of scope**: what a reader would look for here, and where it comes instead;
+  4. the rules, under headings that name a topic, each with its example;
+  5. **Must never happen**, **Pages** (job, what must be visible, pictures), **Good when**, **Build order**, **Open questions**.
+- **A binding rule stands apart from its explanation and has a number**: ``- `MONTH-10` **A period must be closed with …** ``. Use `must` and `must never` for what leaves no choice, `should` for what may be left with a reason, `may` for a freedom. A table can hold rules without numbers, if each row is one.
+- **A number is an address.** A new rule takes the next free one of its document, wherever it stands. A rule that goes takes its number with it; none is moved, renumbered or used again, because tests, reviews and pull requests name it. More numbers are no aim: a sentence that nobody would test or cite needs none.
+- At most 3 000 words. A feature names at most 6 000 altogether, so give what is read apart a heading of its own. A document that needs a second summary is two topics.
 - A new invariant, and a new "Good when", gets its row in `docs/spec/development/test-cases.md`; `make spec-check` asks for it.
 - A fact has one home; elsewhere, link to its heading. A heading names what a reader looks for and stays once merged, because features link to it.
+- A technical target, such as a speed or a size, gets its row in `docs/spec/system/targets.md`, and a record with a new state its place in `data-model.md`.
 - Numbers come from `tools/reference/`, between `<!-- BEGIN GENERATED: name -->` and `<!-- END GENERATED -->`, never typed.
 - A rule that rests on a default decision cites it under the same heading: that is how it is found when the answer changes.
-- Names come from `docs/discovery/glossary.md`; add a new one there. A numbered name such as `D-02` or `I-05` is never used again for something else.
+- Names come from `docs/discovery/glossary.md`; add a new one there. `D-02` and `I-05` are never used again for something else, like the numbers of rules.
 - An ADR has `Status: Proposed`, `Accepted` or `Superseded by ADR-NNNN`, then context, decision, alternatives, consequences. An accepted one is superseded, not rewritten.
 
 Before you hand it over, read it once only to remove, and once only for what is missing.
