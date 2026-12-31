@@ -23,8 +23,8 @@ DTF's name, logo and illustrations stay out (D-09).
 | 1. A month that works | on light blue, which goes on from the bar, the headline in two lines, beside it one sentence and the button. Below them the page of the month of a made-up company, with the product's left column and six buildings | the whole product in one look, and one may touch it | C-05, C-07, C-08, C-10, C-13, C-17 |
 | 2. How a month goes | at the left one white card with four numbered steps, a line between them; the open one has its sentence and a blue number. At the right a second card of the same height with this step's piece of the product | what one does, and what the platform does | C-05, C-06, C-07, C-10, C-13 to C-15 |
 | 3. Three cards | 120 buildings in three groups with their numbers, the group that needs a decision open; one number with where it came from and who changed it; the letter before the due date | it works for 5 buildings and for 300; a number can be followed; no date is missed | C-16, C-17, C-19 |
-| 4. Whom one trusts | four facts, each with an icon in the product's manner | the [fears of those who come](pages.md#whom-it-has-to-convince) | C-21 |
-| 5. What it costs | the islands of the paying page: what is counted, how many, for how long. Beside them the sum | no "ask us" | C-20 |
+| 4. Whom one trusts | four facts, each with an icon in the product's manner | the [fears of those who come](pages.md#whom-it-has-to-convince) | [leaving](../leaving.md) |
+| 5. What it costs | the islands of the paying page: what is counted, how many, for how long. Beside them the sum | no "ask us" | [paying](../paying-and-leaving.md) |
 | 6. Questions, and the button | five questions that open; the headline of the end on light blue | | C-01 |
 
 **Scene 1 can be used.** It is the [page of the month](../many-buildings.md#the-page-of-the-month) with its columns, marks and links. The primary button always names the next step, and "Загрузить архивы" beside it reads the files again from the start.

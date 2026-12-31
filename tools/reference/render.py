@@ -239,12 +239,37 @@ def second_model(c: dict) -> str:
 
 
 def money(c: dict) -> str:
-    m = c["money"]
-    return table(["Case, with made-up prices of 5 000 ₽ a year and 500 ₽ a month for a building", "Charged"], [
-        ["Ten buildings for a year from 1 January 2027", f"{n(m['ten_buildings_year'])} ₽"],
-        [f"An eleventh on 15 June 2027: {m['eleventh_days_left']} of {m['eleventh_term_days']} days are left, that day included", f"{n(m['eleventh_from_2027-06-15'])} ₽"],
-        ["One more on 30 June 2027, the last day of a term of one month", f"{n(m['one_more_in_june_on_the_last_day'])} ₽"],
-        ["Three more on the first day of that month", f"{n(m['three_more_on_the_first_day'])} ₽"]])
+    m = c["money"]["charged"]
+    one = m["one_more"]
+    return table(["Case", "Charged"], [
+        ["Ten buildings for a year from 01.01.2027", f"{n(m['ten_for_a_year'])} ₽"],
+        [f"An eleventh on {date(one['day'])}: {one['days_left']} of {one['days']} days are left", f"{n(one['amount'])} ₽"],
+        ["One more on the last day of June, in a term of that month", f"{n(m['last_day_of_june'])} ₽"]])
+
+
+def returned(c: dict) -> str:
+    r = c["money"]["returned"]
+    early, late = r["after_100_days"], r["with_one_more"]
+    return table(["Ten buildings, paid for all of 2027", "Days left", "Given back"], [
+        [f"they leave after 100 days, the last one {date(early['last_day'])}", early["days_left"], f"{n(early['amount'])} ₽"],
+        [f"an eleventh was added on {date(c['money']['charged']['one_more']['day'])}; the last day is {date(late['last_day'])}", late["days_left"], f"{n(late['of_the_ten'])} ₽ of the first payment, {n(late['of_the_eleventh'])} ₽ of the second"]])
+
+
+def trials(c: dict) -> str:
+    return table(["Began on 01.10.2026", "Last day of the trial", "Everything works until"], [[t["about"], date(t["last_day"]), date(t["works_until"])] for t in c["money"]["trials"]])
+
+
+def works_until(c: dict) -> str:
+    return table(["Paid until", *(date(r["paid_until"]) for r in c["money"]["works_until"])], [["Everything works until", *(date(r["works_until"]) for r in c["money"]["works_until"])]])
+
+
+def terms(c: dict) -> str:
+    return table(["Paid", "On", "Bought", "The term"], [[t["about"], date(t["paid_on"]), f"a {t['length']}", f"{date(t['first_day'])} to {date(t['last_day'])}"] for t in c["money"]["terms"]])
+
+
+def invoices(c: dict) -> str:
+    i = c["money"]["invoice_from"]
+    return f"At today's prices that is from {i['month']['units']} buildings by the month ({n(i['month']['amount'])} ₽) or {i['year']['units']} by the year ({n(i['year']['amount'])} ₽)."
 
 
 def codes(c: dict) -> str:
@@ -316,5 +341,5 @@ def verification(c: dict) -> str:
 
 
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "returned": returned, "trials": trials, "works-until": works_until, "terms": terms, "invoices": invoices, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
           "first-periods": first_periods, "typed-totals": typed_totals, "old-journal": old_journal, "verification": verification}

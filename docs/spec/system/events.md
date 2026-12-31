@@ -3,7 +3,7 @@
 Summary: every event with its fields, publisher and consumers, every consumer with what it does and in which order, and how to read the operations of the modules.
 Read this when: you publish or consume an event, add an operation, or need to know what happens in the other modules after yours has changed something.
 
-How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.md) and [the path of an event](architecture.md#the-path-of-an-event). The operations of `accounts` are in its `api.md`; the others are written with the code that offers them. Where no source is named the choice is mine. Events and consumers are a proposal for whoever builds [the month](../month.md), whose rules count: a real reading in place of an estimate is settled by a line in the next journal and finds no correction (D-41). For messages and mails [What people are told](../told-unasked.md) counts: two modules know what belongs in the one mail of a morning, and it may go neither twice nor without what one of them knows.
+How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.md) and [the path of an event](architecture.md#the-path-of-an-event). The operations are written with the code that offers them. Where no source is named the choice is mine. Events and consumers are a proposal for whoever builds [the month](../month.md), whose rules count: a real reading in place of an estimate is settled by a line in the next journal and finds no correction (D-41). For messages and mails [What people are told](../told-unasked.md) counts: two modules know what belongs in the one mail of a morning, and it may go neither twice nor without what one of them knows.
 
 ## How to read the tables
 
@@ -18,7 +18,7 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 
 | Module | Offers | Asked by |
 | --- | --- | --- |
-| `accounts` | [who is asking, buildings, whether something may be changed, units, names, messages, the full download](../modules/accounts/api.md#operations-for-other-modules) | all |
+| `accounts` | who is asking, buildings, whether something may be changed, units, names, messages, the full download | all |
 | `metering` | meters, checks, accepting readings, the days of a point, replacing a meter | `ingestion`, `periods` |
 | `periods` | closing, statements, the overview of a month, points | `journals` |
 
@@ -46,7 +46,7 @@ How calls and events work is in [ADR-0002](../../adr/0002-contracts-and-events.m
 | `periods.periods_changed.v1` | `removed`, `moved`: ids of periods | open periods were made void, or got another last day: by a new closing day, a changed meter or opening day, a moved end or a split | `periods.remind`, `journals.notices` |
 | `periods.correction_found.v1` | `period_id` | a closed period [needs a corrected journal](../month.md#readings-that-arrive-after-sending), and didn't before | `journals.notices` |
 | `periods.correction_settled.v1` | `period_id` | such a period differs no more: it was closed again, or the change was undone | `journals.notices` |
-| `journals.journal_requested.v1` | `journal_id`, `period_id` | a journal was ordered | `journals.make`, `journals.notices` |
+| `journals.journal_requested.v1` | `journal_id`, `period_id`, `month`: the one its period is named after | a journal was ordered | `journals.make`, `journals.notices`, `accounts.trial` |
 | `journals.journal_marked.v1` | `journal_id`, `period_id` | a person set or took back a mark: sent, accepted, returned | `journals.notices`, `journals.measure` |
 
 An event tells that something changed and not what holds now: a consumer asks for that. So an event that comes late, or after the opposite has happened, does no harm.
@@ -61,7 +61,8 @@ Within one consumer, the events of an organisation are handled one after another
 | --- | --- | --- |
 | `accounts.daily` | deletes exports whose time is over, invitations 30 days after they ended, and cleared messages; clears `support_opened` once the access has ended and `export_ready` once the file is gone; sends the mail of the morning; for a closed organisation, 30 days before `remove_after`, the last reminder | deleted rows; mails by their `key` |
 | `accounts.notices` | on `coverage_changed`: the message and mail to the administrators, or for `covered` the clearing of the last one, and the record `subscription_changed` if the payer is another one or none. On `units_changed`: the records `unit_locked` and `unit_unlocked`, one for each building concerned. The timer `accounts.payments` can do neither itself, because it sees [no organisation](../../adr/0008-work-at-a-set-time.md#decision) | messages by kind and day; records under an id made from the event's id, and for units the building's |
-| `accounts.export`, `metering.export`, `ingestion.export`, `periods.export`, `journals.export` | hands over the files of its module for the [full download](../modules/accounts/full-download.md#how-it-is-made) | files by export and path |
+| `accounts.export`, `metering.export`, `ingestion.export`, `periods.export`, `journals.export` | hands over the files of its module for the [full download](../leaving.md#the-full-download) | files by export and path |
+| `accounts.trial` | ends [the trial](../paying-and-leaving.md#the-trial) with the first journal of a second month | the trial's last day, set once |
 | `ingestion.import` | on `import_received`: [reads the file](../new-meter.md#which-profile-and-which-meter). On `meter_added`, `meter_changed`, `meter_replaced`, `point_restored`, `building_restored`, `units_changed`: publishes `import_received` for each waiting import that this may help, found by [reason and serial number](#which-waiting-files-an-event-takes-up). On `meter_changed` with `files_removed`: also for each accepted import of this device. On `organisation_closed`: drops what waits | the import's new state, only while it is still the one that was read |
 | `periods.begin` | makes the [periods that should exist](../hard-months.md#which-days-a-period-has): on `day_started` for all points of the organisation, otherwise for the points concerned. Does nothing for a closed organisation | periods by meter and first day |
 | `periods.settle` | compares closed periods with what holds now ([rule](../month.md#readings-that-arrive-after-sending)): on `period_closed` this one and the next of the same meter; otherwise those from the first day concerned on | corrections by statement, kind, day and `key`; `outdated_since` |
@@ -81,7 +82,7 @@ Within one consumer, the events of an organisation are handled one after another
 | `news` | When | `until` | Payers |
 | --- | --- | --- | --- |
 | `overdue` | the day after the paid date, if nothing was paid | the last day on which everything works | `payer_id` |
-| `lapsed` | day 15 | | `payer_id`, missing if there is no subscription |
+| `lapsed` | the first day of [reading only](../paying-and-leaving.md#until-when-everything-works) | | `payer_id`, missing if there is no subscription |
 | `taken_over` | an administrator put it under their own subscription while another one covered it | | both |
 | `given_up` | the payer stopped covering it | as for `overdue` | `payer_id` |
 | `covered` | a payment for its subscription became `paid` while it was overdue or lapsed, or an organisation without a subscription got one | | `new_payer_id`, only if it had none before |

@@ -272,19 +272,6 @@ def water() -> dict:
             "days": [f"2026-10-0{d}" for d in range(1, 6)], "cold_water_volume": [text(D(b) - D(a)) for a, b in zip([opened, *totals], totals)], "total": text(D(totals[-1]) - D(opened))}
 
 
-def money() -> dict:
-    """What a card is charged, with made-up prices: a term, units added inside it, and a year (D-28)."""
-    def added(price: str, units: int, start: dt.date, paid_until: dt.date, today: dt.date) -> str:
-        days, left = (paid_until - start).days + 1, (paid_until - today).days + 1
-        return text(rounded(D(price) * units * left / days))
-    y0, y1 = dt.date(2027, 1, 1), dt.date(2027, 12, 31)
-    m0, m1 = dt.date(2027, 6, 1), dt.date(2027, 6, 30)
-    return {"price_building_month": "500", "price_building_year": "5000",
-            "ten_buildings_year": "50000", "eleventh_from_2027-06-15": added("5000", 1, y0, y1, dt.date(2027, 6, 15)),
-            "eleventh_days_left": str((y1 - dt.date(2027, 6, 15)).days + 1), "eleventh_term_days": "365",
-            "one_more_in_june_on_the_last_day": added("500", 1, m0, m1, m1), "three_more_on_the_first_day": added("500", 3, m0, m1, m0)}
-
-
 def all_cases() -> dict[str, object]:
     sent, remade = october()
     corrected = october(other_file())[1]
@@ -305,7 +292,7 @@ def all_cases() -> dict[str, object]:
         "september_heat_off": period_json(september("heat_off")), "september_meter_failed": period_json(september("meter_failed")),
         "november_lost_hours": period_json(lost_settled), "october_lost_hours": period_json(lost_corrected), "november_after_lost_hours": period_json(after_corrected),
         "density": [{"temperature": t, "density": text(density(D(t)))} for t in ("0", "20", "50", "65.54", "75.45", "90", "105.41", "150")],
-        "estimate_error": estimate_error(), "heat_check": heat_check(), "heat_jumps": heat_jumps(), "volume_as_mass": volume_as_mass(), "water": water(), "money": money(), "screen": screen(),
+        "estimate_error": estimate_error(), "heat_check": heat_check(), "heat_jumps": heat_jumps(), "volume_as_mass": volume_as_mass(), "water": water(), "screen": screen(),
     }
 
 

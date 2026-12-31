@@ -1,6 +1,6 @@
 # Pictures: subscription
 
-What stands on them is specified in [Subscription](../../../spec/interface/other-pages.md#subscription); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Paying](../../../spec/paying-and-leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |

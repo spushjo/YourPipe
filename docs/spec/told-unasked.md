@@ -25,6 +25,7 @@ Read this when: you build anything that tells somebody something, or change a du
 - It names a thing when there is news of it, not every morning: what is repeated daily isn't read.
 - Whoever wants none switches the mails about work off, for each organisation. The messages stay.
 - A mail about work that couldn't be sent by the end of its day is dropped, and what it said counts as not said yet: the next one names it as it is then. So after an outage nobody reads of a date as if it were still to come.
+- While an organisation or a building is [read-only because nobody paid](paying-and-leaving.md#what-stops-when-nobody-has-paid), no mail about its work is sent.
 - Whoever leaves an organisation gets none of its mails any more, also not one that was waiting.
 
 **An example,** made up:
@@ -78,7 +79,7 @@ The second mail and the Friday are our choice. A building without a due day gets
 | What | Where it comes |
 | --- | --- |
 | Mails that go out at once, because somebody has to act on them or could object: signing in, support, a new administrator | [Access](access.md), [No administrator](no-administrator.md) |
-| Payment, and data that will be removed | `paying-and-leaving`; until then [Messages and mail](modules/accounts/messages.md) |
+| Payment, and data that will be removed | [Paying](paying-and-leaving.md#renewal), [Leaving](leaving.md) |
 | How mail is sent, and what works without it | [Mail](operations/data-and-backups.md#mail) |
 
 ## Not known

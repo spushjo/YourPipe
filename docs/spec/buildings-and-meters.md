@@ -157,7 +157,7 @@ Parts 1 to 4 stand in [The first day](first-day.md#the-order-of-building).
 | What | Where it comes |
 | --- | --- |
 | Who may do what | [Access](access.md#who-may-do-what) |
-| Room in the subscription, buildings it has locked | `paying-and-leaving`; until then [Subscription](modules/accounts/subscription.md) |
+| Room in the subscription, buildings it has locked | [Paying](paying-and-leaving.md#fewer-buildings-from-the-next-term-on) |
 | Acts of admission and of the yearly check, seals | nowhere yet: no decision asks for them. [The research](../research/metering-rules.md#what-else-the-keeper-answers-for) does |
 
 ## Not known
