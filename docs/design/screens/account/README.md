@@ -1,14 +1,27 @@
 # Pictures: signing in and account
 
-What stands on them is specified in [Access](../../../spec/access.md#the-pages), [The first day](../../../spec/first-day.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Access](../../../spec/access.md#the-pages), [No administrator](../../../spec/no-administrator.md#the-pages), [The first day](../../../spec/first-day.md#the-pages) and [Leaving](../../../spec/leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
 | Signing in | [computer](sign-in.png), [phone](sign-in-phone.png), [computer, dark](sign-in-dark.png) |
+| A wrong password | [part](sign-in-wrong.png) |
+| Too many attempts, with the time and the other way in | [part](sign-in-locked.png) |
+| The second factor of a platform administrator: setting it up | [part](code-setup.png) |
+| The second factor: signing in | [part](sign-in-code.png), [part, dark](sign-in-code-dark.png) |
 | Signing up | [part](sign-up.png) |
 | Signing up with an unreadable address and without the consent | [part](sign-up-error.png), [part, dark](sign-up-error-dark.png) |
+| Before the launch, for an address that isn't on the list | [part](sign-up-closed.png) |
 | After signing up | [part](letter-sent.png) |
+| Choosing the password of a new account | [part](choose-password.png) |
 | Forgotten password | [part](forgot.png) |
+| Forgotten password, and the mailbox is gone too | [part](forgot-no-mail.png) |
 | New password | [part](new-password.png) |
-| Accepting an invitation | [part](invitation.png) |
+| Accepting an invitation, without an account | [part](invitation.png) |
+| Accepting it, signed in with that address | [part](invitation-join.png) |
+| Accepting it, signed in with another address | [part](invitation-other.png) |
+| Behind the link in the mail: somebody asks for the administrator's role | [part](role-refuse.png) |
+| The same after refusing | [part](role-refused.png) |
 | Account | [computer](account.png), [computer, dark](account-dark.png) |
+| Removing the account: refused for the only administrator | [part](account-remove-alone.png) |
+| Removing the account of who pays | [part](account-remove.png) |

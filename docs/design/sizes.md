@@ -7,9 +7,9 @@ A summary to check against, read from the parts on our boards. The parts themsel
 
 | Part | Sizes |
 | --- | --- |
-| **Top bar** | 60 high. The name 20 from the left edge; the middle begins above the page, with the arrow back at 42×42, its sign 11×20. At the right search and bell at 40×40 with signs of 24, the account's picture at 40×40 with an arrow of 20, and 12 between them |
+| **Top bar** | 60 high, 48 [in a low window](departures.md). The name 20 from the left edge; the middle begins above the page, with the arrow back at 42×42, its sign 11×20. At the right search and bell at 40×40 with signs of 24, the account's picture at 40×40 with an arrow of 20, and 12 between them |
 | **Search** | opens over the darkened page: a field of 640×48, 6 from the top, corners 24, text 17/26/400; the results 10 below it, rows of 52 with corners of 18, the name 15/22/500, details 13/18/400 |
-| **Left column** | rows of 202×48 with corners of 24, sign 24, text 17/26/400; the title of a group 15/22/400 |
+| **Left column** | rows of 202×48, in a low window 40, with corners of 24, sign 24, text 17/26/400; the title of a group 15/22/400 |
 | **Surface** | corners 24, 20 inside at the sides, on a phone 16 and no corners; 8 between two surfaces. A part inside another keeps the edge of the whole |
 | **Strip on top of a surface** | 56 high, 20 at the sides, a line below it from edge to edge; at the left a title of 17/26/500 or tabs, at the right the controls. What it belongs to follows without a gap. Every surface with a title has one |
 | **Tabs** | 15/22/400, 16 apart, the line 3 high |

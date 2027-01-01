@@ -62,7 +62,7 @@ On 28 December 2026 in Chromium, on the board of the day, a period of 28 days: o
 
 ## The public pages
 
-They can be played on [the boards of the site](screens/public-site/README.md). Step 4 and scene 5 still show [what is wrong now](screens/public-site/README.md#what-is-wrong-in-them); the motions stay.
+They can be played on [the boards of the site](screens/public-site/README.md).
 
 The owner found an early version clunky and distracting (28 December 2026). Hence:
 

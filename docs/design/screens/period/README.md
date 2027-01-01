@@ -8,7 +8,7 @@ What stands on them is specified in [A period](../../../spec/month.md#the-pages)
 | --- | --- |
 | October 2026, can be closed, two days estimated | [computer](period.png), [phone](period-phone.png), [computer, dark](period-dark.png), [phone, dark](period-phone-dark.png) |
 | Closing it | [computer](period-close.png), [computer, dark](period-close-dark.png) |
-| Closed, its journal ready | [computer](period-closed.png), [phone](period-closed-phone.png) |
+| Closed, its journal ready | [computer](period-closed.png), [phone](period-closed-phone.png), [320 px](period-closed-320.png) |
 | Marking the journal as sent | [part](sent-dialog.png), [phone](journal-sent-phone.png) |
 | Sent, only the supplier's answer is open | [computer](period-sent.png), [phone](period-sent-phone.png) |
 | November 2026, the line for October under the sum | [computer](period-november.png), [phone](period-november-phone.png), [computer, dark](period-november-dark.png) |
@@ -36,15 +36,41 @@ What stands on them is specified in [A period](../../../spec/month.md#the-pages)
 | Typed, and a check asks before saving | [part](day-entry-asks.png) |
 | In a closed period, with what is known now | [part](day-closed.png) |
 
-## Not redrawn yet
+## A hard month
 
-They wait for the areas `hard-months` and `many-buildings`. Only figures and the arrangement around them are new.
+What stands on them is specified in [Hard months](../../../spec/hard-months.md#the-pages). October's broken meter and the supplier's figures are made up, as its table is.
 
 | Screen or state | Pictures |
 | --- | --- |
 | June 2026 with lost hours to explain | [computer](period-causes.png) |
-| Naming a cause | [part](cause-dialog.png) |
-| Splitting a period | [part](split-dialog.png) |
-| Heat from the supplier | [part](supplier-heat.png) |
+| Naming a cause, with the act | [computer](cause-dialog.png), [phone](cause-dialog-phone.png) |
+| The meter failed: where 8.82 Gcal come from | [computer](period-failed.png), [phone](period-failed-phone.png) |
+| A cause that is asked for after the journal was sent | [part](late-cause.png) |
+| Ten days without a line | [computer](period-no-lines.png) |
+| "The meter did not work" for such days | [part](no-lines-dialog.png), [phone](no-lines-dialog-phone.png) |
+| The meter stood still, then the file ends | [computer](period-stood.png), [the question](beside-dialog.png) |
+| Sixteen days unread, a figure is needed | [computer](period-unread.png), [phone](period-unread-phone.png) |
+| The supplier's figure for unread days | [part](supplier-heat.png), [phone](supplier-heat-phone.png) |
+| The supplier's figure in place of the formula | [part](supplier-failed.png) |
+| What was measured and the supplier's figure | [computer](period-supplied.png) |
+| The heat jumps: an offer to split | [computer](period-jump.png) |
+| Splitting, and joining the parts again | [splitting](split-dialog.png), [joining](join-dialog.png) |
+
+## A meter read by hand
+
+[Other meters](../../../spec/other-meters.md#a-meter-read-by-hand) says what it is. The readings of heat are those of D-47, the building and the rest are made up.
+
+| Screen or state | Pictures |
+| --- | --- |
+| The month before the reading | [computer](hand-period.png), [phone](hand-period-phone.png) |
+| Typing it, with what it makes | [part](hand-reading.png), [on a phone](hand-reading-phone.png) |
+| Less than before, and more hours than went by | [part](hand-reading-low.png) |
+| The month after the reading, its days spread | [computer](hand-period-read.png) |
+| Splitting such a month, with a reading between | [part](hand-split.png) |
+
+## Beside the period
+
+| Screen or state | Pictures |
+| --- | --- |
 | States of a journal | [part](journal-states.png) |
-| The menu of a period | [part](period-more.png) |
+| The menu of a period, and that of a split one with a failed meter | [part](period-more.png) |

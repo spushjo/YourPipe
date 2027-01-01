@@ -1,13 +1,17 @@
 # Pictures: subscription
 
-What stands on them is specified in [Paying](../../../spec/paying-and-leaving.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Paying](../../../spec/paying-and-leaving.md#the-pages) and [Leaving](../../../spec/leaving.md#money-back); if the two differ, the text counts. Prices and sums are those of the reference; company, payer and addresses are made up. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
-| Subscription | [computer](subscription.png), [computer, dark](subscription-dark.png) |
+| Subscription | [computer](subscription.png), [phone](subscription-phone.png), [computer, dark](subscription-dark.png) |
 | Paying | [computer](pay.png), [phone](pay-phone.png), [computer, dark](pay-dark.png) |
+| Who pays: a slip in the INN, and one of a person | [part](pay-company.png) |
+| An invoice was asked for, and is there | [asked](invoice-asked.png), [there](invoice-ready.png) |
 | Checking the payment | [computer](pay-checking.png) |
 | Paid | [computer](pay-done.png) |
 | A payment still open | [computer](pay-open.png) |
 | Adding buildings | [part](add-units.png) |
-| Fewer at the renewal | [part](fewer-units.png) |
+| Fewer at the renewal, with what the locked ones still owe | [part](fewer-units.png) |
+| Money back, the sum before asking | [part](money-back.png), [on a phone](money-back-phone.png) |
+| Money back was asked for | [computer](subscription-returning.png) |

@@ -144,12 +144,13 @@ No other empty page shows an empty table: it says what will stand there and lead
 
 Where a picture differs, this text counts.
 
-| Page | Pictures | They lack or have wrong |
-| --- | --- | --- |
-| Signing up | [form](../design/screens/account/sign-up.png), [mistakes](../design/screens/account/sign-up-error.png), [letter sent](../design/screens/account/letter-sent.png) | "30 дней" |
-| First steps | [without an organisation](../design/screens/month/start.png), [phone](../design/screens/month/start-phone.png), [with one](../design/screens/month/month-first.png), [phone](../design/screens/month/month-first-phone.png) | "30 дней"; the sentence on the offer; a file as the first step |
-| Adding a building | [in parts](../design/screens/buildings/building-add.png), [no building yet](../design/screens/buildings/buildings-empty.png) | the first period as the answer to the date; what the meter measures; the list of waiting files |
-| A file whose meter isn't there | [unknown meter](../design/screens/files/import-meter.png) | adding the building from here |
+| Page | Pictures |
+| --- | --- |
+| Signing up | [form](../design/screens/account/sign-up.png), [mistakes](../design/screens/account/sign-up-error.png), [letter sent](../design/screens/account/letter-sent.png), [before the launch](../design/screens/account/sign-up-closed.png) |
+| First steps | [without an organisation](../design/screens/month/start.png), [phone](../design/screens/month/start-phone.png), [with one](../design/screens/month/month-first.png), [a file waits](../design/screens/month/month-first-file.png), [phone](../design/screens/month/month-first-phone.png) |
+| Adding a building | [from a file](../design/screens/buildings/building-add.png), [phone](../design/screens/buildings/building-add-phone.png), [a reading that asks](../design/screens/buildings/building-add-ask.png), [no building yet](../design/screens/buildings/buildings-empty.png) |
+| The other forty-nine | [waiting files](../design/screens/buildings/meters-waiting.png), [the next one](../design/screens/buildings/building-add-next.png), [no room](../design/screens/buildings/meters-no-room.png) |
+| A file whose meter isn't there | [unknown meter](../design/screens/files/import-meter.png) |
 
 ## Good when
 

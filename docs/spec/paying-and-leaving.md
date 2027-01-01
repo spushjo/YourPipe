@@ -179,13 +179,13 @@ A locked building can be read, downloaded and archived. A file for it waits.
 
 ## The pages
 
-Where a picture differs, this text counts. Their prices are made up.
+Where a picture differs, this text counts.
 
-| Page | Must be visible | Pictures lack or have wrong |
+| Page | Must be visible | More pictures |
 | --- | --- | --- |
-| [Subscription](../design/screens/subscription/subscription.png) | paid, used, until when, what comes next and how to stop it; organisations; payments with papers | the invoice, the company, leaving with money back |
-| [Paying](../design/screens/subscription/pay.png), [adding](../design/screens/subscription/add-units.png), [fewer](../design/screens/subscription/fewer-units.png) | sum, days, how many buildings are in use and which get locked | the ticked box, "Приборы", the company, "Получить счёт" |
-| [Payments, ours](../design/screens/platform/payments.png), [an invoice](../design/screens/platform/invoice-dialog.png) | prices with history, a payer found by the exact email, requests for invoices, what waits for the bank | requests; dates are typed there, not computed |
+| [Subscription](../design/screens/subscription/subscription.png) | paid, used, until when, what comes next and how to stop it; organisations; payments with papers; the company; leaving with money back | [invoice asked for](../design/screens/subscription/invoice-asked.png), [there](../design/screens/subscription/invoice-ready.png), [taking over](../design/screens/organisation/take-over.png) |
+| [Paying](../design/screens/subscription/pay.png), [adding](../design/screens/subscription/add-units.png), [fewer](../design/screens/subscription/fewer-units.png) | sum, days, how many buildings are in use and which get locked; the company; renewal as two choices; "Получить счёт" | [the company](../design/screens/subscription/pay-company.png), [no answer yet](../design/screens/subscription/pay-checking.png), [an open payment](../design/screens/subscription/pay-open.png), [paid](../design/screens/subscription/pay-done.png) |
+| [Payments, ours](../design/screens/platform/payments.png), [an invoice](../design/screens/platform/invoice-dialog.png) | prices with history, a payer found by the exact email, requests for invoices, what waits for the bank | [making an invoice](../design/screens/platform/invoice-make.png) |
 
 ## Good when
 

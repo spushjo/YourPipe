@@ -1,6 +1,6 @@
 # Pictures: public pages
 
-What they have to do and may claim is in [Public site](../../../spec/public-site.md); if a picture differs, the text counts, and [some do](#what-is-wrong-in-them). They are of version `1798628573-a97a` of the design. Whole pages are 2 200 to 9 700 pixels high: cut out the part you need, or the text can't be read.
+What they have to do and may claim is in [Public site](../../../spec/public-site.md); if a picture differs, the text counts. Drawn again on 31 December 2026 after the text had changed: trial, price, seller, the last days, step 4. Whole pages are 2 200 to 11 000 pixels high: cut out the part you need, or the text can't be read.
 
 All can be played in the design: the [first page](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-Home), [prices](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PagePrices), [an article](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageArticle), [the guide](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageGuide), [a legal text](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-PageLegal), and the first page [on a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#play-HomePhone). "Play" in the dark bar switches the motion on where the computer has it switched off, and the design remembers it. The bar belongs to the design, not to the site. The key Escape leaves the playing there, so close the journal with its cross.
 
@@ -24,26 +24,13 @@ The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1
 | [step-files.png](step-files.png) | step 1 |
 | [step-rows.png](step-rows.png), [step-rows-read.png](step-rows-read.png) | step 2 before and after the corrected file; the first row was typed by hand |
 | [step-journal.png](step-journal.png), [step-journal-dark.png](step-journal-dark.png), [step-journal-sent.png](step-journal-sent.png) | step 3 before and after "Отметить отправку" |
-| [step-days.png](step-days.png), [step-days-came.png](step-days-came.png), [step-days-closed.png](step-days-closed.png) | step 4 with two estimated days, with the real readings, and closed again |
+| [step-days.png](step-days.png), [step-days-came.png](step-days-came.png), [step-days-dark.png](step-days-dark.png) | step 4 with two estimated days, and with the real readings: November keeps its sum, December gets the difference |
 | [cards-waiting.png](cards-waiting.png) | the three cards with the second group open |
-
-## What is wrong in them
-
-Found on 31 December 2026 against [Public site](../../../spec/public-site.md). Nobody has redrawn them yet.
-
-| Picture | Wrong |
-| --- | --- |
-| all | "30 дней"; "ООО", "ОГРН" |
-| [first page](page.png) | "Приборы" and the headline "Цена за дом или за прибор"; 500 ₽; due on the 25th instead of the 26th; "за два дня"; what we don't do is missing |
-| [step 4](step-days-closed.png) | [the corrected journal](../../../spec/public-site.md#the-first-page) |
-| [prices](prices.png) | as above; the box ticked beforehand; no money back; invoice from 5 000 ₽ and who can buy are missing |
-| [article](article.png), [guide](guide.png) | they repeat the last days, where the [mean of the last three full ones](../../../spec/numbers.md#days-without-readings) counts now: 69,40 Gcal and not 69,47, and [a line of −0,03](../../../spec/public-site.md#where-the-figures-come-from) in place of 69,37 |
-| [offer](legal.png) | its words are placeholders; it is accepted when an organisation is created, not only by paying (D-53) |
 
 ## What is made up
 
-- The month, 24.10 to 23.11.2026, of ул. Садовая, 12: organisation, building, serial number, person, telephone, file and all readings, also on the journal. The totals, masses and estimated days were computed from them with the rules of that day; today's are in `tools/reference/expected/site.json`.
+- The month, 24.10 to 23.11.2026, of ул. Садовая, 12: organisation, building, serial number, person, telephone, file and all readings, also on the journal. Totals, masses, estimated days and the difference in December are those of `tools/reference/expected/site.json`.
 - The five other buildings of scene 1 with their heat, the files of step 1, the three rows of step 2, the 120 buildings of the first card with their groups, and the people. Above the window stands "Дома и числа выдуманы".
-- 500 ₽ a month and 5 000 ₽ a year for a building, 300 ₽ and 3 000 ₽ for a meter, as on the pictures of the [subscription](../subscription/README.md). Neither is a decision about the price, and the picture says so.
-- The seller and its numbers are placeholders. So are the dates of the offer and of the article, and the words of the offer: a lawyer writes them.
+- The prices are not made up: 150 ₽ a month and 1 530 ₽ a year for a building (D-28). The page gets them [from the server](../../../spec/public-site.md#prices-on-a-page).
+- The seller, a sole trader, and its numbers are placeholders. So are the dates of the offer and of the article, and the words of the offer: a lawyer writes them.
 - The mistakes on the guide's clips: the right figures are those of ул. Садовая, 12, the wrong ones were made from them.

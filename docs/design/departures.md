@@ -25,6 +25,7 @@ The arrangement of the pages is decided in the documents of the [interface](../s
 
 | What | Why |
 | --- | --- |
+| In a window lower than 760 px the bar, the strips and the entries of the left column are 8 to 12 px lower, and names and figures under a title stand in one line | in the owner's 1100 by 530 the frame took up to two thirds, and no day of a period was in sight. Texts, targets and what a page says stay |
 | No right column, the page and the top bar use the whole width; only the account and `/start` keep 640 px | the table has 13 columns; these two have a form at most |
 | The organisation's menu in the middle of the top bar, beside the arrow back | DTF has nothing that belongs to several organisations |
 | The bell menu has no "⋯" | a message goes when its cause is gone, there is nothing to set |

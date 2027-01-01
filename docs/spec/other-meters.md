@@ -117,7 +117,7 @@ In the first row 25 days have 2.37 and 5 days have 2.38. If the display had coun
 | Whoever reads by hand types three numbers and is done | October 2026 from its two readings to the paper in under a minute |
 | The inspector gets a day's share with a calculator | from the second sheet of `form_read_by_hand.json` alone |
 
-Pages to type a reading and to say what a point measures have no picture yet. The first shows the reading before with its day, and what the new one makes of heat and heat per day before it is saved; the second, what follows for checks and means.
+Pictures: [typing a reading](../design/screens/period/hand-reading.png), [the month before](../design/screens/period/hand-period.png) and [after it](../design/screens/period/hand-period-read.png), [splitting it](../design/screens/period/hand-split.png), [what a point measures](../design/screens/buildings/point-kind.png). The first shows the reading before with its day, and what the new one makes of heat and heat per day before it is saved; the last, what follows for checks and means.
 
 ## The order of building
 
