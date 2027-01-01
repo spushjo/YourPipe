@@ -13,12 +13,12 @@ How a feature is built test first, and which of its tests stay, is in the `/feat
 | Module | a request, rule or event that does something else than its document says | `backend/tests/<module>/`, over HTTP against PostgreSQL, `make test-go` | 2 min |
 | Isolation | anything of an organisation that reaches somebody else | `backend/tests/isolation/`, the same target | within these 2 min |
 | Contract | an event without a row under [Events](../system/architecture.md#events), a consumer that nobody declared, an effect that comes twice | `backend/tests/contracts/`, from the declarations in the code; each event is delivered twice | the same |
-| Concurrent | two requests that undo each other ([list](../invariants.md#two-at-once), [the last administrator](../access.md#letting-a-colleague-in-and-out)) | the module's folder: twenty at once, a hundred rounds | the same |
+| Concurrent | two requests that undo each other ([list](../invariants.md#two-at-once), [the last administrator](../customers/access.md#members-and-invitations)) | the module's folder: twenty at once, a hundred rounds | the same |
 | Crash | half a step after the process died, a second effect of news that came twice | the module's folder; `world` stops the program between two steps | the same |
 | Form | a cell, line or format of the printed journal that is not the expected one | `backend/tests/journals/`, with the real `pdf` | the same |
 | Generated files | description, types, texts and code that disagree | `make gen-check` | 10 s |
 | Story | a component that is broken, unreadable or unreachable in one of its states | `*.stories.ts`, in a browser, `make test-fe` | 2 min |
-| Public page | a page that is empty without a script, too heavy, or not found by a search engine ([list](../public-site.md#good-when)) | `tests/e2e/site/`, against the web image, `make e2e` | 1 min |
+| Public page | a page that is empty without a script, too heavy, or not found by a search engine ([list](../pages/public-site.md#good-when)) | `tests/e2e/site/`, against the web image, `make e2e` | 1 min |
 | Journey | parts that work alone and not together | `tests/e2e/`, a browser against both images, `make e2e` | 3 min |
 | Upgrade | a migration that breaks the version still serving (S-11) | `make upgrade-test` | 3 min |
 | Load | one organisation that slows down the others (S-09) | `make load-test`, not part of `verify` | 10 min |
@@ -57,22 +57,22 @@ The one mistake that can't be taken back (S-03). It has two worlds with the same
 
 ## Files made to do harm
 
-Beside the real files, `backend/tests/ingestion/` makes these and expects a reason and never a crash, a full memory or a wrong number: a workbook of 1 MB that unpacks to 2 GB, one with 100 000 parts, one with external entities, a CSV of one line of 20 MB, a file that ends in the middle, a wrong ending, zero bytes in a text. And a reason that begins with `=`, which has to come out of the full download as a text ([limits](../installation.md#files-from-outside)).
+Beside the real files, `backend/tests/ingestion/` makes these and expects a reason and never a crash, a full memory or a wrong number: a workbook of 1 MB that unpacks to 2 GB, one with 100 000 parts, one with external entities, a CSV of one line of 20 MB, a file that ends in the middle, a wrong ending, zero bytes in a text. And a reason that begins with `=`, which has to come out of the full download as a text ([limits](../operations/installation.md#files-from-outside)).
 
 ## How a session proves that a screen works
 
 Nobody looks at the screen while it is built, so the proof has to be in the pull request.
 
-1. **Stories** for each state the part can have: loading, empty, failed, refused, and [no value](../working-pages.md#what-every-page-shows), with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
+1. **Stories** for each state the part can have: loading, empty, failed, refused, and [no value](../pages/working-pages.md#what-every-page-shows), with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
 2. **A journey** in `tests/e2e/` that goes a row of [the journeys](test-cases.md#the-journeys), as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
-3. **By keyboard alone,** once for each page, and once at a width of 320 px. What [Working pages](../working-pages.md#good-when) lists for a session is checked with the first page that has it, and again when it changes.
-4. **Pictures:** `make screens` runs the journeys at 1280 and, for what is done [on a phone](../working-pages.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request.
+3. **By keyboard alone,** once for each page, and once at a width of 320 px. What [Working pages](../pages/working-pages.md#good-when) lists for a session is checked with the first page that has it, and again when it changes.
+4. **Pictures:** `make screens` runs the journeys at 1280 and, for what is done [on a phone](../pages/working-pages.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request.
 5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.
 6. **Motion,** where the page has any, [as follows](#motion).
 
 ### Motion
 
-A still picture shows none of [it](../working-pages.md#motion). Journeys run with motion switched on, as most people have it; pictures are taken with Playwright's `animations: 'disabled'`.
+A still picture shows none of [it](../pages/working-pages.md#motion). Journeys run with motion switched on, as most people have it; pictures are taken with Playwright's `animations: 'disabled'`.
 
 - Times and curves are those of [the table](../../design/motion.md#the-motions), and stand in `tokens.css` alone; the linters refuse one anywhere else.
 - In the stories of all components, what changes under the pointer has a transition, and what vanishes leaves with a motion. With less motion wished for, nothing changes place, size or turn, except the sign of work in progress.

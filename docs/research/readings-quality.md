@@ -162,7 +162,7 @@ Do: **For the owner:** let a gap with real days on both sides take the mean of b
 Confidence: medium; one building, and none of its real gaps lies in the middle.
 
 **With running totals there is nothing to estimate in the middle.**
-Source: Schaffer and others as above; our data rules of that day, now [What running totals are good for](../spec/other-meters.md#what-running-totals-are-good-for).
+Source: Schaffer and others as above; our data rules of that day, now [What running totals are good for](../spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals).
 What it says: the Danish authors knew what a gap had used, because the total after it includes it. They only spread it over the days.
 For us: our rule says a day whose predecessor has no total has no value and counts as missing. So it would be estimated, although the period's sum is known exactly.
 Do: take the difference of the totals for the whole gap, spread it evenly, mark the days as "spread" and not as estimates. Nothing needs settling later. The ВКТ-7, the ТВ7 and the ТСРВ-026М keep such totals.
@@ -246,7 +246,7 @@ Do: read `supply_mass` and `return_mass` as quantities and accept either volume 
 Confidence: high for what the reports show. They are printouts, though: we haven't seen a real Excel export of any of these models.
 
 **A meter that stood still would be estimated.**
-Source: the November report; [Files](../spec/month.md#reading-the-file).
+Source: the November report; [Files](../spec/journal/month.md#reading-the-file).
 What it says: 12 of its 29 days are `----` with 0 hours worked and 24 without counting. The 13th carries a broken sensor's −144.3 °C.
 For us: we refuse a line without values and treat its day as missing, so D-16 repeats a normal day: heat for days on which the meter says it didn't work. The keeper is asked for no cause. With 15 such days of 29 the file would wait as `mostly_bad`, as if the profile were wrong.
 Do: a line with 0 hours worked is a reading of 0 hours, whatever else is empty. It leads to the question for the cause (D-18). Don't count such lines as bad.
@@ -283,7 +283,7 @@ What it says:
 - With some settings the archive holds constants in place of a temperature or a volume, and equal masses in place of the measured ones. The volumes stay.
 
 For us: XLS and one file for each input are the normal case for one of the two commonest meters. Whether its files bring running totals depends on what the service downloads.
-Do: see [Other meters and other forms](../spec/new-meter.md). An untouched file is still needed: the manual shows no sheet as text.
+Do: see [Meter models and journal forms](../spec/meters/models-and-forms.md). An untouched file is still needed: the manual shows no sheet as text.
 Confidence: high for the manuals, medium that the service's website gives out the same files.
 
 ### Megawatt-hours

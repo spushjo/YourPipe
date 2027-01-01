@@ -3,7 +3,7 @@
 Summary: which module owns what, what each step that crosses a border belongs to, the path of a request and of an event, who reacts to which event, which locks are taken in which order, and how to add a module.
 Read this when: you create a package, table, request or event and need to know where it belongs, or you need something from another module.
 
-The decisions and their proof are in [docs/adr](../../adr/README.md); the situations they answer in [Architecture scenarios](scenarios.md). The short form for daily work is `.claude/rules/backend.md` and `.claude/rules/frontend.md`. Tables, requests, fields and error codes are settled by whoever builds them, with the code. "Our choice" marks a rule that has no other source.
+The decisions and their proof are in [docs/adr](../../adr/README.md); the situations they answer in [Architecture scenarios](scenarios.md). The short form for daily work is `.claude/rules/backend.md` and `.claude/rules/frontend.md`. The main records and their states are in [Data model](data-model.md), what requests share in [Requests](api.md), speeds and sizes in [Technical targets](targets.md). Everything finer, such as columns, fields and error codes, is settled by whoever builds it, with the code. "Our choice" marks a rule that has no other source.
 
 ## The system
 
@@ -36,9 +36,9 @@ One program, one database, one proxy. `platform` is the technical base: it knows
 | `periods` | closing days, periods and their notes, causes, acts, the supplier's figures, answers to checks on a period, the frozen statement of a closed one, what needs correcting | closing a period; statements; the periods of a month with what keeps them open |
 | `journals` | suppliers, due days, contract data, templates, journals with files and marks, old journals, ticked lists that are being closed | nothing |
 
-Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md#decision): `metering` calls `accounts`; `ingestion` and `periods` call these two; `journals` calls `accounts` and `periods`. Two modules may not give a table the same name; names are those of the [glossary](../../discovery/glossary.md). Each module writes its own part of the [record of changes](../access.md#the-record-of-changes), in the transaction of the change: sent to `accounts` by a call, an entry would be lost when the process dies between the two.
+Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md#decision): `metering` calls `accounts`; `ingestion` and `periods` call these two; `journals` calls `accounts` and `periods`. Two modules may not give a table the same name; names are those of the [glossary](../../discovery/glossary.md). Each module writes its own part of the [record of changes](../customers/access.md#the-record-of-changes), in the transaction of the change: sent to `accounts` by a call, an entry would be lost when the process dies between the two.
 
-### Easy to put in the wrong place
+### Which module does what
 
 **Figures**
 
@@ -52,11 +52,11 @@ Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md
 
 **Pages and steps that need several modules**
 
-- **What keeps a period open** has two owners. Whether [the corrected journal of the period before is sent, or its returned one replaced](../month.md#what-keeps-a-period-open), only `journals` knows; the rest is `periods`. So closing is a request to `journals`, which looks at its own part and then calls `periods.close`; the page of a period and that of the month show both parts together. A mark can't be taken back while the next period is being closed ([locks](#who-waits-for-whom)).
+- **What keeps a period open** has two owners. Whether [the corrected journal of the period before is sent, or its returned one replaced](../journal/month.md#what-keeps-a-period-open), only `journals` knows; the rest is `periods`. So closing is a request to `journals`, which looks at its own part and then calls `periods.close`; the page of a period and that of the month show both parts together. A mark can't be taken back while the next period is being closed ([locks](#locks)).
 - **Closing and making the journal** are two steps in two modules. If the process dies in between, the period is closed, and the same request finishes the work.
 - **The page of the month, its groups, and closing a ticked list** belong to `journals`: only it knows what was sent.
 - **The answer to an upload in buildings** comes in two parts: `ingestion` says which files brought which points, `journals` in which state the periods of all buildings are. Each count comes finished from the server; no file changes the second part.
-- **The one mail of the morning is put together by `journals`**, because every fact in it lies along its arrows: due dates and returns are its own, missing days and corrections come from `periods`, verifications through `periods` from `metering`. It hands `accounts` one mail with the organisation and the day as its key, so a repeat sends none. What a mail named counts as said only once it was sent; `accounts` keeps that and answers the question before the next one (our choice; [the rules](../told-unasked.md#messages-and-the-mail-of-the-morning)).
+- **The one mail of the morning is put together by `journals`**, because every fact in it lies along its arrows: due dates and returns are its own, missing days and corrections come from `periods`, verifications through `periods` from `metering`. It hands `accounts` one mail with the organisation and the day as its key, so a repeat sends none. What a mail named counts as said only once it was sent; `accounts` keeps that and answers the question before the next one (our choice; [the rules](../journal/notifications.md#messages-and-the-mail-of-the-morning)).
 - **The probe** and other commands that run through several modules stand in `internal/app`, the one place that knows them all. For it, and for trying a profile or a form, `ingestion`, `periods` and `journals` each can do their part without storing anything.
 
 **Belonging**
@@ -71,32 +71,17 @@ Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md
 1. Caddy forwards `/api/v1/…`. The path begins with the module's name, which is how the proxy would find another process. `/internal/` is never forwarded.
 2. `platform/web` finds the route, which `periods` declared itself, and asks `accounts` who holds the session. The answer is the scope: the user, and their role in each of their organisations. If the route names roles, the scope keeps only the organisations where the user has one of them; if none is left, the answer is `forbidden`. A record of an organisation in which only the role is missing is `not_found`.
 3. The handler reads its own tables in `Store.Tx`, then calls `metering`, then computes in `periods/calc`. Calls to other modules stand before or between transactions, never inside.
-4. The result becomes JSON. A `fault` becomes a status and `{"error": {"kind", "code", "message", "data"}}`. The interface shows the Russian text of the `code`; `message` is English and for the log; `data` holds what the text needs, and nothing the reader may not see. Any other error is logged and answered as `internal`, with the number of the request.
-
-| Kind | Status | Kind | Status |
-| --- | --- | --- | --- |
-| `sign_in` | 401 | `conflict`, `limit` | 409 |
-| `forbidden` | 403 | `invalid` | 422 |
-| `not_found` | 404 | `too_many` | 429 |
-| `unavailable`: another part can't be reached | 503 | `internal` | 500 |
-
-What all requests share, because the interface and every module rely on it (our choice):
-
-- Decimal numbers are strings, `"2.88"`; days are `2026-10-22`, moments RFC 3339 in UTC. An unknown field in a request is refused.
-- Answers of the program are never cached, prices for the public pages aside.
-- Every answer names the version of the program, so that an open page can offer the new one. Requests of the version before keep working (S-11).
-- A request that changes something for an organisation asks `accounts` first whether it is closed, unpaid, or the building archived or locked, unless [the table of what still works](../paying-and-leaving.md#what-stops-when-nobody-has-paid) allows it.
-- Work that takes longer than a page may wait is answered at once with a record that has a state, and done by an event.
+4. The result becomes JSON, a `fault` an error in [the one shape all have](api.md#errors). What every request shares is in [Requests](api.md#what-all-requests-share).
 
 ## The path of an event
 
 The two real days of 22 and 23 October 2026, whose readings came after the journal (E-02):
 
 1. A file is uploaded. In one transaction `ingestion` stores the file, its place in the upload and the event `ingestion.import_received.v1`. The same bytes sent again return what exists.
-2. A worker takes the event and acts for that organisation alone. It finds [the profile and the meter](../new-meter.md#which-profile-and-which-meter).
+2. A worker takes the event and acts for that organisation alone. It finds [the profile and the meter](../meters/models-and-forms.md#which-profile-and-which-meter).
 3. It calls `metering` to accept the readings: **one transaction for all points of the file**, so that two inputs come in together or not at all. The call carries the moment of the upload and what else decides [which value counts](../numbers.md#which-value-counts), because files may be read in any order (I-16). With the readings, `metering.readings_accepted.v1` is stored for each point.
 4. The import is marked as accepted, or as waiting with its reason.
-5. `periods.settle` looks at the closed periods with those days and compares them with the values of now. Here only estimates were replaced, so nothing needs correcting: the open November [shows the line](../month.md#readings-that-arrive-after-sending) the next time somebody looks, since the settlement of an open period is computed each time (D-41). Another value for the 21st would have made it publish `periods.correction_found.v1`. The statement and the sent file stay as they are.
+5. `periods.settle` looks at the closed periods with those days and compares them with the values of now. Here only estimates were replaced, so nothing needs correcting: the open November [shows the line](../journal/corrections.md#readings-that-arrive-after-sending) the next time somebody looks, since the settlement of an open period is computed each time (D-41). Another value for the 21st would have made it publish `periods.correction_found.v1`. The statement and the sent file stay as they are.
 
 If the process dies between two steps, the event is delivered again and the step repeats without a second effect. If reading fails for a reason of our own after the last attempt, the file waits and says so. [ADR-0002](../../adr/0002-contracts-and-events.md) has the rules.
 
@@ -107,7 +92,7 @@ An event says that something changed, never what holds now: whoever hears it ask
 | Event | When | What follows |
 | --- | --- | --- |
 | `ingestion.import_received.v1` | a file came, or is to be read again | `ingestion.import` reads it |
-| `metering.meter_added.v1`, `metering.meter_changed.v1`, `metering.meter_replaced.v1` | a meter came, was [corrected](../buildings-and-meters.md#correcting-what-was-typed), replaced or reset, or that was taken back | `ingestion.import` takes up the files that wait for it, and after a wrong number those it had; `periods.begin` makes the periods that should exist; `periods.settle` compares |
+| `metering.meter_added.v1`, `metering.meter_changed.v1`, `metering.meter_replaced.v1` | a meter came, was [corrected](../customers/buildings-and-meters.md#correcting-what-was-typed), replaced or reset, or that was taken back | `ingestion.import` takes up the files that wait for it, and after a wrong number those it had; `periods.begin` makes the periods that should exist; `periods.settle` compares |
 | `metering.readings_accepted.v1` | the value that counts changed on some days, or a choice between two arose or is gone | `periods.settle` compares; messages about missing days go |
 | `metering.verification_changed.v1` | a verification was entered or found | messages about it come or go |
 | `accounts.building_restored.v1`, `metering.point_restored.v1`, `accounts.units_changed.v1` | brought back; locked or unlocked by the subscription | `ingestion.import` takes up what waited; `periods.begin` |
@@ -115,27 +100,27 @@ An event says that something changed, never what holds now: whoever hears it ask
 | `periods.periods_changed.v1` | open periods were made anew, moved, split or joined | messages about days that are no last day any more go |
 | `periods.period_closed.v1` | closed, also anew | `periods.settle` compares this one and the next, for readings that arrived meanwhile |
 | `periods.correction_found.v1`, `periods.correction_settled.v1` | a closed period needs correcting, or does no more | `journals.notices`: message, group of the month, next mail |
-| `journals.list_confirmed.v1` | somebody confirmed a [ticked list](../many-buildings.md#closing-many) | `journals.close_list` closes one period after the other and asks `accounts` for the person's role before each |
+| `journals.list_confirmed.v1` | somebody confirmed a [ticked list](../journal/many-buildings.md#closing-many) | `journals.close_list` closes one period after the other and asks `accounts` for the person's role before each |
 | `journals.journal_requested.v1` | a period was closed or a journal ordered anew | `journals.make` makes both files; `accounts.trial` ends the trial with the first journal of a second month |
 | `journals.journal_marked.v1` | sent, accepted, returned, or taken back | `journals.notices` |
 | `ingestion.profile_published.v1` | a profile can read a model for which this organisation handed over a file; one event for each such organisation | message to whoever handed it over |
 | `accounts.day_started.v1` | it is past 9:00 in the organisation's time zone, once a day | `periods.begin`, then the messages that are due; `journals.morning` writes the mail; `metering.look_up` asks the register; `accounts.daily` deletes what has run out |
-| `accounts.role_due.v1` | [nobody refused](../no-administrator.md#members-ask-for-the-role) until day 15 began | `accounts` gives the role, unless a refusal came first. The moment lies in the open table that [the timer](../../adr/0008-work-at-a-set-time.md#decision) reads |
+| `accounts.role_due.v1` | [nobody refused](../customers/new-administrator.md#members-ask-for-the-role) until day 15 began | `accounts` gives the role, unless a refusal came first. The moment lies in the open table that [the timer](../../adr/0008-work-at-a-set-time.md#decision) reads |
 | `accounts.coverage_changed.v1` | the subscription is overdue, lapsed, taken over, given up or paid again | mail and strip for the administrators |
 | `accounts.organisation_closed.v1` | closed | `ingestion.import` drops what waits; a running list stops |
 | `accounts.export_requested.v1` | somebody asked for the full download | each module hands over its files |
 
 - Within one consumer the events of an organisation are handled in their order; between two consumers there is none. So `journals.morning` relies on no other consumer: it asks `periods`, which counts the periods that should exist by today, whether or not `periods.begin` has run.
 - A consumer that needs today's date takes the day from the event.
-- After its last attempt a consumer writes the failure where a person looks for it: into the file, the journal, the list or the download. Otherwise the event stands on [the list of the morning](../operations.md#the-list-of-the-morning).
+- After its last attempt a consumer writes the failure where a person looks for it: into the file, the journal, the list or the download. Otherwise the event stands on [the list of the morning](../operations/running.md#the-list-of-the-morning).
 
-## Who waits for whom
+## Locks
 
 A step that reads something and then writes because of what it read takes a lock first, `tx.Lock(name, id)`; it ends with the transaction. A lock on a row isn't possible on most tables: the program may not change rows of an append-only table, and PostgreSQL asks for that right.
 
 | Lock | Protects |
 | --- | --- |
-| `metering.serial`, over organisation and number in lower case | one device for each [number and model](../buildings-and-meters.md#the-place-and-the-device) |
+| `metering.serial`, over organisation and number in lower case | one device for each [number and model](../customers/buildings-and-meters.md#the-place-and-the-device) |
 | `metering.point` | which value counts on a day; "somebody else changed it meanwhile" |
 | `periods.point` | the chain of periods and their statements; a closing day locks every point of its building |
 | `journals.point` | the marks and corrected journals of a meter's periods, from the look at the period before until the new journal is ordered |

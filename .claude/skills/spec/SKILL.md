@@ -21,7 +21,7 @@ You keep the specification that sessions build from, often with nobody to ask. T
 
 The request: $ARGUMENTS
 
-Every area is written. [documents.md](documents.md) says what each document is about, the map, `docs/spec/README.md`, what the product is for. If the request is empty, show what rests on a default (`make spec-check` lists it), ask what has to change, and end with `Status: WAITING`. If a `spec/` branch with an open pull request exists for this topic, continue there. Otherwise branch `spec/<topic>` from `origin/main`.
+Every topic is written. [documents.md](documents.md) says what each document is about, `docs/spec/README.md` where to begin, `docs/spec/overview.md` what the product is for. If the request is empty, show what rests on a default (`make spec-check` lists it), ask what has to change, and end with `Status: WAITING`. If a `spec/` branch with an open pull request exists for this topic, continue there. Otherwise branch `spec/<topic>` from `origin/main`.
 
 ## 1. The owner's answers come first
 
@@ -33,9 +33,9 @@ Names, structure, order, wording, and any case where both answers are safe are y
 
 `.claude/rules/spec-writing.md` says how.
 
-**A change.** Search `docs/spec/` for the decision's number and for the terms it concerns, and change every place that follows from the answer, nothing else. If the backlog exists, name the features whose `spec_refs` point to a changed heading: they were cut from the old text.
+**A change.** Search `docs/spec/` for the decision's number and for the terms it concerns, and change every place that follows from the answer, nothing else. If the backlog exists, name the features whose `spec_refs` point to a changed heading: they were cut from the old text. A changed rule keeps its number, a new one takes the next free one.
 
-**A new topic.** Give it a place in the area whose user needs it. Start from that user's job and walk through it with the real files. Read the research in `docs/research/` that concerns it; if something important has none, look it up and add what you find. Only what outgrows its area becomes a document beside it, and the kit has to know its name first (`documents.md`).
+**A new topic.** Give it a place in the document whose user needs it. Start from that user's job and walk through it with the real files. Read the research in `docs/research/` that concerns it; if something important has none, look it up and add what you find. Only what outgrows its document becomes a second one in the same folder, and the kit has to know its name first (`documents.md`).
 
 If a reported number changes, start with the script in `tools/reference/`. It is the answer key for every later test, so it shares no code with the product. Run `make reference` and compare the result with the customer's own journal, cell by cell. A finding in `evidence.md` must explain every difference; one you can't explain is a mistake in your rule or something new about theirs, and you find out which before you go on.
 

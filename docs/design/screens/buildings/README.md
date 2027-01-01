@@ -1,6 +1,6 @@
 # Pictures: buildings and meters
 
-What stands on them is specified in [Buildings and meters](../../../spec/buildings-and-meters.md#the-pages), adding one in [The first day](../../../spec/first-day.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Buildings and meters](../../../spec/customers/buildings-and-meters.md#pages), adding one in [The first day](../../../spec/customers/first-day.md#pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
@@ -22,4 +22,4 @@ What stands on them is specified in [Buildings and meters](../../../spec/buildin
 | Another closing day | [part](closing-day.png) |
 | Taking a reset back | [part](undo-replace.png) |
 | Archiving, and bringing back | [archiving](archive-dialog.png), [bringing back](restore-dialog.png) |
-| What an input measures ([Other meters](../../../spec/other-meters.md#what-the-meter-measures)) | [part](point-kind.png), [on a phone](point-kind-phone.png) |
+| What an input measures ([Meter models and journal forms](../../../spec/meters/kinds-of-metering.md#what-the-meter-measures)) | [part](point-kind.png), [on a phone](point-kind-phone.png) |

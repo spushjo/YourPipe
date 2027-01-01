@@ -5,7 +5,7 @@ paths:
 
 # Backend rules
 
-One Go program made of modules. The map and the paths of a request and an event are in `docs/spec/system/architecture.md`, the rules by area on the map `docs/spec/README.md`, versions in `docs/spec/development/repository.md`; the reasons and measurements in `docs/adr/`. If a rule stands in the way of a feature, stop and say so in the pull request; don't work around it.
+One Go program made of modules. The modules and the paths of a request and an event are in `docs/spec/system/architecture.md`, the records and their states in `data-model.md` beside it, what every request shares in `api.md`, all topics on `docs/spec/README.md`, versions in `docs/spec/development/repository.md`; the reasons and measurements in `docs/adr/`. If a rule stands in the way of a feature, stop and say so in the pull request; don't work around it.
 
 ## Where code goes
 
@@ -20,7 +20,7 @@ One Go program made of modules. The map and the paths of a request and an event 
 
 - Import only their `contract`, and only along the arrows in ADR-0001. A new arrow needs an ADR.
 - Never name another module's table, not in a join and not in a foreign key. Its role in the database would refuse it anyway.
-- Read-then-write takes a lock first, `tx.Lock(name, id)`; the names and their order are in `docs/spec/system/architecture.md`, "Who waits for whom".
+- Read-then-write takes a lock first, `tx.Lock(name, id)`; the names and their order are in `docs/spec/system/architecture.md`, "Locks".
 - Call other modules before or between transactions, never inside `Store.Tx`. It is refused at run time: a waiting transaction holds a connection.
 - A contract operation that changes something takes an id from its caller and may be repeated. One that serves lists takes many ids.
 - In a contract, add; never rename, remove or change the meaning of a field. A new meaning is a new operation or an event `.v2`.

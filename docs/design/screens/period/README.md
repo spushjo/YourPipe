@@ -1,6 +1,6 @@
 # Pictures: a period
 
-What stands on them is specified in [A period](../../../spec/month.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [A period](../../../spec/journal/month.md#pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 ## The month of the specification
 
@@ -38,7 +38,7 @@ What stands on them is specified in [A period](../../../spec/month.md#the-pages)
 
 ## A hard month
 
-What stands on them is specified in [Hard months](../../../spec/hard-months.md#the-pages). October's broken meter and the supplier's figures are made up, as its table is.
+What stands on them is specified in [Hard months](../../../spec/journal/hard-months.md#pages). October's broken meter and the supplier's figures are made up, as its table is.
 
 | Screen or state | Pictures |
 | --- | --- |
@@ -58,7 +58,7 @@ What stands on them is specified in [Hard months](../../../spec/hard-months.md#t
 
 ## A meter read by hand
 
-[Other meters](../../../spec/other-meters.md#a-meter-read-by-hand) says what it is. The readings of heat are those of D-47, the building and the rest are made up.
+[Meter models and journal forms](../../../spec/meters/kinds-of-metering.md#a-meter-read-by-hand) says what it is. The readings of heat are those of D-47, the building and the rest are made up.
 
 | Screen or state | Pictures |
 | --- | --- |

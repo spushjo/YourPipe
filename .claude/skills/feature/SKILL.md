@@ -38,7 +38,9 @@ The request, empty for the next feature: $ARGUMENTS
    - a branch without a pull request: a session ran out of budget. Go on from its work if it is sound.
 3. `git switch -c feat/F-NNN-<short-title> origin/main`, or `fix/<topic>` for a fix.
 4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, `main` is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
-5. Read `docs/spec/invariants.md`, which holds for every feature, the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
+5. Read `docs/spec/invariants.md`, which holds for every feature, `docs/spec/system/data-model.md` if you store something, the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
+
+6. **For a high-risk feature, write its design first**, one page, before any code: copy `docs/backlog/design-template.md` to `docs/backlog/designs/F-NNN.md`, commit it, and link it in the pull request. It is where a wrong idea costs a paragraph instead of a night. If somebody is watching, show it and end with `Status: WAITING`; otherwise go on. If the building proves it wrong, correct the page in the same commit.
 
 ## 2. Build it, test first
 
@@ -55,7 +57,7 @@ What the spec leaves open is yours to choose, on purpose: tables, requests, code
 
 ## 3. Prove it
 
-1. Decide which tests stay: those whose loss would let real harm through unnoticed. One to three new ones are usual. Prove each by breaking the code and watching it fail. Name in the pull request any criterion no test guards.
+1. Decide which tests stay: those whose loss would let real harm through unnoticed. One to three new ones are usual. Prove each by breaking the code and watching it fail. Name in the pull request any criterion no test guards. A test that holds a numbered rule names it in a comment (`MONTH-10`).
 2. If something is visible, start the app and look at it, at the widths and themes the design covers, beside its approved pictures in `docs/design/screens/`. For a normal-risk feature nobody repeats this after you, so walk through every criterion.
 3. Commit, then have others check, all at the same time:
    - always `/code-review medium`, or `/code-review high` for a high-risk feature. Name the level: without one it repeats whatever was last typed on this machine;

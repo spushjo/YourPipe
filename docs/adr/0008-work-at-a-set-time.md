@@ -22,7 +22,7 @@ An event is the wrong start for these. It needs a transaction that something els
 | `accounts.day` | 5 minutes | publishes `accounts.day_started.v1` for each organisation where it is past 9:00 and that has no event for this day yet; for a closed one too, because its exports and its last reminder depend on it. It reads the open table `organisation_state`, which holds ids, time zone and dates and no content |
 | `accounts.mail` | 5 seconds | sends mails that are due |
 | `accounts.payments` | 5 minutes | starts terms on their first day and locks or unlocks units; charges renewals and retries that are due; asks about payments without a result; sends the reminders of a subscription |
-| `accounts.clean` | 1 hour | deletes expired links, old sessions and mails, as [Personal data](../spec/leaving.md#what-we-keep-about-people) says. Exports and invitations have row security; `accounts.daily` deletes them |
+| `accounts.clean` | 1 hour | deletes expired links, old sessions and mails, as [Personal data](../spec/customers/leaving.md#what-we-keep-about-people) says. Exports and invitations have row security; `accounts.daily` deletes them |
 
 - The other modules listen to `accounts.day_started.v1`. It names the organisation and the day, and says whether the organisation is closed. After an outage of three days there is one event, for today; consumers work with what is due by today, not with what is due exactly today.
 - A test sets the clock: `platform/timer` and every rule about time take the time from a function that `backend/tests/world` can move.

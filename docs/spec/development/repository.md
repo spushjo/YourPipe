@@ -9,18 +9,18 @@ Read this when: you create a file, add a target, or change how the platform is b
 | --- | --- |
 | `backend/go.mod` | module `github.com/spushjo/yourpipe/backend` |
 | `backend/cmd/server/` | the program: flags and environment |
-| `backend/cmd/standins/` | the [stand-ins](../installation.md#stand-ins) for mail and card payment |
+| `backend/cmd/standins/` | the [stand-ins](../operations/installation.md#stand-ins) for mail and card payment |
 | `backend/cmd/apigen/` | writes the API descriptions and what the interface derives from them |
 | `backend/internal/app/` | start-up: the list of modules |
 | `backend/internal/platform/` | `web`, `call`, `event`, `timer`, `db`, `scope`, `fault`, `module` |
 | `backend/internal/modules/<name>/` | the modules |
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
-| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [Working pages](../working-pages.md) says what holds on every page |
-| `frontend/src/site/` | the [public pages](../public-site.md#the-pages), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
+| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [Working pages](../pages/working-pages.md) says what holds on every page |
+| `frontend/src/site/` | the [public pages](../pages/public-site.md#addresses), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
-| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `compose.test.yaml` ([test server](../installation.md#the-test-server)), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` with its start script, `release.sh`, `rehearse.sh`, `ready.sh`, `reset-test.sh` |
+| `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `compose.test.yaml` ([test server](../operations/installation.md#the-test-server)), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` with its start script, `release.sh`, `rehearse.sh`, `ready.sh`, `reset-test.sh` |
 | `tests/e2e/` | journeys through the whole product in a browser |
 | `tools/reference/` | the answer key for numbers |
 
@@ -35,7 +35,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `deps` | downloads Go modules and frontend packages |
 | `db` | starts PostgreSQL and `pdf` from `deploy/compose.dev.yaml` and waits until they answer; `test-go` and `e2e` need them |
 | `dev` | migrates, then runs the program, the stand-ins and Vite, which forwards `/api` to the program and draws the public pages on request |
-| `sample` | fills the running `dev` with the [sample](test-cases.md#the-sample-as-a-customer), or with `URL=` the [test server](../installation.md#the-test-server) |
+| `sample` | fills the running `dev` with the [sample](test-cases.md#the-sample-as-a-customer), or with `URL=` the [test server](../operations/installation.md#the-test-server) |
 | `site-pictures` | makes the [pictures for links](../../adr/0011-public-pages-as-finished-html.md#decision) of the public pages |
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
@@ -44,7 +44,7 @@ The kit's targets exist. The first features add these; those marked * become par
 | `test-fe` * | every story in a browser, with accessibility checks |
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |
 | `reference-check` * | the answer key matches its scripts |
-| `build` *, `e2e` * | both images, and fails when a page is [too heavy](../working-pages.md#speed-and-browsers); the journeys against them |
+| `build` *, `e2e` * | both images, and fails when a page is [too heavy](../pages/working-pages.md#speed-and-browsers); the journeys against them |
 | `screens` | the journeys again, with pictures of each page in `runs/shots/` ([why](testing.md#how-a-session-proves-that-a-screen-works)) |
 | `load-test` | S-09: heavy organisations against another one; before a change to `platform/event` or `-workers`, and once on the real server. Not in `verify`, because its result depends on the machine |
 
@@ -73,7 +73,7 @@ Looked up on 26 December 2026 in the registries of Go, npm and Docker and on end
 | `github.com/jackc/pgx/v5` | 5.14.0 |
 | `github.com/shopspring/decimal` | 1.6.0, with `github.com/jackc/pgx-shopspring-decimal` 0.0.0-20220624020537-1d36b5a1853e |
 | `github.com/xuri/excelize/v2` | 2.11.1 |
-| The reader for XLS | to be chosen by the feature that builds it, by the [test in Other meters](../new-meter.md#files-as-programs-write-them) |
+| The reader for XLS | to be chosen by the feature that builds it, by the [test in Other meters](../meters/models-and-forms.md#files-as-programs-write-them) |
 | PDF | `gotenberg/gotenberg:9.8.0-libreoffice` ([ADR-0009](../../adr/0009-pdf-from-the-excel-file.md)) |
 | golangci-lint, govulncheck, actionlint | 2.16.0, 1.11.0, 1.7.12 |
 | `typescript`, `vue-tsc`, `typescript-eslint` | 6.0.3, 3.4.5, 8.77.0; not TypeScript 7, see [ADR-0006](../../adr/0006-what-comes-from-wtrain.md#decision-kept) |

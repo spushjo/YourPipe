@@ -29,7 +29,7 @@ What one can see of it, all of it now as in DTF; no text and no figure has chang
 
 ## The month, redrawn from its specification
 
-On 30 December 2026 the period, a day, what a file has done and a correction were drawn again after [the month](../spec/month.md#the-pages): 45 boards new or rebuilt, 36 more with new figures or with the new page behind a dialog, and the boards that move. **No reviewer has scored them,** because the owner wants none.
+On 30 December 2026 the period, a day, what a file has done and a correction were drawn again after [the month](../spec/journal/month.md#pages): 45 boards new or rebuilt, 36 more with new figures or with the new page behind a dialog, and the boards that move. **No reviewer has scored them,** because the owner wants none.
 
 - **Figures come from the reference results by script,** none is typed. [What is made up](README.md#what-is-made-up-in-the-pictures) is listed.
 - **All 177 boards that stand still against the parts,** 1 280 and 360 px wide, the changed ones also at 1 100: only the lines that the check expects. At 320 px the old picture of [June](screens/period/period-causes.png) is 17 px too wide; it is redrawn with `hard-months`.
@@ -63,7 +63,7 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Messages](screens/frame/messages.png), [dark](screens/frame/messages-dark.png) | the open bell looked closed | it is lit and turned as in DTF |
 | [Adding a building](screens/buildings/building-add.png) | the example of an error had a letter that looks like a digit | "около 30 070" |
 | [Checking a payment](screens/subscription/pay-checking.png) | grey bars that looked like missing text | the form the result will have |
-| [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Closing an organisation](../spec/leaving.md#closing-an-organisation)) |
+| [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Closing an organisation](../spec/customers/leaving.md#closing-an-organisation)) |
 | [A building on a phone](screens/buildings/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
 Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.

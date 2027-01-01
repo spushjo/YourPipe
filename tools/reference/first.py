@@ -1,4 +1,4 @@
-"""The rules of docs/spec/first-day.md and docs/spec/buildings-and-meters.md: the first period of a meter, what is typed from the last old journal, and the days without a valid verification."""
+"""The rules of docs/spec/customers/first-day.md and docs/spec/customers/buildings-and-meters.md: the first period of a meter, what is typed from the last old journal, and the days without a valid verification."""
 from __future__ import annotations
 
 import datetime as dt

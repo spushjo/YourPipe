@@ -4,7 +4,7 @@
     python3 tools/kit/check.py stage                       where the project stands
     python3 tools/kit/check.py stage --require spec        exit 3 while an earlier stage is not approved
     python3 tools/kit/check.py stage --require spec --doc all   exit 3 while a decision that a document needs is open
-    python3 tools/kit/check.py spec                        links, headers, open decisions in docs/spec and docs/adr
+    python3 tools/kit/check.py spec                        links, headers, order, rule numbers, open decisions in docs/spec and docs/adr
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
@@ -25,15 +25,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+import spec_form
 import spec_lists
 
-# The areas of the specification in building order, each with the documents beside it, as .claude/skills/spec/documents.md describes them.
-AREAS = {"month": [], "numbers": ["comparison"], "printed-journal": [], "invariants": [], "access": ["no-administrator"], "working-pages": [], "hard-months": [],
-         "new-meter": ["other-meters"], "many-buildings": ["told-unasked"], "first-day": ["buildings-and-meters"], "paying-and-leaving": ["leaving"], "public-site": [],
-         "operations": ["installation", "launch"]}
+# The documents of what the product must do, in building order, each with those built beside it, as .claude/skills/spec/documents.md
+# describes them. The folder is the topic.
+AREAS = {"journal/month": ["journal/corrections"], "numbers": ["journal/comparison"], "journal/printed-journal": [], "invariants": [],
+         "customers/access": ["customers/signing-in", "customers/new-administrator"], "pages/working-pages": [], "journal/hard-months": ["journal/period-days"],
+         "meters/models-and-forms": ["meters/kinds-of-metering"], "journal/many-buildings": ["journal/notifications"],
+         "customers/first-day": ["customers/buildings-and-meters"], "customers/subscription": ["customers/paying", "customers/leaving"],
+         "pages/public-site": ["pages/public-content"], "operations/running": ["operations/recovery", "operations/installation", "operations/launch"]}
 DOCUMENTS = [d for area, beside in AREAS.items() for d in (area, *beside)]
-# How we build. The skills, the rules and this script name these documents, and no other lies in a folder.
-KEPT = ["system/architecture", "system/scenarios", *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
+# What the product is for, and how we build it. The skills, the rules and this script name these documents.
+KEPT = ["overview", *(f"system/{d}" for d in ("architecture", "data-model", "api", "targets", "scenarios")),
+        *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
 SPEC = "docs/spec"
 MAP = f"{SPEC}/README.md"
 DESIGN = "docs/design"
@@ -45,15 +50,16 @@ STAGES = ["architecture", "spec", "design", "backlog", "build"]
 NEEDS = {
     "architecture": [],
     "spec": [f"{SPEC}/system/architecture.md"],
-    "design": [MAP, f"{SPEC}/month.md", f"{SPEC}/working-pages.md"],
+    "design": [MAP, f"{SPEC}/journal/month.md", f"{SPEC}/pages/working-pages.md"],
     "backlog": [MAP, *[f"{SPEC}/{d}.md" for d in [*DOCUMENTS, *KEPT]], DESIGN_MAP],
     "build": ["docs/backlog/feature_list.json"],
 }
 RUN_FIRST = {"architecture": "/discover", "spec": "/architect", "design": "/spec", "backlog": "/spec and /screens", "build": "/backlog"}
 DECISIONS = "docs/discovery/decisions.md"
+QUESTIONS = "docs/discovery/questions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
-TOPICS = [*DOCUMENTS, "system", "development"]  # what a decision can block besides a stage
+TOPICS = [*(d.rpartition("/")[2] for d in DOCUMENTS), "system", "development"]  # what a decision can block besides a stage: a document by its name without the folder
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
         "check.py backlog", "slice_check.py imports", "slice_check.py tables"]
@@ -189,7 +195,7 @@ def resting(name: str, text: str, found: dict[str, dict]) -> list[tuple[str, str
 
 
 def spec_files(repo: Repo) -> dict[str, Path]:
-    """Each document of the specification by its name, such as `month` or `system/architecture`. The map is none of them."""
+    """Each document of the specification by its name, such as `numbers` or `journal/month`. The map is none of them."""
     base = repo.root / SPEC
     return {p.relative_to(base).with_suffix("").as_posix(): p for p in sorted(base.rglob("*.md")) if p != repo.root / MAP}
 
@@ -253,7 +259,7 @@ def spec(repo: Repo) -> int:
         bad += [f"{MAP}: {name}.md is not on the map" for name in of_spec.values() if f"{name}.md" not in linked]
         bad += [f"{MAP}: link {e}" for t in sorted(set(re.findall(r"\]\((?!https?:)([^)\s]+)\)", text)))
                 if (e := broken_link(repo, repo.root / SPEC, "README.md" + t if t.startswith("#") else t))]
-    bad += spec_lists.problems(documents(repo))
+    bad += spec_lists.problems(documents(repo)) + spec_form.problems(documents(repo), repo.here(QUESTIONS))
     bad += design(repo)
     print("\n".join(bad) if bad else f"{len(files)} documents, no findings")
     if defaults:

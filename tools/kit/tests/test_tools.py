@@ -18,6 +18,7 @@ sys.path.insert(0, str(KIT))
 import check  # noqa: E402
 import journal_check  # noqa: E402
 import slice_check  # noqa: E402
+import spec_form  # noqa: E402
 import spec_lists  # noqa: E402
 
 SOURCES = ROOT / "docs/discovery/sources"
@@ -246,14 +247,14 @@ class Stage(Repo):
     def test_the_backlog_waits_for_every_document_also_those_beside_an_area(self):
         ready = {"docs/adr/0001-modules.md": ADR, "docs/design/README.md": "# Approved\n", "docs/design/screens/public-site/README.md": "# Pictures\n",
                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n"}
-        self.add(ready | {f"docs/spec/{d}.md": DOC for d in [*check.DOCUMENTS, *check.KEPT] if d not in ("numbers", "comparison")})
+        self.add(ready | {f"docs/spec/{d}.md": DOC for d in [*check.DOCUMENTS, *check.KEPT] if d not in ("numbers", "journal/comparison")})
         code, out = self.run_check("stage", "--require", "backlog")
         self.assertEqual(code, 3, out)
         self.assertIn("docs/spec/numbers.md is not on main", out)
-        self.assertIn("docs/spec/comparison.md is not on main", out)
+        self.assertIn("docs/spec/journal/comparison.md is not on main", out)
 
     def test_the_pictures_wait_for_the_month_and_for_what_holds_on_every_page(self):
-        files = {f"docs/spec/{d}.md": DOC for d in ("month", "working-pages")}
+        files = {f"docs/spec/{d}.md": DOC for d in ("journal/month", "pages/working-pages")}
         self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/README.md": "# Map\n", "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |")})
         for name, text in files.items():
             code, out = self.run_check("stage", "--require", "design")
@@ -280,10 +281,13 @@ class Stage(Repo):
             self.assertIn("Run /discover first", out)
 
     def test_the_skill_the_script_and_the_folder_name_the_same_documents(self):
-        entries = re.findall(r"^\d+\. \*\*`([a-z-]+)`.*(?:\n(?!\d+\. |#).*)*", text := (ROOT / ".claude/skills/spec/documents.md").read_text(encoding="utf-8"), re.M)
+        entries = re.findall(r"^\d+\. \*\*`([a-z/-]+)`.*(?:\n(?!\d+\. |#).*)*", text := (ROOT / ".claude/skills/spec/documents.md").read_text(encoding="utf-8"), re.M)
         self.assertEqual(entries, list(check.AREAS))
         for name in check.DOCUMENTS:
             self.assertIn(f"`{name}`", text)
+        for name in check.KEPT:
+            self.assertIn(f"`{name.rpartition('/')[2]}`", text)
+        self.assertEqual(len(check.TOPICS), len(set(check.TOPICS)), "decisions.md names a document without its folder")
         self.assertEqual(set(check.spec_files(check.Repo(ROOT))), {*check.DOCUMENTS, *check.KEPT})
 
     def test_malformed_table_is_an_error_not_a_pass(self):
@@ -319,11 +323,11 @@ class Spec(Repo):
         self.assertNotIn("- D-01", out)
 
 
-HEAD = "# {}\n\nSummary: a text.\nRead this when: you test.\n"
-SMALL = {name: HEAD.format(name) + body for name, body in {
-    "month": "\n## Dropping files\n\nA person drops files; nothing is lost (I-04).\n\n### Two at once\n\nBoth are read.\n\n## Good when\n\nA beginner closes October.\n\n## Not here\n\nPaying.\n",
+HEAD = "# {}\n\nSummary: a text.\nRead this when: you test.\nStatus: settled\n\n## Purpose\n\nIt is a test.\n"
+SMALL = {name: HEAD.format(name.rpartition("/")[2]) + body for name, body in {
+    "journal/month": "\n## Out of scope\n\nPaying.\n\n## Dropping files\n\nA person drops files; nothing is lost (I-04).\n\n### Two at once\n\nBoth are read.\n\n## Good when\n\nA beginner closes October.\n",
     "invariants": "\n## Data\n\n- **I-04** Readings are never overwritten.\n",
-    "development/test-cases": "\n## The journeys\n\n| Journey | Kind |\n| --- | --- |\n| [October](../month.md#good-when), as sent | end to end |\n"
+    "development/test-cases": "\n## The journeys\n\n| Journey | Kind |\n| --- | --- |\n| [October](../journal/month.md#good-when), as sent | end to end |\n"
                               "\n## Which test holds each invariant\n\n| Invariant | Test |\n| --- | --- |\n| I-04 | a property test |\n",
 }.items()}
 
@@ -353,7 +357,7 @@ class Lists(Repo):
         self.assertIn("system/gone.md does not exist", out)
 
     def test_a_document_that_became_a_dump_is_refused(self):
-        self.put({"month": SMALL["month"] + "\nword " * (check.WORDS - 5)})
+        self.put({"journal/month": SMALL["journal/month"] + "\nword " * (check.WORDS - 5)})
         code, out = self.run_check("spec")
         self.assertEqual(code, 1)
         self.assertIn("split it by topic", out)
@@ -385,9 +389,9 @@ class Lists(Repo):
     def test_each_missing_test_is_found(self):
         for doc, old, new, expected in (
             ("invariants", "overwritten.\n", "overwritten.\n- **I-05** Nobody sees another's.\n", "no test is named for I-05 (invariants)"),
-            ("month", "(I-04)", "(I-04, I-06)", "no test is named for I-06 (month)"),
+            ("journal/month", "(I-04)", "(I-04, I-06)", "no test is named for I-06 (journal/month)"),
             ("development/test-cases", "| I-04 |", "| I-04, I-09 |", "names a test for I-09, which no document has"),
-            ("development/test-cases", "[October](../month.md#good-when)", "October", "says nothing of month"),
+            ("development/test-cases", "[October](../journal/month.md#good-when)", "October", "says nothing of journal/month"),
         ):
             with self.subTest(expected):
                 text = SMALL[doc].replace(old, new)
@@ -398,13 +402,71 @@ class Lists(Repo):
                 self.assertIn(expected, out)
 
 
+class Form(Repo):
+    """The parts of a document in one order, its numbered rules, its status, and the page of technical targets."""
+
+    GOOD = HEAD.format("month") + "\n## Out of scope\n\nPaying.\n\n## Closing\n\n- `MONTH-01` **It must be closed once.**\n\n`MONTH-03` A rule that stands alone.\n\n## Must never happen\n\n- `MONTH-02` Two at once.\n\n## Open questions\n\nHow long.\n"
+
+    def found(self, text, questions="- **Q-07. Who?** One.\n", **others):
+        return spec_form.problems({"journal/month": text} | {k.replace("__", "/"): v for k, v in others.items()}, questions)
+
+    def test_a_document_in_good_form_passes(self):
+        self.assertEqual(self.found(self.GOOD), [])
+
+    def test_a_part_out_of_its_place_is_named(self):
+        self.assertIn("no heading 'Purpose'", self.found(self.GOOD.replace("## Purpose", "## Why"))[0])
+        text = self.GOOD.replace("## Out of scope\n\nPaying.\n\n", "") + "\n## Out of scope\n\nPaying.\n"
+        self.assertIn("'Closing' stands where 'Out of scope' belongs", self.found(text)[0])
+        self.assertIn("'Open questions' stands where 'Good when' belongs", self.found(self.GOOD + "\n## Good when\n\nSoon.\n")[0])
+
+    def test_a_rule_number_is_one_address(self):
+        for changed, others, expected in (
+            (self.GOOD.replace("MONTH-02", "MONTH-01"), {}, "MONTH-01 is given twice"),
+            (self.GOOD.replace("`MONTH-02`", "`DAY-02`"), {}, "in two ways, DAY and MONTH"),
+            (self.GOOD, {"journal__days": HEAD.format("days") + "\n## Days\n\n- `MONTH-09` A rule.\n"}, "MONTH-, which belongs to journal/month"),
+            (self.GOOD, {"system__api": "# Requests\n\nAs `MONTH-08` says.\n"}, "system/api: cites MONTH-08, which no document has"),
+        ):
+            with self.subTest(expected):
+                self.assertIn(expected, "\n".join(self.found(changed, **others)))
+
+    def test_the_status_names_the_questions_that_are_open(self):
+        waits = self.GOOD.replace("How long.", "Who signs (Q-07), and what Q-05 settled.")
+        self.assertIn("needs the line 'Status: waiting for Q-07'", self.found(waits)[0])
+        self.assertEqual(self.found(waits.replace("Status: settled", "Status: waiting for Q-07")), [])
+        self.assertIn("needs the line 'Status: settled'", self.found(self.GOOD.replace("Status: settled", "Status: waiting for Q-07"))[0])
+
+    def test_a_target_says_what_its_home_says(self):
+        pages = HEAD.format("pages") + "\n## Speed\n\nWithin 2 seconds.\n\n### Size\n\nAt most 260 KB.\n\n## Motion\n\n150 ms.\n"
+        row = "| a page | {} | [Pages](../pages/pages.md#speed) | CI |\n"
+        self.assertEqual(self.found(self.GOOD, pages__pages=pages, system__targets=row.format("2 seconds, 260 KB")), [])
+        self.assertIn("says 150 in 'a page', which pages/pages#speed doesn't", self.found(self.GOOD, pages__pages=pages, system__targets=row.format("150 ms"))[0])
+
+    def test_the_check_of_the_specification_reports_it(self):
+        self.put_small()
+        self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
+        write(self.root, {"docs/spec/invariants.md": SMALL["invariants"].replace("## Purpose", "## Why")})
+        code, out = self.run_check("spec")
+        self.assertEqual(code, 1)
+        self.assertIn("invariants: has no heading 'Purpose'", out)
+
+    def test_the_real_page_of_targets_and_the_real_questions_are_read(self):
+        """A table or a list that changes its form would switch its check off without a word."""
+        docs = check.documents(check.Repo(ROOT))
+        self.assertTrue(spec_form.questions(check.Repo(ROOT).here(check.QUESTIONS)))
+        first = next(line for line in docs[spec_form.TARGETS].splitlines() if "260 KB" in line)
+        self.assertTrue(spec_form.targets(docs | {spec_form.TARGETS: first.replace("260", "261")}))
+
+    def put_small(self):
+        write(self.root, {f"docs/spec/{n}.md": text for n, text in SMALL.items()})
+
+
 class Coverage(Repo):
     """A backlog may neither forget what the specification demands nor add what it doesn't, nor send a session to read too much."""
 
     LEFT_OUT = [{"what": f"docs/spec/{n}.md", "why": "demands nothing here"} for n in ("invariants", "development/test-cases")]
     COVERS = ["I-04", "October, as sent"]
-    REFS = [f"docs/spec/month.md#{h}" for h in ("dropping-files", "two-at-once")]
-    SOURCE = "docs/spec/month.md#good-when"
+    REFS = [f"docs/spec/journal/month.md#{h}" for h in ("dropping-files", "two-at-once")]
+    SOURCE = "docs/spec/journal/month.md#good-when"
 
     def setUp(self):
         super().setUp()
@@ -418,7 +480,7 @@ class Coverage(Repo):
         return self.run_check("backlog")
 
     def test_what_is_covered_or_left_out_with_a_reason_passes(self):
-        """Also `Not here`, which demands nothing and stands in no feature."""
+        """Also `Purpose` and `Out of scope`, which demand nothing and stands in no feature."""
         self.assertEqual(self.of()[0], 0, self.of()[1])
         self.assertEqual(self.of(covers=self.COVERS[1:], left_out=[*self.LEFT_OUT, {"what": "I-04", "why": "in the next version"}])[0], 0)
 
@@ -428,21 +490,21 @@ class Coverage(Repo):
                 code, out = self.of(covers=[c for c in self.COVERS if c != name])
                 self.assertEqual(code, 1)
                 self.assertIn(f"{name} (", out)
-        self.assertIn("docs/spec/month.md#two-at-once is read by no feature", self.of(spec_refs=self.REFS[:1])[1])
+        self.assertIn("docs/spec/journal/month.md#two-at-once is read by no feature", self.of(spec_refs=self.REFS[:1])[1])
         self.assertIn("docs/spec/development/test-cases.md#the-journeys is read by no feature", self.of(left_out=self.LEFT_OUT[:1])[1])
 
     def test_what_is_invented_is_refused(self):
         self.assertIn("covers 'C-01'", self.of(covers=[*self.COVERS, "C-01"])[1])
-        self.assertIn("#nowhere", self.of(source="docs/spec/month.md#nowhere")[1])
+        self.assertIn("#nowhere", self.of(source="docs/spec/journal/month.md#nowhere")[1])
         self.assertIn("source", self.of(acceptance=[{"given": "a", "when": "b", "then": "c"}])[1])
         self.assertIn("left_out names 'I-99'", self.of(left_out=[*self.LEFT_OUT, {"what": "I-99", "why": "never heard of it"}])[1])
 
     def test_a_feature_names_no_more_than_a_session_reads_with_care(self):
         """The section it names counts with those below it, once, and a document named without a heading counts whole."""
-        docs = {"month": "# M\n\none\n\n## A\n\ntwo words\n\n### B\n\nthree more words\n\n## C\n\nfour\n"}
-        for refs, words in ((["#a"], 5), (["#b"], 3), (["#a", "#b"], 5), (["#c"], 1), (["", "#a"], len(docs["month"].split()))):
+        docs = {"journal/month": "# M\n\none\n\n## A\n\ntwo words\n\n### B\n\nthree more words\n\n## C\n\nfour\n"}
+        for refs, words in ((["#a"], 5), (["#b"], 3), (["#a", "#b"], 5), (["#c"], 1), (["", "#a"], len(docs["journal/month"].split()))):
             with self.subTest(refs):
-                self.assertEqual(check.to_read(docs, {"spec_refs": [f"docs/spec/month.md{r}" for r in refs], "acceptance": []}), words)
+                self.assertEqual(check.to_read(docs, {"spec_refs": [f"docs/spec/journal/month.md{r}" for r in refs], "acceptance": []}), words)
         for n in ("a", "b"):
             write(self.root, {f"docs/spec/{n}.md": HEAD.format(n) + "word " * (check.READ // 2)})
         code, out = self.of(spec_refs=[*self.REFS, "docs/spec/a.md", "docs/spec/b.md"])

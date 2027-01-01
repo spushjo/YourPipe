@@ -76,8 +76,8 @@ Read this when: you write the next area of the specification, or change how it i
 | --- | --- | --- |
 | [Numbers](../spec/numbers.md#days-without-readings) | the table of how far an estimate misses, and the sentence that the way is a setting of the form | out; [the research](readings-quality.md#estimating-a-missing-day) has a better test, of every gap, and [the evidence](../discovery/evidence.md#three-ways-to-estimate-the-last-days) this one |
 | [Numbers](../spec/numbers.md) | "Proof against the old journal" | out; the map links to the comparison |
-| [A month](../spec/month.md#reading-the-file) | "Errors arise on the way from the meter, not in it …" | out |
-| [The printed journal](../spec/printed-journal.md) | whether row 50 leaves everything on one page | out: it does |
+| [A month](../spec/journal/month.md#reading-the-file) | "Errors arise on the way from the meter, not in it …" | out |
+| [The printed journal](../spec/journal/printed-journal.md) | whether row 50 leaves everything on one page | out: it does |
 | [What always holds](../spec/invariants.md) | I-08, I-13, I-14, I-15, I-17 | stay until their areas are written, then move there |
 
 ## The figures

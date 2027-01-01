@@ -26,7 +26,7 @@ Do: adopt the cause, the way out and the number of days on every row, which we h
 Confidence: high for Google; the order is our judgement.
 
 **The text and the picture of the month disagree about last month's correction.**
-Source: [The month](../spec/many-buildings.md#the-page-of-the-month); [the approved picture](../design/screens/month/month.png).
+Source: [Many buildings](../spec/journal/many-buildings.md#the-page-of-the-month); [the approved picture](../design/screens/month/month.png).
 What it says: by the text a period stands only in the month whose name it carries, and the page opens on the earliest unfinished month. The picture shows October of ул. Лесная, 12 among the rows of November.
 For us: by the text, a keeper who has just uploaded November's files lands in October, and the work is split over two pages. The picture has it in one list.
 Do: follow the picture: unfinished periods of earlier months stand first in "Нужно решение", with their month written out.
@@ -102,7 +102,7 @@ Do: keep an upload as one thing with one answer (**For the owner:** new stored d
 Confidence: high.
 
 **A file that ends too early gets a number, not a question.**
-Source: [The month](../spec/many-buildings.md#the-page-of-the-month) against the [first](metering-rules.md#reading-window-deadline-and-missing-days) and [second](people-and-alternatives.md#the-last-days-of-the-month) research.
+Source: [Many buildings](../spec/journal/many-buildings.md#the-page-of-the-month) against the [first](metering-rules.md#reading-window-deadline-and-missing-days) and [second](people-and-alternatives.md#the-last-days-of-the-month) research.
 What it says: a period waits for readings only if none of its last five days has one. With one to four days missing at the end it can be closed with estimated days, and the row and the dialog say how many. The text does this on purpose, because of E-01.
 For us: both earlier researches ask for a newer export before an estimate. If only the page of a period offers that, whoever closes many at once never sees it. It is no rare case: 10 of the 13 sheets end this way.
 Do: name these buildings together right after the upload, while the meters can still be read again, with "Загрузить более новый архив" before "Закрыть с расчётом". In "Можно закрыть" let one filter by "есть расчётные дни".
@@ -168,12 +168,12 @@ Confidence: high for the source; how long 40 take is not measured.
 **After closing, the same way for downloading and marking.**
 Source: our count on the approved pages; NN/g, [Data tables](https://www.nngroup.com/articles/data-tables/), on acting on several records.
 What it says: ticks are specified for closing only. For each journal a keeper opens the period, downloads the PDF, marks it as sent, confirms, and goes back: 5 clicks, 250 for 50 buildings, and 50 files to print one by one. A corrected journal takes 7, because it is closed again first.
-For us: the aim is a median of [4 minutes](../spec/launch.md#whether-it-succeeds) a building. Nothing else in the month is as repetitive.
+For us: the aim is a median of [4 minutes](../spec/operations/launch.md#whether-it-succeeds) a building. Nothing else in the month is as repetitive.
 Do: **For the owner:** in "Не отправлены" let several be ticked: one PDF with all journals in the order of the list, for the printer; a folder with all Excel files, sorted by supplier; and "Отметить отправку" with one date for all. The supplier filter is already there, and one goes to a supplier with all their journals at once. Each journal keeps its own mark, and one that has changed since stays unmarked, with its reason, as in closing.
 Confidence: high for the count. That journals are handed over in one pile is a guess; ask.
 
 **The corrected journal makes closing at once the exception.**
-Source: [Making and sending](../spec/month.md#closing), the blocker `journals.earlier_unsent`, from D-25; E-01.
+Source: [Making and sending](../spec/journal/month.md#closing), the blocker `journals.earlier_unsent`, from D-25; E-01.
 What it says: once a sent October has changed, November can't be closed until the corrected October is marked as sent.
 For us: 10 of 13 sheets end in estimated days, so real readings will change about three journals in four, or 38 of 50. The evening then has two parts with a signature and a trip to the supplier between them. The second research found that the trade [settles the difference inside the next report](people-and-alternatives.md#the-last-days-of-the-month) instead. This is a second reason for it, from the keeper's side.
 Do: **For the owner:** decide D-25 with this number in mind. If it stays, let November be closed when the corrected October is closed, not when it is sent: its closing reading is final by then. Both papers can then go to the supplier together. Also allow closing corrected periods several at once.

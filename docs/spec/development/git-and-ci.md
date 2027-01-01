@@ -3,7 +3,7 @@
 Summary: how a change travels from a branch to `main`, and how git shows what is finished, under way or stuck: names of branches and commits, what a pull request holds, what happens when `main` moves on, what GitHub enforces, which checks CI runs and when, what a red check asks of a session, and what CI may cost.
 Read this when: you want to know how far the work is, you open or repair a pull request, a check is red or never ran, you add a Make target or a CI job, or something that is merged has to be taken back.
 
-The steps of a session are in its skill, the Make targets in [Make targets](repository.md#make-targets), what each test must catch in [Kinds of tests](testing.md#kinds-of-tests), and everything after the merge in [Releasing](../operations.md#releasing). A rule without a source is my own choice.
+The steps of a session are in its skill, the Make targets in [Make targets](repository.md#make-targets), what each test must catch in [Kinds of tests](testing.md#kinds-of-tests), and everything after the merge in [Releasing](../operations/running.md#releasing). A rule without a source is my own choice.
 
 Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red. For 14 of them the cause was the same. On 18 December 2026 its jobs had used about 2 000 billed minutes, which is what GitHub's free plan includes. From then on no job started, every check was red within seconds, and in the next 20 hours 14 pull requests were merged without any check, the preparation of its first release among them. One broke `main`, and a later feature had to begin on the branch that repaired it. The fifteenth, F-046, had a test job that really failed. It happened here too, with pull request 3.
 
@@ -13,7 +13,7 @@ Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrai
 2. `make verify` passes on the last commit, and leaves a record of it.
 3. The session pushes, opens the pull request and waits for CI. It reports DONE only when CI has passed on exactly this commit: CI runs on Linux from a clean copy, and finds what a session's own machine hides. A hook looks this up (`check.py ci`).
 4. A person reads and merges (D-06).
-5. The merge builds the images. A person [releases](../operations.md#releasing) them.
+5. The merge builds the images. A person [releases](../operations/running.md#releasing) them.
 
 ## Where progress stands
 
@@ -77,7 +77,7 @@ A merge queue would do this by itself. GitHub offers it to organisations only, a
 
 GitHub's button "Revert" makes a branch that may not change the backlog, so a feature is taken back on a branch `backlog/revert-F-NNN`: `git revert <commit>`, which also sets `passes` to false again. **A migration stays**, even if its code goes. `main` may already have been released, and [migrations only go forward](../../adr/0005-storage-and-migrations.md#decision). A later one removes what nobody uses.
 
-If customers are affected, first [release the older commit](../operations.md#releasing), then repair `main`.
+If customers are affected, first [release the older commit](../operations/running.md#releasing), then repair `main`.
 
 ## What GitHub enforces
 
@@ -132,7 +132,7 @@ One workflow, `.github/workflows/ci.yml`, for every pull request. A job runs Mak
 
 Until there is product code there is one job, `verify`, which runs `make verify`.
 
-Two workflows stand beside it. `images.yml` runs after a merge that changed `backend/`, `frontend/` or `deploy/`, and is the only one that may write packages. `weekly.yml` does [what Operations asks](../operations.md#releasing) and keeps its result in one issue, which it opens or updates.
+Two workflows stand beside it. `images.yml` runs after a merge that changed `backend/`, `frontend/` or `deploy/`, and is the only one that may write packages. `weekly.yml` does [what Operations asks](../operations/running.md#releasing) and keeps its result in one issue, which it opens or updates.
 
 ## When a check is red
 

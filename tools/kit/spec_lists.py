@@ -12,7 +12,7 @@ TESTS = "development/test-cases"
 INVARIANTS = "Which test holds each invariant"  # both headings of that document hold a table; a test finds them in the real one
 JOURNEYS = "The journeys"
 GOOD = "Good when"
-NOTHING = {"Not here", "Not known", "The order of building"}  # headings under which an area demands nothing
+NOTHING = {"Purpose", "Out of scope", "Build order", "Open questions"}  # headings under which a document demands nothing
 
 
 def sections(text: str) -> list[tuple[int, str, str]]:
@@ -57,6 +57,6 @@ def problems(docs: dict[str, str]) -> list[str]:
     known = {n: d for n, d in required(docs).items() if n not in journeys(docs)}
     bad = [f"{TESTS}: no test is named for {n} ({known[n]})" for n in sorted(known.keys() - tested)]
     bad += [f"{TESTS}: names a test for {n}, which no document has" for n in sorted(tested - known.keys())]
-    linked = set(re.findall(r"\]\(\.\./([\w-]+)\.md(?:#[\w-]*)?\)", docs[TESTS]))
+    linked = set(re.findall(r"\]\(\.\./([\w/-]+)\.md(?:#[\w-]*)?\)", docs[TESTS]))
     return bad + [f"{TESTS}: says nothing of {d}, which has a heading '{GOOD}'"
-                  for d, text in docs.items() if "/" not in d and d not in linked and any(h == GOOD for _, h, _ in sections(text))]
+                  for d, text in docs.items() if not d.startswith(("system/", "development/")) and d not in linked and any(h == GOOD for _, h, _ in sections(text))]

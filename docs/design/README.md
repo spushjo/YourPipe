@@ -11,7 +11,7 @@ It is approved once the pull request that brought it is merged.
 | Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798738366-50be`: 258 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). |
 | Built from | DTF's parts, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6`. Where ours differs, ours counts |
 
-What a page has to achieve is in the [specification](../spec/README.md#the-areas): what holds on all of them in [Working pages](../spec/working-pages.md), the rest in the area of the page. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
+What a page has to achieve is in the [specification](../spec/README.md#what-the-product-must-do): what holds on all of them in [Working pages](../spec/pages/working-pages.md), the rest under "Pages" in the document of its topic. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
 
 | You want to | Read |
 | --- | --- |
@@ -27,25 +27,25 @@ One folder for each group of pages. Its list says which state each picture shows
 
 | Pictures | Show | Specified in |
 | --- | --- | --- |
-| [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [Many buildings](../spec/many-buildings.md#the-page-of-the-month), [The first day](../spec/first-day.md) |
-| [A period](screens/period/README.md) | the days, one day, closing, the line for the month before, a correction, the journal and its marks | [A period](../spec/month.md#the-pages) |
-| [Files](screens/files/README.md) | what a file has done and what it waits for, the list | [What a file has done](../spec/month.md#what-a-file-has-done), [Many files at once](../spec/many-buildings.md#many-files-at-once) |
-| [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/buildings-and-meters.md#the-pages) |
-| [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Access](../spec/access.md#the-pages), [Leaving](../spec/leaving.md#the-pages), [Suppliers](../spec/buildings-and-meters.md#the-pages) |
-| [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [Paying](../spec/paying-and-leaving.md#the-pages) |
-| [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Access](../spec/access.md#the-pages), [The first day](../spec/first-day.md#the-pages), [Leaving](../spec/leaving.md#the-pages) |
-| [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [Other meters and other forms](../spec/new-meter.md#the-pages), [Paying](../spec/paying-and-leaving.md#the-pages), [Access](../spec/access.md#the-pages) |
-| [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [Working pages](../spec/working-pages.md) |
-| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Public site](../spec/public-site.md) |
+| [The month](screens/month/README.md) | the round of the month, closing several, dropping files, the first day | [Many buildings](../spec/journal/many-buildings.md#the-page-of-the-month), [The first day](../spec/customers/first-day.md) |
+| [A period](screens/period/README.md) | the days, one day, closing, the line for the month before, a correction, the journal and its marks | [A period](../spec/journal/month.md#pages) |
+| [Files](screens/files/README.md) | what a file has done and what it waits for, the list | [What a file has done](../spec/journal/month.md#what-a-file-has-done), [Many files at once](../spec/journal/many-buildings.md#many-files-at-once) |
+| [Buildings and meters](screens/buildings/README.md) | buildings, a building, a replaced meter, the closing day | [Buildings and meters](../spec/customers/buildings-and-meters.md#pages) |
+| [Organisation](screens/organisation/README.md) | general, members, suppliers, support, record of changes | [Access](../spec/customers/access.md#pages), [Leaving](../spec/customers/leaving.md#pages), [Suppliers](../spec/customers/buildings-and-meters.md#pages) |
+| [Subscription](screens/subscription/README.md) | the subscription, paying, adding and dropping units | [The subscription](../spec/customers/subscription.md#pages) |
+| [Signing in and account](screens/account/README.md) | signing in and up, a forgotten password, an invitation, the account | [Access](../spec/customers/access.md#pages), [The first day](../spec/customers/first-day.md#pages), [Leaving](../spec/customers/leaving.md#pages) |
+| [Platform administration](screens/platform/README.md) | device profiles, forms, payments, accesses | [Meter models and journal forms](../spec/meters/models-and-forms.md#pages), [The subscription](../spec/customers/subscription.md#pages), [Access](../spec/customers/access.md#pages) |
+| [Frame, messages, states](screens/frame/README.md) | menus, search, messages, strips, notices, what a page shows when it can't | [Working pages](../spec/pages/working-pages.md) |
+| [Public pages](screens/public-site/README.md) | the first page at four widths with its states and steps; prices, an article, the guide, a legal text | [Public site](../spec/pages/public-site.md) |
 
-Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/public-site.md#the-pages).
+Of the public pages one of each kind is drawn. The others are built [from the same parts](../spec/pages/public-site.md#addresses).
 
 ## What is made up in the pictures
 
 Days, readings, totals and dates of ул. Барбюса, 18 come from the sample files; October, November and June are the reference results. No figure of theirs was typed: a script put them into the boards. Made up are:
 
 - November [with something in the way](screens/period/period-blocked.png): the heat of 33,90 Gcal on 8 November, V1 of 285,80 typed for the 3rd, and October's corrected journal that nobody has marked as sent;
-- the correction of October, 48,00 to 48,07 Gcal. It is the made-up case of [the specification](../spec/month.md#readings-that-arrive-after-sending), with 2,79 Gcal on the 21st;
+- the correction of October, 48,00 to 48,07 Gcal. It is the made-up case of [the specification](../spec/journal/corrections.md#readings-that-arrive-after-sending), with 2,79 Gcal on the 21st;
 - what is typed on [the panels of a day](screens/period/README.md#a-day), and the slip in one of them;
 - the damaged file, the one with commas and the hourly one, because the samples are clean;
 - all other addresses (their heat is that of other months of the sample), organisations, suppliers, people, mail addresses, file names, the serial numbers other than 19503113;

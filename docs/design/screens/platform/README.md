@@ -1,6 +1,6 @@
 # Pictures: platform administration
 
-What stands on them is specified in [Other meters and other forms](../../../spec/new-meter.md#the-pages), [Paying](../../../spec/paying-and-leaving.md#the-pages) [Access](../../../spec/access.md#the-pages) and [No administrator](../../../spec/no-administrator.md#the-pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
+What stands on them is specified in [Meter models and journal forms](../../../spec/meters/models-and-forms.md#pages), [The subscription](../../../spec/customers/subscription.md#pages) [Access](../../../spec/customers/access.md#pages) and [Getting a new administrator](../../../spec/customers/new-administrator.md#pages); if the two differ, the text counts. "Part" is a dialog or a panel without its page.
 
 | Screen or state | Pictures |
 | --- | --- |
