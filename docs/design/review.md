@@ -7,11 +7,11 @@ Read this when: you doubt a picture, or review the screens again.
 
 On 1 January 2027 the owner decided: **the pages are rebuilt after the specification, with the components we have.** They work; a new one is made only [when it is needed](components.md#when-a-new-one-is-needed). `/screens` does it and keeps this list until it is empty.
 
-It is what one look found, at 14 pictures and 6 boards, and no full comparison. The 54 pictures of 30 December 2026 are older than most of the rules. The design was changed once more on 1 January, after the version that [the first page](README.md) names; what changed is not known.
+[The month and a period](proposal.md) are proposed anew and wait for the owner. It is what one look found, at 14 pictures and 6 boards, and no full comparison. The 54 pictures of 30 December 2026 are older than most of the rules. On 1 January the design was changed once more, and a comparison of all files says how: the titles of nine panels of a day got the year, and nine boards lost empty height at the bottom. Both stay.
 
 | Wrong | Because |
 | --- | --- |
-| The boards that move, at least `MotionMonth` and `MotionFiles`, show the pages as they were before 31 December. One says "Не уходите со страницы" while periods are closed | the server does that, one may leave (`PAGE-21`, `MANY-27`) |
+| The boards that move, at least `MotionMonth` and `MotionFiles`, show the pages as they were before 31 December. Four of them were redrawn that day and never put on the canvas; they lie in `project/gen/motion/` of the design. One says "Не уходите со страницы" while periods are closed | the server does that, one may leave (`PAGE-21`, `MANY-27`) |
 | [The notice](screens/frame/notices.png) "Нет соединения" has "Повторить" | it is sent again by itself (`PAGE-18`) |
 | [What support sees](screens/frame/support-view.png) has "Подписка" in its menu | only administrators see it ([who may do what](../spec/customers/access.md#who-may-do-what)) |
 | Neither the account nor the organisation has the switch for mails about work | `MSG-04` |
