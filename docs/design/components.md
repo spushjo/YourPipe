@@ -37,6 +37,17 @@ This page is about their look. What the difficult ones do is in [How the difficu
 | **Numbers of an import** | 15/22 with the signs of the attention blocks in outline, in their order; on the page of an import on a phone one number to a line |
 | **Steps, nothing there, progress** | a round outline of 28 px with the number; our own sign above DTF's title and text, and one button; a bar of 6 px in `accent` on `border` |
 
+## When a new one is needed
+
+First try the parts and the components above, alone and together: they work, people know them, and each new one has to be learned, built and tested. A new one is right when a page can't answer its question without it. Then it looks as if it had always been there:
+
+- **Made of what exists.** Surfaces, lines, corners, shadows, colours, sizes of text and icons are those of the parts. It adds no value of its own; if it needs one, that is a difference with a line in [Where we leave DTF](departures.md).
+- **Quiet.** Plain surfaces on the grey ground, text in black and grey, in the dark theme the same turned round. Blue for what one can do and for what is chosen, red only for what needs somebody, green for what is done. One filled blue button in a view. No decoration, no picture that says nothing.
+- **Readable without colour.** A sign and a word beside every colour that means something (`PAGE-33`). Figures at the right, with their unit, as on the paper.
+- **Complete.** At rest, under the pointer, pressed, with the keyboard, inactive, waiting, wrong, empty, as far as it can be so; in both themes, at 320 px, and with the longest address and the largest number.
+- **Calm.** It moves with [a motion that has a name](motion.md#the-motions), and leaves with one.
+- **Written down.** Its row stands in the table above, it lies on the board of all parts, and if somebody could build it wrongly from its picture, it has a part in [How the difficult components behave](behaviour.md).
+
 ## On the public pages only
 
 A public page is made of the parts above. The bar, the page of the month, the panel of a day, tables, marks, the drop field, a raw line of a file, charts, radios, fields, islands and buttons are the product's own. What they may say is in [Public site](../spec/pages/public-site.md), its sizes in [Sizes](sizes.md#the-public-pages). Added are:
