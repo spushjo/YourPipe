@@ -1869,6 +1869,2282 @@
         "docs/spec/development/repository.md#pinned-versions"
       ],
       "passes": false
+    },
+    {
+      "id": "F-101",
+      "title": "A reading that can't be right is refused or asked about",
+      "milestone": "M1",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-013"
+      ],
+      "user_story": "As a journal keeper, I want impossible readings stopped and odd ones pointed out, so that no slip of a file ends up in the bill.",
+      "acceptance": [
+        {
+          "given": "a day with 25 hours, one with negative heat, one with 150.01 °C and hours, and one after the day of the upload",
+          "when": "they are accepted together with good days",
+          "then": "each is refused with the name of its check, and the good ones are stored",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "the days of the sample as they are, with heat in GJ, with t1 and t2 exchanged, with V1 and V2 exchanged",
+          "when": "they are accepted",
+          "then": "`heat_mismatch` asks on as many days as `heat_check.json` says for each",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "a day with 0 hours and heat, and a day whose heat, volumes and temperatures equal those of the 31st day before",
+          "when": "they are accepted",
+          "then": "both count, and `heat_without_hours` and `repeated_day` ask",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "9 to 11 November 2026 of the sample, and a line with 0 hours and nothing else",
+          "when": "they are accepted",
+          "then": "no check asks and nothing is refused (NUM-36, MONTH-04)",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "the temperatures of `density.json`",
+          "when": "another module asks for the density",
+          "then": "it gets the densities of that file",
+          "source": "docs/spec/numbers.md#mass"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#mass",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-102",
+      "title": "Each morning begins a new day for every organisation",
+      "milestone": "M1",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-006",
+        "F-009"
+      ],
+      "user_story": "As a journal keeper, I want the platform to notice by itself that a day has come, so that new months are there without a click.",
+      "acceptance": [
+        {
+          "given": "an organisation in Vladivostok and one in Moscow",
+          "when": "the clock goes past 9:00 in Vladivostok",
+          "then": "`accounts.day_started.v1` is published once for the first, with its day, and not for the second",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "the program was down for three days",
+          "when": "it starts again after 9:00",
+          "then": "each organisation has one event, for today",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "two processes run the timer",
+          "when": "9:00 has passed",
+          "then": "each organisation has one event",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "the open table the timer reads",
+          "when": "its columns are listed",
+          "then": "it holds ids, time zone and dates, and nothing of an organisation's content",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/adr/0008-work-at-a-set-time.md#consequences"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-103",
+      "title": "The sample's form is filled and comes out as Excel and PDF",
+      "milestone": "M1",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-006"
+      ],
+      "user_story": "As a supplier's inspector, I want the form I know with every figure at its old place, so that I can check it without learning anything.",
+      "acceptance": [
+        {
+          "given": "the figures of `form_october.json`",
+          "when": "the form is filled with them",
+          "then": "every cell from B1 to U58 is the one in that file, and no cell holds a formula (FORM-11)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the same workbook",
+          "when": "it is made into a PDF by the real converter",
+          "then": "the form is one A4 page; the PDF reads `05.10.2026` and `2,75`, never `10/5/2026` or `2.75` (FORM-10, FORM-13)",
+          "source": "docs/spec/journal/printed-journal.md#the-files"
+        },
+        {
+          "given": "the quantities that the sample prints as 0 and nobody measures",
+          "when": "the form is filled",
+          "then": "their cells are empty (FORM-02)",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        },
+        {
+          "given": "the finished workbook",
+          "when": "all its parts are searched",
+          "then": "there is no text of another journal or sheet, and no person's name in its properties (FORM-12, FORM-14)",
+          "source": "docs/spec/journal/printed-journal.md#the-files"
+        },
+        {
+          "given": "no contract data at all",
+          "when": "the form is filled",
+          "then": "their places are empty, the identifier is a line of 22 underscores, and nothing stops (FORM-04)",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        },
+        {
+          "given": "a new installation",
+          "when": "the program starts for the first time",
+          "then": "the sample's form is there as a template in the database, not as a page drawn in code (FORM-16, MODEL-22)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/adr/0009-pdf-from-the-excel-file.md#decision",
+        "docs/adr/0009-pdf-from-the-excel-file.md#tried"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-104",
+      "title": "A value leads back to its file, its line and who uploaded it",
+      "milestone": "M1",
+      "module": "ingestion",
+      "risk": "normal",
+      "depends_on": [
+        "F-016"
+      ],
+      "user_story": "As a journal keeper, I want to see the line a number came from, so that I can answer when somebody doubts it.",
+      "acceptance": [
+        {
+          "given": "21 October 2026 from `history.csv`",
+          "when": "one asks where its heat comes from",
+          "then": "the answer has the file's name, the line's number, its cells as they stood in the file, who uploaded it and when (NUM-06, I-07)",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "a later file with another value for that day",
+          "when": "one asks again",
+          "then": "the origin of both values is there, the one that counts and the one it replaced",
+          "source": "docs/spec/invariants.md#what-is-stored-how"
+        },
+        {
+          "given": "a value that is shown on the page of a period",
+          "when": "one goes from it to its origin",
+          "then": "two requests are enough",
+          "source": "docs/spec/system/api.md#the-requests-that-count"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/journal/month.md#a-day"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-105",
+      "title": "A period has masses, sums, means and running totals",
+      "milestone": "M1",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-017",
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want the sums and means of a period computed from what was measured, so that empty days no longer pull them down.",
+      "acceptance": [
+        {
+          "given": "the days of October 2026 that were read",
+          "when": "the period is asked for",
+          "then": "each has the masses it has in `october.json`, and the means are those of that file, over 16 days",
+          "source": "docs/spec/numbers.md#sums-and-means"
+        },
+        {
+          "given": "a meter with the opening day 25 May 2026, the closing day 22 and the `opening` of `june_heat_off.json`, and the days of `history.csv`",
+          "when": "its first period is asked for",
+          "then": "masses, sums, means and closing readings are those of that file, and the seven days on which the meter stood still are in no mean (NUM-26 to NUM-29)",
+          "source": "docs/spec/numbers.md#sums-and-means"
+        },
+        {
+          "given": "a period in which water flowed on no day",
+          "when": "its means are asked for",
+          "then": "they are empty and not 0",
+          "source": "docs/spec/numbers.md#sums-and-means"
+        },
+        {
+          "given": "opening readings with three decimals, such as `17.551`",
+          "when": "the closing reading is asked for",
+          "then": "nothing was rounded on the way",
+          "source": "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period"
+        }
+      ],
+      "covers": [
+        "I-11"
+      ],
+      "spec_refs": [
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/numbers.md#mass",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program",
+        "docs/adr/0005-storage-and-migrations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-106",
+      "title": "Days without readings are estimated, and say so",
+      "milestone": "M1",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-105"
+      ],
+      "user_story": "As a journal keeper, I want missing days filled by one fair rule and marked, so that I can close on time and hide nothing.",
+      "acceptance": [
+        {
+          "given": "`history.csv`, which ends on 21 October 2026, and 24 October",
+          "when": "October is asked for",
+          "then": "every day, sum, mean and running total is the one in `october.json`; the 22nd and 23rd are estimates and name the three days they were made from (NUM-14, NUM-17)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "12 and 13 October are missing as well",
+          "when": "October is asked for",
+          "then": "it equals `october_gap_inside.json` (NUM-15)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "the readings of `exactly_15_days.json`, and those of `over_15_days.json`",
+          "when": "both are asked for",
+          "then": "the first has 15 estimates; the second has none, and its heat isn't known (NUM-20)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "the first day of a meter has no reading",
+          "when": "the period is asked for",
+          "then": "this day isn't estimated, and is named as one that somebody has to type (NUM-16)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "the last days of October are estimates, the first ones of November are missing too, and another meter of the building has readings of them",
+          "when": "November is asked for",
+          "then": "its estimates are made from the last full days of this meter in October, never from an estimate or from the other meter (I-06)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [
+        "I-06"
+      ],
+      "spec_refs": [
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-107",
+      "title": "The next period begins by itself on its first day",
+      "milestone": "M1",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-017",
+        "F-102"
+      ],
+      "user_story": "As a journal keeper, I want November there when October has ended, so that I never have to create a month.",
+      "acceptance": [
+        {
+          "given": "October's period ends on 23 October 2026",
+          "when": "9:00 of 24 October has come",
+          "then": "there is a period from 24 October to 23 November with the name of November (DAYS-03, DAYS-05)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the event of that morning",
+          "when": "it is delivered twice, and once three days late",
+          "then": "there is one November",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "a meter is added with an opening day three months back",
+          "when": "its periods are asked for",
+          "then": "all since then are there, each beginning the day after the one before (I-05)",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "a building with the last day of the month as its closing day",
+          "when": "the periods of January and February 2026 are asked for",
+          "then": "they end on the 31st and the 28th (DAYS-01)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks",
+        "docs/adr/0008-work-at-a-set-time.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-108",
+      "title": "A period names everything that still keeps it open",
+      "milestone": "M1",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-106",
+        "F-107"
+      ],
+      "user_story": "As a journal keeper, I want to see at once all that is missing in a month, so that I don't find the next obstacle after removing the first.",
+      "acceptance": [
+        {
+          "given": "a period with a day to come, a day nobody can estimate, and a check that asks",
+          "when": "it is asked for",
+          "then": "all three are named together, each with its days and the way out",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "October is open",
+          "when": "November is asked for after its last day",
+          "then": "it says that October has to be closed first",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "a check asks about a day of the period before, which an estimate uses",
+          "when": "the period is asked for",
+          "then": "this day is named too",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "October with two estimated days and no contract data",
+          "when": "it is asked for on 24 October",
+          "then": "nothing keeps it open",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/data-model.md#the-states-of-a-period"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-109",
+      "title": "A period is closed with the figures the keeper saw, and frozen",
+      "milestone": "M1",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-108"
+      ],
+      "user_story": "As a journal keeper, I want a closed month to stay as I saw it, so that I can answer for it a year later.",
+      "acceptance": [
+        {
+          "given": "October of the sample on 24 October 2026",
+          "when": "it is closed with the fingerprint of the figures that were shown",
+          "then": "the frozen period equals `october.json`, each day with its source, and November opens with its closing readings unrounded (MONTH-11, MONTH-13)",
+          "source": "docs/spec/journal/month.md#closing"
+        },
+        {
+          "given": "a file brings another value after the figures were shown",
+          "when": "it is closed with the old fingerprint",
+          "then": "it is refused, nothing is closed, and the answer has the new figures (MONTH-10, MONTH-18)",
+          "source": "docs/spec/journal/month.md#closing"
+        },
+        {
+          "given": "two people close October at the same moment with the same figures",
+          "when": "both requests are answered",
+          "then": "there is one closed period, and both get it (INV-06)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "for each reason of `periods` that keeps a period open, one with exactly this reason",
+          "when": "it is closed",
+          "then": "it is refused and the reason is named (I-10)",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "a closed period",
+          "when": "new readings come and the rules get a higher version",
+          "then": "its days and figures are what they were, and name the version that made them (MONTH-20)",
+          "source": "docs/spec/invariants.md#what-is-stored-how"
+        }
+      ],
+      "covers": [
+        "I-10"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/journal/month.md#must-never-happen",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-110",
+      "title": "Marks and the second sheet explain what wasn't measured",
+      "milestone": "M1",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-103"
+      ],
+      "user_story": "As a supplier's inspector, I want the paper itself to say which days weren't read, so that I know what to question.",
+      "acceptance": [
+        {
+          "given": "the figures and notes of `form_october.json`",
+          "when": "the journal is filled",
+          "then": "the 22nd and 23rd carry `расчёт` in italics on grey, B51 points to the second sheet, and its lines are those of the file, in their order",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a period with a read, a typed, an estimated and a missing day",
+          "when": "the journal is filled",
+          "then": "each has the mark of its origin, a read one none, and the cells of the missing one are empty (I-03)",
+          "source": "docs/spec/journal/printed-journal.md#marks"
+        },
+        {
+          "given": "neighbouring days that were typed for the same reason",
+          "when": "the second sheet is made",
+          "then": "they share a line that gives the reason",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a later period in which every day was read and counts in the means",
+          "when": "the journal is filled",
+          "then": "there is no second sheet, and B51 is empty",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "the same journal as a PDF, printed in black and white",
+          "when": "somebody looks for estimated days",
+          "then": "they are told apart without colour",
+          "source": "docs/spec/journal/printed-journal.md#marks"
+        }
+      ],
+      "covers": [
+        "I-03"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-111",
+      "title": "Closing a period makes its journal, which never changes again",
+      "milestone": "M1",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-109",
+        "F-110"
+      ],
+      "user_story": "As a journal keeper, I want the journal as Excel and PDF right after closing, so that I can have it signed the same evening.",
+      "acceptance": [
+        {
+          "given": "October of the sample",
+          "when": "it is closed",
+          "then": "a little later both files are there and equal `form_october.json`, and the record of changes has the closing with its heat (FORM-10)",
+          "source": "docs/spec/journal/month.md#closing"
+        },
+        {
+          "given": "the process dies after the period was closed and before the journal was ordered",
+          "when": "the same request comes again",
+          "then": "the journal is made, and there is one (MONTH-12)",
+          "source": "docs/spec/journal/month.md#closing"
+        },
+        {
+          "given": "the converter is down",
+          "when": "October is closed",
+          "then": "the period is closed, the journal waits, neither file can be fetched, and both are there once the converter is back",
+          "source": "docs/adr/0009-pdf-from-the-excel-file.md#decision"
+        },
+        {
+          "given": "the converter answers nonsense until the last attempt",
+          "when": "the journal is looked at",
+          "then": "it says that it failed, and it can be asked for again",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-journal"
+        },
+        {
+          "given": "a journal that was made",
+          "when": "new readings, another address and another version of the form come, and the program's role tries to change and delete it",
+          "then": "both files are byte for byte what they were (I-02)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "its files",
+          "when": "they are fetched",
+          "then": "their names are made of address, month, days and serial number (FORM-15)",
+          "source": "docs/spec/journal/printed-journal.md#the-files"
+        }
+      ],
+      "covers": [
+        "I-02"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/journal/month.md#must-never-happen",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/adr/0009-pdf-from-the-excel-file.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-112",
+      "title": "A journal is marked as sent, accepted or returned",
+      "milestone": "M1",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-111"
+      ],
+      "user_story": "As a journal keeper, I want to record when a journal was handed over and what became of it, so that I know which ones are still open.",
+      "acceptance": [
+        {
+          "given": "October's journal on 24 October 2026",
+          "when": "it is marked as sent on the 24th, on the 22nd, and on the 25th",
+          "then": "the first is taken; the 22nd lies before the period's last day and the 25th after today, and both are refused (MONTH-14)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "a sent journal",
+          "when": "it is marked as returned without a reason, and then with one",
+          "then": "the first is refused, the second stored with the reason (MONTH-15)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "a journal marked as sent today, and one marked yesterday",
+          "when": "\"sent\" is taken back with a reason",
+          "then": "the first can be marked anew and both steps are on record; the second is refused (MONTH-17)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "two people mark one journal at the same moment, one as accepted and one as returned",
+          "when": "both requests are answered",
+          "then": "one is stored, and the other is refused and shown the new state (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-113",
+      "title": "The page of a period shows the whole month and what keeps it open",
+      "milestone": "M1",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-026",
+        "F-035",
+        "F-108"
+      ],
+      "user_story": "As a journal keeper, I want the month as it will stand on the paper and the next thing to do above it, so that I see within seconds where I am.",
+      "acceptance": [
+        {
+          "given": "October on 24 October 2026 in the window of 1100 by 530",
+          "when": "the page is opened",
+          "then": "address, days, state, heat and how much of it is estimated, and the next step are in sight without scrolling (PAGE-01)",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "the same",
+          "when": "the table is read",
+          "then": "the 22nd and 23rd carry the word and the sign of an estimate, and sums and means are those of `october.json` with the digits of the paper (PAGE-09, MONTH-19)",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "a period that several things keep open",
+          "when": "the page is opened",
+          "then": "all are listed with their days, each leads to where it is solved, and nothing offers to close",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "the same page printed in black and white, and at 320 px",
+          "when": "the days are looked at",
+          "then": "each mark has its word, and the table scrolls inside its frame (PAGE-33)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/behaviour.md#table-of-days",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-114",
+      "title": "A day opens beside the table and says where its figures come from",
+      "milestone": "M1",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-104",
+        "F-113"
+      ],
+      "user_story": "As a journal keeper, I want to click a day and read where its number comes from, so that I can explain it on the telephone.",
+      "acceptance": [
+        {
+          "given": "21 October 2026",
+          "when": "its row is clicked",
+          "then": "the panel says in one sentence the file, the line, who uploaded it and when, and shows the cells of that line",
+          "source": "docs/spec/journal/month.md#a-day"
+        },
+        {
+          "given": "22 October 2026",
+          "when": "it is opened",
+          "then": "the panel names the 19th, 20th and 21st as the days it is the mean of",
+          "source": "docs/spec/journal/month.md#a-day"
+        },
+        {
+          "given": "the page is scrolled to its middle",
+          "when": "a day is opened and closed by keyboard",
+          "then": "its row stands at the same place on the screen before and after, and has the focus again (PAGE-31, PAGE-38)",
+          "source": "docs/spec/pages/working-pages.md#motion"
+        },
+        {
+          "given": "an open day",
+          "when": "the arrow is pressed five times without a pause",
+          "then": "the day five rows on is open, and no figure stands under another day (PAGE-35)",
+          "source": "docs/spec/development/testing.md#motion"
+        },
+        {
+          "given": "a link to a period with an open day",
+          "when": "it is opened in another window",
+          "then": "the same day is open",
+          "source": "docs/spec/pages/working-pages.md#addresses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#a-day",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/pages/working-pages.md#motion",
+        "docs/spec/development/testing.md#motion",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/design/behaviour.md#panel-of-a-day",
+        "docs/design/motion.md#where-the-focus-goes",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-115",
+      "title": "Closing asks once, with the figures and the estimated days",
+      "milestone": "M1",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-111",
+        "F-113"
+      ],
+      "user_story": "As a journal keeper, I want to see what I am about to sign before I close a month, so that no estimate goes out unnoticed.",
+      "acceptance": [
+        {
+          "given": "October of the sample",
+          "when": "\"Закрыть период\" is pressed",
+          "then": "the question names building, month, heat, and first the estimated days with their heat (PAGE-25, MONTH-09)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "the question was opened by keyboard",
+          "when": "Enter is held down",
+          "then": "nothing is closed (PAGE-26)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "a figure changes while the question is open",
+          "when": "it is answered with yes",
+          "then": "nothing is closed, and the new figures are shown in the question (MONTH-10)",
+          "source": "docs/spec/journal/month.md#closing"
+        },
+        {
+          "given": "the connection breaks after the request has left, once before and once after the server got it",
+          "when": "it comes back",
+          "then": "the page says what is true, there is at most one closed period, and nothing was sent a second time by itself (PAGE-19)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-116",
+      "title": "The journal on its page: fetching both files, sent, accepted, returned",
+      "milestone": "M1",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-112",
+        "F-115"
+      ],
+      "user_story": "As a journal keeper, I want to fetch the journal and record what became of it in one place, so that a month is finished where I closed it.",
+      "acceptance": [
+        {
+          "given": "October was just closed",
+          "when": "the page stays open",
+          "then": "it shows that the files are being made, and offers both once they are there, without a reload (PAGE-21)",
+          "source": "docs/spec/system/frontend.md#reading-data"
+        },
+        {
+          "given": "a journal that was made",
+          "when": "it is marked as sent with the day",
+          "then": "the page shows it as sent only after the server has said so (PAGE-16)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a sent journal",
+          "when": "\"Вернули\" is chosen",
+          "then": "the known reasons are offered, with room for one's own words (MONTH-15)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "making the files has failed",
+          "when": "the page is opened",
+          "then": "it says so, that the period is closed, and offers to make them again (MONTH-12)",
+          "source": "docs/spec/journal/month.md#closing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-117",
+      "title": "A browser takes October from the file to the sent journal",
+      "milestone": "M1",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-031",
+        "F-114",
+        "F-116"
+      ],
+      "user_story": "As an owner, I want the month that everything hangs on tried before each merge, so that no change breaks the way to the journal.",
+      "acceptance": [
+        {
+          "given": "the building of the sample on 24 October 2026",
+          "when": "a browser hands in `history.csv`, opens October, closes it, fetches both files and marks the journal as sent",
+          "then": "the cells of the fetched workbook are those of `form_october.json`, and a second page shows the journal as sent",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same",
+          "when": "the whole way is gone by keyboard alone, and once at 320 px",
+          "then": "it ends the same",
+          "source": "docs/spec/pages/working-pages.md#good-when"
+        },
+        {
+          "given": "the way was gone",
+          "when": "the pictures of each page are made",
+          "then": "they show the period, its closing and the closed one in the owner's window and in both themes",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [
+        "October"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journey",
+        "docs/spec/journal/month.md#good-when",
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/pages/working-pages.md#good-when"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-118",
+      "title": "Contract data and the due day are kept, and printed from then on",
+      "milestone": "M1",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-111"
+      ],
+      "user_story": "As a journal keeper, I want to enter contract number, responsible person and due day once, so that they stand on every journal from then on.",
+      "acceptance": [
+        {
+          "given": "a building and its metering point",
+          "when": "the texts for rows 1, 3 and 6 of the form are saved and a period is closed",
+          "then": "they stand in the cells of these rows, frozen with the journal (BLDG-16)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a journal that was made",
+          "when": "the contract number is changed",
+          "then": "the journal keeps the old one, nothing needs correcting, and the next one has the new number (BLDG-18)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "contract number, identifier and responsible person are empty",
+          "when": "the period is asked for before closing",
+          "then": "they are named as empty, and nothing keeps the period open (BLDG-17)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "two people save different fields at the same moment",
+          "when": "both requests are answered",
+          "then": "both changes are there, and the record of changes shows them (INV-07)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "a due day of 32, and a text of 201 characters",
+          "when": "each is saved",
+          "then": "each is refused with its field",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-119",
+      "title": "The page of a building takes its contract data",
+      "milestone": "M1",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-115",
+        "F-118"
+      ],
+      "user_story": "As a journal keeper, I want to fill in the contract data of a building on its own page, so that a journal isn't returned for an empty number.",
+      "acceptance": [
+        {
+          "given": "a building without contract data",
+          "when": "its page is opened and the number saved",
+          "then": "only the changed field is sent, and \"Сохранено\" stands there after the server has said so (PAGE-16)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "the contract number is empty",
+          "when": "October is about to be closed",
+          "then": "the question says so, leads to the page of the building, and closing is still possible (BLDG-17)",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "a field was changed",
+          "when": "the page is left",
+          "then": "it asks first (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-201",
+      "title": "A day is typed, corrected and taken back, always with a reason",
+      "milestone": "M2",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want to type a day that the file lacks or has wrong, so that the month is right and everybody sees that I did it.",
+      "acceptance": [
+        {
+          "given": "22 October 2026 is missing",
+          "when": "its six values and a reason are sent",
+          "then": "they count, and their origin is the person, the moment and the reason (NUM-10)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "five values, a value with three decimals, and no reason",
+          "when": "each is sent",
+          "then": "each is refused with the field that is meant, and nothing is stored",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "a day was typed over a file's value",
+          "when": "it is taken back with a reason",
+          "then": "the file's value counts again, and both steps are kept; a day without a file's value is missing again (NUM-12)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "somebody else changed the day after it was opened",
+          "when": "the first person saves",
+          "then": "nothing is saved, and the answer has the new value (NUM-13, INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "typed heat that doesn't fit volume and temperatures, and 25 hours",
+          "when": "each is sent",
+          "then": "the first is asked about and saved only with a note; the second is not saved at all",
+          "source": "docs/spec/numbers.md#checks"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-202",
+      "title": "Where a file and a typed day differ, the keeper chooses",
+      "milestone": "M2",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-201"
+      ],
+      "user_story": "As a journal keeper, I want to decide when a file contradicts what I typed, so that neither silently wins.",
+      "acceptance": [
+        {
+          "given": "22 October was typed",
+          "when": "a file brings the same values",
+          "then": "nothing is asked, and the day stays marked as typed (NUM-11)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "22 October was typed",
+          "when": "a file brings other values",
+          "then": "the typed ones count, the choice is open, and the period stays open until it is made",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "the keeper typed a day although a file's value was before them",
+          "when": "the same file's value comes again",
+          "then": "nothing is asked",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "for every case under \"Which value counts\", a day that went through it",
+          "when": "its values are asked for",
+          "then": "the right one counts, and each, also those it replaced, names file and line or person, moment and reason (I-07)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [
+        "I-07"
+      ],
+      "spec_refs": [
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-203",
+      "title": "A question about a day is answered once, with a note",
+      "milestone": "M2",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want to confirm an odd reading with a note, so that the month can be closed and the reason is kept.",
+      "acceptance": [
+        {
+          "given": "a day on which `heat_mismatch` asks",
+          "when": "it is confirmed without a note, and then with one",
+          "then": "the first is refused; after the second the check no longer keeps the period open, and the note, person and moment are on record",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "a confirmed day",
+          "when": "a file brings the same values again, and then others",
+          "then": "the first asks nothing; the second asks anew",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "two people confirm and correct the same day at the same moment",
+          "when": "both requests are answered",
+          "then": "one counts, and the other is refused and shown the new state (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#checks",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-204",
+      "title": "An untidy file gives the same days as a tidy one",
+      "milestone": "M2",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-016",
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want a file read however its cells are written, so that I don't lose a day to a comma.",
+      "acceptance": [
+        {
+          "given": "`export_messy.csv`",
+          "when": "it is uploaded",
+          "then": "its 34 days are those of `readings_export.json`",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "cells such as `2,81`, `30 087,50`, `'2.81`, `2.81 Гкал`, `24:00`, `21.10.26` and the day number 46316",
+          "when": "they are read",
+          "then": "each is the value the table gives for it",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "titles on the fourth line, in other case, with other spaces and a Cyrillic `Т`, and sums below the days",
+          "when": "the file is read",
+          "then": "the columns are found, and none of these lines counts as bad (NUM-05)",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "`2.81 ГДж` in the column of Gcal, and an empty cell beside good ones",
+          "when": "they are read",
+          "then": "neither gets a value: nothing is converted, taken from a neighbour or computed (NUM-08)",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/journal/month.md#reading-the-file"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-205",
+      "title": "Bad lines are named, and the good ones taken",
+      "milestone": "M2",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-204"
+      ],
+      "user_story": "As a journal keeper, I want to be told which lines of a file are bad and why, so that I repair two days and not the whole month.",
+      "acceptance": [
+        {
+          "given": "a file with an unreadable value, one day on two lines with different values, and a line that a check refuses",
+          "when": "it is uploaded",
+          "then": "the good days count, and each bad line is named with number, text and fault, its day missing (MONTH-04)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "a file of which more than half the lines are bad, and an hourly archive",
+          "when": "each is uploaded",
+          "then": "nothing is taken, and the file waits and says why (MONTH-05)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "a line with 0 hours and empty temperatures",
+          "when": "it is read",
+          "then": "it is no bad line, and its heat and volumes are 0 (MONTH-04)",
+          "source": "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still"
+        },
+        {
+          "given": "a line of which one cell can't be read",
+          "when": "the keeper opens its day",
+          "then": "the other five values are there, and only this one is asked for",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/operations/installation.md#what-is-logged"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-206",
+      "title": "A file made to do harm is refused with a reason, and harms nobody",
+      "milestone": "M2",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-016"
+      ],
+      "user_story": "As an administrator, I want a broken or hostile file stopped at the door, so that it can't hold up anybody's month.",
+      "acceptance": [
+        {
+          "given": "a CSV of one line of 20 MB, one that ends in the middle, one with zero bytes, and a picture named `.csv`",
+          "when": "each is uploaded",
+          "then": "each has a reason that says what to do, and none a wrong number (INST-07, INST-08)",
+          "source": "docs/spec/development/testing.md#files-made-to-do-harm"
+        },
+        {
+          "given": "files one above each limit for rows, cells in a row and the length of a cell's text",
+          "when": "each is uploaded",
+          "then": "the first two are refused with the limit; of the third the text is cut",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a file that takes longer than 60 seconds to read",
+          "when": "it is uploaded with a good one behind it",
+          "then": "the first is given up with a reason, and the second is read",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "any of these files",
+          "when": "the log is searched for their names and content",
+          "then": "neither is there",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/development/testing.md#files-made-to-do-harm",
+        "docs/spec/system/data-model.md#the-states-of-a-file"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-207",
+      "title": "What a file leaves open, the keeper decides once",
+      "milestone": "M2",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-205"
+      ],
+      "user_story": "As a journal keeper, I want to be asked when a date or a comma can be read in two ways, so that the program never guesses what people pay.",
+      "acceptance": [
+        {
+          "given": "a file with the single line `11/5/2026`",
+          "when": "it is uploaded, and the keeper chooses day or month first",
+          "then": "it waits and shows both days; after the choice it is read by itself (MONTH-03)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "lines that fit both orders equally, and follow each other day by day in one of them",
+          "when": "the file is read",
+          "then": "this order counts, and nothing is asked",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "`1,292` in a file that never shows which sign its commas are, in eight cells",
+          "when": "it is read, and the keeper confirms once",
+          "then": "the page proposes a value and says why; until then these days have no reading, afterwards all eight have",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "a confirmed value",
+          "when": "its origin is asked for",
+          "then": "it shows the cell as it stood in the file, and who confirmed it (NUM-06)",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-208",
+      "title": "Real readings in place of estimates become a line in the next month",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want an estimate settled in the next journal by itself, so that nobody signs October twice for a tenth of a gigacalorie.",
+      "acceptance": [
+        {
+          "given": "October was closed with two estimated days",
+          "when": "the sample CSV arrives and November is asked for on 24 November",
+          "then": "October is what it was, and November equals `november.json`, line, sums, means and running totals (CORR-02)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "only 22 October arrives, November is closed, and then the 23rd arrives",
+          "when": "December is asked for",
+          "then": "November has settled the 22nd, and December settles the 23rd, each once (CORR-03)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "readings that equal the estimate to the last digit",
+          "when": "the next period is asked for",
+          "then": "it has a settlement of 0.00 (NUM-35)",
+          "source": "docs/spec/numbers.md#settling-an-estimate"
+        },
+        {
+          "given": "`history.csv` and the sample CSV, uploaded in this order",
+          "when": "the program reads them in this order and in the other",
+          "then": "every figure is the same (I-16)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [
+        "I-16"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program",
+        "docs/spec/system/architecture.md#the-path-of-an-event"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-209",
+      "title": "A closed month notices when a printed number has changed",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-208"
+      ],
+      "user_story": "As a journal keeper, I want to be told when a later file contradicts a journal I have sent, so that I don't hear it from the supplier.",
+      "acceptance": [
+        {
+          "given": "October was closed",
+          "when": "a later file has another value for the 21st",
+          "then": "October needs correcting, and its figures stay what they were (CORR-04, CORR-10)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "October was closed",
+          "when": "a later file has the same value for the 21st with another status code, and real readings for the 22nd and 23rd",
+          "then": "October needs no correcting",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "October needs correcting",
+          "when": "the change is undone",
+          "then": "it needs none any more, and nothing is left of it (I-09)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "a reading arrives while its period is being closed, before and after the moment it is frozen",
+          "when": "both have ended",
+          "then": "it is either in the closed period or found right afterwards (INV-08)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "the event about the change",
+          "when": "it is delivered twice, and the process dies in between",
+          "then": "there is one finding",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/corrections.md#must-never-happen",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-210",
+      "title": "A period is closed anew with everything known by then",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-209"
+      ],
+      "user_story": "As a journal keeper, I want to correct a closed month as a whole, so that one paper never holds an estimate beside a correction.",
+      "acceptance": [
+        {
+          "given": "October was sent, and the file has 2.79 Gcal for the 21st",
+          "when": "October is closed anew, and then November is asked for",
+          "then": "they equal `october_corrected.json` and `november_after_corrected.json`, without a line (CORR-06)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "October was closed and not sent, and its two days arrive",
+          "when": "it is closed anew",
+          "then": "it equals `october_remade.json`, and November `november_after_remade.json` (CORR-07)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "November was closed already, with the line for October",
+          "when": "October is corrected",
+          "then": "November needs correcting too and can be closed anew only after October",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "the three ways through October and November",
+          "when": "both months are added up in each",
+          "then": "the closing reading is the opening one plus the days plus the settlement, and the next month opens with it (I-04)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "any of these, with every event delivered twice and the process killed after each step",
+          "when": "the months are asked for",
+          "then": "each day was settled in a line or in a correction, never in both (I-09, CORR-08)",
+          "source": "docs/spec/journal/corrections.md#must-never-happen"
+        }
+      ],
+      "covers": [
+        "I-04",
+        "I-09"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/corrections.md#must-never-happen",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-211",
+      "title": "An open period ends earlier, for a reason",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to end a month on the last day that was read, so that I can hand in a journal without an estimate.",
+      "acceptance": [
+        {
+          "given": "October, read up to the 21st",
+          "when": "its end is moved to 21 October with a reason",
+          "then": "it has 16 days and no estimate, and November goes from 22 October to 23 November and keeps its name (MONTH-08, DAYS-03, DAYS-05)",
+          "source": "docs/spec/journal/month.md#missing-days-at-the-end"
+        },
+        {
+          "given": "the same",
+          "when": "the end is moved without a reason, and to a day that would give the next period 35 days",
+          "then": "both are refused, the second with the days that would fit (DAYS-06)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "a moved end, and both periods open",
+          "when": "it is undone",
+          "then": "both periods are what they were",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "a closed period",
+          "when": "its end is moved",
+          "then": "it is refused (DAYS-07)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the process dies while an end is moved",
+          "when": "the periods are asked for",
+          "then": "every day lies in exactly one of them",
+          "source": "docs/spec/journal/period-days.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-212",
+      "title": "The balance of the two pipes is judged over the month",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to be told before closing when more water comes back than went in, so that the supplier doesn't throw the month out.",
+      "acceptance": [
+        {
+          "given": "a period whose masses differ by 5 % of the supply over its days with readings and flow",
+          "when": "its last day has come, and before that",
+          "then": "`mass_balance` asks and keeps it open; before the last day it doesn't ask",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "a single day above 4 % in a period that is below",
+          "when": "the period is asked for",
+          "then": "the day has a note, and nothing is asked",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "the question",
+          "when": "it is answered with a note, and then a reading of the period changes",
+          "then": "the period can be closed; after the change it asks again",
+          "source": "docs/spec/numbers.md#checks"
+        },
+        {
+          "given": "the periods of October and November 2026",
+          "when": "they are asked for",
+          "then": "it asks in neither",
+          "source": "docs/spec/numbers.md#checks"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#mass",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-213",
+      "title": "A month's heat per day stands beside last year's",
+      "milestone": "M2",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to compare a month with the one a year before, so that I notice a figure that can't be right.",
+      "acceptance": [
+        {
+          "given": "October and November 2026 of the sample, and no journal of a year before",
+          "when": "November is asked for",
+          "then": "its heat per day, that of October and the change are those under \"The period\"",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "a period of the same month a year before",
+          "when": "the period is asked for",
+          "then": "it is compared with that one",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "the first period of a meter",
+          "when": "it is asked for",
+          "then": "there is no comparison, and no 0 in its place",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/pages/working-pages.md#what-every-page-shows"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-214",
+      "title": "November's paper shows the line for October",
+      "milestone": "M2",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-111",
+        "F-208"
+      ],
+      "user_story": "As a supplier's inspector, I want the settlement on the form itself, so that the paper still adds up with a calculator.",
+      "acceptance": [
+        {
+          "given": "November of the sample",
+          "when": "it is closed",
+          "then": "cells and lines of its journal are those of `form_november.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "that journal",
+          "when": "rows 49 and 50 are added to row 9",
+          "then": "they give rows 11 and 10 in every column (FORM-01)",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        },
+        {
+          "given": "a period that settles days of two earlier months",
+          "when": "its journal is filled",
+          "then": "row 50 says `Перерасчёт за прошлые периоды:` with their sum, and the second sheet has each month apart",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        },
+        {
+          "given": "a period without a settlement",
+          "when": "its journal is filled",
+          "then": "row 50 is empty",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-215",
+      "title": "A corrected journal stands beside the one that was sent",
+      "milestone": "M2",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-210",
+        "F-214"
+      ],
+      "user_story": "As a supplier's inspector, I want a corrected journal to say what it replaces and what changed, so that I can correct the bill.",
+      "acceptance": [
+        {
+          "given": "October was sent and is closed anew on 24 November",
+          "when": "its journal is made",
+          "then": "it equals `form_october_corrected.json`, is called `Исправленный журнал № 1`, and the sent files are byte for byte what they were (CORR-01, CORR-09)",
+          "source": "docs/spec/journal/printed-journal.md#what-changed"
+        },
+        {
+          "given": "November had been sent with the line, and is closed anew after October",
+          "when": "its journal is made",
+          "then": "it equals `form_november_corrected.json` (FORM-07, FORM-08)",
+          "source": "docs/spec/journal/printed-journal.md#what-changed"
+        },
+        {
+          "given": "October was closed and never sent",
+          "when": "it is closed anew",
+          "then": "the new journal takes the place of the old one and uses up no number (CORR-05)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "a corrected journal",
+          "when": "its files are fetched",
+          "then": "their names end in ` исправленный 1` (FORM-15)",
+          "source": "docs/spec/journal/printed-journal.md#the-files"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#what-changed",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/corrections.md#must-never-happen",
+        "docs/spec/system/data-model.md#the-states-of-a-journal"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-216",
+      "title": "A returned journal is made again, and the next month waits for it",
+      "milestone": "M2",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-112",
+        "F-118",
+        "F-215"
+      ],
+      "user_story": "As a journal keeper, I want to replace a journal that came back, so that the supplier has one that counts before the next month goes out.",
+      "acceptance": [
+        {
+          "given": "a journal that was returned for its contract number",
+          "when": "the number is filled in and the journal is made again",
+          "then": "it has the new number and the old figures, says `Показания за период не изменились.`, and the returned one stands beside it (MONTH-16, FORM-09)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "October's corrected journal is made and not marked as sent, or its returned one not replaced",
+          "when": "November is closed",
+          "then": "it is refused and says which of the two it waits for",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "a mark of October is taken back while November is being closed",
+          "when": "both have ended",
+          "then": "November is not closed on a mark that is gone",
+          "source": "docs/spec/system/architecture.md#locks"
+        },
+        {
+          "given": "a journal that wasn't marked, and a correction that came up on 24 November",
+          "when": "it is marked as sent on the 23rd, and on the 24th",
+          "then": "the first is taken, the second refused (MONTH-14)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/printed-journal.md#what-changed",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-217",
+      "title": "The page of a file says first what needs the keeper",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-027",
+        "F-035",
+        "F-205"
+      ],
+      "user_story": "As a journal keeper, I want to read right after the upload what this file means for my journals, so that I do only what is needed.",
+      "acceptance": [
+        {
+          "given": "a file that leaves days missing at the end, has refused lines and brings a day to check",
+          "when": "its page is opened",
+          "then": "these come first, each with the way to solve it, and what needs nobody comes last",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "refused lines",
+          "when": "they are read",
+          "then": "each has its number, its text with the part at fault marked, and the fault in words that name the field",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "an hourly archive",
+          "when": "its page is opened",
+          "then": "it says that nothing was taken and why, and shows its first rows and the one thing that solves it",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "the page at 1100 by 530 and at 320 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/components.md",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-218",
+      "title": "Choosing day or month first, and confirming a guessed value",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-207",
+        "F-217"
+      ],
+      "user_story": "As a journal keeper, I want to answer the program's question about my file with one click, so that it is read right.",
+      "acceptance": [
+        {
+          "given": "a file that waits for the order of its dates",
+          "when": "its page is opened",
+          "then": "it shows the first rows with both readings of the date, and one choice reads the file",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "values the program only guesses",
+          "when": "the page is opened",
+          "then": "each stands beside its cell with the reason, and one button confirms all of the same kind",
+          "source": "docs/spec/numbers.md#from-a-cell-to-a-value"
+        },
+        {
+          "given": "somebody else has chosen meanwhile",
+          "when": "one chooses",
+          "then": "the page shows what was chosen and by whom, and nothing is chosen twice",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-219",
+      "title": "Typing a day by keyboard, eyes on the paper",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-114",
+        "F-201"
+      ],
+      "user_story": "As a journal keeper, I want to type a missing day without looking up, so that three days from paper take a minute.",
+      "acceptance": [
+        {
+          "given": "three missing days and a paper",
+          "when": "they are typed by keyboard alone, Enter after each value",
+          "then": "the stored values are those of the paper, and after each day the next one that needs something is one key away (PAGE-30)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "each row of the table of typed texts in `screen.json`",
+          "when": "it is typed and the field is left",
+          "then": "the field shows how it understood it, or asks, and never drops or rounds a digit (PAGE-11 to PAGE-13)",
+          "source": "docs/spec/pages/working-pages.md#figures-and-dates"
+        },
+        {
+          "given": "five values are typed",
+          "when": "Esc is pressed, another day clicked, a link followed",
+          "then": "each time the page asks first, and staying finds everything typed (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "volumes and temperatures are typed",
+          "when": "the heat is still empty",
+          "then": "the panel shows what they give as heat, and the days before and after beside the fields",
+          "source": "docs/spec/journal/month.md#a-day"
+        },
+        {
+          "given": "the connection is cut when the day is saved",
+          "when": "it comes back",
+          "then": "the page has said that the day isn't saved, sends it by itself, and the day is there once (PAGE-18)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#a-day",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/design/behaviour.md#panel-of-a-day",
+        "docs/design/behaviour.md#field-for-a-figure-or-a-date"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-220",
+      "title": "The panel of a day asks: is this right, and which value counts?",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-202",
+        "F-203",
+        "F-219"
+      ],
+      "user_story": "As a journal keeper, I want odd and contradicting values solved where I see them, so that I don't search for the reason a month stays open.",
+      "acceptance": [
+        {
+          "given": "a day on which a check asks",
+          "when": "it is opened from the list of what keeps the period open",
+          "then": "the panel says what doesn't fit in words, and offers to confirm with a note or to correct",
+          "source": "docs/spec/journal/month.md#a-day"
+        },
+        {
+          "given": "a typed day that a file contradicts",
+          "when": "it is opened",
+          "then": "both values stand side by side with their origins, and one click chooses",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "a typed day that a check asks about before saving",
+          "when": "Enter is pressed once more",
+          "then": "nothing is confirmed by it (PAGE-26)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "somebody else saved the day meanwhile",
+          "when": "one saves",
+          "then": "both values stand side by side, and what one typed is still there (PAGE-18)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a day in a closed period",
+          "when": "it is opened",
+          "then": "value and origin are as closed, what is known now stands beside them, and nothing can be typed over the closed value",
+          "source": "docs/spec/journal/month.md#a-day"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#a-day",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/design/behaviour.md#panel-of-a-day",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-221",
+      "title": "November shows the line for October and where it comes from",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-114",
+        "F-208"
+      ],
+      "user_story": "As a journal keeper, I want to see why November is more than the sum of its days, so that I can tell the supplier.",
+      "acceptance": [
+        {
+          "given": "November of the sample after its file",
+          "when": "its page is opened",
+          "then": "under the sum stands the line for October with the figures of `november.json`, and the two together",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "that line",
+          "when": "it is opened",
+          "then": "one sees for 22 and 23 October the estimate, the reading and the difference, and the file it came from",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "October, closed and sent",
+          "when": "its page is opened",
+          "then": "it shows what was sent, and says that the difference stands in November",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "the line in the table",
+          "when": "one goes through the table by keyboard",
+          "then": "it is a row like a day, and a screen reader names its month",
+          "source": "docs/design/behaviour.md#table-of-days"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/design/behaviour.md#table-of-days",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-222",
+      "title": "Three ways for days that are missing at the end",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-115",
+        "F-118",
+        "F-211"
+      ],
+      "user_story": "As a journal keeper, I want to be shown what I can do about missing days, so that I choose knowing what follows.",
+      "acceptance": [
+        {
+          "given": "October, read up to the 21st, on 24 October 2026",
+          "when": "its page is opened",
+          "then": "it offers a newer file first and says from which day on the meter has the days and whether that is before the due day, then an earlier end, then the estimate (MONTH-07)",
+          "source": "docs/spec/journal/month.md#missing-days-at-the-end"
+        },
+        {
+          "given": "the earlier end is chosen",
+          "when": "a day is picked",
+          "then": "the dialog shows days and heat of both periods as they would be, and which days fit",
+          "source": "docs/spec/journal/period-days.md#pages"
+        },
+        {
+          "given": "the end was moved",
+          "when": "the page is looked at",
+          "then": "it says so with the reason, and offers to undo it while both periods are open",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-223",
+      "title": "A closed period shows what changed, and is closed anew",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-116",
+        "F-215",
+        "F-221"
+      ],
+      "user_story": "As a journal keeper, I want to see before and after of a month I have sent, so that I can answer \"why is it more?\" at once.",
+      "acceptance": [
+        {
+          "given": "October was sent, and the file has another value for the 21st",
+          "when": "its page is opened",
+          "then": "was, is and the difference stand there for each day and total that changed, the sum first",
+          "source": "docs/spec/journal/corrections.md#a-closed-period-that-needs-correcting"
+        },
+        {
+          "given": "the same",
+          "when": "it is closed anew",
+          "then": "the question names both figures, the corrected journal stands beside the sent one, and the next step is to hand it over",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "October was not handed over, and only its estimate was replaced",
+          "when": "its page is opened",
+          "then": "it offers to close it anew or to leave it to November, and says what both months give (CORR-07)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "November, while October's corrected journal isn't marked as sent",
+          "when": "its page is opened",
+          "then": "it says so and leads there",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/corrections.md#a-closed-period-that-needs-correcting",
+        "docs/spec/journal/corrections.md#good-when",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-224",
+      "title": "A returned journal: what is missing, and making it again",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-119",
+        "F-216",
+        "F-223"
+      ],
+      "user_story": "As a journal keeper, I want to see why a journal came back and what to do, so that the new one is out the same day.",
+      "acceptance": [
+        {
+          "given": "a journal returned for its contract number, which is still empty",
+          "when": "the page of the period is opened",
+          "then": "it names the reason and what is missing, and leads to where it is filled in",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "the number was filled in",
+          "when": "the journal is made again",
+          "then": "the returned one stays beside the new one, each with its state and day (MONTH-16)",
+          "source": "docs/spec/journal/month.md#the-journal-and-its-marks"
+        },
+        {
+          "given": "a mark that can still be taken back, and one that can't",
+          "when": "the page is opened",
+          "then": "the first offers it with a reason, the second says why not (MONTH-17, PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-225",
+      "title": "The heat of the days as a chart, and the month a year ago",
+      "milestone": "M2",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-213",
+        "F-221"
+      ],
+      "user_story": "As a journal keeper, I want to see the course of a month and compare it, so that one wrong day strikes me before the supplier.",
+      "acceptance": [
+        {
+          "given": "October in the window of 1100 by 530",
+          "when": "its page is opened",
+          "then": "the chart is folded, the heat per day and what it is compared with stand beside the heat, and the days are not pushed away",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "the chart is opened",
+          "when": "the page is left and another period opened",
+          "then": "it is open there too, in this browser",
+          "source": "docs/spec/system/frontend.md#where-state-lives"
+        },
+        {
+          "given": "estimated and missing days",
+          "when": "the chart is looked at without colour",
+          "then": "estimates differ from readings by their line and points, and a missing day is a gap and not a 0 (PAGE-02, PAGE-33)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the chart",
+          "when": "somebody uses a screen reader",
+          "then": "the same figures can be read in the table, and the chart says what it shows",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/spec/system/frontend.md#weight",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-226",
+      "title": "A browser goes through November, a typed day and a corrected October",
+      "milestone": "M2",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-117",
+        "F-218",
+        "F-220",
+        "F-222",
+        "F-223",
+        "F-224"
+      ],
+      "user_story": "As an owner, I want the month after and its surprises tried before each merge, so that what was sent can never change unnoticed.",
+      "acceptance": [
+        {
+          "given": "October of the sample was sent",
+          "when": "the sample CSV is handed in on 23 November 2026 and November is closed",
+          "then": "October's files are byte for byte what they were, and November's workbook equals `form_november.json`",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same, with 2.79 Gcal for 21 October in the file",
+          "when": "October is corrected and sent, then November closed",
+          "then": "the workbooks equal `form_october_corrected.json` and the November of `november_after_corrected.json`",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "a day was typed by hand, and a file says otherwise",
+          "when": "the keeper chooses",
+          "then": "the panel of the day names every origin it ever had",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "a period with one planted error of each kind that a check can find",
+          "when": "somebody who didn't plant it looks at its page",
+          "then": "each is named there",
+          "source": "docs/spec/journal/month.md#good-when"
+        }
+      ],
+      "covers": [
+        "November",
+        "typing a day"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/development/test-cases.md#cases-from-the-real-files",
+        "docs/spec/journal/month.md#good-when",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/corrections.md#good-when",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
     }
   ],
   "left_out": []
