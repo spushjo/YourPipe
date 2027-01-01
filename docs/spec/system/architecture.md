@@ -57,6 +57,7 @@ Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md
 - **The page of the month, its groups, and closing a ticked list** belong to `journals`: only it knows what was sent.
 - **The answer to an upload in buildings** comes in two parts: `ingestion` says which files brought which points, `journals` in which state the periods of all buildings are. Each count comes finished from the server; no file changes the second part.
 - **The one mail of the morning is put together by `journals`**, because every fact in it lies along its arrows: due dates and returns are its own, missing days and corrections come from `periods`, verifications through `periods` from `metering`. It hands `accounts` one mail with the organisation and the day as its key, so a repeat sends none. What a mail named counts as said only once it was sent; `accounts` keeps that and answers the question before the next one (our choice; [the rules](../journal/notifications.md#messages-and-the-mail-of-the-morning)).
+- **The record of changes** has a part in each module, and no module may call all the others. So each answers for its own part, in one shape that `platform` gives, and the page of the history puts the parts together by their moments (our choice).
 - **The probe** and other commands that run through several modules stand in `internal/app`, the one place that knows them all. For it, and for trying a profile or a form, `ingestion`, `periods` and `journals` each can do their part without storing anything.
 
 **Belonging**

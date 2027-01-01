@@ -59,7 +59,7 @@ One lands on the address one wanted; else on the month of the organisation used 
 
 ## Second factor
 
-`SIGN-07` **Platform administrators must have a second factor**, a code from an app: one wrong profile changes everybody's figures. Until it is set up, the mark opens nothing. A code works once. Their session ends 24 hours after signing in. A new password by mail doesn't replace the code; a lost one is reset on the server.
+`SIGN-07` **Platform administrators must have a second factor**, a code from an app: one wrong profile changes everybody's figures. Until it is set up, the mark opens nothing. A code works once, and wrong ones are counted and refused like [wrong passwords](#wrong-passwords) (our choice): six digits are soon guessed. Their session ends 24 hours after signing in. A new password by mail doesn't replace the code; a lost one is reset on the server.
 
 ## Must never happen
 

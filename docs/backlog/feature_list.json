@@ -494,6 +494,12 @@
           "when": "the suite runs",
           "then": "it fails",
           "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a route that changes something of an organisation and names no role",
+          "when": "the suite runs",
+          "then": "it fails and names the route, because the server decides who may do what",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
         }
       ],
       "covers": [
@@ -503,7 +509,8 @@
         "docs/spec/development/testing.md#the-isolation-suite",
         "docs/spec/invariants.md#invariants",
         "docs/spec/invariants.md#data-of-others",
-        "docs/adr/0007-users-and-organisations.md#decision"
+        "docs/adr/0007-users-and-organisations.md#decision",
+        "docs/spec/customers/access.md#who-may-do-what"
       ],
       "passes": false
     },
@@ -2756,7 +2763,8 @@
         "docs/spec/development/test-cases.md#the-sample-as-a-customer",
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
         "docs/spec/development/testing.md#the-clock-of-the-journeys",
-        "docs/spec/pages/working-pages.md#good-when"
+        "docs/spec/pages/working-pages.md#good-when",
+        "docs/spec/pages/journeys-and-pages.md#2-one-buildings-month"
       ],
       "passes": false
     },
@@ -2830,7 +2838,7 @@
         {
           "given": "a building without contract data",
           "when": "its page is opened and the number saved",
-          "then": "only the changed field is sent, and \"Сохранено\" stands there after the server has said so (PAGE-16)",
+          "then": "only the changed field is sent, and \"Сохранено\" stands there after the server has said so (PAGE-15, PAGE-16)",
           "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
         },
         {
@@ -4142,10 +4150,1837 @@
         "docs/spec/journal/month.md#good-when",
         "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
         "docs/spec/journal/corrections.md#good-when",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/pages/journeys-and-pages.md#5-a-sent-journal-turns-out-wrong"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-301",
+      "title": "An administrator invites somebody by email and role",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-009"
+      ],
+      "user_story": "As an administrator, I want to invite a colleague by email, so that they can work on our journals today.",
+      "acceptance": [
+        {
+          "given": "an organisation with one administrator",
+          "when": "they invite one address as keeper, and then the same address as viewer",
+          "then": "there is one open invitation, with the role viewer; the link of the first letter opens nothing, that of the second does (ACC-05)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "an open invitation",
+          "when": "it is withdrawn and its link opened",
+          "then": "the link lets nobody in any more",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the request was answered, and it is sent again with the same id",
+          "when": "it arrives",
+          "then": "there is one invitation and one letter (INV-01)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "an organisation whose members and open invitations are 200 together",
+          "when": "one more is invited",
+          "then": "it is refused, and the answer names the limit (INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "somebody was invited and the invitation withdrawn",
+          "when": "the record of changes is read",
+          "then": "it has both, with moment, person and role, and not the invited address",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/operations/installation.md#limits",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-302",
+      "title": "Behind the invitation's link one joins, with an account or without",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-301"
+      ],
+      "user_story": "As a journal keeper, I want to join my company from the letter I got, so that I can work without creating a second organisation.",
+      "acceptance": [
+        {
+          "given": "an invitation to an address without an account",
+          "when": "its link is opened three times, and then name, password and consent are sent",
+          "then": "the first three use nothing up; then there is an account with the stored version of its consent, one is signed in and a member with the role of the invitation (ACC-06, ACC-08)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the same, with the consent left out",
+          "when": "it is sent",
+          "then": "there is no account and no member, and the link still works (I-17)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "somebody signed in with the invited address",
+          "when": "they press the button behind the link, and press it again",
+          "then": "they are a member once; the used link lets in nobody else",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "somebody signed in with another address",
+          "when": "they open the link and try to join",
+          "then": "they are told both addresses, and that account belongs to nothing new (ACC-07)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "an invitation that is 8 days old, one that was withdrawn, and one whose role was replaced by a newer one",
+          "when": "each link is used",
+          "then": "each is refused and nothing was made",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the token of an invitation to organisation A",
+          "when": "it is sent in a request about organisation B",
+          "then": "it opens nothing of B",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        }
+      ],
+      "covers": [
+        "I-17"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/development/testing.md#the-isolation-suite"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-303",
+      "title": "Roles are changed, members leave, and one administrator always remains",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-302"
+      ],
+      "user_story": "As an administrator, I want to change or end somebody's access, so that whoever has left the company is out at once.",
+      "acceptance": [
+        {
+          "given": "a keeper with an open session",
+          "when": "an administrator makes them a viewer, and later removes them",
+          "then": "their next request counts as a viewer's, and after the removal as a stranger's; a file they uploaded before is still read (ACC-09)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "an organisation with two administrators",
+          "when": "they remove each other at the same moment, a hundred times over",
+          "then": "each time one succeeds, the other is told why not, and one administrator remains (ACC-11)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the only administrator",
+          "when": "they leave, and then give themselves another role",
+          "then": "both are refused with the reason",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "a viewer",
+          "when": "they leave",
+          "then": "they are out, and the record of changes has it (ACC-12)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the members of an organisation",
+          "when": "a viewer and then an administrator asks for them",
+          "then": "both see names and roles; only the administrator gets email addresses, open invitations and whom somebody invited (ACC-01)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "a keeper who typed a day was removed",
+          "when": "the origin of that day is asked for",
+          "then": "it still has their name (ACC-10)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-304",
+      "title": "Every request is tried with each role, and by somebody who has it elsewhere",
+      "milestone": "M3",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-303"
+      ],
+      "user_story": "As an administrator, I want the server to refuse what a role may not do, so that a hidden button is never the only protection.",
+      "acceptance": [
+        {
+          "given": "the viewer of organisation A",
+          "when": "they call each declared route with ids of A",
+          "then": "what the table gives to a viewer is answered; everything else is `platform.forbidden`, and nothing has changed",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a person who is viewer in A and keeper in B",
+          "when": "they call the routes of a keeper with ids of A",
+          "then": "each answer is `not_found`, and nothing has changed",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "the keeper of A",
+          "when": "they call each declared route with ids of A",
+          "then": "they are refused exactly what the table gives to administrators alone",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "a route whose roles differ from the table",
+          "when": "the suite runs",
+          "then": "it fails and names the route and the role",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "an action that isn't in the table",
+          "when": "its route is added",
+          "then": "it stands in the suite with the row it goes with, or is for administrators only (ACC-03)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [
+        "I-01"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/system/architecture.md#the-path-of-a-request",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-305",
+      "title": "Each module answers for its part of the record of changes",
+      "milestone": "M3",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-112",
+        "F-203",
+        "F-207",
+        "F-211"
+      ],
+      "user_story": "As an administrator, I want every change with its person, moment and reason, so that \"who changed the 21st?\" has an answer.",
+      "acceptance": [
+        {
+          "given": "each row of the table of what is recorded whose step exists by now",
+          "when": "the step is done once, over HTTP",
+          "then": "the record has one entry with moment, person, thing, old and new value, and the reason if one was asked for (ACC-19, ACC-20)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        },
+        {
+          "given": "the same steps",
+          "when": "storing the entry is made to fail",
+          "then": "the change isn't stored either (ACC-19)",
+          "source": "docs/spec/customers/access.md#good-when"
+        },
+        {
+          "given": "a building with entries in several modules",
+          "when": "the record is asked for that building and one person",
+          "then": "each module answers with its own entries about both, in one shape, newest first, and with how many there are",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "something the platform did by itself and people have to know, such as that readings changed after closing",
+          "when": "the record is read",
+          "then": "it stands there as \"платформа\"",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        },
+        {
+          "given": "each table that holds entries",
+          "when": "the program's role tries to change and to delete one",
+          "then": "PostgreSQL refuses both (ACC-21)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/customers/access.md#good-when",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/development/testing.md#kinds-of-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-306",
+      "title": "A building is found by its address or its meter's number",
+      "milestone": "M3",
+      "module": "metering",
+      "risk": "normal",
+      "depends_on": [
+        "F-012"
+      ],
+      "user_story": "As a journal keeper, I want to find a building by a few letters or digits, so that I don't have to remember where it stands in a list.",
+      "acceptance": [
+        {
+          "given": "the building `ул. Примерная, 1` with the meter 19503113",
+          "when": "one looks for a part of the address in small letters, and for `9503`",
+          "then": "both find the building, with address, model and serial number (PAGE-08)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "organisation B has a meter with the same number",
+          "when": "a user of A looks for it",
+          "then": "only the building of A is found, and no number tells of another (ACC-31, INV-10, INV-11)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "more buildings fit than are answered",
+          "when": "the answer is read",
+          "then": "it says how many there are in all (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a text that fits nothing",
+          "when": "it is looked for",
+          "then": "the answer is an empty list and no error",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/operations/installation.md#what-is-logged"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-307",
+      "title": "Signing in again over the page, with everything typed still there",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-025",
+        "F-219"
+      ],
+      "user_story": "As a journal keeper, I want to go on where I was after my session ended, so that I never type a day twice.",
+      "acceptance": [
+        {
+          "given": "five values of a day are typed, and the session has ended on the server",
+          "when": "the day is saved",
+          "then": "a dialog over the page asks to sign in; afterwards all values stand in their fields, and saving stores the day once (PAGE-20)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the same",
+          "when": "somebody else signs in there",
+          "then": "nothing of what was typed is left, and the page begins anew for the new person (PAGE-20, PAGE-23)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a half-typed day",
+          "when": "the server answers with a fault of its own",
+          "then": "the page says that the fault is ours and what was typed is in its place, with the number to name to us (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#wording"
+        },
+        {
+          "given": "somebody has worked with a period and typed a day",
+          "when": "the browser's own storage is read, then they sign out and it is read again",
+          "then": "it holds how they like the view and the id of the organisation used last, and nothing of the organisation's data (PAGE-22, SIGN-06)",
+          "source": "docs/spec/system/frontend.md#where-state-lives"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/spec/system/frontend.md#when-something-outside-the-page-changes",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/behaviour.md#panel-of-a-day",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-308",
+      "title": "Ten wrong passwords shut out a stranger and not the keeper",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-018"
+      ],
+      "user_story": "As a journal keeper, I want to get in on the last evening although somebody tries my address, so that the journal goes out in time.",
+      "acceptance": [
+        {
+          "given": "ten wrong passwords for one address from a new browser",
+          "when": "the right one is sent from another new browser, and from the one in which this account has signed in before",
+          "then": "the first is refused and told the time from which it goes on; the second is in",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        },
+        {
+          "given": "the same",
+          "when": "the 15 minutes since the first wrong one are over",
+          "then": "the right password works from a new browser too",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        },
+        {
+          "given": "an address without an account",
+          "when": "eleven passwords are tried for it",
+          "then": "every answer and its time are those of an address with one (SIGN-01, SIGN-08)",
+          "source": "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account"
+        },
+        {
+          "given": "twenty wrong passwords for one address at the same moment",
+          "when": "they are answered",
+          "then": "all have counted, and the next is refused",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        },
+        {
+          "given": "a known browser whose session was ended by signing out",
+          "when": "ten wrong ones come from elsewhere and the right one from there",
+          "then": "it still gets in; its cookie alone opens nothing",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#wrong-passwords",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#must-never-happen",
+        "docs/spec/customers/signing-in.md#good-when",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/research/accounts-and-law.md#the-figures-for-signing-in"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-309",
+      "title": "A forgotten password is replaced by mail, and a changed one ends other sessions",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-308"
+      ],
+      "user_story": "As a journal keeper, I want a new password by mail, so that a forgotten one doesn't cost me the evening.",
+      "acceptance": [
+        {
+          "given": "somebody with two sessions who forgot their password",
+          "when": "the link is opened twice and then used with a new one",
+          "then": "opening used nothing up; both sessions and earlier links have ended, a mail says so, and one signs in with the new password",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "a link that is older than an hour, and one that was used",
+          "when": "each is used",
+          "then": "both are refused and the password is what it was",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "an address with an account and one without",
+          "when": "a link is asked for six times within an hour for each",
+          "then": "all twelve answers and their times are the same; the first address got five letters (SIGN-01)",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "a keeper whom ten wrong passwords have shut out",
+          "when": "they set a new password by mail",
+          "then": "they get in at once, and this browser is a known one from then on",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        },
+        {
+          "given": "somebody signed in at two places",
+          "when": "they change their password with the old one, and once with a wrong old one",
+          "then": "the other session ends, this one goes on and a mail says so; the wrong one changes nothing and counts as an attempt",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#wrong-passwords",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/operations/installation.md#mail"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-310",
+      "title": "Another email, another name, and where one is signed in",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-309"
+      ],
+      "user_story": "As a journal keeper, I want to change my address and see where I am signed in, so that my account stays mine when my mailbox or computer changes.",
+      "acceptance": [
+        {
+          "given": "an account",
+          "when": "another address is asked for with the right password",
+          "then": "the old one is told at once and still signs in; the new one counts once its link was used",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "the link to the new address is 25 hours old",
+          "when": "it is used",
+          "then": "it is refused, and the old address holds",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "the new address belongs to another account",
+          "when": "it is asked for",
+          "then": "the answer is the one for a free address, and neither account changes (SIGN-01)",
+          "source": "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account"
+        },
+        {
+          "given": "sessions in two browsers",
+          "when": "one asks where one is signed in, ends the other, and then all others",
+          "then": "each stood there with browser, system and last use; the ended one is refused at its next request (SIGN-05)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        },
+        {
+          "given": "a name of 101 characters, and an empty one",
+          "when": "each is saved as one's own",
+          "then": "each is refused (START-05)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/customers/signing-in.md#wrong-passwords",
+        "docs/spec/customers/first-day.md#signing-up"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-311",
+      "title": "A platform administrator is named on the server and needs a code",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-309"
+      ],
+      "user_story": "As a platform administrator, I want my account to need a code from an app, so that a stolen password can't change everybody's figures.",
+      "acceptance": [
+        {
+          "given": "an account",
+          "when": "the command on the server names it",
+          "then": "it has the mark; no declared request can set it or take it away (ACC-04, INST-32)",
+          "source": "docs/spec/operations/installation.md#settings"
+        },
+        {
+          "given": "an account with the mark and no second factor",
+          "when": "a route for platform administrators is called, before and after the factor is set up",
+          "then": "it is refused first and answered then (SIGN-07)",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "a code that was just used",
+          "when": "it is used again, and then ten wrong ones are sent",
+          "then": "it is refused; after the tenth the right one is refused too, for the time that wrong passwords bring",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "a session of a platform administrator",
+          "when": "24 hours have passed since signing in",
+          "then": "it has ended",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "a platform administrator who sets a new password by mail",
+          "when": "they sign in with it",
+          "then": "the code is still asked for; only the command on the server resets it",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "a platform administrator without any membership",
+          "when": "they call the routes of an organisation with its ids",
+          "then": "each answer is `not_found` (ACC-04)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#second-factor",
+        "docs/spec/customers/signing-in.md#wrong-passwords",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/operations/installation.md#settings",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-312",
+      "title": "An administrator opens support for some days, and ends it at once",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303",
+        "F-311"
+      ],
+      "user_story": "As an administrator, I want to let your support look for a few days, so that I get help and nobody looks longer than I want.",
+      "acceptance": [
+        {
+          "given": "an organisation with two administrators and a viewer",
+          "when": "one opens access for 3 days and writes what it is about",
+          "then": "the other administrator is told, the viewer sees until when it is open, and the record of changes has it (ACC-13)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "an access",
+          "when": "8 days are asked for; then 7 more on its second day",
+          "then": "the first is refused; the second sets the end to 7 days from that moment (ACC-13)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a keeper, and a viewer",
+          "when": "each opens access and ends one",
+          "then": "all four are refused",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "an organisation with an open access and one without",
+          "when": "a platform administrator asks for the accesses",
+          "then": "the first stands there with its name, what it is about and its end; nothing tells of the second (I-15)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "an open access",
+          "when": "an administrator ends it, and another one runs out",
+          "then": "both are gone from that list, and the record has who ended the first (ACC-18)",
+          "source": "docs/spec/customers/access.md#support-access"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/operations/installation.md#mail",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-313",
+      "title": "Support looks at one organisation, changes nothing, and each look is listed first",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-312"
+      ],
+      "user_story": "As an administrator, I want a list of what your support looked at, so that I can answer for our data.",
+      "acceptance": [
+        {
+          "given": "an open access",
+          "when": "a platform administrator begins a visit and opens a building",
+          "then": "they see it as a viewer would, and the list has person, moment and the building's address in words (ACC-14, ACC-17)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "the same visit",
+          "when": "every route that changes something is called",
+          "then": "each is refused and nothing has changed, neither under their own name nor under a member's (ACC-15, ACC-32)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "the look can't be written into the list",
+          "when": "the building is opened",
+          "then": "the answer has nothing of it (ACC-17)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a platform administrator who belongs to an organisation of their own",
+          "when": "they call routes of both in the visit, and of the visited one from a second session",
+          "then": "only the visited one answers, and only in the visit (ACC-16)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a visit that is going on",
+          "when": "an administrator ends the access",
+          "then": "the next request is refused (ACC-18)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a route that answers in a visit and doesn't say under which words it is listed",
+          "when": "the isolation suite runs",
+          "then": "it fails and names the route (ACC-17)",
+          "source": "docs/spec/customers/access.md#support-access"
+        }
+      ],
+      "covers": [
+        "I-15"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#must-never-happen",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/system/architecture.md#the-path-of-a-request",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-314",
+      "title": "Periods, files and journals stand in support's list by their names",
+      "milestone": "M3",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-313"
+      ],
+      "user_story": "As an administrator, I want to read which month and which file your support opened, so that the list means something to me.",
+      "acceptance": [
+        {
+          "given": "a visit to the organisation of the sample",
+          "when": "October is opened, `history.csv` and a journal's workbook are downloaded",
+          "then": "the list has \"Октябрь 2026, ул. Примерная, 1\", the name of the file, and the journal with month and address, each before its answer went out (ACC-17)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "every route of `metering`, `ingestion`, `periods` and `journals` that a viewer may read",
+          "when": "support calls it in a visit",
+          "then": "it answers and the look is in the list, or it is refused; there is no third case",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "no access, an open one, one that has ended, and a second session of the same person",
+          "when": "the isolation suite calls every route",
+          "then": "only the open one in its own visit gets an answer",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "another organisation with a file of the same name",
+          "when": "the list is read by its members",
+          "then": "nothing of this visit stands there",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [
+        "I-15"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/system/architecture.md#modules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-315",
+      "title": "A keeper asks for the administrator's role, and one refusal ends it",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303"
+      ],
+      "user_story": "As a journal keeper, I want to ask for the role of an administrator who doesn't answer, so that our company can let people in again.",
+      "acceptance": [
+        {
+          "given": "an organisation with an administrator, two keepers and a viewer",
+          "when": "a keeper asks on 1 October 2026, and then the second one",
+          "then": "every member has been told who asks and that the role is given on 15 October; the second sees whose request is running (ADMIN-01, ADMIN-02)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "a viewer",
+          "when": "they ask while there is a keeper, and again when there is none",
+          "then": "the first is refused, the second runs (ADMIN-01)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "a running request",
+          "when": "an administrator refuses; in others the asker withdraws, leaves, is removed, or gets the role from an administrator",
+          "then": "each has ended, and everybody sees how (ADMIN-04, ADMIN-06)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "a keeper who was refused",
+          "when": "they ask again on 10 October 2026",
+          "then": "the days begin anew: the role is due on 24 October (ADMIN-07)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "requests that were refused and withdrawn",
+          "when": "the record of changes is read",
+          "then": "it has who asked and when, and who refused or withdrew",
+          "source": "docs/spec/customers/new-administrator.md#what-is-recorded"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#members-ask-for-the-role",
+        "docs/spec/customers/new-administrator.md#what-is-recorded",
+        "docs/spec/customers/new-administrator.md#good-when",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-316",
+      "title": "Three mails go out, and on day 15 silence gives the role",
+      "milestone": "M3",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-315"
+      ],
+      "user_story": "As a journal keeper, I want the role if nobody refuses in 14 days, so that we can go on when our only administrator has left.",
+      "acceptance": [
+        {
+          "given": "the only administrator is silent from 1 October 2026 on",
+          "when": "the clock goes to 15 October, 0:00 in the organisation's time zone",
+          "then": "mails went out on the 1st, 7th and 13th; until the end of the 14th the keeper had their old role, then they are administrator too, and the other one still is (ADMIN-03, ADMIN-05)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "the link in such a mail",
+          "when": "it is only opened; then its button is pressed without signing in",
+          "then": "after opening the request runs on; after the button it has ended (ADMIN-04)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "our sending is down from the 13th to the 16th",
+          "when": "the third mail goes out on the 16th",
+          "then": "the role is given on the 18th and not before (ADMIN-08)",
+          "source": "docs/spec/customers/new-administrator.md#good-when"
+        },
+        {
+          "given": "a mailbox that no longer exists",
+          "when": "all three mails come back",
+          "then": "the role is given on day 15 (ADMIN-08)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "a refusal and the beginning of day 15 at the same moment",
+          "when": "both are handled, a hundred times over",
+          "then": "one of the two holds, never both, and all members are told which (ADMIN-16)",
+          "source": "docs/spec/customers/new-administrator.md#must-never-happen"
+        },
+        {
+          "given": "the role was given because nobody refused",
+          "when": "the record of changes is read",
+          "then": "it says so, as \"платформа\"",
+          "source": "docs/spec/customers/new-administrator.md#what-is-recorded"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#members-ask-for-the-role",
+        "docs/spec/customers/new-administrator.md#what-is-recorded",
+        "docs/spec/customers/new-administrator.md#must-never-happen",
+        "docs/spec/customers/new-administrator.md#good-when",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks",
+        "docs/adr/0008-work-at-a-set-time.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-317",
+      "title": "A new version waits, and nothing moves under the pointer",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-217",
+        "F-219"
+      ],
+      "user_story": "As a journal keeper, I want the page to leave me alone while I type, so that neither a release nor a message costs me my place.",
+      "acceptance": [
+        {
+          "given": "a half-typed day, and a release meanwhile",
+          "when": "the next answer names the new version",
+          "then": "a strip offers it, nothing loads by itself, and the day can still be saved (PAGE-29)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "a page of the version before, whose next part is gone from the server",
+          "when": "that part is opened",
+          "then": "the same strip stands there and not a white page",
+          "source": "docs/spec/system/frontend.md#when-something-outside-the-page-changes"
+        },
+        {
+          "given": "the pointer rests on a button",
+          "when": "a strip or the news of a read file arrives",
+          "then": "the button stays where it is until pointer and keys rest (PAGE-28)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "a notice that something worked, and one that something failed",
+          "when": "ten minutes pass",
+          "then": "the first has gone and the page still shows what it said; the second is there (PAGE-27)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "the heat of a period changes because a file came",
+          "when": "its cell is watched",
+          "then": "it never holds a text other than the old and the new one (PAGE-36)",
+          "source": "docs/spec/development/testing.md#motion"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#motion",
+        "docs/spec/system/frontend.md#when-something-outside-the-page-changes",
+        "docs/spec/development/testing.md#motion",
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/design/motion.md#the-motions",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-318",
+      "title": "The month on a phone: how it stands, a file, the journal's marks",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-116",
+        "F-217"
+      ],
+      "user_story": "As a journal keeper, I want to mark a journal as accepted at the supplier's counter, so that I don't have to remember it until I am back at my desk.",
+      "acceptance": [
+        {
+          "given": "October of the sample at 360 px",
+          "when": "its page is opened",
+          "then": "state, heat and what keeps it open come before the days, and in the table the heat comes first",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        },
+        {
+          "given": "a closed October at 360 px",
+          "when": "the journal is downloaded, marked as sent, then as returned with a reason",
+          "then": "each can be done without scrolling sideways, and the page shows the last mark",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        },
+        {
+          "given": "an archive that came by messenger",
+          "when": "it is chosen on the phone",
+          "then": "its page says what it has done",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        },
+        {
+          "given": "a phone",
+          "when": "one goes from page to page",
+          "then": "the bar at the bottom leads to the pages one begins with, and the menu to the rest",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "every page that exists, at 320 px and on a desk at 400 %",
+          "when": "it is used",
+          "then": "everything can be reached and read; only a table of days scrolls sideways, with its date in view",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/design/behaviour.md#table-of-days",
+        "docs/design/behaviour.md#dropping-files",
+        "docs/design/screens/period/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-319",
+      "title": "An old browser gets a sentence, not a white page",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-020"
+      ],
+      "user_story": "As a journal keeper, I want to be told that my browser is too old, so that I don't think the site is broken.",
+      "acceptance": [
+        {
+          "given": "a browser that can't run the interface",
+          "when": "any page of the product is opened",
+          "then": "one sentence says so and names newer browsers (PAGE-41)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        },
+        {
+          "given": "a style or script that relies on something not yet widely available",
+          "when": "`make verify` runs",
+          "then": "it fails and names the place, unless the page was marked as complete without it (PAGE-42)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        },
+        {
+          "given": "the browsers the interface is built for",
+          "when": "their list is read",
+          "then": "it has Chrome, Yandex Browser, Edge, Opera, Firefox and Safari, and reaches back two years (PAGE-41)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#speed-and-browsers",
+        "docs/spec/system/frontend.md#weight",
+        "docs/spec/operations/installation.md#headers-of-every-answer"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-320",
+      "title": "The pages for a forgotten password and for too many attempts",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-025",
+        "F-309"
+      ],
+      "user_story": "As a journal keeper, I want to see what to do when I can't get in, so that I am back at work in a few minutes.",
+      "acceptance": [
+        {
+          "given": "too many wrong passwords",
+          "when": "the right one is sent from a new browser",
+          "then": "the page names the time from which it goes on, and the other way in, a new password by mail",
+          "source": "docs/spec/customers/signing-in.md#wrong-passwords"
+        },
+        {
+          "given": "a forgotten password",
+          "when": "one goes from the page for signing in to the letter, chooses a new one and signs in with it, by keyboard alone",
+          "then": "one is in",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "the letter was sent",
+          "when": "the page is read",
+          "then": "it says to look among the spam and how to write to us (INST-31), and what to do if the mailbox is gone: a colleague asks for the role, or the head of the company writes to us",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "a link that is too old",
+          "when": "it is opened",
+          "then": "the page says so and leads to a new letter (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "a password that is refused",
+          "when": "it is sent",
+          "then": "the reason stands at the field and what was typed is still there (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#wrong-passwords",
+        "docs/spec/customers/signing-in.md#after-signing-in",
+        "docs/spec/customers/signing-in.md#pages",
+        "docs/spec/customers/new-administrator.md#pages",
+        "docs/spec/customers/new-administrator.md#the-company-writes-to-us",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-321",
+      "title": "The page behind an invitation's link",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-302",
+        "F-320"
+      ],
+      "user_story": "As a journal keeper, I want the letter's page to say who lets me in and where, so that I trust it and join with one step.",
+      "acceptance": [
+        {
+          "given": "an invitation to an address without an account",
+          "when": "its link is opened",
+          "then": "the page names organisation, who invites, role and address, and asks for name, password and the consent with an empty box (ACC-06)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the box is left empty",
+          "when": "the button is pressed",
+          "then": "the page says beside the box what is missing, and name and password are still there",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "somebody signed in with another address",
+          "when": "the link is opened",
+          "then": "both addresses stand there, and after changing over one joins with one click (ACC-07)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "somebody with an account who isn't signed in",
+          "when": "they open the link and sign in",
+          "then": "they are back on the invitation, and then in the organisation (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "an invitation that was withdrawn or is too old",
+          "when": "its link is opened",
+          "then": "the page says so and whom to ask for a new one (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/customers/signing-in.md#after-signing-in",
+        "docs/spec/pages/journeys-and-pages.md#for-everybody",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-322",
+      "title": "The page of the members: who works here, inviting and removing",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-035",
+        "F-303"
+      ],
+      "user_story": "As an administrator, I want all who have access on one page, so that I can let a colleague in or take it away within a minute.",
+      "acceptance": [
+        {
+          "given": "an organisation with members and an open invitation",
+          "when": "an administrator opens the page",
+          "then": "each stands there with name, email and role, and the invitation with its last day, sending again and withdrawing",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the same",
+          "when": "a keeper opens it",
+          "then": "they see names and roles, and nothing of addresses, invitations or changing anybody (ACC-01, PAGE-06)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "a keeper",
+          "when": "the administrator gives them another role, and takes that back",
+          "then": "both are done at once and without a question (PAGE-24)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "a member who is to be removed",
+          "when": "the button is pressed",
+          "then": "the question names the person, and says that what they did stays under their name (ACC-10, PAGE-25)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the only administrator",
+          "when": "they open the page",
+          "then": "it advises to name a second one, and says why they can't leave (ACC-11, PAGE-06)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "the connection breaks while somebody is removed",
+          "when": "it comes back",
+          "then": "the page looks, says what is true, and has sent nothing twice by itself (PAGE-19)",
+          "source": "docs/spec/system/frontend.md#changing-data"
+        },
+        {
+          "given": "a phone of 360 px",
+          "when": "a colleague is invited and another removed",
+          "then": "both can be done",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/screens/organisation/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-323",
+      "title": "A page shows what the role may do, and follows when it changes",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-219",
+        "F-222",
+        "F-303"
+      ],
+      "user_story": "As a viewer, I want to see only what I can do, so that I never press a button that refuses me.",
+      "acceptance": [
+        {
+          "given": "a viewer",
+          "when": "they open October, a day, a file and a building",
+          "then": "they can read and download all of it, and nothing offers to upload, type, close or mark (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a viewer, and days that are missing at the end",
+          "when": "October is opened",
+          "then": "the page says what is missing and who can go on, administrator or keeper (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "a keeper with a half-typed day",
+          "when": "they are made a viewer meanwhile and save",
+          "then": "it is refused and said why, what was typed can still be read, and the page's buttons follow the new role (ACC-09, PAGE-17)",
+          "source": "docs/spec/system/frontend.md#when-something-outside-the-page-changes"
+        },
+        {
+          "given": "a keeper with a half-typed day",
+          "when": "they are removed meanwhile and save",
+          "then": "the page says that the access has ended, and nothing of the organisation can be opened any more (ACC-09)",
+          "source": "docs/spec/customers/access.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#good-when",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#when-something-outside-the-page-changes",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/design/screens/organisation/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-324",
+      "title": "Changing between organisations, and landing where one was last",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-023",
+        "F-302"
+      ],
+      "user_story": "As a journal keeper, I want to go from one company's work to the other's, so that one sign-in is enough for both.",
+      "acceptance": [
+        {
+          "given": "a member of two organisations on a period of the first",
+          "when": "they choose the second by its name in the top bar",
+          "then": "its month opens, or as long as there is no page of the month its earliest unfinished period; never the same page with other figures, and nothing of the first is left in the page (PAGE-03, PAGE-08)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "two windows, each with another organisation",
+          "when": "both are used in turn",
+          "then": "each keeps its own name, figures and address",
+          "source": "docs/spec/pages/working-pages.md#addresses"
+        },
+        {
+          "given": "the second organisation was used last in this browser",
+          "when": "one signs out and in again without a wanted address",
+          "then": "one is in the second",
+          "source": "docs/spec/customers/signing-in.md#after-signing-in"
+        },
+        {
+          "given": "somebody belongs to one organisation only",
+          "when": "they look at the top bar",
+          "then": "its name is in sight (PAGE-08)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/customers/signing-in.md#after-signing-in",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-325",
+      "title": "The search for a building, and the arrow back to where one was",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-114",
+        "F-119",
+        "F-306"
+      ],
+      "user_story": "As a journal keeper, I want to jump to a building and back, so that a telephone call doesn't cost me my place.",
+      "acceptance": [
+        {
+          "given": "any page, with the Russian layout",
+          "when": "Ctrl+K is pressed, a part of an address typed and Enter pressed",
+          "then": "the building is open; the same works with a part of the serial number (PAGE-08, PAGE-32)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "no field has the focus",
+          "when": "any single character is pressed",
+          "then": "nothing opens (PAGE-32)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "a text that fits no building",
+          "when": "it is typed",
+          "then": "the list says that none fits, and doesn't look like one that is still loading (PAGE-02, PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a period scrolled to its middle with an open day",
+          "when": "one goes to its building and presses the arrow back",
+          "then": "the same day is open at the same place (FLOW-04)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "a link to a building, opened from a mail",
+          "when": "the arrow back is pressed",
+          "then": "one is at the entry of the left column the page belongs to (FLOW-04)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "the addresses the interface knows",
+          "when": "they are compared with the table of all pages",
+          "then": "a page that isn't in the table fails the check and is named (FLOW-03)",
+          "source": "docs/spec/pages/journeys-and-pages.md#all-pages-behind-the-sign-in"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-326",
+      "title": "The history answers who changed the 21st",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-305",
+        "F-322"
+      ],
+      "user_story": "As an administrator, I want to look up who changed a figure, so that I can answer the supplier within a minute.",
+      "acceptance": [
+        {
+          "given": "21 October 2026 was typed by hand",
+          "when": "the history is opened for the building and the person, and the entry unfolded",
+          "then": "it shows moment, person, old and new values with their units, and the reason (ACC-20)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        },
+        {
+          "given": "the same",
+          "when": "its address is opened in another window",
+          "then": "building and person are chosen there too",
+          "source": "docs/spec/pages/working-pages.md#addresses"
+        },
+        {
+          "given": "a history that is filtered",
+          "when": "it is looked at",
+          "then": "it says that it is, and how many entries there are in all (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a building and a person without a common entry",
+          "when": "both are chosen",
+          "then": "the page says that nothing was changed there by them, and leads back to all entries (PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "one module doesn't answer",
+          "when": "the history is opened",
+          "then": "it says that a part is missing, and shows the rest (PAGE-07)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "somebody who looks from Moscow at an organisation in Vladivostok",
+          "when": "they read an entry",
+          "then": "its moment is in the time of Vladivostok (PAGE-10)",
+          "source": "docs/spec/pages/working-pages.md#figures-and-dates"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/customers/access.md#good-when",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/organisation/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-327",
+      "title": "The account: name, email, password, and where one is signed in",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-310",
+        "F-320"
+      ],
+      "user_story": "As a journal keeper, I want one page for who I am here, so that I can change my password without asking anybody.",
+      "acceptance": [
+        {
+          "given": "another email was asked for",
+          "when": "the page is opened before its link was used",
+          "then": "it says that the old address holds until then, and until when the link works",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "the letter to the new address",
+          "when": "its link is opened and the button pressed",
+          "then": "the account has the new address; opening alone changed nothing",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "somebody signed in on a computer and a phone",
+          "when": "they end the phone's session here",
+          "then": "it is gone from the list, and the phone asks to sign in (SIGN-05)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        },
+        {
+          "given": "a wrong old password",
+          "when": "a new one is saved",
+          "then": "the reason stands at that field and the others keep what was typed (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the dark theme is chosen",
+          "when": "the page is loaded again",
+          "then": "it is still dark",
+          "source": "docs/spec/system/frontend.md#where-state-lives"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/customers/signing-in.md#pages",
+        "docs/spec/pages/journeys-and-pages.md#for-everybody",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-328",
+      "title": "Signing in with a code, and setting it up",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-025",
+        "F-311"
+      ],
+      "user_story": "As a platform administrator, I want to set up my code and sign in with it, so that I can begin my work.",
+      "acceptance": [
+        {
+          "given": "an account with the mark and no second factor",
+          "when": "one signs in",
+          "then": "the page leads through setting it up, and nothing of platform administration can be opened before",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "the factor is set up",
+          "when": "one signs in with password and code, by keyboard alone",
+          "then": "one is in",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "a wrong code",
+          "when": "it is sent",
+          "then": "the page says so and asks again, and one needn't type email and password anew (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a lost second factor",
+          "when": "the page is read",
+          "then": "it says how one goes on: it is reset on the server (FLOW-01)",
+          "source": "docs/spec/customers/signing-in.md#second-factor"
+        },
+        {
+          "given": "somebody without the mark",
+          "when": "they open any address below `/admin/`",
+          "then": "it is the page for \"not found\" (PAGE-06)",
+          "source": "docs/spec/pages/journeys-and-pages.md#for-platform-administrators"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#second-factor",
+        "docs/spec/customers/signing-in.md#pages",
+        "docs/spec/pages/journeys-and-pages.md#for-platform-administrators",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-329",
+      "title": "Opening support, ending it, and reading what it looked at",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-313",
+        "F-322"
+      ],
+      "user_story": "As an administrator, I want to open and end your access on one page, so that I always know who can see our data.",
+      "acceptance": [
+        {
+          "given": "no access is open",
+          "when": "an administrator opens one",
+          "then": "3 days are proposed, 1 to 7 can be chosen, and it asks what it is about (ACC-13)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "an open access",
+          "when": "any member opens any page",
+          "then": "a strip says until when support can see the organisation; an administrator can end it there (ACC-13)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "support has looked at a building",
+          "when": "an administrator reads the list",
+          "then": "it names person, moment and the building's address (ACC-17)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "no access was ever opened",
+          "when": "the page is opened",
+          "then": "it says that nobody of us sees the organisation, and doesn't claim that nobody ever could",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a phone of 360 px",
+          "when": "an administrator ends the access",
+          "then": "it has ended",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/design/screens/organisation/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-330",
+      "title": "Our list of accesses, and a visit one can't mistake for one's own",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-313",
+        "F-328"
+      ],
+      "user_story": "As a platform administrator, I want to see whom I may help today, so that I find their building without asking them for a password.",
+      "acceptance": [
+        {
+          "given": "two organisations, one with an open access",
+          "when": "the list of accesses is opened",
+          "then": "it has that one, with what it is about and its end, and says that we see nothing without an access",
+          "source": "docs/spec/pages/journeys-and-pages.md#for-platform-administrators"
+        },
+        {
+          "given": "a visit",
+          "when": "one goes through periods, files and buildings",
+          "then": "a strip on every page names the organisation and that one looks as support, and nothing offers to change something (ACC-15, ACC-16)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a visit",
+          "when": "the access is ended meanwhile and the next page opened",
+          "then": "it says that the access has ended, and leads to the list (ACC-18, FLOW-01)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "no organisation has opened access",
+          "when": "the list is opened",
+          "then": "it says that nobody needs us, not \"nothing found\" (PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a keeper opens the product",
+          "when": "what their browser loads is listed",
+          "then": "nothing of platform administration is among it",
+          "source": "docs/spec/system/frontend.md#weight"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/customers/access.md#must-never-happen",
+        "docs/spec/pages/journeys-and-pages.md#for-platform-administrators",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/system/frontend.md#weight",
+        "docs/design/screens/platform/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-331",
+      "title": "Asking for the role on the page, and refusing from the mail",
+      "milestone": "M3",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-316",
+        "F-320",
+        "F-322"
+      ],
+      "user_story": "As an administrator, I want to refuse a request from my phone, so that my holiday doesn't cost me my role.",
+      "acceptance": [
+        {
+          "given": "a keeper whose administrator doesn't answer",
+          "when": "they ask on the page of the members",
+          "then": "the question says that three mails go out and on which day the role is theirs; afterwards the request stands there with this day and can be withdrawn (ADMIN-02, ADMIN-06)",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "a running request",
+          "when": "an administrator opens any tab of the organisation, and the page of the members",
+          "then": "who asks and the day stand there, with refusing and giving the role now (ADMIN-04)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        },
+        {
+          "given": "the mail on a phone of 360 px, without being signed in",
+          "when": "its link is opened",
+          "then": "the page says who asks, for which organisation, what happens without an answer, and has one button (ADMIN-04)",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "the role was given already",
+          "when": "the link of the third mail is opened",
+          "then": "the page says so and leads to where the role can be taken away again (FLOW-05)",
+          "source": "docs/spec/pages/journeys-and-pages.md#must-never-happen"
+        },
+        {
+          "given": "a new administrator by silence",
+          "when": "they open the page of the members",
+          "then": "it reminds them that the former administrators still have their role (ADMIN-05)",
+          "source": "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#members-ask-for-the-role",
+        "docs/spec/customers/new-administrator.md#pages",
+        "docs/spec/customers/new-administrator.md#good-when",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/design/screens/organisation/README.md",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-332",
+      "title": "A browser lets a colleague in, and out again",
+      "milestone": "M3",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-307",
+        "F-317",
+        "F-321",
+        "F-322",
+        "F-323",
+        "F-326"
+      ],
+      "user_story": "As an owner, I want the life of a membership tried before each merge, so that nobody who has left ever sees a company's data again.",
+      "acceptance": [
+        {
+          "given": "the organisation of the sample",
+          "when": "a colleague is invited, comes from the letter with a new address, and uploads `history.csv`; and once with a known address",
+          "then": "the file is read, and the history names them for it",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same colleague with a half-typed day",
+          "when": "they are removed, and save",
+          "then": "it is refused, and their next click shows nothing of the organisation",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "a half-typed day",
+          "when": "the connection is cut, the session ended, the server made to fail, and a new version released, one after the other",
+          "then": "after each the values are still there, and then the day is saved once",
+          "source": "docs/spec/pages/working-pages.md#good-when"
+        },
+        {
+          "given": "the way was gone",
+          "when": "the pictures of each new page are made",
+          "then": "they show it at 1280 px, in the owner's window and, for what is done on a phone, at 360 px, in both themes",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [
+        "letting in and out"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/customers/access.md#good-when",
+        "docs/spec/pages/working-pages.md#good-when",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-333",
+      "title": "A browser gets a company a new administrator, and watches support",
+      "milestone": "M3",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-314",
+        "F-329",
+        "F-330",
+        "F-331"
+      ],
+      "user_story": "As an owner, I want the two ways around a missing administrator tried before each merge, so that neither a silent one nor our support surprises a customer.",
+      "acceptance": [
+        {
+          "given": "the only administrator doesn't answer",
+          "when": "the clock goes over days 1, 7, 13 and 15",
+          "then": "the keeper is administrator and invites a colleague",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same",
+          "when": "the administrator refuses from the second mail, without signing in",
+          "then": "day 15 passes and the keeper is still a keeper",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "an access for support",
+          "when": "support opens October and a file, and the access is ended in mid-visit",
+          "then": "the next click is refused, and the list names exactly these two",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "every mail of both journeys",
+          "when": "its link is opened",
+          "then": "what the mail asks for can be done on that page (FLOW-05)",
+          "source": "docs/spec/pages/journeys-and-pages.md#must-never-happen"
+        }
+      ],
+      "covers": [
+        "a new administrator",
+        "support"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/customers/new-administrator.md#good-when",
+        "docs/spec/customers/access.md#good-when",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
     }
   ],
-  "left_out": []
+  "left_out": [
+    {
+      "what": "docs/spec/customers/access.md#handing-over-a-building",
+      "why": "Built last, and after an ADR, as the heading itself says: ADR-0007 has no way yet for two organisations to read one building. /architect decides it, then /backlog cuts it."
+    }
+  ]
 }
