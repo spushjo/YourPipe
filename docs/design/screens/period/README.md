@@ -8,6 +8,8 @@ What stands on them is specified in [A period](../../../spec/journal/month.md#pa
 | --- | --- |
 | October 2026, can be closed, two days estimated | [computer](period.png), [phone](period-phone.png), [computer, dark](period-dark.png), [phone, dark](period-phone-dark.png) |
 | Closing it | [computer](period-close.png), [computer, dark](period-close-dark.png) |
+| Closing November, with the line for October | [computer](period-close-november.png), [phone](period-close-november-phone.png) |
+| The question before closing: it works, a figure has changed meanwhile, refused | [works](period-close-working.png), [changed](period-close-changed.png), [refused](period-close-refused.png) |
 | Closed, its journal ready | [computer](period-closed.png), [phone](period-closed-phone.png), [320 px](period-closed-320.png) |
 | Marking the journal as sent | [part](sent-dialog.png), [phone](journal-sent-phone.png) |
 | Sent, only the supplier's answer is open | [computer](period-sent.png), [phone](period-sent-phone.png) |
@@ -19,6 +21,11 @@ What stands on them is specified in [A period](../../../spec/journal/month.md#pa
 | Screen or state | Pictures |
 | --- | --- |
 | November with a day to check, a day to choose, and October's corrected journal not sent | [computer](period-blocked.png), [phone](period-blocked-phone.png), [computer, dark](period-blocked-dark.png) |
+| Still running, its last day hasn't come | [computer](period-running.png), [phone](period-running-phone.png) |
+| Only the month before keeps it open | [computer](period-earlier.png) |
+| Loading | [computer](period-loading.png), [phone](period-loading-phone.png) |
+| The days failed to load | [computer](period-error.png), [phone](period-error-phone.png) |
+| The page couldn't be brought up to date: the figures may be old | [computer](period-old.png), [phone](period-old-phone.png) |
 | Moving the end | [part](move-end.png) |
 | Readings changed after sending | [computer](period-correction.png), [phone](period-correction-phone.png), [computer, dark](period-correction-dark.png) |
 | Readings came after closing, the journal not sent yet | [computer](period-remake.png) |
@@ -34,6 +41,8 @@ What stands on them is specified in [A period](../../../spec/journal/month.md#pa
 | A check asks | [part](day-check.png) |
 | Typing a day | [part](day-entry.png) |
 | Typed, and a check asks before saving | [part](day-entry-asks.png) |
+| Typed, not sent for want of a connection | [part](day-unsent.png) |
+| Typed and refused, with the reason at the field | [part](day-refused.png) |
 | In a closed period, with what is known now | [part](day-closed.png) |
 
 ## A hard month

@@ -7,27 +7,54 @@ Read this when: you doubt a picture, or review the screens again.
 
 On 1 January 2027 the owner decided: **the pages are rebuilt after the specification, with the components we have.** They work; a new one is made only [when it is needed](components.md#when-a-new-one-is-needed). `/screens` does it and keeps this list until it is empty.
 
-[The month and a period](proposal.md) are proposed anew and wait for the owner. It is what one look found, at 14 pictures and 6 boards, and no full comparison. The 54 pictures of 30 December 2026 are older than most of the rules. On 1 January the design was changed once more, and a comparison of all files says how: the titles of nine panels of a day got the year, and nine boards lost empty height at the bottom. Both stay.
+[The month and a period](#the-month-and-a-period-rebuilt) are done. The rest of this list is what one look found, not a full comparison. The pictures of 30 December 2026 on the other pages are older than most of the rules.
 
 | Wrong | Because |
 | --- | --- |
-| The boards that move, at least `MotionMonth` and `MotionFiles`, show the pages as they were before 31 December. Four of them were redrawn that day and never put on the canvas; they lie in `project/gen/motion/` of the design. One says "Не уходите со страницы" while periods are closed | the server does that, one may leave (`PAGE-21`, `MANY-27`) |
 | [The notice](screens/frame/notices.png) "Нет соединения" has "Повторить" | it is sent again by itself (`PAGE-18`) |
 | [What support sees](screens/frame/support-view.png) has "Подписка" in its menu | only administrators see it ([who may do what](../spec/customers/access.md#who-may-do-what)) |
 | Neither the account nor the organisation has the switch for mails about work | `MSG-04` |
-| [The messages](screens/frame/messages.png) say that October changed after closing; the page behind shows it open | the two contradict each other |
+| [The first public page](screens/public-site/README.md) shows the month as it was before, with other groups and numbers | it is to show the product |
 
 Not drawn:
 
 | Where | States |
 | --- | --- |
-| [A day](behaviour.md#panel-of-a-day) | not sent for want of a connection; refused, with the reason at the field |
-| [The question before closing](behaviour.md#question-before-closing) | while it works; a figure has changed; refused; the question for November, with the line for October |
-| A period | still running; only the month before keeps it open |
 | [Dropping files](behaviour.md#dropping-files) | refused at once, because empty or too large |
-| [States of a page](../spec/system/frontend.md#the-states-of-a-page) | loading and failed for every page but the month; figures that may be old, for all |
-| The owner's window, 1100 by 530 | every page but the month and the period |
+| [States of a page](../spec/system/frontend.md#the-states-of-a-page) | loading, failed, and figures that may be old, for every page but the month and a period |
+| The owner's window, 1100 by 530 | every page but the month and a period |
 | A new organisation, `/organisations/new` | its own page; only `/start` is drawn |
+
+## The month and a period, rebuilt
+
+On 1 January 2027 both pages were thought through again from their rules. The owner approved the proposal, and it was carried to all their states: 21 boards are new, about 100 changed, among them those that show one of the two pages behind a dialog.
+
+**The month** answers: which building do I begin with, and how much is left?
+
+| What moved | Because |
+| --- | --- |
+| The seven groups and "Без периода" stand beside the rows, always in sight. Before, "Ещё 3" hid three of them at 1 100 px | `PAGE-04`, `MANY-04`, `MANY-09` |
+| Only the first row has a filled button; the others have a link | one filled button in a view |
+| The date stands below the next step; rows follow the date, then the address; "46 журналов" is a link | `MANY-08` |
+
+Not taken: tabs (they hide groups), all groups below each other (the fourth begins after 40 rows), columns as on a board (no room for heat and marks), the groups in the product's menu (it would change from page to page), seven large numbers above the rows (two rows less in the first screen).
+
+**A period** answers: is it finished, what is missing, can the figures be right? It kept its order.
+
+| What moved | Because |
+| --- | --- |
+| Symbol and unit share a line in the head of the days, which stays in sight | one reads 31 rows of 11 values |
+| The title counts the questions; they stand in the order of [the specification](../spec/journal/month.md#what-keeps-a-period-open), the first with the filled button, or none while a day is open | the next step is one |
+| "Закрыть период" is there from the start, inactive until nothing is in the way | one sees what the questions lead to |
+| The line of the estimate says from which day on the archive has the reading | one knows when to come back |
+
+Not taken: the questions beside the days (only 5 of 11 values would fit), tabs for days, totals and journal, and folding the days without a question, because both hide what is to be compared.
+
+**The first row of work ends higher** at 1 100 by 530: at 270 px instead of 324 on the month, at 267 instead of 322 with rows ticked, at 435 instead of 467 on a period that can be closed, and at 481 instead of 531 on one with questions.
+
+**Checked by script:** all boards of both pages at 1 280 px, in the owner's window and at 320 px: parts, overflow, contrast, targets, names and times; every kind of element under the pointer and pressed; what stays in sight while scrolling; the groups and the questions of a period by mouse and by key. That found that the groups on a phone didn't open by key; they do now. **Looked at:** the main states, the new ones, four phones and the dark theme. **Played in Chrome** on the owner's computer: groups, and opening a day from its question.
+
+**Not checked:** the times under "Good when" with a real keeper, Safari and Firefox, a screen reader. No reviewer has scored the pictures, because the owner wants none.
 
 ## All screens made of DTF's own parts
 
@@ -58,15 +85,13 @@ What one can see of it, all of it now as in DTF; no text and no figure has chang
 On 30 December 2026 the period, a day, what a file has done and a correction were drawn again after [the month](../spec/journal/month.md#pages): 45 boards new or rebuilt, 36 more with new figures or with the new page behind a dialog, and the boards that move. **No reviewer has scored them,** because the owner wants none.
 
 - **Figures come from the reference results by script,** none is typed. [What is made up](README.md#what-is-made-up-in-the-pictures) is listed.
-- **All 177 boards that stand still against the parts,** 1 280 and 360 px wide, the changed ones also at 1 100: only the lines that the check expects. At 320 px the old picture of [June](screens/period/period-causes.png) is 17 px too wide; it is redrawn with `hard-months`.
+- **All 177 boards that stand still against the parts,** 1 280 and 360 px wide, the changed ones also at 1 100: only the lines that the check expects.
 - **Under the pointer and pressed,** every kind of element on all 183 boards: nothing changes or vanishes without a motion.
 - **The first screen** at 1 100 by 530 px shows address, days, state, heat and the next thing to do, on all states of the period. Measured by script.
 - **Played in a window of Chromium,** and by script with less motion: opening a day, taking the value from the file, closing, the line for October, unfolding the chart. That showed that Escape no longer closed a day after its button had gone; it does now.
 - **Looked at,** each at its own size: all boards of these four pages, light, dark and on a phone.
 
 **Not checked:** the times under "Good when" with a real keeper, Google Chrome (it isn't installed on this computer), Safari and Firefox, a screen reader, and typing a day by keyboard alone, which only the built page can show.
-
-**Not drawn:** a period that is still running, the dialog that closes November, and a period whose earlier one is still open. They use the same parts.
 
 **The pictures** of these boards were taken at four times their size and scaled down, because Windows on this computer draws letters without smoothing now. The other pictures are the earlier ones. Letters may look slightly lighter.
 

@@ -5,7 +5,7 @@ What stands on them is specified in [Working pages](../../../spec/pages/working-
 | Screen or state | Pictures |
 | --- | --- |
 | The owner's window, 1100 by 530: a period | [open](low-period.png), [with something in the way](low-blocked.png), [a day opened from there, its row in view](low-day.png) |
-| The same window: the month | [computer](low-month.png) |
+| The same window: the month | [computer](low-month.png), [with rows ticked](low-month-ticked.png) |
 | No connection, and nobody knows whether the period is closed | [computer](period-checking.png), [320 px](period-checking-phone.png) |
 | How that ends, and the same for a mark on a journal | [part](period-answered.png) |
 | Signed out while something is typed | [part](session-ended.png) |

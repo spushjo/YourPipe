@@ -22,7 +22,7 @@ The days of one period as on the printed form, one row for each, with the sums b
 
 - **Use it** for the days of a period. **Not** for a list of buildings or files: there each row leads to another page, and plain links do that better.
 - **States of a row:** read; estimated; typed by hand; missing; needs somebody (check, choose, name a cause); open beside the table. More than one can be true, and each has its word. Missing has no figure, never 0 (`PAGE-02`).
-- **States of the table:** loading, shown, closed. Closed looks the same and opens the same panel, without the ways to change something.
+- **States of the table:** loading, failed with a button to load the days again, shown, closed. Closed looks the same and opens the same panel, without the ways to change something.
 
 | Key or mouse | Does |
 | --- | --- |
@@ -33,7 +33,7 @@ The days of one period as on the printed form, one row for each, with the sums b
 | Page Down, Page Up | seven days on, seven back |
 | → ← | scrolls sideways where the table is wider than its frame; the date stays in view |
 
-- The focus is always visible, and the head that stays in view never covers it.
+- The head stays below the top bar while one scrolls. The focus is always visible, and the head never covers it.
 - **A screen reader says** of a row: the day, its marks in words, the heat with its unit; and the name of the column for each further figure. The table's own name has building and month.
 
 ## Panel of a day
@@ -118,6 +118,7 @@ stateDiagram-v2
 ```
 
 - The box in the head ticks all rows of the group **as they are filtered now**, also those not loaded yet, and the bar says so: "Отмечен 31 из 31". If only some are ticked, it shows a line instead of a tick.
+- A group is chosen in the list beside the rows; the address in the browser changes with it, and it is a link that can be sent. On a phone it is a Select: Enter, Space or a tap opens it, Esc closes it.
 - What is ticked is always in sight: another group, filter or search takes the ticks away, and the bar says so before (`PAGE-04`).
 - Rows that can't be ticked have no box, and the reason is in the row.
 - `running` belongs to the server. One may leave, and finds the bar or the result on return (`PAGE-21`).

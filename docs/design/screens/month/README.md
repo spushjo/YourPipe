@@ -5,6 +5,7 @@ What stands on them is specified in [Many buildings](../../../spec/journal/many-
 | Screen or state | Pictures |
 | --- | --- |
 | Month, decisions first | [computer](month.png), [phone](month-phone.png), [computer, dark](month-dark.png), [phone, dark](month-phone-dark.png) |
+| The groups, opened on a phone | [phone](month-groups-phone.png) |
 | Waiting for readings | [computer](month-wait.png) |
 | No connection while files are sent | [part](month-sending.png) |
 | Periods ticked for closing | [computer](month-ticked.png), [computer, dark](month-ticked-dark.png) |
@@ -19,9 +20,11 @@ What stands on them is specified in [Many buildings](../../../spec/journal/many-
 | Files dragged over the page | [computer](month-drop.png) |
 | After an upload, counted in buildings | [computer](month-uploaded.png), [phone](month-uploaded-phone.png) |
 | Nothing in this group | [computer](month-empty.png) |
+| Buildings without a period this month | [computer](month-none.png) |
 | Before the first period | [computer](month-before.png) |
 | First steps without an organisation, `/start` | [computer](start.png), [phone](start-phone.png), [computer, dark](start-dark.png) |
 | The first day, with an organisation and nothing else | [computer](month-first.png) |
 | The archive is there and waits for its building | [computer](month-first-file.png), [phone](month-first-phone.png) |
-| Loading | [computer](month-loading.png) |
+| Loading | [computer](month-loading.png), [phone](month-loading-phone.png) |
+| The page couldn't be brought up to date: the figures may be old | [computer](month-old.png) |
 | Error | [computer](month-error.png) |
