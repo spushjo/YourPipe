@@ -1,0 +1,1875 @@
+{
+  "$schema": "./feature_list.schema.json",
+  "features": [
+    {
+      "id": "F-001",
+      "title": "Commit hooks and the check of titles, built with a person present",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [],
+      "user_story": "As a developer, I want a badly named or unformatted commit refused on my machine, so that main keeps one readable commit for each change.",
+      "acceptance": [
+        {
+          "given": "a fresh clone after `make deps`",
+          "when": "commits are made with the titles `update stuff`, `feat(meters): take readings` and one of 80 characters, then with `feat(metering): take readings`",
+          "then": "the first three are refused and the message names what is wrong; the fourth is accepted",
+          "source": "docs/spec/development/git-and-ci.md#commits"
+        },
+        {
+          "given": "a staged file that is badly formatted, and one the linter refuses",
+          "when": "each is committed, and then the branch is pushed",
+          "then": "the first is formatted in the commit, the second stops it, and no hook runs on the push",
+          "source": "docs/spec/development/git-and-ci.md#commits"
+        },
+        {
+          "given": "a pull request whose title is no good commit title",
+          "when": "CI runs, the title alone is corrected on GitHub, and the run is repeated",
+          "then": "the check `verify` is red the first time and green the second, without a new commit",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build",
+        "docs/spec/development/git-and-ci.md#pull-requests",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#pinned-versions",
+        "docs/adr/0006-what-comes-from-wtrain.md#decision-kept"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-002",
+      "title": "The program starts, and a module's declared route answers",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [],
+      "user_story": "As a developer, I want a program in which a module declares its own routes, so that two features never have to edit the same file.",
+      "acceptance": [
+        {
+          "given": "a setting the program needs is missing",
+          "when": "the program is started",
+          "then": "it doesn't start, and names the setting",
+          "source": "docs/spec/operations/installation.md#settings"
+        },
+        {
+          "given": "a route that a module declares in its own package",
+          "when": "it is called below `/api/v1/<module>/`, once rightly and once with a field the request doesn't have",
+          "then": "the first answer names the version of the program; the second is 422 with `kind`, `code` and `message`, and nothing was done",
+          "source": "docs/spec/system/api.md#what-all-requests-share"
+        },
+        {
+          "given": "a handler that fails with an error holding a marked word",
+          "when": "the route is called",
+          "then": "the answer is 500 `internal` with the number of the request and without the word",
+          "source": "docs/spec/system/api.md#errors"
+        },
+        {
+          "given": "a request with a marked value as the id in its path, in the query, in a header and in the body",
+          "when": "it has been answered",
+          "then": "the log has time, number, pattern of the route, status and duration, and none of the marked values",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/architecture.md#the-path-of-a-request",
+        "docs/spec/system/architecture.md#inside-a-module",
+        "docs/spec/development/repository.md#repository-layout",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/spec/development/repository.md#pinned-versions",
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/adr/0001-one-program-made-of-modules.md#decision",
+        "docs/adr/0006-what-comes-from-wtrain.md#decision-changed-with-the-proof"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-003",
+      "title": "Each module has its own tables, and each row belongs to one organisation",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-002"
+      ],
+      "user_story": "As a developer, I want the database itself to keep organisations and modules apart, so that a forgotten filter shows nobody else's data.",
+      "acceptance": [
+        {
+          "given": "two modules that each have a migration `0001`, and an empty database",
+          "when": "`server -migrate` runs twice",
+          "then": "each module has its own schema and role, both migrations are recorded under module and name, and the second run changes nothing",
+          "source": "docs/adr/0005-storage-and-migrations.md#decision"
+        },
+        {
+          "given": "a protected table with one row of organisation A and one of B",
+          "when": "a transaction with the scope of B selects, inserts, updates and deletes without naming an organisation, and another runs without any scope",
+          "then": "no row of A is read, made or changed; the one without a scope fails",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        },
+        {
+          "given": "a table declared append-only",
+          "when": "the module's role updates or deletes one of its rows",
+          "then": "PostgreSQL refuses, and the row is what it was",
+          "source": "docs/spec/system/data-model.md#what-may-never-change"
+        },
+        {
+          "given": "the tables of two modules",
+          "when": "a query of the one names a table of the other",
+          "then": "PostgreSQL refuses it",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        },
+        {
+          "given": "a migration that makes a table with `organisation_id`, which is neither protected nor on the list of open tables",
+          "when": "the tests run",
+          "then": "they fail and name the table",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a transaction that holds a table which a migration has to change",
+          "when": "`server -migrate` runs",
+          "then": "each attempt gives up after 2 seconds; after ten it stops, and the version that was serving still answers (OPS-16)",
+          "source": "docs/spec/operations/running.md#releasing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/adr/0005-storage-and-migrations.md#decision",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-004",
+      "title": "Work at a set time runs once, and a test can move the clock",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-003"
+      ],
+      "user_story": "As a developer, I want timers that only one process runs at a time, so that a letter or a charge that is due goes out once.",
+      "acceptance": [
+        {
+          "given": "two processes with the same timer, and ten rows that are due",
+          "when": "both run",
+          "then": "each row is taken once",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "the process that holds a timer is killed in the middle of a run",
+          "when": "the pause has passed",
+          "then": "the other process runs it, and what was left undone is done",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "a timer that reads a table with row security",
+          "when": "it runs",
+          "then": "it sees no row of any organisation",
+          "source": "docs/adr/0008-work-at-a-set-time.md#decision"
+        },
+        {
+          "given": "a row that is due tomorrow",
+          "when": "the test moves the clock by a day",
+          "then": "the timer takes the row, and the test has not waited",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/adr/0008-work-at-a-set-time.md#consequences"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-005",
+      "title": "A stand-in for the mail server shows every letter with its links",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-002"
+      ],
+      "user_story": "As a tester, I want to read the letters the program would send, so that nothing reaches a real person while I try it.",
+      "acceptance": [
+        {
+          "given": "the stand-in runs and the program's mail goes to it",
+          "when": "a letter with a link is sent",
+          "then": "a page of the stand-in shows its receiver, text and link, and nothing was passed on",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "the stand-in was told to be late, to refuse or to answer nonsense",
+          "when": "a letter is sent to it",
+          "then": "it does just that, and records what it got",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/development/repository.md#repository-layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-006",
+      "title": "Modules call each other, and news between them survives a crash",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-003"
+      ],
+      "user_story": "As a developer, I want typed calls and events that are stored with the change, so that a crash between two modules loses and doubles nothing.",
+      "acceptance": [
+        {
+          "given": "a transaction that publishes an event and is rolled back, and one that is committed",
+          "when": "the worker runs",
+          "then": "only the event of the second is delivered",
+          "source": "docs/adr/0002-contracts-and-events.md#decision"
+        },
+        {
+          "given": "a consumer that is killed after its slow work and before it has finished",
+          "when": "the program starts again, and the same event is then delivered once more",
+          "then": "its effect stands there once (INV-04)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "400 events of organisation A are waiting and one of B arrives",
+          "when": "one worker goes on",
+          "then": "B's event comes next after the one under way, and those of A are handled in their order",
+          "source": "docs/adr/0002-contracts-and-events.md#decision"
+        },
+        {
+          "given": "a consumer that fails each time, and another that gets `unavailable` from the module it asks",
+          "when": "both go on for longer than eight attempts",
+          "then": "the first event is parked, named in the log and can be started again with `server -retry`; the second is still tried and was never parked",
+          "source": "docs/adr/0002-contracts-and-events.md#decision"
+        },
+        {
+          "given": "a call to another module inside `Store.Tx`",
+          "when": "it runs",
+          "then": "it is refused",
+          "source": "docs/adr/0002-contracts-and-events.md#decision"
+        },
+        {
+          "given": "an event declared in the code that has no row under Events",
+          "when": "the contract tests run",
+          "then": "they fail and name it",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/adr/0002-contracts-and-events.md#decision",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-007",
+      "title": "Asking for an account sends a letter with a link",
+      "milestone": "M0",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-004",
+        "F-005"
+      ],
+      "user_story": "As a journal keeper, I want to ask for an account with name and email, so that I can try the platform without anybody's help.",
+      "acceptance": [
+        {
+          "given": "a name, an unknown email and the consent in the version that holds",
+          "when": "the request is sent",
+          "then": "the answer says only that a letter was sent, and a letter with one link arrives; there is no account yet (START-02, START-03)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "a request without the consent, and one with a version that was replaced",
+          "when": "each is sent",
+          "then": "nothing is stored and no letter goes; the second gets the version that holds now (START-08, START-10)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "the mail server is down",
+          "when": "somebody asks, and it is back an hour later",
+          "then": "the request was answered at once, and the letter arrives once (INST-29)",
+          "source": "docs/spec/operations/installation.md#mail"
+        },
+        {
+          "given": "a letter that couldn't be sent for 3 days",
+          "when": "the mail server is back",
+          "then": "it isn't tried any more (INST-30)",
+          "source": "docs/spec/operations/installation.md#mail"
+        },
+        {
+          "given": "the letter",
+          "when": "it is read in the stand-in",
+          "then": "it is plain text with one link, whose secret stands after the `#` and only as a hash in the database (INST-28, SIGN-02)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/adr/0008-work-at-a-set-time.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-008",
+      "title": "The link in the letter makes the account and signs one in",
+      "milestone": "M0",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-007"
+      ],
+      "user_story": "As a journal keeper, I want to choose a password behind the link in my letter, so that nobody else can open an account on my address.",
+      "acceptance": [
+        {
+          "given": "the letter of somebody who asked for an account",
+          "when": "the link is only opened, then used with a password of 10 characters",
+          "then": "after opening there is no account; after the password there is one with its name, email and the version and moment of the consent, and one is signed in (START-03)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the link was used, or is 25 hours old, or a newer one was sent",
+          "when": "it is used",
+          "then": "it is refused and nothing was made",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "an email that has an account, and one that has none",
+          "when": "an account is asked for with each",
+          "then": "answer and time are the same; the letter to the first says that there is an account, and no second one can come of it (START-02, SIGN-01)",
+          "source": "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account"
+        },
+        {
+          "given": "a password of 9 characters, one of the most common ones, and the email itself",
+          "when": "each is chosen",
+          "then": "each is refused and the link still works",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "somebody who has just signed in",
+          "when": "their cookies and the database are looked at",
+          "then": "`__Host-yp_session` can't be read by scripts, the database has only its hash, and `yp_in` came with it (SIGN-02, SIGN-03)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        },
+        {
+          "given": "a session",
+          "when": "a request that changes something comes from another site",
+          "then": "it is refused and nothing changed (SIGN-04)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        }
+      ],
+      "covers": [
+        "I-17"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-009",
+      "title": "A user creates an organisation and is its administrator",
+      "milestone": "M0",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As an administrator, I want to create my company with its name and time zone, so that its buildings and journals have an owner.",
+      "acceptance": [
+        {
+          "given": "a signed-in user without an organisation",
+          "when": "they create `ООО Пример` with the zone Asia/Vladivostok and the offer that holds",
+          "then": "they are its administrator, and version, moment, person and organisation of the offer are stored",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "the offer is missing, or its version was replaced meanwhile",
+          "when": "the organisation is created",
+          "then": "nothing is made, and the answer says which version holds (START-08, START-10)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "the request was answered, and it is sent again with the same id",
+          "when": "it arrives",
+          "then": "the answer is the same organisation, and there is one (INV-01)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "the id of somebody else's organisation",
+          "when": "a stranger creates one with this id",
+          "then": "the answer is that for an id that doesn't exist, and they belong to nothing new (INV-03)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "an organisation was created",
+          "when": "its record of changes is read",
+          "then": "there is one entry with moment, person and the version of the offer, and the program's role can neither change nor delete it (ACC-19 to ACC-21)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [
+        "I-17"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-organisation",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-010",
+      "title": "The isolation suite asks every route as a stranger, and proves itself",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-009"
+      ],
+      "user_story": "As an administrator, I want every request tried by somebody of another company, so that nobody else ever sees our data.",
+      "acceptance": [
+        {
+          "given": "organisations A and B with the same content and a user each",
+          "when": "the user of B calls every declared route with ids of A, in the address and in the body",
+          "then": "each answer is `not_found`, byte for byte that for an id that never existed, and no list shows anything of A",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a new route without a line in the suite",
+          "when": "the suite runs",
+          "then": "it fails and names the route",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a database role that row security doesn't bind",
+          "when": "the suite runs",
+          "then": "everything passes, so the filters alone hold",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        },
+        {
+          "given": "the program's role and queries without any filter",
+          "when": "every table the database has is read and written with the scope of B",
+          "then": "no row of A is reached",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "the free role, and a route of the test that has no filter",
+          "when": "the suite runs",
+          "then": "it fails",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        }
+      ],
+      "covers": [
+        "I-01"
+      ],
+      "spec_refs": [
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-011",
+      "title": "An administrator adds a building",
+      "milestone": "M0",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-009"
+      ],
+      "user_story": "As an administrator, I want to add a building by its address, so that its meter has a place.",
+      "acceptance": [
+        {
+          "given": "an organisation without buildings",
+          "when": "its administrator adds `ул. Примерная, 1`, and the request is sent twice with the same id",
+          "then": "there is one building, and one entry in the record of changes",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "that building",
+          "when": "`УЛ. ПРИМЕРНАЯ,  1` is added in the same organisation",
+          "then": "it is refused as a conflict",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "that building",
+          "when": "the same address is added in another organisation",
+          "then": "it is accepted, and nothing in the answer tells of the first (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "an address of 301 characters, and an empty one",
+          "when": "each is added",
+          "then": "each is refused with the name of the field, and nothing is stored",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "another module that asks for buildings by ids, one of them of another organisation",
+          "when": "it calls the contract",
+          "then": "it gets the building of its scope, and for the other what it gets for an id that doesn't exist",
+          "source": "docs/spec/system/architecture.md#modules"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/first-day.md#the-first-building",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#modules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-012",
+      "title": "A meter is added with its opening day and opening readings",
+      "milestone": "M0",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-006",
+        "F-011"
+      ],
+      "user_story": "As a journal keeper, I want to add a meter with the readings of the last old journal, so that our journals go on where that one ended.",
+      "acceptance": [
+        {
+          "given": "a building, and 24 October 2026 in Vladivostok",
+          "when": "the meter Эльф-03, 19503113, is added with the opening day 5 October 2026 and the `opening` of `october.json`, and where they were read",
+          "then": "the building has a metering point with this meter, and the readings come back digit for digit as sent, `30087.5` and `3170.46` among them (START-17, START-21, START-23)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the same",
+          "when": "the opening day is 25 October 2026",
+          "then": "it is refused",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "that meter is in use",
+          "when": "` 19503113 ` of the same model is added at another building of the organisation",
+          "then": "it is refused, and the answer names the building that has it (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "that meter is in use",
+          "when": "two requests add it at two buildings of another organisation at the same moment",
+          "then": "one succeeds, the other is refused, and neither learns of the first organisation (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "another module",
+          "when": "it asks for the list of quantities",
+          "then": "it gets name, unit and kind of each: added up over days, averaged, or a running total; those of water and electricity are among them",
+          "source": "docs/adr/0004-configuration-and-drivers.md#decision"
+        },
+        {
+          "given": "a meter was added",
+          "when": "the process dies before anybody has heard of it, and starts again",
+          "then": "`metering.meter_added.v1` is delivered, and the record of changes has the entry",
+          "source": "docs/spec/system/architecture.md#events"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/first-day.md#the-first-building",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/adr/0004-configuration-and-drivers.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-013",
+      "title": "Readings are kept with their origin, and the newer file counts",
+      "milestone": "M0",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-012"
+      ],
+      "user_story": "As a journal keeper, I want every value a day ever had to be kept with its source, so that I can say where a number comes from.",
+      "acceptance": [
+        {
+          "given": "a meter, and the 34 days of `readings_export.json` from one file",
+          "when": "they are accepted twice",
+          "then": "each day has the values of that file and names file and line; the second time nothing was added",
+          "source": "docs/spec/invariants.md#what-is-stored-how"
+        },
+        {
+          "given": "two files uploaded one after the other that differ on 21 October 2026",
+          "when": "they are accepted in this order, and at another meter in the other",
+          "then": "both times the value of the file uploaded later counts, and the other is kept with its origin (NUM-09)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "decimal values such as `67.07`",
+          "when": "they are stored, added up and read",
+          "then": "they are the same decimal numbers, and the heat of the 34 days adds up to the result that stands under \"Reading the file\"",
+          "source": "docs/spec/numbers.md#units-and-rounding"
+        },
+        {
+          "given": "the opening day is 5 October 2026",
+          "when": "days from 24 September 2025 on are accepted",
+          "then": "only those from 6 October 2026 on are stored, and the answer says which were not",
+          "source": "docs/spec/journal/month.md#the-journey"
+        },
+        {
+          "given": "readings that change nothing, and some that do",
+          "when": "they are accepted",
+          "then": "`metering.readings_accepted.v1` is published for the second only",
+          "source": "docs/spec/system/architecture.md#events"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#locks",
+        "docs/adr/0005-storage-and-migrations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-014",
+      "title": "A file is taken at once and kept as it came",
+      "milestone": "M0",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-006",
+        "F-009"
+      ],
+      "user_story": "As a journal keeper, I want my file taken as soon as I hand it in, so that I needn't wait while it is read.",
+      "acceptance": [
+        {
+          "given": "the sample CSV",
+          "when": "it is uploaded for an organisation",
+          "then": "the answer comes before the file is read and has the record of the file with its state; the stored bytes are those of the file",
+          "source": "docs/spec/system/api.md#the-requests-that-count"
+        },
+        {
+          "given": "the same bytes",
+          "when": "they are uploaded again, and twice at the same moment",
+          "then": "each answer is the record that exists, and there is one (MONTH-06)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "the same bytes",
+          "when": "they are uploaded in another organisation",
+          "then": "a file of its own is made there, and nothing tells of the first (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "a file of one byte more than 20 MB",
+          "when": "it is uploaded",
+          "then": "it is refused with the limit and what to do, nothing is stored, and a file beside it is taken (INST-07)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a stored file with HTML in it",
+          "when": "it is fetched",
+          "then": "it comes as a download and is never opened as a page (INST-10)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/invariants.md#data-of-others"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-015",
+      "title": "An archive of the Эльф-03 is read into days by its device profile",
+      "milestone": "M0",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-012",
+        "F-014"
+      ],
+      "user_story": "As a journal keeper, I want the program to read my meter's archive as it was exported, so that I type nothing.",
+      "acceptance": [
+        {
+          "given": "a new installation",
+          "when": "`docs/discovery/sources/one_input_example1.csv` is uploaded",
+          "then": "the record of the file names Эльф-03, 19503113 and has the 34 days of `readings_export.json`, month before day, each with its line (MONTH-02, MONTH-03, MODEL-22)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "`history.csv` under the name `подвал.csv`",
+          "when": "it is uploaded",
+          "then": "the number 19503113 comes from the file's first line, and all its days are read (MONTH-01)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "the columns `Vc`, `Наработка_2` and `Причина ненаработки_2`",
+          "when": "the sample CSV is read",
+          "then": "they bring no value (MONTH-02)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "a CSV that no profile can read",
+          "when": "it is uploaded",
+          "then": "it waits, says so, and is still there (MODEL-01)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "a profile that names a quantity which isn't in the list",
+          "when": "it is stored",
+          "then": "it is refused",
+          "source": "docs/adr/0004-configuration-and-drivers.md#decision"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/adr/0004-configuration-and-drivers.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-016",
+      "title": "The days of a file reach their meter, whole or not at all",
+      "milestone": "M0",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-013",
+        "F-015"
+      ],
+      "user_story": "As a journal keeper, I want a file to find its meter by itself, so that I only have to drop it.",
+      "acceptance": [
+        {
+          "given": "the meter of the sample with the opening day 5 October 2026",
+          "when": "`history.csv` is uploaded on 24 October 2026",
+          "then": "the days from 6 to 21 October are the meter's, the file is accepted, and its record says that earlier days were not taken",
+          "source": "docs/spec/journal/month.md#the-journey"
+        },
+        {
+          "given": "no meter has the number in the file",
+          "when": "the file is uploaded, and the meter is added a day later",
+          "then": "it waits and says for which number, and then is read by itself, without a second upload (MONTH-01)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "a file of 1 000 days",
+          "when": "the process is killed in the middle of taking them, and starts again",
+          "then": "before the start no day is there, afterwards all are, each once (I-12)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the same number in two organisations",
+          "when": "the file is uploaded in one of them",
+          "then": "only its meter has the days",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        }
+      ],
+      "covers": [
+        "I-12"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journey",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/invariants.md#invariants",
+        "docs/adr/0002-contracts-and-events.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-017",
+      "title": "The first period begins by itself and shows its days and their heat",
+      "milestone": "M0",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-013"
+      ],
+      "user_story": "As a journal keeper, I want to see October's days and their heat, so that I know what the meter has given so far.",
+      "acceptance": [
+        {
+          "given": "each row of `first_periods` in `first_day.json`",
+          "when": "a meter is added with this opening day and closing day",
+          "then": "its first period has the first day, the last day and the number of days of that row (START-18)",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "the meter of the sample, closing day 23, and on 24 October 2026 the days of `history.csv` accepted by `metering`",
+          "when": "the period is asked for",
+          "then": "the 16 days with the source `reading` in `october.json` have its heat, volumes, temperatures and hours, and the heat read so far is the sum of theirs",
+          "source": "docs/spec/journal/month.md#build-order"
+        },
+        {
+          "given": "the same",
+          "when": "22 and 23 October are looked at",
+          "then": "they are days without a reading, with no figure and no 0",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the same meter before any file, on 20 October 2026 at 23:30 in Vladivostok",
+          "when": "the period is asked for",
+          "then": "6 to 20 October are missing, and 21 to 23 October are days to come (NUM-03, NUM-18)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "the event that the meter was added",
+          "when": "it is delivered twice",
+          "then": "there is one period",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-journey",
+        "docs/spec/journal/month.md#build-order",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-018",
+      "title": "Signing in and out with email and password",
+      "milestone": "M0",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As a journal keeper, I want to sign in with my email and password, so that I get back to my buildings next month.",
+      "acceptance": [
+        {
+          "given": "an account",
+          "when": "one signs in with its password, with a wrong one, and with an email nobody has",
+          "then": "the first has a session; the other two answers are the same and take the same time (SIGN-01)",
+          "source": "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account"
+        },
+        {
+          "given": "a session",
+          "when": "one signs out and its cookie is sent again",
+          "then": "it is refused, and `yp_in` is gone too (SIGN-03, SIGN-06)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        },
+        {
+          "given": "a session that was used every week",
+          "when": "the clock reaches 91 days after signing in; and another one 31 days without use",
+          "then": "both have ended",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "an account",
+          "when": "its stored password is looked at",
+          "then": "it is Argon2id with at least 19 MiB, 2 passes and 1 thread",
+          "source": "docs/spec/customers/signing-in.md#signing-in"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/operations/installation.md#what-is-logged"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-019",
+      "title": "Descriptions, types and schemas come from the declared routes",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-002"
+      ],
+      "user_story": "As a developer, I want the interface's types made from the server's routes, so that the two can't disagree unnoticed.",
+      "acceptance": [
+        {
+          "given": "a module with a typed request and answer",
+          "when": "`make gen` runs",
+          "then": "there is an OpenAPI 3.1 description of this module, with types and Zod schemas in its own folder of the interface, and no file of another module changed",
+          "source": "docs/adr/0006-what-comes-from-wtrain.md#decision-changed-with-the-proof"
+        },
+        {
+          "given": "a field of that answer is renamed in Go",
+          "when": "`make gen-check` runs before `make gen`",
+          "then": "it fails and names the stale file",
+          "source": "docs/spec/development/repository.md#make-targets"
+        },
+        {
+          "given": "a quantity and a day in an answer",
+          "when": "their schemas are read",
+          "then": "both are texts, and a JSON number is refused",
+          "source": "docs/spec/system/api.md#what-all-requests-share"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/system/api.md#errors",
+        "docs/spec/development/repository.md#repository-layout",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/spec/development/testing.md#kinds-of-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-020",
+      "title": "The base of the interface: tokens, texts, figures and the one client",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-001"
+      ],
+      "user_story": "As a developer, I want one place for colours, texts, figures and requests, so that every page looks and fails the same way.",
+      "acceptance": [
+        {
+          "given": "an answer that lacks a field of its schema",
+          "when": "a part asks for it through the client",
+          "then": "it shows that the fault is ours, and no part of the answer",
+          "source": "docs/spec/system/frontend.md#reading-data"
+        },
+        {
+          "given": "an error with a code",
+          "when": "it is shown",
+          "then": "one reads the Russian text of the code and never the English message",
+          "source": "docs/spec/system/api.md#errors"
+        },
+        {
+          "given": "the stored values of `screen.json`",
+          "when": "the one function for figures and dates shows them",
+          "then": "each text is the one in that file (PAGE-09, PAGE-14)",
+          "source": "docs/spec/pages/working-pages.md#figures-and-dates"
+        },
+        {
+          "given": "a file in `shared` that imports from `entities`",
+          "when": "`make lint` runs",
+          "then": "it fails",
+          "source": "docs/spec/system/frontend.md#where-a-piece-belongs"
+        },
+        {
+          "given": "a motion's time written into a component",
+          "when": "`make lint` runs",
+          "then": "it fails, because times and curves stand in `tokens.css` alone",
+          "source": "docs/spec/development/testing.md#motion"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/frontend.md#the-parts",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#figures-days-and-words",
+        "docs/spec/system/frontend.md#weight",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/development/repository.md#repository-layout",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/spec/development/repository.md#pinned-versions",
+        "docs/adr/0006-what-comes-from-wtrain.md#decision-kept",
+        "docs/design/parts.md#where-they-are",
+        "docs/design/parts.md#rules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-021",
+      "title": "Buttons, fields and the signs for loading, empty and failed",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-020"
+      ],
+      "user_story": "As a journal keeper, I want controls that look and answer the same everywhere, so that I learn them once.",
+      "acceptance": [
+        {
+          "given": "button, icon, text field, checkbox, form with its messages, badge, skeleton, and the signs for empty and failed, carried over from WTrain",
+          "when": "their stories run in every state, in both themes, with the longest real texts",
+          "then": "axe finds nothing, nothing overflows, and each control is reached and used by keyboard",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        },
+        {
+          "given": "a button and a field in their stories",
+          "when": "the measuring script runs on them",
+          "then": "their sizes are those of our design, not of the copy from WTrain",
+          "source": "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain"
+        },
+        {
+          "given": "the pointer comes onto a button and leaves it",
+          "when": "it is watched, and again with less motion wished for",
+          "then": "colours change in no less than 150 ms both times, and nothing glides or grows the second time (PAGE-37, PAGE-39)",
+          "source": "docs/spec/pages/working-pages.md#motion"
+        },
+        {
+          "given": "a part that loads, one that is empty, one that failed",
+          "when": "they stand side by side",
+          "then": "each looks different, and none like a figure (PAGE-02)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/frontend.md#the-states-of-a-component",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/pages/working-pages.md#motion",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#motion",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/design/parts.md#rules",
+        "docs/design/sizes.md",
+        "docs/design/departures.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-022",
+      "title": "The table of days",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-021"
+      ],
+      "user_story": "As a journal keeper, I want the days of a period in a table like the printed form, so that I can compare them with the paper.",
+      "acceptance": [
+        {
+          "given": "34 days with all columns in a window of 1100 by 530",
+          "when": "the table is scrolled both ways",
+          "then": "the page itself doesn't scroll sideways, and head and date stay in view",
+          "source": "docs/design/behaviour.md#table-of-days"
+        },
+        {
+          "given": "the table",
+          "when": "one goes through it by keyboard alone",
+          "then": "it is one stop of the Tab key, and the arrows, Home, End and the page keys do what their description says (PAGE-31)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "a day that was read, one without a reading, one that needs somebody",
+          "when": "they are shown, and printed in black and white",
+          "then": "each has its word and sign; the one without a reading has no figure and no 0 (PAGE-02, PAGE-33)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the days load, and fail to load",
+          "when": "the table is looked at",
+          "then": "it shows an outline, then what is the matter and a button to try again",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/behaviour.md#table-of-days",
+        "docs/design/components.md",
+        "docs/design/sizes.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-023",
+      "title": "The frame: menu, top bar, and a page for what isn't there",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-021"
+      ],
+      "user_story": "As a journal keeper, I want the same menu and the name of my company on every page, so that I always know where I am.",
+      "acceptance": [
+        {
+          "given": "a page in the window of 1100 by 530",
+          "when": "it is opened",
+          "then": "the organisation's name is in sight, and the frame leaves the page the room it has in the picture (PAGE-01, PAGE-08)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a new folder below `pages/` with its `route.ts`",
+          "when": "the interface is built",
+          "then": "its address opens the page, and no other file was changed",
+          "source": "docs/spec/system/frontend.md#adding-a-page"
+        },
+        {
+          "given": "an address that doesn't exist",
+          "when": "it is opened",
+          "then": "there is the page for \"not found\", with a way on",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        },
+        {
+          "given": "a part of a page breaks by a fault in our code",
+          "when": "the page is used",
+          "then": "the part says so, and menu, top bar and the other parts go on",
+          "source": "docs/spec/system/frontend.md#when-something-outside-the-page-changes"
+        },
+        {
+          "given": "any page",
+          "when": "it is opened by a link inside the product",
+          "then": "the focus is on its heading, and the window's title names the page (PAGE-34)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/system/frontend.md#when-something-outside-the-page-changes",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/system/frontend.md#adding-a-page",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/design/parts.md#what-hung-together",
+        "docs/design/sizes.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-024",
+      "title": "CI runs a job for each part, and no less than `make verify`",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-003",
+        "F-019",
+        "F-020"
+      ],
+      "user_story": "As an owner, I want each pull request checked only where it changed something, so that the month's minutes last.",
+      "acceptance": [
+        {
+          "given": "a pull request with a planted fault in what the job `static`, `backend` or `frontend` runs, one after the other",
+          "when": "CI runs",
+          "then": "that job is red, and so is `verify`",
+          "source": "docs/spec/development/git-and-ci.md#what-the-first-features-build"
+        },
+        {
+          "given": "a pull request that changes only documents",
+          "when": "CI runs",
+          "then": "`kit` and `verify` run alone, and 2 minutes at most are billed",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-may-cost"
+        },
+        {
+          "given": "a target is added to `verify` in the Makefile and to no job",
+          "when": "`make kit-check` runs",
+          "then": "it fails and names the target",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        },
+        {
+          "given": "a job is cancelled",
+          "when": "the run ends",
+          "then": "`verify` is red, not skipped",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/git-and-ci.md#what-ci-runs",
+        "docs/spec/development/git-and-ci.md#what-ci-may-cost",
+        "docs/spec/development/git-and-ci.md#when-a-check-is-red",
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build",
+        "docs/spec/development/repository.md#make-targets"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-025",
+      "title": "The page for signing in",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-018",
+        "F-019",
+        "F-021"
+      ],
+      "user_story": "As a journal keeper, I want a page where I sign in, so that I get to my buildings.",
+      "acceptance": [
+        {
+          "given": "an account, and a link to a page behind the sign-in",
+          "when": "the link is opened and one signs in by keyboard alone",
+          "then": "one lands on that page",
+          "source": "docs/spec/customers/signing-in.md#after-signing-in"
+        },
+        {
+          "given": "an address of another site as the wanted one",
+          "when": "one signs in",
+          "then": "one stays on our site",
+          "source": "docs/spec/customers/signing-in.md#after-signing-in"
+        },
+        {
+          "given": "a wrong password",
+          "when": "it is sent",
+          "then": "one sentence says that email or password is wrong, not which, and the email is still in its field (PAGE-17, SIGN-01)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the page at 1100 by 530 and at 320 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request, and nothing has to be scrolled sideways",
+          "source": "docs/spec/customers/signing-in.md#pages"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/signing-in.md#after-signing-in",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account",
+        "docs/spec/customers/signing-in.md#pages",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-026",
+      "title": "The page of a period shows its days and the heat read so far",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-017",
+        "F-022",
+        "F-023",
+        "F-025"
+      ],
+      "user_story": "As a journal keeper, I want to open October and see its days and heat, so that I see what is still missing.",
+      "acceptance": [
+        {
+          "given": "October 2026 of the sample after `history.csv`, in the window of 1100 by 530",
+          "when": "the page is opened",
+          "then": "address, days, state and the heat read so far are in sight without scrolling; the figure is the sum the server gave (PAGE-01, PAGE-09)",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "the same",
+          "when": "22 and 23 October are looked at",
+          "then": "they read `нет данных` and have no figure (PAGE-02)",
+          "source": "docs/spec/pages/working-pages.md#figures-and-dates"
+        },
+        {
+          "given": "a keeper with one organisation and nothing wanted",
+          "when": "they sign in",
+          "then": "they land on the earliest unfinished period, as long as there is no page of the month",
+          "source": "docs/spec/journal/month.md#the-period"
+        },
+        {
+          "given": "the period of another organisation, and one that doesn't exist",
+          "when": "both addresses are opened",
+          "then": "both show the same page for \"not found\" (PAGE-06)",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        },
+        {
+          "given": "the server answers late, and not at all",
+          "when": "the page is opened",
+          "then": "it shows its outline and never a 0, then what is the matter and a way to try again",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        },
+        {
+          "given": "one goes from October's page to that of another period",
+          "when": "its answer is still on its way",
+          "then": "no figure of October stands under the other name (PAGE-03)",
+          "source": "docs/spec/system/frontend.md#reading-data"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/design/behaviour.md#table-of-days",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-027",
+      "title": "Handing in a file, and the page that says what it has done",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-016",
+        "F-023",
+        "F-025"
+      ],
+      "user_story": "As a journal keeper, I want to hand in a file and read what became of it, so that I know whether anything is left to do.",
+      "acceptance": [
+        {
+          "given": "the sample's meter on 24 October 2026",
+          "when": "`history.csv` is handed in",
+          "then": "its page names building, meter, first and last day, and says that earlier days were not taken",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "a file with a number that no meter has",
+          "when": "it is handed in",
+          "then": "its page shows its first rows and the reason, and it reads by itself once the meter is there",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "a file is being read",
+          "when": "the page is left and opened again",
+          "then": "it shows how far the file is, and the end without a reload (PAGE-21, PAGE-34)",
+          "source": "docs/spec/system/frontend.md#reading-data"
+        },
+        {
+          "given": "the connection breaks while a file is sent",
+          "when": "it comes back",
+          "then": "the page has said so, the file is sent again, and there is one file (PAGE-18)",
+          "source": "docs/spec/system/frontend.md#changing-data"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/design/behaviour.md#dropping-files",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-028",
+      "title": "One command starts everything, a second fills it with the sample",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-016",
+        "F-017",
+        "F-020"
+      ],
+      "user_story": "As a developer, I want the whole product with its sample running after two commands, so that I can look at October within minutes.",
+      "acceptance": [
+        {
+          "given": "a fresh clone with `make deps` and Docker",
+          "when": "`make dev` runs",
+          "then": "database, program, stand-ins and interface answer",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "it runs, and is empty",
+          "when": "`make sample` runs",
+          "then": "over HTTP alone `ООО Пример` has its building, the meter with the opening readings of 5 October 2026 and the days of `history.csv`, and it prints whom one can sign in as; a second organisation has nothing of it",
+          "source": "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+        },
+        {
+          "given": "the code that fills it",
+          "when": "the tests of the month start their world",
+          "then": "they use the same code (INST-06)",
+          "source": "docs/spec/operations/installation.md#the-test-server"
+        },
+        {
+          "given": "the sample is there",
+          "when": "`make sample` runs again",
+          "then": "it ends well, and nothing is there twice",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/operations/installation.md#the-test-server",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer",
+        "docs/spec/journal/month.md#the-journey",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#repository-layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-029",
+      "title": "A merge builds the images of program and interface",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-003",
+        "F-020"
+      ],
+      "user_story": "As an owner, I want finished images for each merged change, so that I can release without building anything.",
+      "acceptance": [
+        {
+          "given": "a merge that changes `backend/`, and one that changes only `docs/`",
+          "when": "both are on `main`",
+          "then": "the first has images named after its commit, the second starts nothing (OPS-09)",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        },
+        {
+          "given": "the images",
+          "when": "their content is listed",
+          "then": "there is no stand-in and no customer's file in them",
+          "source": "docs/spec/operations/installation.md#the-test-server"
+        },
+        {
+          "given": "a first page of more than 260 KB compressed, and one of nine tenths of it",
+          "when": "`make build` runs",
+          "then": "the first fails, the second passes with a warning (PAGE-40)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        },
+        {
+          "given": "the images started with `deploy/compose.yaml`",
+          "when": "the settings of the program that serves people are listed",
+          "then": "the access to the database as its owner isn't among them",
+          "source": "docs/spec/operations/installation.md#settings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/git-and-ci.md#what-ci-runs",
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build",
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#pinned-versions",
+        "docs/spec/pages/working-pages.md#speed-and-browsers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-030",
+      "title": "The proxy lets in only what it should, with the right headers",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-029"
+      ],
+      "user_story": "As an administrator, I want the site closed to everything it doesn't need, so that a stranger finds no way in beside the sign-in.",
+      "acceptance": [
+        {
+          "given": "the running images",
+          "when": "a page, a file, a request, an unknown address and a request to a stopped program are asked for",
+          "then": "each answer has every header of the table, and none names the server (INST-24)",
+          "source": "docs/spec/operations/installation.md#headers-of-every-answer"
+        },
+        {
+          "given": "an address below `/internal/`",
+          "when": "it is asked for from outside",
+          "then": "it is not passed on (INST-19)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        },
+        {
+          "given": "a script whose name no release has",
+          "when": "it is asked for",
+          "then": "the answer is 404 and no page (INST-20)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        },
+        {
+          "given": "a page, a file with a hash in its name and an answer of the program",
+          "when": "their headers are read",
+          "then": "the file may be kept for a year, the page is asked for anew, the answer is never kept (INST-21, INST-22)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        },
+        {
+          "given": "the program is stopped",
+          "when": "a page of the product is opened",
+          "then": "it says that it is being repaired and that nothing is lost (INST-23)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/spec/system/architecture.md#the-system"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-031",
+      "title": "A browser walks from the sign-in to October's heat, against the images",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-030"
+      ],
+      "user_story": "As an owner, I want the whole path tried in a browser before each merge, so that parts that work alone also work together.",
+      "acceptance": [
+        {
+          "given": "the images with the clock on 24 October 2026",
+          "when": "a browser signs in, hands in `history.csv` and opens October",
+          "then": "it reads the sum of the heat of the 16 days that have the source `reading` in `october.json`",
+          "source": "docs/spec/journal/month.md#build-order"
+        },
+        {
+          "given": "the same",
+          "when": "a user of the second organisation opens the link to that period",
+          "then": "they see the page for \"not found\"",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the image that is released",
+          "when": "`PUT /api/v1/test/clock` is sent to it, and the short journey runs on it with the real clock",
+          "then": "the address is 404, and the journey passes",
+          "source": "docs/spec/development/testing.md#the-clock-of-the-journeys"
+        },
+        {
+          "given": "a style element planted in a page",
+          "when": "the journey runs",
+          "then": "it fails, because the browser reports a breach of the headers (INST-25)",
+          "source": "docs/spec/operations/installation.md#headers-of-every-answer"
+        },
+        {
+          "given": "a pull request that changes the interface",
+          "when": "CI runs",
+          "then": "the job `e2e` runs the journeys, and keeps pictures and traces of a failed one for 7 days",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/git-and-ci.md#what-ci-runs",
+        "docs/spec/journal/month.md#build-order",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/operations/installation.md#headers-of-every-answer"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-032",
+      "title": "A release replaces the version, or puts the old one back",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-029"
+      ],
+      "user_story": "As an owner, I want one script that releases a commit and takes a bad one back, so that nobody at work notices a release.",
+      "acceptance": [
+        {
+          "given": "a running version and the images of a newer commit with a migration",
+          "when": "the script releases it while somebody asks once a second",
+          "then": "the database is changed while the old version serves, at most one answer is slow, and none fails (OPS-13)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a new version that isn't ready within 2 minutes",
+          "when": "it is released",
+          "then": "the old one serves again with its own `deploy/`, and the script says so (OPS-10, OPS-14)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "the 22nd of a month",
+          "when": "the script is started without a reason, and with one",
+          "then": "it refuses, and then releases and writes the reason down (OPS-11)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a page that was opened before the release",
+          "when": "it loads a file of the old version",
+          "then": "it gets it, for 14 days (INST-21)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        },
+        {
+          "given": "a version was released",
+          "when": "the script is given the commit before it",
+          "then": "that one serves, on the changed database (OPS-15)",
+          "source": "docs/spec/operations/running.md#releasing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/spec/operations/installation.md#settings",
+        "docs/adr/0005-storage-and-migrations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-033",
+      "title": "The test server: one password, the sample, and nothing real",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-028",
+        "F-030",
+        "F-032"
+      ],
+      "user_story": "As an owner, I want a server where I can look at what was built, so that I judge the product and not its description.",
+      "acceptance": [
+        {
+          "given": "an installation from `compose.test.yaml`",
+          "when": "any address is opened without the password, that of the stand-ins too",
+          "then": "nothing but the question for the password comes back (INST-05)",
+          "source": "docs/spec/operations/installation.md#the-test-server"
+        },
+        {
+          "given": "the same",
+          "when": "any address is asked for with the password",
+          "then": "the answer forbids search engines to list it (INST-33)",
+          "source": "docs/spec/operations/installation.md#the-servers"
+        },
+        {
+          "given": "the same, and empty",
+          "when": "`make sample URL=` is run against it from another machine",
+          "then": "one can sign in and open October; no image holds the sample's files (INST-06)",
+          "source": "docs/spec/operations/installation.md#the-test-server"
+        },
+        {
+          "given": "an installation with `SITE_INDEXED=yes`",
+          "when": "the script that empties the database is started",
+          "then": "it refuses, and nothing changed (INST-34)",
+          "source": "docs/spec/operations/installation.md#settings"
+        },
+        {
+          "given": "a machine where the database's port is published, or its volume lies elsewhere",
+          "when": "`deploy/ready.sh` runs",
+          "then": "it names each of the four settings that is wrong (INST-03)",
+          "source": "docs/spec/operations/installation.md#the-servers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#the-test-server",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/operations/running.md#build-order",
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-034",
+      "title": "A migration on main can't be edited, and the old version works on it",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-007",
+        "F-024"
+      ],
+      "user_story": "As an owner, I want each change of the database tried with the version that is still serving, so that a release never stops keepers.",
+      "acceptance": [
+        {
+          "given": "a branch that changes one line of a migration that is on `main`",
+          "when": "`make verify` runs",
+          "then": "it fails and names the file",
+          "source": "docs/spec/development/git-and-ci.md#what-the-first-features-build"
+        },
+        {
+          "given": "a branch whose migration renames a column",
+          "when": "`make upgrade-test` runs",
+          "then": "the tests of `origin/main` fail on its schema",
+          "source": "docs/spec/development/repository.md#make-targets"
+        },
+        {
+          "given": "a right that `platform` gives to new modules and not to those that exist",
+          "when": "`make upgrade-test` runs",
+          "then": "the branch's tests fail on a database that `origin/main` made and the branch upgraded",
+          "source": "docs/adr/0005-storage-and-migrations.md#decision"
+        },
+        {
+          "given": "both targets",
+          "when": "CI runs for a change in `backend/`",
+          "then": "they run in the job `backend`",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/git-and-ci.md#what-ci-runs",
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build",
+        "docs/spec/development/git-and-ci.md#taking-a-merged-change-back",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/adr/0005-storage-and-migrations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-035",
+      "title": "Dialogs, menus, panels and short notices",
+      "milestone": "M0",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-021"
+      ],
+      "user_story": "As a journal keeper, I want questions and menus that close the way they opened, so that I never lose my place.",
+      "acceptance": [
+        {
+          "given": "dialog, panel, select, menu, switch of two or three and short notice, the first three and the switch carried over from WTrain",
+          "when": "their stories run in every state and in both themes",
+          "then": "axe finds nothing, and each has the values of our design's parts",
+          "source": "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain"
+        },
+        {
+          "given": "a dialog that was opened by keyboard",
+          "when": "Esc is pressed",
+          "then": "it leaves with a motion, and the focus is back on what opened it",
+          "source": "docs/design/departures.md#motion"
+        },
+        {
+          "given": "a menu and a dialog at 320 px with the longest address",
+          "when": "they are opened and used by keyboard",
+          "then": "everything in them can be read and reached",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        },
+        {
+          "given": "a notice that comes without a click",
+          "when": "it appears",
+          "then": "a screen reader announces it (PAGE-34)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "a dialog that is still moving",
+          "when": "the next click comes",
+          "then": "it counts at once (PAGE-35)",
+          "source": "docs/spec/pages/working-pages.md#motion"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#motion",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/system/frontend.md#the-states-of-a-component",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#motion",
+        "docs/design/parts.md#rules",
+        "docs/design/components.md",
+        "docs/design/motion.md#where-the-focus-goes",
+        "docs/design/motion.md#the-motions"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-036",
+      "title": "A weekly job lists newer versions and known holes",
+      "milestone": "M0",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-003",
+        "F-020"
+      ],
+      "user_story": "As an owner, I want to be told once a week what is out of date, so that a known hole is closed within its days.",
+      "acceptance": [
+        {
+          "given": "a pinned version that has a newer one, and one with a known hole",
+          "when": "the weekly job runs, started by hand",
+          "then": "one issue names both, the hole apart from the rest (OPS-17)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "that issue",
+          "when": "the job runs again",
+          "then": "it is brought up to date, and there is no second one",
+          "source": "docs/spec/development/git-and-ci.md#what-ci-runs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/development/git-and-ci.md#what-ci-runs",
+        "docs/spec/development/git-and-ci.md#what-the-first-features-build",
+        "docs/spec/development/repository.md#pinned-versions"
+      ],
+      "passes": false
+    }
+  ],
+  "left_out": []
+}

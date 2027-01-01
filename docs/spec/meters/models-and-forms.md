@@ -63,6 +63,7 @@ The content decides what a file is, not its name. **What is taken must be the st
 - `MODEL-12` Exchanged volumes set off a check on [14 of 338 days](../numbers.md#checks) only. So the administrator must confirm the titles of supply and return one by one, against a report of the device.
 - `MODEL-13` **A published version must never change.** The next one replaces it for new files. What was read stays and names the version that read it. If the old one was wrong, we see how many organisations used it, without names, and their keepers read their files again.
 - `MODEL-14` A withdrawn version must not bring back the one before: files wait.
+- `MODEL-22` **The profiles of the Эльф-03 and the ТВ-7 (D-21) and both forms (D-12) come with the program**, as data like any other, so a new installation has them from its first start. A release must never replace a version that a person published (our choice).
 
 ### Which profile and which meter
 
