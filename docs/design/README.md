@@ -16,6 +16,7 @@ What a page has to achieve is in the [specification](../spec/README.md#what-the-
 | You want to | Read |
 | --- | --- |
 | build or change a page | its [pictures](#pictures), [DTF's parts, taken apart](parts.md) and [their sizes](sizes.md) |
+| know how a difficult component reacts: its states, each key, what a screen reader says | [How the difficult components behave](behaviour.md) |
 | use or make a component DTF doesn't have | [New components](components.md) |
 | know whether a difference from DTF is meant | [Where we leave DTF](departures.md) |
 | see how something moves | [Motion to play](motion.md) |

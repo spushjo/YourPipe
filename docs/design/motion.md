@@ -54,7 +54,7 @@ At once change only reported numbers, which `highlight` then lights, the theme, 
 
 ## Where the focus goes
 
-Into the panel when a day opens, and back to its row when it closes. What one pressed may be gone by then: after "Взять из файла" its button is, and Escape still has to close the day.
+Into the panel when a day opens, and back to its row when it closes; the rest is in [Panel of a day](behaviour.md#panel-of-a-day). What one pressed may be gone by then: after "Взять из файла" its button is, and Escape still has to close the day.
 
 ## Measured
 

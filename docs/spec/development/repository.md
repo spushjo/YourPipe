@@ -16,7 +16,7 @@ Read this when: you create a file, add a target, or change how the platform is b
 | `backend/internal/modules/<name>/` | the modules |
 | `backend/api/<module>.json` | generated OpenAPI 3.1 description |
 | `backend/tests/<module>/` | black-box tests of a module over HTTP; `backend/tests/world/` starts the program for them |
-| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [Working pages](../pages/working-pages.md) says what holds on every page |
+| `frontend/src/` | the interface, in the layers of Feature-Sliced Design; [How the frontend is built](../system/frontend.md) says what belongs where, [Working pages](../pages/working-pages.md) what holds on every page |
 | `frontend/src/site/` | the [public pages](../pages/public-site.md#addresses), a second entry beside the app that imports only `shared`; `frontend/build/site.ts` makes the files |
 | `frontend/src/shared/api/generated/<module>/` | generated types and Zod schemas |
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |

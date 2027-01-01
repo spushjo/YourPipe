@@ -26,6 +26,8 @@ A target's home is the heading it links to: the reason and the conditions stand 
 | An uploaded file | 20 MB, 400 000 rows, read within 60 s | [Files from outside](../operations/installation.md#files-from-outside) | a test at each limit |
 | A request, an upload, one question to the database | 30 s, 5 min, 10 s | [Limits](../operations/installation.md#limits) | a test at each limit |
 
+From nine tenths of a limit for a page on, the build warns, so that the one who meets the limit isn't the one who pays for all before ([rule](../pages/working-pages.md#speed-and-browsers)).
+
 ## Being there
 
 | What | Target | Home | Measured by |

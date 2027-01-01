@@ -10,7 +10,7 @@ Status: settled
 
 **Whose job.** The journal keeper's, in the last days of a month. We picture them at a desk, with Excel or a paper beside the browser, and [called away in the middle](../../research/working-pages.md#coming-back-after-an-interruption). They want to see at once what is still missing, trust every figure, and lose nothing they typed.
 
-What a page is for stands in its area, how it looks in [the design](../../design/README.md).
+What a page is for stands in its area, all of them with their addresses in [Journeys and pages](journeys-and-pages.md#all-pages-behind-the-sign-in), how they look in [the design](../../design/README.md).
 
 ## Out of scope
 
@@ -38,7 +38,7 @@ What a page is for stands in its area, how it looks in [the design](../../design
 
 An address names the organisation, the thing, and what is open in it: the day, the tab, the filter. So a link shows a colleague the same, "back" leads to where one was, and two windows can show two organisations. Links stand in mails that people open weeks later: an address once released goes on working (our choice).
 
-The [proxy](../operations/installation.md#what-the-proxy-answers) opens the product for these, and a public page or "not found" for others: `/start`, `/sign-in`, `/sign-up`, `/forgotten-password`, `/link`, `/account`, `/messages`, `/subscription`, and everything below `/subscription/`, `/organisations/`, `/o/` and `/admin/`.
+The [proxy](../operations/installation.md#what-the-proxy-answers) opens the product for these, and a public page or "not found" for others: `/start`, `/sign-in`, `/sign-up`, `/forgotten-password`, `/link`, `/account`, `/messages`, `/subscription`, and everything below `/subscription/`, `/organisations/`, `/o/` and `/admin/`. Each page with its own is in [the table of pages](journeys-and-pages.md#all-pages-behind-the-sign-in).
 
 ## Figures and dates
 
@@ -127,7 +127,7 @@ To the user as "вы", in Russian, in short sentences without exclamation marks.
 WCAG 2.2, level AA, in both themes. What a builder misses easily:
 
 - `PAGE-30` **A day must be typeable without the mouse**, eyes on the paper: Enter goes on to the next field, as in Excel, and never saves half a day. After saving, the next day that needs something is one key away.
-- `PAGE-31` **The table of days must be one stop of the Tab key**; [the arrows move inside it](../../research/working-pages.md#keyboard). When a day is closed, the focus is back on its row, and the head that stays in view never covers it.
+- `PAGE-31` **The table of days must be one stop of the Tab key**; [the arrows move inside it](../../research/working-pages.md#keyboard), and each key does what [its description](../../design/behaviour.md#table-of-days) says. When a day is closed, the focus is back on its row, and the head that stays in view never covers it.
 - `PAGE-32` There must be no shortcut of a single character. The approved `/` for the search breaks [WCAG 2.1.4](../../research/working-pages.md#seeing-what-needs-me); Ctrl+K stays, also in the Russian layout.
 - `PAGE-33` No meaning may rest on colour alone: each mark has a sign and a word, on the screen as on a black and white copy.
 - `PAGE-34` What changes without a click, such as "Файл прочитан", must be announced. The window's title names page, month and address, because keepers have many tabs open.
@@ -159,8 +159,9 @@ The [table of motions](../../design/motion.md#the-motions) has the values; each 
 
 ## Speed and browsers
 
-- `PAGE-40` With 300 buildings, the month's groups and first rows must be there within 2 seconds, and what the browser has already is shown at once. The first page one works with loads at most 260 KB, compressed (our choice).
+- `PAGE-40` With 300 buildings, the month's groups and first rows must be there within 2 seconds, and what the browser has already is shown at once. The first page one works with loads at most 260 KB, compressed (our choice). From nine tenths of a limit on, the build says so, and the pull request names what has grown.
 - `PAGE-41` The browsers of the last two years: Chrome, Yandex Browser, Edge, Opera, Firefox and Safari, [99 % of desks in Russia](../../research/working-pages.md#browsers-and-windows). An older one must show a sentence that names newer ones, not a white page.
+- `PAGE-42` **Only what is ["widely available"](../../research/working-pages.md#browsers-and-windows) in the browsers may be relied on** (our choice): it has worked in Chrome, Edge, Firefox and Safari for two and a half years. Something newer may be used if the page is complete without it. Yandex Browser and Opera aren't on that list, so before the launch [the six journeys](journeys-and-pages.md#the-six-journeys-that-count) are gone through in Yandex Browser by hand.
 
 ## Good when
 

@@ -277,7 +277,7 @@ Confidence: high.
 Source: StatCounter for November 2026: [browsers](https://gs.statcounter.com/browser-market-share/desktop/russian-federation), [versions of Windows](https://gs.statcounter.com/os-version-market-share/windows/desktop/russian-federation), [screens](https://gs.statcounter.com/screen-resolution-stats/desktop/russian-federation).
 What it says: Chrome 46 %, Yandex Browser 32, Edge 7, Opera 7, Firefox 5, Safari 2. Windows 10 has 51 % and 11 has 47, Windows 7 only 1.5. The commonest screen is 1920 by 1080 with 36 %; 1366 by 768 has 7.
 For us: Opera was missing in the old list. Offices of managing companies may well have older computers than the average.
-Do: support the last two years of these six, and say so to anybody with an older one. Test in Yandex Browser too. Keep the owner's small window as the measure: what fits there fits everywhere.
+Do: support the last two years of these six, and say so to anybody with an older one. Added on 1 January 2027: rely only on what [Baseline](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility) calls "widely available", which has worked in Chrome, Edge, Firefox and Safari for at least 2.5 years. MDN says what it doesn't cover: other browsers, screen readers, and every test of ours. Test in Yandex Browser too. Keep the owner's small window as the measure: what fits there fits everywhere.
 Confidence: high for the figures, which count visits to websites, low that they fit our users.
 
 **The law on Russian in public information changes nothing here.**
