@@ -12,9 +12,12 @@ What a file has done is specified in [A month](../../../spec/journal/month.md#wh
 | Refused: an hourly archive | [computer](import-hourly.png) |
 | Files, by upload | [computer](files.png), [phone](files-phone.png), [computer, dark](files-dark.png) |
 | No files yet | [computer](files-empty.png) |
+| The list: loading, failed, and perhaps old | [loading](files-loading.png), [phone](files-loading-phone.png), [failed](files-error.png), [old](files-old.png) |
 | A model nobody has described yet, and handing the file to us | [computer](import-unknown.png), [phone](import-unknown-phone.png) |
+| The same file handed over, and once the model can be read | [handed over](import-unknown-sent.png), [can be read](import-unknown-ready.png) |
 | A file with two inputs, one of them unknown here | [computer](import-inputs.png) |
 | Unknown meter | [computer](import-meter.png), [computer, dark](import-meter-dark.png) |
 | Two files of one meter in one upload that say different things | [computer](import-newer.png) |
 | Day or month first | [computer](import-dates.png) |
 | While it is read | [computer](import-reading.png) |
+| A file: loading, and failed | [loading](import-loading.png), [failed](import-error.png) |

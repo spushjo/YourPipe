@@ -7,9 +7,9 @@ What motion is for, and what must never move, is in [Working pages](../spec/page
 
 | Board | Plays |
 | --- | --- |
-| [Opening a day](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionDay) | on November: the row stays under the pointer, the panel comes, a value taken from the file is lit in the day, the sum and the heat, four days further by key, the line for October opens in the same panel, closing |
+| [Opening a day](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionDay) | on November: the row stays under the pointer, the panel comes, a value taken from the file is lit in the day, the sum and the heat, the questions that count down and pass on the filled button, four days further by key, the line for October opens in the same panel, closing |
 | [The last obstacle, closing, the journal](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionClose) | the tick and the ring, the dialog, the journal being made and ready, the notice |
-| [Months, groups, closing several](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionMonth) | the arrows, the line of the tabs, the bar for ticked rows, six periods closed one after another, the rows that leave |
+| [Months, groups, closing several](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionMonth) | the arrows, the groups beside the rows, the bar for ticked rows, 31 periods closed one after another, the rows that leave |
 | [Dropping files](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionFiles) | the edge, three new files from upload to result, the number beside "Файлы". A file of your own can be dragged over it; it goes nowhere |
 | [Every movement by its name](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionParts) | each entry of [the table](#the-motions) by itself |
 | [On a phone](https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe#artboard-MotionPhone) | the bar at the bottom, a dialog from the lower edge |
@@ -34,7 +34,7 @@ A part uses one of these by name; no page has a time or a curve of its own. "Out
 | `tint` | a colour changes | 150 | linear | pointer over it, pressed, chosen, the border of a field, an inactive button that becomes active |
 | `press` | shrinks to 98 % and back | 150 | ease-out | an item of a menu |
 | `turn` | the arrow turns by half | 180 | Out | beside everything that unfolds |
-| `line` | the line below the tabs slides to the chosen one and takes its width | 200 | ease | all tabs |
+| `line` | the line below the tabs slides to the chosen one and takes its width | 200 | ease | all tabs; the groups of the month have no line, they change with `tint` |
 | `shift` | as `replace`, but the new content comes 24 px from the side one goes to | 150 after 100 / 150 | Out / ease | the arrows for the month, the period and the calendar's month |
 | `move` | a part glides from its old place to its new one | 200 | Out | rows after one has gone or come between them |
 | `swap` | the old sign shrinks to a quarter and blurs by 2 px, the new one grows in the same place | 250 | ease-in-out | a sign of state: waits, runs, done, failed |

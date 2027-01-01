@@ -12,6 +12,7 @@ A summary to check against, read from the parts on our boards. The parts themsel
 | **Left column** | rows of 202×48, in a low window 40, with corners of 24, sign 24, text 17/26/400; the title of a group 15/22/400 |
 | **Surface** | corners 24, 20 inside at the sides, on a phone 16 and no corners; 8 between two surfaces. A part inside another keeps the edge of the whole |
 | **Strip on top of a surface** | 56 high, 20 at the sides, a line below it from edge to edge; at the left a title of 17/26/500 or tabs, at the right the controls. What it belongs to follows without a gap. Every surface with a title has one |
+| **Groups beside their rows** | 226 wide, 8 inside; rows of 48, in a low window 40, with corners of 16 and 12 at the sides, 15/22/400, the number 13/18 |
 | **Tabs** | 15/22/400, 16 apart, the line 3 high |
 | **Head of a page** with facts, tabs or a button below or beside its title (a period, a building, the month, the list of houses) | a surface of its own, title 20/26/500, text 15/22/400 |
 | **Title of a page without them** | a strip: on top of the page's surface (the account, payments, forms), or alone above it with corners all round (the files, the organisation) |
