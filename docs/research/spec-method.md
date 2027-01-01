@@ -8,6 +8,7 @@ Written on 30 December 2026, before the rebuild of the specification. It answers
 - [Verdicts](#verdicts) on all 62 documents
 - [What the checks expect](#what-the-checks-expect), step by step
 - [How large companies order theirs](#how-large-companies-order-theirs): added on 31 December 2026, and what we changed after it
+- [How they describe the interface](#how-they-describe-the-interface): added on 1 January 2027
 
 ## How large companies order theirs
 
@@ -31,6 +32,30 @@ Added on 31 December 2026. The owner found the specification hard to find one's 
 **Not taken.** Rows of approvers and tables of changes: Git and the pull request hold both. A section on alternatives in each document: the ADRs have them. A copy of the database and of all requests: the code holds them exactly.
 
 **Numbered rules after all.** [Below](#what-we-left-out) we refused numbered requirements, because numbers invite completeness for its own sake. What we took now is the address, not the count: a test or a review can say `MONTH-10` instead of quoting a sentence. Nothing counts them, and no feature has to cover them one by one. If rules begin to appear only to have a number, this was a mistake.
+
+## How they describe the interface
+
+Added on 1 January 2027. The owner asked where look, use and the frontend belong, and how this is properly done. No source puts them into one document: each layer has a place of its own.
+
+| Who | What they do | Taken |
+| --- | --- | --- |
+| Google, [Designing Cloud Teams](https://services.google.com/fh/files/misc/designing_cloud_teams.pdf), page 32 | writes down only the critical user journeys, those that are very common or very important to get right; each is a goal and its tasks, in the words of the person and not of a feature | six journeys in [Journeys and pages](../spec/pages/journeys-and-pages.md#the-six-journeys-that-count) |
+| a UX director at Google, [in a talk](https://www.mindtheproduct.com/product-development-and-ux-critical-user-journeys/) | five to seven journeys for a product are enough | six, not twenty. The rare ones stay as tests |
+| Google, [the HEART paper](https://research.google.com/pubs/archive/36299.pdf) | first the goal, then the sign, then the number; not every kind of number fits. How often a tool for work is used may say little | each journey links to the measure we had: minutes, nothing forgotten, a figure one can explain. No count of visits |
+| React, [states](https://react.dev/learn/reacting-to-input-with-state) and [structure](https://react.dev/learn/choosing-the-state-structure) | list all states one can see, draw what leads from one to the next, then build; one value for the state, nothing kept that can be computed | the drawings in [How the difficult components behave](../design/behaviour.md), and [where state lives](../spec/system/frontend.md#where-state-lives) |
+| Google, [Android's UI layer](https://developer.android.com/topic/architecture/ui-layer) | data come down, events go up; loading and failing are part of the state | [How the frontend is built](../spec/system/frontend.md) |
+| Microsoft, [the dialog of Fluent UI](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-dialog/library/docs/Spec.md) | behaviour by mouse, by key and for a screen reader, without a colour or a size | the same split: `behaviour.md` beside `components.md` |
+| Microsoft, [template of Windows Terminal](https://github.com/microsoft/terminal/blob/main/doc/specs/spec-template.md) | "UI/UX Design" and "Accessibility" are parts of every specification | "Pages" in each document did this already |
+| GOV.UK, [date input](https://design-system.service.gov.uk/components/date-input/) | when to use it and when not, then how it works, then each error | the first lines of each component |
+| MDN, [page for an element](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Page_structures/Page_types/HTML_element_page_template) and [keys of a grid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role) | the same parts in the same order; a table of keys | one form for six components, with a table of keys |
+| GitLab, [frontend guide](https://docs.gitlab.com/development/fe_guide/) and [checklist for the interface](https://docs.gitlab.com/development/contributing/design/) | the technical guide, the design system and the check of a change are three things | [the table of places](../spec/README.md#where-the-interface-is-described) |
+| MDN, [performance budgets](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Performance_budgets) | two levels, a warning and an error | the build warns from nine tenths of a limit on |
+
+**A document that came back.** The rebuild of 30 December [took the old one about the frontend away](#verdicts), as most of it was the builder's to choose. That holds for keys, pauses and names of files. What came back is what two sessions that build two pages on one night would do in two ways: where state lives, what is sent again by itself, which states every page has. The list of addresses came back too, because mails carry them and the proxy has to know them.
+
+**Not taken.** Google's [DESIGN.md](https://github.com/google-labs-code/design.md), one file with colours and sizes for an agent: it calls itself alpha, and ours stand in the design and later in `tokens.css`; a third copy would differ some day. Personas: [who uses it](../spec/overview.md#who-uses-it) says it in a table. A description of every component: a button needs none.
+
+**Not read:** the pages of Material Design, which show nothing without a script. What is said of the sources above comes from their pages, in part through a summary made by a tool.
 
 ## One example, before and after
 

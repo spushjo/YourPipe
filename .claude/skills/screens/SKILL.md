@@ -48,12 +48,12 @@ The printed journal is not part of this design. It follows the supplier's form, 
 
 ## Check
 
-Run the checks in `project/check/`: the parts against their originals when you changed one, the boards against the parts always, and the two for motion. Then open every screen you changed, at 1280 px, on a phone where the page has one, and in both themes: at rest, under the pointer and pressed. Play what moves. What the text of the specification says counts more than a picture.
+Run the checks in `project/check/`: the parts against their originals when you changed one, the boards against the parts always, and the two for motion. Then open every screen you changed, at 1280 px, in the owner's window of 1100 by 530, on a phone where the page has one, and in both themes: at rest, under the pointer and pressed. Play what moves. What the text of the specification says counts more than a picture.
 
 ## Record and finish
 
 - The pictures, exported from the design, go into `docs/design/screens/<group of pages>/`, each named in its folder's `README.md`; `make spec-check` refuses one without an entry. `docs/design/README.md` gets the design's new version.
-- `components.md`, `departures.md`, `sizes.md` and `review.md`, where they changed. In `review.md` stands what was checked, how, and what nobody has checked.
+- `components.md`, `behaviour.md`, `departures.md`, `sizes.md` and `review.md`, where they changed. A page that is new or goes gets its row in `docs/spec/pages/journeys-and-pages.md`. In `review.md` stands what was checked, how, and what nobody has checked.
 - Nothing of DTF's own identity goes into the repository: no name, logo, illustration, font file, icon path or bundle (D-09).
 
 Run `make verify`, push and open the pull request, or mark it ready. Give the design's link and name the three choices the owner should look at most closely. Merging is the owner's approval. End with `Status: DONE`.

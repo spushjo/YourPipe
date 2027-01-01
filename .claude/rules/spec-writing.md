@@ -32,7 +32,7 @@ After: "What was sent never changes; the corrected journal stands beside it (D-2
 - At most 3 000 words. A feature names at most 6 000 altogether, so give what is read apart a heading of its own. A document that needs a second summary is two topics.
 - A new invariant, and a new "Good when", gets its row in `docs/spec/development/test-cases.md`; `make spec-check` asks for it.
 - A fact has one home; elsewhere, link to its heading. A heading names what a reader looks for and stays once merged, because features link to it.
-- A technical target, such as a speed or a size, gets its row in `docs/spec/system/targets.md`, and a record with a new state its place in `data-model.md`.
+- A technical target, such as a speed or a size, gets its row in `docs/spec/system/targets.md`, a record with a new state its place in `data-model.md`, and a new page its row in `docs/spec/pages/journeys-and-pages.md`.
 - Numbers come from `tools/reference/`, between `<!-- BEGIN GENERATED: name -->` and `<!-- END GENERATED -->`, never typed.
 - A rule that rests on a default decision cites it under the same heading: that is how it is found when the answer changes.
 - Names come from `docs/discovery/glossary.md`; add a new one there. `D-02` and `I-05` are never used again for something else, like the numbers of rules.

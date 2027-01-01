@@ -19,7 +19,7 @@ Three stand above the folders because everything uses them: `overview`, `invaria
 3. **`journal/printed-journal`** (shared rules): what the supplier reads, cell by cell, with its marks and the second sheet.
 4. **`invariants`** (shared rules): what always holds and what must never happen, in one short table that every feature reads.
 5. **`customers/access`**: who may see and do what, support's access and its trace, the record of changes, a building that changes hands. Beside it, `customers/signing-in`: passwords, links, sessions, the second factor; and `customers/new-administrator`: how a company gets a new one when the only one is gone.
-6. **`pages/working-pages`** (shared rules): what holds on every page for signed-in people: how it speaks, what is never lost, keyboard, phone, motion.
+6. **`pages/working-pages`** (shared rules): what holds on every page for signed-in people: how it speaks, what is never lost, keyboard, phone, motion. Beside it, `pages/journeys-and-pages`: the six journeys that count, drawn from page to page, and every page with its address and the question it answers.
 7. **`journal/hard-months`**: the meter stood still, failed, contradicts itself, or was missing for more than 15 days. Beside it, `journal/period-days`: closing day, moving an end, splitting, a meter that is replaced or reset.
 8. **`meters/models-and-forms`**: a second meter model or a second journal form, without a release. Beside it, `meters/kinds-of-metering`: open systems, running totals, meters read by hand.
 9. **`journal/many-buildings`**: the round of someone with 50 buildings: what needs them first, many files at once, closing several. Beside it, `journal/notifications`: messages, the mail of the morning, the reminder.
@@ -31,7 +31,7 @@ Three stand above the folders because everything uses them: `overview`, `invaria
 ## What the product is for, and how it is built
 
 - `overview`: the problem, who uses it, the principles that decide between two good answers, what is left out.
-- `system/`: `architecture`, the modules and how they meet; `data-model`, the main records, what never changes, the states of a file, a period and a journal; `api`, what every request shares and the few whose behaviour is fixed; `targets`, every speed, size and time on one page; `scenarios`, the situations the architecture is judged by.
+- `system/`: `architecture`, the modules and how they meet; `data-model`, the main records, what never changes, the states of a file, a period and a journal; `api`, what every request shares and the few whose behaviour is fixed; `frontend`, what belongs where in the browser, where state lives, how pages read, save and fail; `targets`, every speed, size and time on one page; `scenarios`, the situations the architecture is judged by.
 - `development/`: `repository`, `testing`, `test-cases`, `git-and-ci`.
 
 If a document outgrows 3 000 words, split it by topic into a second one in the same folder.

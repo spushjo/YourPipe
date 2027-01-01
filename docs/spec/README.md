@@ -8,8 +8,8 @@ What the product must do, and how it is built. This page is the way in: it says 
 | --- | --- |
 | are new, or want to know what this is | [Overview](overview.md), then [A month](journal/month.md): the one journey everything else hangs on |
 | build a feature | [What always holds](invariants.md), the headings your feature names, [Data model](system/data-model.md) |
-| want the technical side | [Architecture](system/architecture.md), [Data model](system/data-model.md), [Requests](system/api.md), [Technical targets](system/targets.md), then [Repository](development/repository.md) |
-| draw or judge a page | [Working pages](pages/working-pages.md) or [Public site](pages/public-site.md), then "Pages" in the document of that topic |
+| want the technical side | [Architecture](system/architecture.md), [Data model](system/data-model.md), [Requests](system/api.md), [How the frontend is built](system/frontend.md), [Technical targets](system/targets.md), then [Repository](development/repository.md) |
+| draw, build or judge a page | [Journeys and pages](pages/journeys-and-pages.md) for its place, [Working pages](pages/working-pages.md) or [Public site](pages/public-site.md), then "Pages" in the document of that topic. [Where the interface is described](#where-the-interface-is-described) has the rest |
 | check a number | [Numbers](numbers.md), then [Test cases](development/test-cases.md) |
 | run it | [Running the platform](operations/running.md), [Backups and recovery](operations/recovery.md) |
 
@@ -60,6 +60,7 @@ What the product must do, and how it is built. This page is the way in: it says 
 
 | Document | Settles | Rules |
 | --- | --- | --- |
+| [Journeys and pages](pages/journeys-and-pages.md) | the six journeys that count, from page to page; every page with its address and the question it answers | `FLOW` |
 | [Working pages](pages/working-pages.md) | for signed-in people: figures and dates, wording, what is never lost, keyboard, phone, motion | `PAGE` |
 | [Public site](pages/public-site.md) | for everybody else: addresses, the first page, being found, look and weight | `SITE` |
 | [What the public pages say](pages/public-content.md) | what it may claim, the articles, where its figures come from | `CLAIM` |
@@ -82,6 +83,7 @@ What the product must do, and how it is built. This page is the way in: it says 
 | [Architecture](system/architecture.md) | the modules and what belongs to which, the path of a request and of an event, locks |
 | [Data model](system/data-model.md) | the main records, how they hang together, what may never change, the states of a file, a period and a journal |
 | [Requests](system/api.md) | what every request shares, and the few whose behaviour is fixed |
+| [How the frontend is built](system/frontend.md) | what belongs where in the browser, where state lives, reading, saving and failing, the states of a page |
 | [Technical targets](system/targets.md) | every speed, size and time we hold ourselves to, on one page |
 | [Architecture scenarios](system/scenarios.md) | the twelve situations by which the architecture was chosen, and is judged when it changes |
 
@@ -93,6 +95,21 @@ What the product must do, and how it is built. This page is the way in: it says 
 | [Git and CI](development/git-and-ci.md) | branches, pull requests, checks |
 | [Testing](development/testing.md) | the kinds of tests, isolation, proving a screen |
 | [Test cases](development/test-cases.md) | expected numbers, the cases of every release, the test of each invariant, the journeys |
+
+### Where the interface is described
+
+Each question about a page has one place:
+
+| The question | Its place |
+| --- | --- |
+| What does the person want to finish, and through which pages? | [Journeys and pages](pages/journeys-and-pages.md#the-six-journeys-that-count) |
+| What must this page show and do? | "Pages" in the document of its topic |
+| What holds on every page: wording, figures, keyboard, phone, motion? | [Working pages](pages/working-pages.md) |
+| What does it look like? | [the design](../design/README.md): pictures, parts, sizes, motion |
+| How does this component react, to the mouse, to each key, to a failure? | [How the difficult components behave](../design/behaviour.md) |
+| How is it built? | [How the frontend is built](system/frontend.md) |
+| How fast and how heavy may it be? | [Technical targets](system/targets.md) |
+| How is it shown that it works? | [Testing](development/testing.md#how-a-session-proves-that-a-screen-works) |
 
 ## How to read a document
 
@@ -114,7 +131,7 @@ All of it is built before the product opens (D-49), in this order (D-50). What s
 3. [The printed journal](journal/printed-journal.md)
 4. [What always holds](invariants.md)
 5. [Access](customers/access.md) ([Signing in](customers/signing-in.md), [Getting a new administrator](customers/new-administrator.md)), before a second organisation has data here
-6. [Working pages](pages/working-pages.md)
+6. [Working pages](pages/working-pages.md) ([Journeys and pages](pages/journeys-and-pages.md))
 7. [Hard months](journal/hard-months.md) ([The days of a period](journal/period-days.md))
 8. [Meter models and journal forms](meters/models-and-forms.md) ([Kinds of metering](meters/kinds-of-metering.md))
 9. [Many buildings](journal/many-buildings.md) ([Messages and reminders](journal/notifications.md))

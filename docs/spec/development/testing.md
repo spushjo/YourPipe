@@ -63,10 +63,10 @@ Beside the real files, `backend/tests/ingestion/` makes these and expects a reas
 
 Nobody looks at the screen while it is built, so the proof has to be in the pull request.
 
-1. **Stories** for each state the part can have: loading, empty, failed, refused, and [no value](../pages/working-pages.md#what-every-page-shows), with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
+1. **Stories** for each state the part can have, for the difficult ones each state of [its picture](../../design/behaviour.md): loading, empty, failed, refused, and [no value](../pages/working-pages.md#what-every-page-shows), with the longest real texts and numbers: an address of 300 characters, 34 days, `28 835,54`. They run in both themes with axe.
 2. **A journey** in `tests/e2e/` that goes a row of [the journeys](test-cases.md#the-journeys), as a person would: by roles and labels as they are read aloud, not by selectors. It ends where the user would see the result, and checks the stored effect through a second page or a download.
 3. **By keyboard alone,** once for each page, and once at a width of 320 px. What [Working pages](../pages/working-pages.md#good-when) lists for a session is checked with the first page that has it, and again when it changes.
-4. **Pictures:** `make screens` runs the journeys at 1280 and, for what is done [on a phone](../pages/working-pages.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request.
+4. **Pictures:** `make screens` runs the journeys at 1280 px wide, in the owner's window of 1100 by 530 ([PAGE-01](../pages/working-pages.md#what-every-page-shows)) and, for what is done [on a phone](../pages/working-pages.md#on-a-phone), at 360 px, in both themes, with fonts loaded and a fixed clock, and writes them to `runs/shots/`, which git ignores. The session opens each one beside the approved picture and names every difference in the pull request. In the owner's window it checks without a scroll: address, month, state and the next step are there.
 5. **The month with 300 buildings:** the numbers of the groups and the first 50 rows are visible within 2 seconds on the CI machine, and each group's number equals the count of its rows.
 6. **Motion,** where the page has any, [as follows](#motion).
 

@@ -3,6 +3,8 @@
 Summary: the parts we made because DTF has none, and what each is made from.
 Read this when: you need a component DTF doesn't have, or are about to make one.
 
+This page is about their look. What the difficult ones do is in [How the difficult components behave](behaviour.md).
+
 | Component | Made from |
 | --- | --- |
 | **Table** | surface `background-content`, lines `border`, text 15/22, heads 13/18 in `text-secondary`. A symbol of the form (Тш, V1, Q) stands above its explanation in 15/22 medium, as on the paper. Its lines run to the edges of the surface, the text keeps 20 px. The line above the totals is `border-over-background`. Zeros in a table of counts are `text-secondary`, heat is medium everywhere. Rows are 34 to 37 px high; in the list of the month 52 px with one line and more with two; the list of files has as many lines as a file has results, and all its cells begin at the top. In a dialog a head is one line |

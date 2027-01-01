@@ -107,7 +107,7 @@ The tests are named after the invariant (`TestI04_ClosingCarriesOver`), so that 
 
 ## The journeys
 
-One journey in `tests/e2e/` for each row; the modules' own tests stand behind it. A feature names the row it makes work by the words of its first cell. Wrong passwords on the last evening ([Signing in](../customers/signing-in.md#good-when)) need several browsers and a clock, so the tests of `accounts` try them.
+One journey in `tests/e2e/` for each row; the modules' own tests stand behind it. Which six matter most, and through which pages they lead, is in [Journeys and pages](../pages/journeys-and-pages.md#the-six-journeys-that-count). A feature names the row it makes work by the words of its first cell. Wrong passwords on the last evening ([Signing in](../customers/signing-in.md#good-when)) need several browsers and a clock, so the tests of `accounts` try them.
 
 | Journey | Ends when |
 | --- | --- |

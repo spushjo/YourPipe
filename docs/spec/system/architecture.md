@@ -3,7 +3,7 @@
 Summary: which module owns what, what each step that crosses a border belongs to, the path of a request and of an event, who reacts to which event, which locks are taken in which order, and how to add a module.
 Read this when: you create a package, table, request or event and need to know where it belongs, or you need something from another module.
 
-The decisions and their proof are in [docs/adr](../../adr/README.md); the situations they answer in [Architecture scenarios](scenarios.md). The short form for daily work is `.claude/rules/backend.md` and `.claude/rules/frontend.md`. The main records and their states are in [Data model](data-model.md), what requests share in [Requests](api.md), speeds and sizes in [Technical targets](targets.md). Everything finer, such as columns, fields and error codes, is settled by whoever builds it, with the code. "Our choice" marks a rule that has no other source.
+The decisions and their proof are in [docs/adr](../../adr/README.md); the situations they answer in [Architecture scenarios](scenarios.md). The short form for daily work is `.claude/rules/backend.md` and `.claude/rules/frontend.md`. The main records and their states are in [Data model](data-model.md), what requests share in [Requests](api.md), what happens in the browser in [How the frontend is built](frontend.md), speeds and sizes in [Technical targets](targets.md). Everything finer, such as columns, fields and error codes, is settled by whoever builds it, with the code. "Our choice" marks a rule that has no other source.
 
 ## The system
 
