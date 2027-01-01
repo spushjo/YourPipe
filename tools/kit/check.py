@@ -31,13 +31,13 @@ import spec_lists
 # The documents of what the product must do, in building order, each with those built beside it, as .claude/skills/spec/documents.md
 # describes them. The folder is the topic.
 AREAS = {"journal/month": ["journal/corrections"], "numbers": ["journal/comparison"], "journal/printed-journal": [], "invariants": [],
-         "customers/access": ["customers/signing-in", "customers/new-administrator"], "pages/working-pages": [], "journal/hard-months": ["journal/period-days"],
+         "customers/access": ["customers/signing-in", "customers/new-administrator"], "pages/working-pages": ["pages/journeys-and-pages"], "journal/hard-months": ["journal/period-days"],
          "meters/models-and-forms": ["meters/kinds-of-metering"], "journal/many-buildings": ["journal/notifications"],
          "customers/first-day": ["customers/buildings-and-meters"], "customers/subscription": ["customers/paying", "customers/leaving"],
          "pages/public-site": ["pages/public-content"], "operations/running": ["operations/recovery", "operations/installation", "operations/launch"]}
 DOCUMENTS = [d for area, beside in AREAS.items() for d in (area, *beside)]
 # What the product is for, and how we build it. The skills, the rules and this script name these documents.
-KEPT = ["overview", *(f"system/{d}" for d in ("architecture", "data-model", "api", "targets", "scenarios")),
+KEPT = ["overview", *(f"system/{d}" for d in ("architecture", "data-model", "api", "frontend", "targets", "scenarios")),
         *(f"development/{d}" for d in ("repository", "testing", "test-cases", "git-and-ci"))]
 SPEC = "docs/spec"
 MAP = f"{SPEC}/README.md"
