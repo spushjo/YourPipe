@@ -5,6 +5,7 @@ What stands on them is specified in [Access](../../../spec/customers/access.md#p
 | Screen or state | Pictures |
 | --- | --- |
 | General | [computer](org-general.png) |
+| One more organisation, `/organisations/new` | [computer](org-new.png), [phone](org-new-phone.png) |
 | Members | [computer](org-members.png), [phone](org-members-phone.png), [computer, dark](org-members-dark.png) |
 | Members, with the advice to name a second administrator | [computer](org-members-one.png) |
 | Members, as a journal keeper sees them | [computer](org-members-keeper.png) |

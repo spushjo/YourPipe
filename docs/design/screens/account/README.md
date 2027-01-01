@@ -13,6 +13,8 @@ What stands on them is specified in [Access](../../../spec/customers/access.md#p
 | Signing up with an unreadable address and without the consent | [part](sign-up-error.png), [part, dark](sign-up-error-dark.png) |
 | Before the launch, for an address that isn't on the list | [part](sign-up-closed.png) |
 | After signing up | [part](letter-sent.png) |
+| The text of the consent has changed while the page was open | [part](sign-up-changed.png) |
+| A link that is too old, or replaced by a newer letter | [part](link-expired.png) |
 | Choosing the password of a new account | [part](choose-password.png) |
 | Forgotten password | [part](forgot.png) |
 | Forgotten password, and the mailbox is gone too | [part](forgot-no-mail.png) |

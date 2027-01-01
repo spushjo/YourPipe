@@ -8,7 +8,7 @@ It is approved once the pull request that brought it is merged.
 
 | | |
 | --- | --- |
-| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798822433-fcd0`: 279 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). Its folder `project/gen/` has the scripts that draw the boards |
+| Design | https://claude.ai/artifact/2VFaVANL4bJ4MpuswTVqLe, version `1798824223-199d`: 331 boards on 9 pages, 6 on another that [move](motion.md), 24 with the [public pages](screens/public-site/README.md) and 2 with [all parts](parts.md). Its folder `project/gen/` has the scripts that draw the boards |
 | Built from | DTF's parts, https://claude.ai/artifact/LABy8VSAmegmuUT5JXPdon, version `1798264816-71c6`. Where ours differs, ours counts |
 
 What a page has to achieve is in the [specification](../spec/README.md#what-the-product-must-do): what holds on all of them in [Working pages](../spec/pages/working-pages.md), the rest under "Pages" in the document of its topic. If a picture contradicts them, the text counts. The pictures were rendered from the design's own files in a browser on the author's computer, with the code the design page itself runs.
@@ -51,6 +51,7 @@ Days, readings, totals and dates of ул. Барбюса, 18 come from the sampl
 - [November on its 25th day](screens/period/period-running.png): its days are real, that somebody looks at it then is not; and what happened while [a period was being closed](screens/period/period-close-changed.png) or a day saved;
 - the damaged file, the one with commas and the hourly one, because the samples are clean;
 - all other addresses (their heat is that of other months of the sample), organisations, suppliers, people, mail addresses, file names, the serial numbers other than 19503113;
+- [the journal that came back](screens/period/period-returned.png) and its reason, [the readings that came after the supplier's figure](screens/period/period-supplier-off.png), and who hasn't paid since when; the dates and sums that follow are computed by the reference scripts;
 - the price of a meter, 300 ₽ a month and 3 000 ₽ a year. The price of a building is the example of the specification. Neither is a decision about the price.
 
 The month and the buildings show a company with 50 buildings, the organisation and the subscription one with 9. Each picture is right by itself; together they are not one customer. What is made up on the public pages stands [in their folder](screens/public-site/README.md#what-is-made-up).

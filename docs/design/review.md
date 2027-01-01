@@ -7,23 +7,7 @@ Read this when: you doubt a picture, or review the screens again.
 
 On 1 January 2027 the owner decided: **the pages are rebuilt after the specification, with the components we have.** They work; a new one is made only [when it is needed](components.md#when-a-new-one-is-needed). `/screens` does it and keeps this list until it is empty.
 
-[The month and a period](#the-month-and-a-period-rebuilt) are done. The rest of this list is what one look found, not a full comparison. The pictures of 30 December 2026 on the other pages are older than most of the rules.
-
-| Wrong | Because |
-| --- | --- |
-| [The notice](screens/frame/notices.png) "Нет соединения" has "Повторить" | it is sent again by itself (`PAGE-18`) |
-| [What support sees](screens/frame/support-view.png) has "Подписка" in its menu | only administrators see it ([who may do what](../spec/customers/access.md#who-may-do-what)) |
-| Neither the account nor the organisation has the switch for mails about work | `MSG-04` |
-| [The first public page](screens/public-site/README.md) shows the month as it was before, with other groups and numbers | it is to show the product |
-
-Not drawn:
-
-| Where | States |
-| --- | --- |
-| [Dropping files](behaviour.md#dropping-files) | refused at once, because empty or too large |
-| [States of a page](../spec/system/frontend.md#the-states-of-a-page) | loading, failed, and figures that may be old, for every page but the month and a period |
-| The owner's window, 1100 by 530 | every page but the month and a period |
-| A new organisation, `/organisations/new` | its own page; only `/start` is drawn |
+[The month and a period](#the-month-and-a-period-rebuilt) and [the pages of the six journeys](#the-six-journeys-walked) are done. Left are the pages in no journey: organisation, a building and its dialogs, account, platform administration, the other public pages. They were looked at only where a journey touches them. Nobody has compared them with every rule, and of loading and failed only the building's are drawn.
 
 ## The month and a period, rebuilt
 
@@ -56,6 +40,24 @@ Not taken: the questions beside the days (only 5 of 11 values would fit), tabs f
 
 **Not checked:** the times under "Good when" with a real keeper, Safari and Firefox, a screen reader. No reviewer has scored the pictures, because the owner wants none.
 
+## The six journeys, walked
+
+On 1 January 2027 every page of [the six journeys](../spec/pages/journeys-and-pages.md#the-six-journeys-that-count) was held against its rules, and then walked from its first page to its last. Most served their rules and stayed as they were. What was missing were steps, not looks: 52 boards are new, 29 changed.
+
+| Journey | New | Changed |
+| --- | --- | --- |
+| 1, the first journal | what the opening day answers when days are missing, several journals follow or the day is to come; the first steps before their last two; a link that is too old; a consent that changed; one more organisation | each part of a new building says that it is saved; empty lists say what will stand there; the first public page has the columns of the month |
+| 2, a month | closed, its journal ready; returned, and ready to be made again | |
+| 3, many buildings | files that are not sent at all | |
+| 4, something wrong | the supplier's figure no longer needed; a file handed to us, and readable now | |
+| 5, a sent journal is wrong | nothing was missing | |
+| 6, paying | the trial, the days after, reading only, somebody else pays, a sum that changed, the journal that ends the trial | the sum stands in the title of "К оплате", so "Оплатить картой" ends at 513 px instead of 555 and is in the first screen |
+| all | loading, failed and perhaps old; nine more pages in the owner's window | "Нет соединения" has no "Повторить"; support has no "Подписка" |
+
+**Reading only** shows each row with "Открыть" instead of what can't be done now. The switch for mails about work was there already, below [the members](screens/organisation/org-members.png).
+
+**Checked by script:** 85 steps, each from a button that stands on its board to a board that says what was promised; all 363 boards at 1 280 px, the changed ones also in the owner's window, the phones at 360 and 320 px, under the pointer, pressed, and when something leaves. **The low window found** a head of a column broken inside the word and a field out of line; both are corrected. **Looked at:** every new board, twelve of them in the dark theme too, which has no boards of its own for them. **Used by script:** the month on the first public page, at three widths. **Not checked:** what the month and a period list below.
+
 ## All screens made of DTF's own parts
 
 On 28 December 2026 the owner saw that some components had drifted from DTF. All 139 boards of the product and of the first public page were built again from parts taken out of DTF's files, and every picture here was rendered again. [DTF's parts, taken apart](parts.md#how-we-know-that-they-are-the-same) says how the parts and the boards are compared.
@@ -65,20 +67,6 @@ On 28 December 2026 the owner saw that some components had drifted from DTF. All
 - **Every text against its earlier version,** by a script on all 139 boards, 23 000 texts: its words, place, size, weight and colour. It found what the eye had passed over: the roles were gone from the organisation's menu, the chosen row from the search, and the button of the search, the cross of a notice and two links had no name for a screen reader. All of it is back, and the check of the boards now refuses a control without a name.
 - **Looked at** beside the picture it replaces: about half of the boards, of every kind.
 - **No reviewer has scored the rebuilt pictures,** because the owner wants none. The scores below are those of the pictures before.
-
-What one can see of it, all of it now as in DTF; no text and no figure has changed:
-
-| Where | Before | Now |
-| --- | --- | --- |
-| Name of the organisation in the top bar | 17/26/500 | 15/22/400 |
-| Title that stands alone above a page: files, the organisation, houses while there are none | a surface of 74 with 20/26/500 | a strip of 56 with 17/26/500 |
-| "Показать ещё" | black, medium | a blue link |
-| Numbers behind the names of tabs | medium | regular |
-| Search | began where the arrow back stands | begins behind it |
-| Menu of a period, menu of organisations | a line before the last entry | none |
-| Account menu | "как в системе" at the right | below "Оформление" |
-| Notice of two lines | sign and link in its middle | at its first line |
-| Phone, a strip with buttons | the buttons below the title | one short button beside it, several at the end of the surface |
 
 ## The month, redrawn from its specification
 
@@ -117,7 +105,7 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Closing an organisation](../spec/customers/leaving.md#closing-an-organisation)) |
 | [A building on a phone](screens/buildings/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
 
-Redrawing and corrections also touched the pictures that weren't scored again. They were measured and looked at, all 126. That last look found what no check had: a broken strip, titles for signing in at the left instead of in the middle, and grey buttons on a grey box, among them the choice between two values of [a day](screens/period/period-day.png). They are corrected, and every button and field is now compared with the ground behind it. [While they are closed](screens/month/month-closing.png) got a shorter sentence and an inactive button for closing it when the motion was written.
+Redrawing and corrections also touched pictures that weren't scored again. All 126 were measured and looked at.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
 
@@ -137,8 +125,6 @@ The owner refused the first look of the public pages (28 December 2026), so its 
 **Not scored again** after the third round, but measured and looked at: in step 2 a value typed by hand leaves the line of the file as it was; in step 3 the sentence no longer speaks of downloading; in step 4 the state of the journal stands above the chart, so that it is in sight in a low window; the slider is as wide as the field above it; a value refused in the panel of the day has the product's sentence below its field.
 
 Measured by script at 1 280 px in both themes and at 1 097 px: every text, at rest and with the pointer on each of 44 controls, has at least 4.5 to 1 against what lies behind it, from 24 px on 3 to 1. Played in Chrome in a window of 1 097 by 490 px: every button of the window, of the four steps, of the cards, the price and the questions, with values typed into its fields.
-
-What the reviewer left to taste: the panel of the day has a chart where the product shows the other values; the price has a slider that the paying page lacks; the rounded cut-out lies on a square sheet; the form's empty fields are empty here too.
 
 **Not checked:** Safari and Firefox, a screen reader, and the limits for the weight and speed of a page, which only the built page can show.
 

@@ -8,6 +8,7 @@ What stands on them is specified in [Many buildings](../../../spec/journal/many-
 | The groups, opened on a phone | [phone](month-groups-phone.png) |
 | Waiting for readings | [computer](month-wait.png) |
 | No connection while files are sent | [part](month-sending.png) |
+| Files that are not sent at all: empty, too large, sent before | [part](month-refused.png) |
 | Periods ticked for closing | [computer](month-ticked.png), [computer, dark](month-ticked-dark.png) |
 | What will be closed: the unusual ones first, then sorted by the change | [first](month-close-dialog.png), [all, sorted](month-close-sorted.png), [phone](month-close-phone.png) |
 | While they are closed, on the server | [computer](month-closing.png) |
@@ -25,6 +26,9 @@ What stands on them is specified in [Many buildings](../../../spec/journal/many-
 | First steps without an organisation, `/start` | [computer](start.png), [phone](start-phone.png), [computer, dark](start-dark.png) |
 | The first day, with an organisation and nothing else | [computer](month-first.png) |
 | The archive is there and waits for its building | [computer](month-first-file.png), [phone](month-first-phone.png) |
+| Only the opening reading is missing | [computer](month-first-readings.png) |
+| The last step: closing the first period | [computer](month-first-close.png), [phone](month-first-close-phone.png) |
 | Loading | [computer](month-loading.png), [phone](month-loading-phone.png) |
 | The page couldn't be brought up to date: the figures may be old | [computer](month-old.png) |
 | Error | [computer](month-error.png) |
+| Nobody has paid: reading only | [computer](month-read-only.png), [phone](month-read-only-phone.png) |
