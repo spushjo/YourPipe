@@ -3,15 +3,9 @@
 Summary: how the screens were checked: the parts and boards by script, the earlier pictures by `design-reviewer`, and what nobody has checked.
 Read this when: you doubt a picture, or review the screens again.
 
-## What the pages lack
-
-On 1 January 2027 the owner decided: **the pages are rebuilt after the specification, with the components we have.** They work; a new one is made only [when it is needed](components.md#when-a-new-one-is-needed). `/screens` does it and keeps this list until it is empty.
-
-[The month and a period](#the-month-and-a-period-rebuilt) and [the pages of the six journeys](#the-six-journeys-walked) are done. Left are the pages in no journey: organisation, a building and its dialogs, account, platform administration, the other public pages. They were looked at only where a journey touches them. Nobody has compared them with every rule, and of loading and failed only the building's are drawn.
-
 ## The month and a period, rebuilt
 
-On 1 January 2027 both pages were thought through again from their rules. The owner approved the proposal, and it was carried to all their states: 21 boards are new, about 100 changed, among them those that show one of the two pages behind a dialog.
+On 1 January 2027 the owner decided that the pages are rebuilt after the specification, with the components we have. These two were thought through again from their rules. The owner approved the proposal, and it was carried to all their states: 21 boards are new, about 100 changed, among them those that show one of the two pages behind a dialog.
 
 **The month** answers: which building do I begin with, and how much is left?
 
@@ -56,7 +50,22 @@ On 1 January 2027 every page of [the six journeys](../spec/pages/journeys-and-pa
 
 **Reading only** shows each row with "Открыть" instead of what can't be done now. The switch for mails about work was there already, below [the members](screens/organisation/org-members.png).
 
-**Checked by script:** 85 steps, each from a button that stands on its board to a board that says what was promised; all 363 boards at 1 280 px, the changed ones also in the owner's window, the phones at 360 and 320 px, under the pointer, pressed, and when something leaves. **The low window found** a head of a column broken inside the word and a field out of line; both are corrected. **Looked at:** every new board, twelve of them in the dark theme too, which has no boards of its own for them. **Used by script:** the month on the first public page, at three widths. **Not checked:** what the month and a period list below.
+**Checked by script:** 85 steps, each from a button that stands on its board to a board that says what was promised; all 363 boards at 1 280 px, the changed ones also in the owner's window, the phones at 360 and 320 px, under the pointer, pressed, and when something leaves. **The low window found** a head of a column broken inside the word and a field out of line; both are corrected. **Looked at:** every new board, twelve of them in the dark theme too, which has no boards of its own for them. **Used by script:** the month on the first public page, at three widths. **Not checked:** what the month and a period list above.
+
+## The pages in no journey
+
+On 1 January 2027 the last pages were held against their rules: organisation, a building and its dialogs, account, platform administration, the frame, the short public pages. Their looks served; answers and ends were missing. 71 boards are new, 44 changed, 24 of them only by "Контакты" in the foot.
+
+| Pages | New | Changed |
+| --- | --- | --- |
+| Organisation | every tab on a phone, loading, failed, empty; the download; leaving, and a role that changes meanwhile | name and time zone stand side by side; "Поверки из реестра" can be switched off here |
+| A building | two inputs as tabs; archived, locked, replaced; its dialogs and what they refuse | its history no longer contradicts October's journal |
+| Account, platform | a link, a code or an answer that comes too late or wrong; another address; a price, a silent bank, a refused profile | |
+| Frame, public | no message, nothing found; contacts, no such page, prices that didn't load | |
+
+Not taken for two inputs: both below each other (one reads the wrong one's figures) and a page for each (what they share would stand twice).
+
+**Checked by script** as the journeys were: 144 steps with theirs, all 434 boards at 1 280 px, the 115 in the owner's window and at 360 and 320 px, under the pointer, pressed and leaving. **Looked at:** every new board, 18 of them in the dark theme. **Not checked:** what the month and a period list above.
 
 ## All screens made of DTF's own parts
 
@@ -65,7 +74,6 @@ On 28 December 2026 the owner saw that some components had drifted from DTF. All
 - **Used by hand,** by a script that presses, types and drags: the boards that move, 52 checks, and the first public page, 306 checks at 1 280, 1 097, 768 and 390 px, with and without motion. The last run found nothing. The page and one board that moves were also played in Chrome on the owner's computer.
 - **What leaves and what the pointer touches.** The owner missed motions for leaving and transitions under the pointer. Two scripts now look for both on every board ([how](parts.md#how-we-know-that-they-are-the-same)). The first run found nearly every colour under the pointer changing at once, as in DTF, and content that was replaced, a table, a page, a sentence, gone in one frame. All of it is corrected.
 - **Every text against its earlier version,** by a script on all 139 boards, 23 000 texts: its words, place, size, weight and colour. It found what the eye had passed over: the roles were gone from the organisation's menu, the chosen row from the search, and the button of the search, the cross of a notice and two links had no name for a screen reader. All of it is back, and the check of the boards now refuses a control without a name.
-- **Looked at** beside the picture it replaces: about half of the boards, of every kind.
 - **No reviewer has scored the rebuilt pictures,** because the owner wants none. The scores below are those of the pictures before.
 
 ## The month, redrawn from its specification
@@ -74,14 +82,12 @@ On 30 December 2026 the period, a day, what a file has done and a correction wer
 
 - **Figures come from the reference results by script,** none is typed. [What is made up](README.md#what-is-made-up-in-the-pictures) is listed.
 - **All 177 boards that stand still against the parts,** 1 280 and 360 px wide, the changed ones also at 1 100: only the lines that the check expects.
-- **Under the pointer and pressed,** every kind of element on all 183 boards: nothing changes or vanishes without a motion.
 - **The first screen** at 1 100 by 530 px shows address, days, state, heat and the next thing to do, on all states of the period. Measured by script.
 - **Played in a window of Chromium,** and by script with less motion: opening a day, taking the value from the file, closing, the line for October, unfolding the chart. That showed that Escape no longer closed a day after its button had gone; it does now.
-- **Looked at,** each at its own size: all boards of these four pages, light, dark and on a phone.
 
 **Not checked:** the times under "Good when" with a real keeper, Google Chrome (it isn't installed on this computer), Safari and Firefox, a screen reader, and typing a day by keyboard alone, which only the built page can show.
 
-**The pictures** of these boards were taken at four times their size and scaled down, because Windows on this computer draws letters without smoothing now. The other pictures are the earlier ones. Letters may look slightly lighter.
+**The pictures** were taken at four times their size and scaled down, because Windows here draws letters without smoothing.
 
 ## The rounds of the reviewer
 
@@ -104,8 +110,6 @@ These failed in their last round. What was wrong is corrected, but **nobody has 
 | [Checking a payment](screens/subscription/pay-checking.png) | grey bars that looked like missing text | the form the result will have |
 | [Closing the organisation](screens/organisation/close-org.png) | one had to type « » | any quotation marks count ([Closing an organisation](../spec/customers/leaving.md#closing-an-organisation)) |
 | [A building on a phone](screens/buildings/building-phone.png) | numbers broken across two lines; what the journal lacks stood at the bottom | each value on its line; what is missing comes before the periods |
-
-Redrawing and corrections also touched pictures that weren't scored again. All 126 were measured and looked at.
 
 The boards that move were not scored: the reviewer compares still pictures. Names, times and curves of every motion were read from the running browser and equal the document's.
 
@@ -137,4 +141,4 @@ Drawn on 30 December 2026, after the owner had approved the direction, from the 
 
 ## The working screens that changed with the public pages
 
-Signing up with the consent (3 pictures), an invitation, paying with the offer (3), adding buildings and `/start` without an organisation (3) belong to the dashboard and keep their look. The same reviewer scored them: 11 of 11, and 9 of 9 of those that had changed afterwards. In the offer's terms houses bought for the next term seemed to work at once; they work from its first day.
+Signing up with the consent (3 pictures), an invitation, paying with the offer (3), adding buildings and `/start` without an organisation (3) belong to the dashboard and keep their look. The same reviewer scored them: 11 of 11, and 9 of 9 of those that had changed afterwards.

@@ -11,10 +11,10 @@ What stands on them is specified in [Working pages](../../../spec/pages/working-
 | How that ends, and the same for a mark on a journal | [part](period-answered.png) |
 | Signed out while something is typed | [part](session-ended.png) |
 | Two people changed one day | [part](day-both.png) |
-| Messages | [computer](messages.png), [phone](messages-phone.png), [computer, dark](messages-dark.png) |
+| Messages | [computer](messages.png), [phone](messages-phone.png), [computer, dark](messages-dark.png), [none](messages-none.png) |
 | Menu of organisations | [computer](org-menu.png) |
 | Account menu | [computer](account-menu.png) |
-| Search | [computer](search-results.png) |
+| Search | [computer](search-results.png), [nothing found](search-none.png) |
 | Menu | [phone](menu-phone.png) |
 | Strips under the top bar | [computer](strips.png), [computer, dark](strips-dark.png) |
 | Short notices | [part](notices.png) |

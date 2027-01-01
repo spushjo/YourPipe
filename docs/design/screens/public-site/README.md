@@ -16,6 +16,9 @@ The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1
 | [article.png](article.png), [article-dark.png](article-dark.png), [article-phone.png](article-phone.png) | an article: the last days without readings |
 | [guide.png](guide.png), [guide-dark.png](guide-dark.png), [guide-phone.png](guide-phone.png) | the guide to the journal, with a column chosen |
 | [legal.png](legal.png), [legal-dark.png](legal-dark.png), [legal-phone.png](legal-phone.png) | a legal text: the offer |
+| [contacts.png](contacts.png), [contacts-phone.png](contacts-phone.png) | contacts, and who sells |
+| [missing.png](missing.png), [missing-phone.png](missing-phone.png) | an address that has no page |
+| [prices-missing.png](prices-missing.png), [prices-missing-phone.png](prices-missing-phone.png) | prices that could not be loaded |
 | [window-waiting.png](window-waiting.png) | scene 1 before the archives are read |
 | [window-day.png](window-day.png), [window-day-dark.png](window-day-dark.png) | scene 1 with the day that has to be checked |
 | [window-correction.png](window-correction.png) | the same day while the right value is typed |
@@ -32,5 +35,5 @@ The first page is drawn at 360, 768, 1 280 and 1 920 px, the others at 360 and 1
 - The month, 24.10 to 23.11.2026, of ул. Садовая, 12: organisation, building, serial number, person, telephone, file and all readings, also on the journal. Totals, masses, estimated days and the difference in December are those of `tools/reference/expected/site.json`.
 - The five other buildings of scene 1 with their heat, the files of step 1, the three rows of step 2, the 120 buildings of the first card with their groups, and the people. Above the window stands "Дома и числа выдуманы".
 - The prices are not made up: 150 ₽ a month and 1 530 ₽ a year for a building (D-28). The page gets them [from the server](../../../spec/pages/public-content.md#prices-on-a-page).
-- The seller, a sole trader, and its numbers are placeholders. So are the dates of the offer and of the article, and the words of the offer: a lawyer writes them.
+- The seller, a sole trader, its numbers, its address and its telephone are placeholders. So are the dates of the offer and of the article, and the words of the offer: a lawyer writes them.
 - The mistakes on the guide's clips: the right figures are those of ул. Садовая, 12, the wrong ones were made from them.
