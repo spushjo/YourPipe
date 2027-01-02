@@ -49,8 +49,8 @@ Three things and no others (D-55):
 - `OPS-03` **When it rings** (hours are our choice): from the 23rd to the 26th between 2:00 and 22:00 Moscow time, on other days between 8:00 and 22:00; what happens in between waits for the next such hour. The third rings at any time, because [the law's 24 hours](recovery.md#when-data-has-leaked) are running.
 - `OPS-04` **Somebody tells us** in a letter: the mailbox is read every working day, and from the 23rd to the 26th by whoever has the phone (our choice).
 - `OPS-05` It must ring again until somebody has answered. The same cause rings once a day, however many files it stops.
-- `OPS-06` **It must not depend on what it watches.** The service outside also asks for the state of our own checks, and that is good only if the last one is younger than 15 minutes and found nothing loud.
-- `OPS-07` **An alarm must carry no name, address, email or number of a meter**, only what is wrong and ids: that service [may stand abroad](../../research/accounts-and-law.md#before-the-first-real-person).
+- `OPS-06` **It must not depend on what it watches.** The service outside also asks for the state of our own checks, and that is good only if the last one is younger than 15 minutes and found nothing loud. It asks for each of the three things apart, so that one somebody has answered doesn't hide the next, and it holds the hours of `OPS-03`, because a server that is gone can't. What it asks and when it may ring stands in `deploy/`, whichever service it is (our choice).
+- `OPS-07` **An alarm must carry no name, address, email or number of a meter**, only what is wrong and ids, and neither must [the list of the morning](#the-list-of-the-morning) (our choice): the service that brings them [may stand abroad](../../research/accounts-and-law.md#before-the-first-real-person).
 
 | Example, Moscow time | The phone rings |
 | --- | --- |
