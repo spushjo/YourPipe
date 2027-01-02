@@ -95,11 +95,15 @@ def preflight(features: bool) -> list[str]:
     return bad
 
 
-def fetch() -> None:
+def fetch(*what: str) -> None:
     with FETCH:
-        sh("git", "fetch", "--quiet", "origin")
-        heads = f"refs/heads/{check.MILESTONES}*"
-        sh("git", "fetch", "--quiet", "--prune", "origin", f"+{heads}:{heads.replace('heads', 'remotes/origin')}")
+        sh("git", "fetch", "--quiet", *what or ("origin",))
+
+
+def forget_merged() -> None:
+    """Drop what this machine still remembers of milestone branches that GitHub has deleted. Nothing else is pruned."""
+    heads = f"refs/heads/{check.MILESTONES}*"
+    fetch("--prune", "origin", f"+{heads}:{heads.replace('heads', 'remotes/origin')}")
 
 
 def holds(ref: str, commit: str) -> bool:
@@ -129,8 +133,7 @@ def prepare(branch: str) -> str | None:
         commit = made.stdout.strip()
         if made.returncode:
             return f"git could not merge main into {branch}: {made.stderr.strip()[-300:]}"
-    pushed = sh("git", "push", "--quiet", "origin", f"{commit}:refs/heads/{branch}")
-    fetch()
+    pushed = sh("git", "push", "--quiet", "origin", f"{commit}:refs/heads/{branch}")  # git notes the new place of origin's branch itself
     return f"GitHub did not take {branch}: {pushed.stderr.strip()[-300:]}" if pushed.returncode else None
 
 
@@ -449,7 +452,7 @@ def main() -> int:
         a.max, a.parallel = a.max or max(night["features"], len(a.features)), a.parallel or night["parallel"]
         a.budget, a.total = a.budget or night["feature_budget"], a.total or night["total_budget"]
         if not a.stage and not bad:
-            fetch()
+            forget_merged()
             name = check.under_construction(repo)
             if not name:
                 print("every feature of the backlog is on main")

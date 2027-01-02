@@ -5,7 +5,7 @@ Read this when: you want to know how far the work is, you open or repair a pull 
 
 The steps of a session are in its skill, the Make targets in [Make targets](repository.md#make-targets), what each test must catch in [Kinds of tests](testing.md#kinds-of-tests), and everything after the merge in [Releasing](../operations/running.md#releasing). A rule without a source is my own choice.
 
-Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red, 14 of them for one cause: on 18 December 2026 its jobs had used the 2 000 billed minutes of GitHub's free plan. No job started any more, and 14 pull requests were merged without any check. One broke `main`. It happened here too.
+Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red, 14 of them for one cause: on 18 December 2026 its jobs had used the 2 000 billed minutes of GitHub's free plan. No job started any more, 14 were merged without any check, and one broke `main`. It happened here too.
 
 ## The path of a change
 
@@ -23,11 +23,11 @@ Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrai
 - A conflict or a red check gets one more session. Then the feature is set aside: its pull request stays open with the reason, what needs it waits, the rest goes on.
 - **When all are in, one pull request goes into `main`,** with what to try; `--deliver` sends a part earlier. What the owner finds wrong becomes a `fix/` pull request into the milestone, which the owner merges.
 
-The price: a wrong idea can spread through a milestone before a person sees it.
+The price: a wrong idea can spread before a person sees it.
 
 ## Where progress stands
 
-There is no progress file, on purpose: one that every session has to keep is wrong after the first that forgets.
+There is no progress file: one that every session keeps is wrong after the first that forgets.
 
 | Question | Where the answer is |
 | --- | --- |
@@ -41,9 +41,9 @@ There is no progress file, on purpose: one that every session has to keep is wro
 
 **Squashing hides the single steps, not the progress.** They stay with the pull request on GitHub, also after its branch is deleted: `gh pr view <number> --json commits`. But git doesn't recognise a squashed branch as merged, and work that goes on there conflicts with its own earlier part. So nobody continues on a merged branch; ask GitHub, not git, whether it was merged.
 
-This holds as long as sessions do three things:
+This holds while sessions do three things:
 
-- **Commit after each step that works, and push.** Until then the work exists on one machine only, and whoever goes on after a session that ran out of budget sees nothing of it. A push without a pull request starts no CI.
+- **Commit after each step that works, and push.** Until then it exists on one machine only, and whoever goes on after a session that broke off sees nothing of it. A push without a pull request starts no CI.
 - **Say in the Handover what remains.** A large feature may take several pull requests. After a part is merged, `passes` is still false and no pull request is open, so the feature looks new. The next session finds the earlier parts as the table says, reads what remains, and goes on in a new branch.
 - **Put what lasts into a file.** Only what is unfinished belongs into the Handover.
 
