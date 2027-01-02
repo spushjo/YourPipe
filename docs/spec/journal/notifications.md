@@ -31,6 +31,7 @@ Status: settled
 | a closed period [needs correcting](corrections.md#readings-that-arrive-after-sending) | message at once; in the next mail if its journal was sent | the same | it is closed anew, or the change was undone |
 | the supplier returned a journal | message at once; next mail | the same, except who recorded it | the journal is made again, or the mark is taken back |
 | [a verification](../customers/buildings-and-meters.md#verification) ends (D-46) | 90 and 30 days before; if it is nearer when its date is entered, in the next mail | the same | a later date is there, or the device is gone |
+| the register says that [a device is unfit](../customers/buildings-and-meters.md#looking-it-up) (our choice) | message at once; next mail | the same | a later verification is there, or the device is gone |
 | the meter's model [has a profile now](../meters/models-and-forms.md#an-unknown-meter-model) | at once, no mail | who handed the file over | its waiting files are read |
 
 - `MSG-01` The mail must name each building with its state, first what is late, then what needs a decision. It has one link, to the month, and [no reading](../operations/installation.md#mail).

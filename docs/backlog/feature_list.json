@@ -12215,6 +12215,2749 @@
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
+    },
+    {
+      "id": "F-701",
+      "title": "The three legal texts are files, and the newest one holds",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-009"
+      ],
+      "user_story": "As a journal keeper, I want to be bound only by the text I was shown, so that nobody can change it behind my back.",
+      "acceptance": [
+        {
+          "given": "two dated files of the consent, the newer one dated today",
+          "when": "somebody signs up with the older one, and then with the newer",
+          "then": "the first is refused with the version that holds, the second is stored with the day that names the file (START-10, START-11)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "a file of the offer with tomorrow's date",
+          "when": "`make verify` runs; it runs again a day later",
+          "then": "the first run fails and names the file, the second passes (START-11)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "somebody who signed up with the older consent",
+          "when": "a newer one holds, and they sign in and close a month",
+          "then": "nobody asks them, and the stored version is the one they saw (START-12)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "one of the three texts is a draft",
+          "when": "the program starts in production with `SIGN_UP=open`, and then with a list of addresses",
+          "then": "the first time it doesn't start and names the text, the second time it does (START-07)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-702",
+      "title": "Before the launch only named addresses may sign up",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-302"
+      ],
+      "user_story": "As an owner, I want the door closed until we open, so that no stranger is the first to find a fault.",
+      "acceptance": [
+        {
+          "given": "`SIGN_UP` holds one address",
+          "when": "this one and another one ask for an account",
+          "then": "the first gets its letter; the other gets `accounts.not_open`, no letter goes, and nothing is stored (START-07)",
+          "source": "docs/spec/development/test-cases.md#cases-from-the-real-files"
+        },
+        {
+          "given": "the same setting, and an invitation to an address that isn't named",
+          "when": "the link is opened and a password chosen",
+          "then": "the account is there, and they are a member (START-07)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the same setting, and a user whose address isn't named",
+          "when": "they sign in and replace a forgotten password",
+          "then": "both work as always (START-07)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the setting",
+          "when": "the interface asks whether everybody may sign up",
+          "then": "it learns yes or no, and none of the addresses",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#cases-from-the-real-files",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/signing-in.md#nobody-learns-who-has-an-account"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-703",
+      "title": "The name and the time zone of an organisation are changed",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-111",
+        "F-613"
+      ],
+      "user_story": "As an administrator, I want to correct our company's name and time zone, so that the next journal and the mails are right.",
+      "acceptance": [
+        {
+          "given": "a journal that was made",
+          "when": "the organisation gets another name, and the next period is closed",
+          "then": "the files from before are the same byte for byte, and the next journal has the new name (START-15, I-02)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "an organisation in Asia/Vladivostok whose mail of the morning went out at 9:00",
+          "when": "its zone is changed to Europe/Moscow, and it is 9:00 there",
+          "then": "no second mail goes on that day, and the next one comes at 9:00 in Moscow",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the last day of a period, 23 October 2026, at 20:00 in Moscow",
+          "when": "the period is to be closed with the zone Asia/Vladivostok, and with Europe/Moscow",
+          "then": "in the first case its last day is over and it can be closed, in the second it can't (START-13)",
+          "source": "docs/spec/numbers.md#what-a-day-is"
+        },
+        {
+          "given": "a name of 201 characters, an empty one, and a zone that doesn't exist",
+          "when": "each is saved",
+          "then": "each is refused with its field, and nothing has changed (START-13)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "a journal keeper, and two administrators who change name and zone at the same moment",
+          "when": "all three requests are answered",
+          "then": "the keeper is refused; both changes of the others are there, each with an entry in the record of changes (INV-07)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "a user who has an organisation",
+          "when": "they create a second one with the offer that holds",
+          "then": "they are its administrator, and nothing of the first can be seen in it (START-14)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-organisation",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-704",
+      "title": "A building gets another address, or a name for the staff",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-111",
+        "F-303"
+      ],
+      "user_story": "As an administrator, I want to correct an address, so that the next journal names the right building.",
+      "acceptance": [
+        {
+          "given": "a building with a journal that was made",
+          "when": "its address is changed, and the next period is closed",
+          "then": "the journal from before is the same byte for byte, and the next one has the new address (BLDG-28, I-02)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a building",
+          "when": "it gets a name for the staff, and a period is closed",
+          "then": "members see the name beside the address, and it stands nowhere in the two files",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "two buildings",
+          "when": "one gets the other's address with other capitals and two spaces",
+          "then": "it is refused as a conflict, and nothing has changed",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "two administrators who change address and name at the same moment",
+          "when": "both requests are answered",
+          "then": "both changes are there, and the record of changes has an entry for each, with the old and the new value (INV-07, ACC-20)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they change the address",
+          "then": "it is refused, and nothing has changed",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/journal/printed-journal.md#the-files"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-705",
+      "title": "A building goes into the archive, and everybody can ask whether it is there",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303",
+        "F-306"
+      ],
+      "user_story": "As an administrator, I want to put away a building we lost, so that it is out of the way and nothing of it is gone.",
+      "acceptance": [
+        {
+          "given": "a building of an organisation",
+          "when": "its administrator archives it, and the request is sent twice",
+          "then": "it is archived once, `accounts.building_archived.v1` is published once, and the record of changes has one entry",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "an archived building",
+          "when": "another module asks whether something in it may be changed",
+          "then": "the answer is no and says why, and reading goes on (BLDG-23)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "an archived building",
+          "when": "its address is given to a new one",
+          "then": "it is refused, and the answer says that the building is in the archive",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a journal keeper, and an administrator of another organisation",
+          "when": "each archives the building",
+          "then": "the first is refused, the second is answered as for an id that doesn't exist",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "an archived building",
+          "when": "the buildings are asked for, and then those of the archive too",
+          "then": "the first answer says how many are in the archive and names none; the second has it (PAGE-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-706",
+      "title": "An administrator lets the platform ask the register, or takes that back",
+      "milestone": "M7",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303"
+      ],
+      "user_story": "As an administrator, I want to decide whether our meters' numbers may leave the platform, so that nothing is sent without my knowing.",
+      "acceptance": [
+        {
+          "given": "a new organisation",
+          "when": "another module asks whether the register may be asked for it",
+          "then": "the answer is no (BLDG-09)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "an administrator",
+          "when": "they agree, and take it back a day later",
+          "then": "each counts from the next question on, and the record of changes has both with person and moment (BLDG-09)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "a journal keeper, and an administrator of another organisation",
+          "when": "each agrees for the organisation",
+          "then": "both are refused, and the answer to the other module is still no",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#modules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-707",
+      "title": "A building has several points with names, and two makers may use one number",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-505",
+        "F-513"
+      ],
+      "user_story": "As a journal keeper, I want every device at its own place, also when two makers gave the same number, so that no heat is mixed up.",
+      "acceptance": [
+        {
+          "given": "a building with the point `Ввод 1`",
+          "when": "a second one with another device is added as `Ввод 2`, and a third as `ввод 2`",
+          "then": "the second is there, with a meter of its own; the third is refused because of its name",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the Эльф-03 no. 004217 at one building",
+          "when": "the model Пример-2 with the same number is added at another, first without and then with the word that it is another device",
+          "then": "the first answer is a question that names the building; after the second both are there (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the same device in use",
+          "when": "it is added with the same model and the word that it is another device",
+          "then": "it is refused all the same (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "organisation B has the number 004217",
+          "when": "it is added in organisation A",
+          "then": "nothing is asked, and no answer tells of B (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "a name that is changed",
+          "when": "the record of changes and the journals made before are read",
+          "then": "the entry has the old and the new name, and no journal has either",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-708",
+      "title": "A point is archived, and a building comes back whole or not at all",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-705",
+        "F-707"
+      ],
+      "user_story": "As an administrator, I want to bring a building back with everything in it, so that I don't type it a second time.",
+      "acceptance": [
+        {
+          "given": "the meter 19503113 at an archived building, and the same number at a point that was archived by itself",
+          "when": "the number is added at another building",
+          "then": "both times it is accepted with new opening readings (BLDG-24)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "an archived building whose meter's number is in use elsewhere by now",
+          "when": "it is brought back",
+          "then": "it is refused, the answer names the building that has the number, and building and points are as they were (BLDG-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "an archived building whose numbers are free",
+          "when": "it is brought back, while somebody adds one of its numbers elsewhere at the same moment",
+          "then": "one of the two succeeds and the other is refused; never do two meters in use have the number (BLDG-01)",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "bringing back two points",
+          "when": "the process dies after each step, and the request comes again",
+          "then": "the building is back with both points or still in the archive, and `accounts.building_restored.v1` was published once at most",
+          "source": "docs/spec/system/architecture.md#locks"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they archive a point and bring it back, and then a building",
+          "then": "the first two are done and recorded, the building is refused",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-709",
+      "title": "Opening readings are looked at once more before they count",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-501"
+      ],
+      "user_story": "As a journal keeper, I want to be asked about a digit I left out, so that my first journal doesn't begin with a slip.",
+      "acceptance": [
+        {
+          "given": "a closed system",
+          "when": "supply and return are sent as in `digit_left_out` of `first_day.json`",
+          "then": "nothing is stored and the answer asks, with how far they lie apart; sent again with a yes they are stored as typed (START-24)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "a closed system",
+          "when": "the readings of each sheet in `old_journals.closing` of `first_day.json` are sent",
+          "then": "none asks, and each comes back digit for digit (START-21, START-24)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "an open system, and hot water without a returning pipe",
+          "when": "readings that lie further apart are sent, and some without a return volume",
+          "then": "none asks (START-24)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "a reading with four decimals, a negative one, and a place where they were read of 0 and of 201 characters",
+          "when": "each is sent",
+          "then": "each is refused with its field, and nothing is stored (START-21, START-23)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/invariants.md#what-is-stored-how"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-710",
+      "title": "A wrong number or model is corrected, and foreign days go in the same step",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-707"
+      ],
+      "user_story": "As a journal keeper, I want to correct a slip in a serial number, so that my building doesn't show another one's heat.",
+      "acceptance": [
+        {
+          "given": "a meter added as 19503113 with days of a file and one typed day",
+          "when": "its number is corrected to 19503131 with a reason",
+          "then": "in one step the days of the file count no more, the typed one stays, and `metering.meter_changed.v1` is published (BLDG-27)",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "the same, and the process is killed at each step",
+          "when": "the days are asked for",
+          "then": "either the old number with its days is there, or the new one without them, never anything between (BLDG-27)",
+          "source": "docs/spec/customers/buildings-and-meters.md#must-never-happen"
+        },
+        {
+          "given": "a meter `аб-17`",
+          "when": "its number is corrected to `АБ-17`",
+          "then": "it is the same number, and no day goes",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "two buildings whose numbers were exchanged",
+          "when": "one is corrected by itself, and then both in one step",
+          "then": "the first is refused and names the other building; after the second each has its own number, and both records have an entry (BLDG-30)",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "a model that was typed wrong",
+          "when": "it is corrected, with and without a reason",
+          "then": "without one it is refused; with one the meter has the new model, and its days are what they were",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "a journal that was made",
+          "when": "number and model are corrected",
+          "then": "its files are the same byte for byte (BLDG-28)",
+          "source": "docs/spec/customers/buildings-and-meters.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number",
+        "docs/spec/customers/buildings-and-meters.md#must-never-happen",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-711",
+      "title": "Opening readings and the opening day are corrected, and the old ones stay on record",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-403",
+        "F-709"
+      ],
+      "user_story": "As a journal keeper, I want to repair the readings I began with, so that I needn't add the building again.",
+      "acceptance": [
+        {
+          "given": "a meter with the opening heat 146.22",
+          "when": "it is corrected to 146.32 with a reason",
+          "then": "the new value counts, the old one is there with person, moment and reason, and `metering.meter_changed.v1` is published (I-07)",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "the same",
+          "when": "it is corrected without a reason",
+          "then": "it is refused, and nothing has changed",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "two keepers who have the same readings open",
+          "when": "one corrects the heat, and then the other",
+          "then": "the second is refused and gets the new state (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "the second chain of the sample, which begins after its reset",
+          "when": "its opening day is moved before the last day of the first chain",
+          "then": "it is refused, because a day would belong to two meters",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "an opening day that another module moves back by one day",
+          "when": "the days of the point are asked for",
+          "then": "the day that was the opening day belongs to the meter now, and has no reading until a file or a person brings one",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-712",
+      "title": "Each device of a point has its verifications, and the days without one are known",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-403",
+        "F-505"
+      ],
+      "user_story": "As a journal keeper, I want the dates of our sensors in one place, so that I see when one runs out.",
+      "acceptance": [
+        {
+          "given": "each case of `verification` in `first_day.json`",
+          "when": "its verifications are entered and the days from `first_day` to `last_day` asked for",
+          "then": "the days without one are those of `days_without` (BLDG-05, BLDG-06)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a calculator, two flow meters, a pair of temperature sensors with one paper, and a pressure sensor",
+          "when": "they are entered with kind, place, type, number and dates",
+          "then": "all five are there, and the calculator is the meter itself (BLDG-02)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a device with two inputs",
+          "when": "its date is entered at one of the two points",
+          "then": "it stands at both (BLDG-02)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a device without a date",
+          "when": "the days without a verification are asked for",
+          "then": "there is none for it, and the answer says that its date isn't known (BLDG-03)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a flow meter that was changed on 20 November 2026",
+          "when": "the new one is entered",
+          "then": "the old one is there with its last day, and each day is judged by the device that stood there (BLDG-08)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a last valid day before the day of the verification, and a viewer who enters one",
+          "when": "each is saved",
+          "then": "both are refused, and nothing has changed",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-713",
+      "title": "The opening day answers at once which days the first journal will have",
+      "milestone": "M7",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-208"
+      ],
+      "user_story": "As an administrator, I want to read which day belongs to which journal before I save, so that nobody pays for a day twice.",
+      "acceptance": [
+        {
+          "given": "each row of `first_periods` in `first_day.json`",
+          "when": "its opening day and closing day are asked about, and nothing is saved",
+          "then": "the answer is the first day, the last day and the number of days of that row (START-18)",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "an opening day three months back",
+          "when": "it is asked about, and then a meter is added with it",
+          "then": "the answer named as many periods as are there afterwards",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "an opening day after today in the organisation's time zone, and today",
+          "when": "each is asked about",
+          "then": "the first is refused, the second is answered",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "a meter that begins after the sheet `10.26 2` with the heat in `old_journals.closing` of `first_day.json`, and a file with real readings of 22 and 23 October",
+          "when": "November is asked for",
+          "then": "it opens with that heat, and has no line for the two days the old journal had copied (START-26)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "any of these questions",
+          "when": "meters, periods and the record of changes are looked at",
+          "then": "nothing was stored",
+          "source": "docs/spec/customers/first-day.md#the-first-building"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/customers/first-day.md#the-first-building",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/numbers.md#what-a-day-is",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-714",
+      "title": "Before a meter is corrected it is said what follows, and then it does",
+      "milestone": "M7",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-210",
+        "F-710",
+        "F-711"
+      ],
+      "user_story": "As a journal keeper, I want to see which journals a correction reaches, so that I can tell the supplier before they ask me.",
+      "acceptance": [
+        {
+          "given": "October closed with the days of `history.csv`",
+          "when": "it is asked what another serial number would do",
+          "then": "the answer has the number of days that will go and October as needing a corrected journal, and nothing has changed",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "October and November closed",
+          "when": "the opening heat is corrected by 0.10 Gcal",
+          "then": "both need correcting, October first; closed anew each closing reading is 0.10 higher and no day has changed (I-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "the same",
+          "when": "the old opening heat is put back before anything was closed anew",
+          "then": "neither needs correcting any more (I-09)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "October open, with its days",
+          "when": "opening heat and number are corrected, and each is put back and its days are accepted again",
+          "then": "October equals `october.json` after each way back",
+          "source": "docs/spec/customers/buildings-and-meters.md#build-order"
+        },
+        {
+          "given": "two buildings with exchanged numbers, and October closed at one of them",
+          "when": "it is asked what correcting both would do, and then it is done",
+          "then": "the answer names what follows for both; one closed period needs correcting, and the other building's open one shows its own days once they are accepted (BLDG-30)",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/customers/buildings-and-meters.md#build-order",
+        "docs/spec/customers/buildings-and-meters.md#good-when",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-715",
+      "title": "The opening day is corrected while the first period is open",
+      "milestone": "M7",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-412",
+        "F-711",
+        "F-713"
+      ],
+      "user_story": "As a journal keeper, I want to move the day I began with, so that the first journal joins the old one.",
+      "acceptance": [
+        {
+          "given": "the sample with October open",
+          "when": "the opening day is corrected from 5 to 4 October 2026 with a reason",
+          "then": "October has the days from the 5th to the 23rd, and the 5th is missing until a reading comes (DAYS-20)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "that correction",
+          "when": "it is put back to the 5th",
+          "then": "October equals `october.json`",
+          "source": "docs/spec/customers/buildings-and-meters.md#build-order"
+        },
+        {
+          "given": "open periods with a moved end, a split, a typed day and a cause",
+          "when": "it is asked what another opening day would do, and then it is done",
+          "then": "the answer before named move and split as lost; the typed day and the cause are still there (DAYS-11)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the first period is closed",
+          "when": "the opening day is corrected",
+          "then": "it is refused, and the answer says that the point has to be archived and added anew",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "the process dies while the periods are made anew",
+          "when": "they are asked for",
+          "then": "the correction was finished or never begun, and every day after the opening day lies in one period (DAYS-21)",
+          "source": "docs/spec/journal/period-days.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/customers/buildings-and-meters.md#build-order",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-716",
+      "title": "An archived building begins no new month, and its months are there when it is back",
+      "milestone": "M7",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-413",
+        "F-708"
+      ],
+      "user_story": "As an administrator, I want the months of a building that comes back to be there, so that none is forgotten.",
+      "acceptance": [
+        {
+          "given": "a building that was archived on 28 November 2026",
+          "when": "the mornings of December and January come",
+          "then": "no period has begun for it (BLDG-23)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the same",
+          "when": "it is brought back on 24 February 2027, and the news of it comes twice",
+          "then": "the periods up to the running one are there, each once, and every day lies in one of them (BLDG-25, I-05)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the same, before it is brought back",
+          "when": "it is asked what bringing it back would do",
+          "then": "the answer has the months that will stand there empty, and the gap if the meter is recorded anew instead (BLDG-26)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the building that is back",
+          "when": "its meter is recorded anew with the last day before the pause and new opening readings",
+          "then": "the pause is a gap, and its empty months are gone (BLDG-26)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "one of two points is archived",
+          "when": "the next period would begin",
+          "then": "it begins at the other point only",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-717",
+      "title": "A period names the devices whose verification has run out, and their days",
+      "milestone": "M7",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109",
+        "F-712"
+      ],
+      "user_story": "As a journal keeper, I want the month to say that a sensor was out of date, so that I hear it before the supplier tells me.",
+      "acceptance": [
+        {
+          "given": "November 2026 of the sample, and a flow meter with each case of `verification` in `first_day.json`",
+          "when": "the period is asked for",
+          "then": "it names the device with the days of `days_without`, or nothing where there are none (BLDG-05)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "November with an expired verification",
+          "when": "it is closed",
+          "then": "it can be closed, and every figure equals `november.json` (BLDG-05)",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "two devices that were out of date on different days",
+          "when": "the period is asked for",
+          "then": "each is named with its own days",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "the flow meter was verified again nine days late",
+          "when": "the period is asked for, and the one after it",
+          "then": "the first still names the nine days, the second nothing (BLDG-06)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a period that was closed without a warning",
+          "when": "an expired date is entered for its days",
+          "then": "the period names it now, and needs no correcting (BLDG-05)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-718",
+      "title": "Files without a meter stand as a list of meters, and say what a building needs",
+      "milestone": "M7",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-608"
+      ],
+      "user_story": "As an administrator, I want to drop all archives first, so that I add fifty buildings without typing a number.",
+      "acceptance": [
+        {
+          "given": "five files of four meters that aren't there yet, and one of a meter that is",
+          "when": "the list is asked for, by another member a day later",
+          "then": "it has four meters, each with number, model, and the days its files have (START-27)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "a waiting file that begins on 9 October 2026, and the first period 6 to 23 October",
+          "when": "it is asked what it lacks",
+          "then": "the answer names the 6th to the 8th, and until which day the meter still has them by the 128 days of its profile",
+          "source": "docs/spec/customers/first-day.md#the-archive-it-needs"
+        },
+        {
+          "given": "the same with a profile that doesn't say how many days the device keeps",
+          "when": "it is asked what it lacks",
+          "then": "the days are named, and nothing is said about the meter's memory",
+          "source": "docs/spec/customers/first-day.md#the-archive-it-needs"
+        },
+        {
+          "given": "`export_second_model.csv` waits, and an opening day inside it",
+          "when": "it is asked for the meter's own totals",
+          "then": "it has them for the end of that day, for each input that has totals, and for a file without any it says that there are none (START-25)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "a waiting file that only one of the formulas for a closed and an open system fits",
+          "when": "the list is asked for",
+          "then": "it says which one, and stores nothing (KIND-04)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "the meter of one line is added",
+          "when": "the list is asked for",
+          "then": "its line is gone, its files are read, and the others wait as before (START-27)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#adding-many-buildings",
+        "docs/spec/customers/first-day.md#the-archive-it-needs",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#data-of-others"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-719",
+      "title": "After a correction each file goes to the meter it came from",
+      "milestone": "M7",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-514",
+        "F-710",
+        "F-711"
+      ],
+      "user_story": "As a journal keeper, I want the files sorted anew by themselves, so that a slip leaves nothing behind.",
+      "acceptance": [
+        {
+          "given": "a meter added as 19503113 that has files of this number",
+          "when": "its number is corrected to 19503131",
+          "then": "its files wait for 19503113 and say so; once a building has that meter they are read by themselves",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "two buildings with exchanged numbers and a file for each",
+          "when": "both numbers are corrected in one step",
+          "then": "each building has the days it would have if the numbers had been right from the start, and no day of the other (BLDG-27)",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        },
+        {
+          "given": "the opening day 5 October 2026, and `history.csv` read",
+          "when": "the opening day is corrected to the 4th",
+          "then": "the 5th is taken from that file, without another upload",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "a file that waits because its meter stands there with another model",
+          "when": "the model is corrected",
+          "then": "it is read by itself",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "any of these corrections",
+          "when": "its news comes twice, and the process is killed after each step",
+          "then": "every day is there once, and the file has the state it would have without that (I-09)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number",
+        "docs/spec/customers/buildings-and-meters.md#good-when",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#the-path-of-an-event"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-720",
+      "title": "A file asks which of two devices is meant, and waits for an archived one",
+      "milestone": "M7",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-514",
+        "F-708"
+      ],
+      "user_story": "As a journal keeper, I want a file never to land at the wrong building, so that I can trust a number that two makers use.",
+      "acceptance": [
+        {
+          "given": "the Эльф-03 no. 004217 and the Пример-2 with the same number",
+          "when": "a file of each is uploaded",
+          "then": "each goes to the meter whose model can read it (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the same number on two models that can both read the file",
+          "when": "it is uploaded, and the keeper chooses one",
+          "then": "it waits and names both buildings; after the choice it is read there (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the meter of an archived building, and one of an archived point",
+          "when": "a file comes for each, and both are brought back",
+          "then": "the files wait and say for what; afterwards they are read by themselves (BLDG-23, BLDG-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a number that stands at an archived building and in use at another",
+          "when": "a file with it is uploaded",
+          "then": "it goes to the one in use, and the archived building is what it was (BLDG-23)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a point that was archived because its opening day was wrong, and added anew",
+          "when": "its files are read again",
+          "then": "the new one has the days from its own opening day on; days and journals of the archived one are what they were",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-721",
+      "title": "Old journals are kept with their building, byte for byte",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-305"
+      ],
+      "user_story": "As a journal keeper, I want our Excel sheets from before in the same place, so that I find them when the supplier asks about last year.",
+      "acceptance": [
+        {
+          "given": "`docs/discovery/sources/journal_reports_example.xlsx`, a PDF and a file of a kind nobody knows",
+          "when": "each is added to a building with a note such as the month",
+          "then": "a viewer fetches each back byte for byte, as a download and never as a page (INST-10)",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "the workbook is there",
+          "when": "readings, periods and figures of the building are looked at",
+          "then": "nothing was read out of it (D-30)",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "the same file",
+          "when": "it is added again, and the first request is sent twice",
+          "then": "there is one, and the answer leads to it",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "a file that was added by mistake",
+          "when": "it is hidden, without and with a reason",
+          "then": "without one it is refused; with one it is gone from the list, its bytes are kept, and the record of changes has the reason",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "a file of more than 20 MB, and one that would take the organisation over 5 GB",
+          "when": "each is added",
+          "then": "each is refused and says which limit it is and how to go on (INST-07, INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a file of another organisation",
+          "when": "it is asked for by its id, and the same file is added here",
+          "then": "the first is answered like one that doesn't exist, the second is accepted and tells nothing (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#old-journals",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-722",
+      "title": "After a new device the settings ask to be looked at, and a name stays inside",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-118",
+        "F-413",
+        "F-613"
+      ],
+      "user_story": "As a journal keeper, I want to be reminded of the settings of a new meter, so that the form doesn't show those of the old one.",
+      "acceptance": [
+        {
+          "given": "a point with the settings of row 6, and its meter is replaced",
+          "when": "the settings are asked for",
+          "then": "they are what they were, and the answer asks to look at them (BLDG-19)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "the same",
+          "when": "somebody saves them, changed or not",
+          "then": "nobody is asked any more (BLDG-19)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a responsible person with a name that stands nowhere else",
+          "when": "a month is closed, its mails are sent, and log, mails, messages and the pages of platform administration are searched",
+          "then": "the name stands in the journal and in answers to members, and nowhere else (BLDG-20)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/customers/access.md#support-access"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-723",
+      "title": "All buildings in one list, with what each of them lacks",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-604",
+        "F-705",
+        "F-717"
+      ],
+      "user_story": "As a journal keeper, I want to see which building lacks something, so that I fill the gaps before the month ends.",
+      "acceptance": [
+        {
+          "given": "a building without a contract number, one without a meter, one with an expired verification, and one that lacks nothing",
+          "when": "the list is asked for",
+          "then": "each has address, name, model and number, supplier and due day, and the first three say what is missing",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "a meter whose verification date nobody entered",
+          "when": "the list is asked for",
+          "then": "it says that the date isn't known, and doesn't count that as missing (BLDG-03)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "50 buildings, one of them archived",
+          "when": "the list is asked for, only what lacks something, and with the archive",
+          "then": "each answer says how many fit and how many there are in all; the archived one comes only when asked for (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "one building",
+          "when": "it is asked for",
+          "then": "its periods come with days, heat, state and the mark of their journal, the same as on their own pages, and what it lacks comes first",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "300 buildings",
+          "when": "the list is asked for",
+          "then": "the first rows are there within the time a page has (PAGE-40)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#speed-and-browsers",
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/invariants.md#data-of-others"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-724",
+      "title": "Before archiving it is said what stays undone, and then nobody is reminded",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-614",
+        "F-708"
+      ],
+      "user_story": "As an administrator, I want to read what we still owe before a building goes, so that the supplier doesn't call me a month later.",
+      "acceptance": [
+        {
+          "given": "October 2026 of the sample, closed with two estimated days and not handed in",
+          "when": "it is asked what archiving leaves undone",
+          "then": "the journal is named, and the estimated heat with the heat of the month as in `october.json` (BLDG-21)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a returned journal, a period that needs correcting, and an estimate that the next journal has settled",
+          "when": "the same is asked",
+          "then": "the first two are named, the third isn't (BLDG-21)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a building with something undone",
+          "when": "it is archived",
+          "then": "it can be; it is out of the month, its counts and the answer after an upload, and its messages are gone (BLDG-22, MANY-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the same, with a journal that is due",
+          "when": "the mornings before the date come",
+          "then": "no mail names the building (BLDG-22)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the same",
+          "when": "its periods, files and journals are asked for",
+          "then": "all can be read and downloaded (BLDG-22)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "one of two points",
+          "when": "it is asked what archiving it leaves undone, and then it is archived",
+          "then": "only what belongs to this point was named, and the other one stays in the month",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/many-buildings.md#which-periods-it-shows",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-725",
+      "title": "A verification that ends is told 90 and 30 days before, and before closing",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-610",
+        "F-615",
+        "F-717"
+      ],
+      "user_story": "As a journal keeper, I want to hear of an expiring sensor in time, so that it is verified before the supplier bills by the norm.",
+      "acceptance": [
+        {
+          "given": "each case of `verification` in `first_day.json`",
+          "when": "the clock goes over the mornings",
+          "then": "keepers and administrators have message and mail on the days of `warned_on` and on no other (BLDG-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a date that is 20 days away when it is typed, and one that is past",
+          "when": "the next morning comes",
+          "then": "both stand in its mail, each once (BLDG-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a message about a device",
+          "when": "a later verification is entered; in another run the device is changed",
+          "then": "the message goes by itself both times",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a ticked list with one expired verification",
+          "when": "the question before closing is asked for",
+          "then": "this period stands among the unusual ones with device and days, after a note of a check and before the estimated days, and can be closed (MANY-22)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "a month with an expired verification",
+          "when": "the page of the month is asked for",
+          "then": "the row says it, and its group is what it would be without (MANY-07)",
+          "source": "docs/spec/journal/many-buildings.md#the-groups"
+        },
+        {
+          "given": "November with an expired verification",
+          "when": "it is closed",
+          "then": "its workbook equals `form_november.json`, and no cell speaks of a verification (BLDG-07)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/journal/many-buildings.md#the-groups",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/system/architecture.md#which-module-does-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-726",
+      "title": "Nothing in an archived building can be changed, by whichever way",
+      "milestone": "M7",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-612",
+        "F-708",
+        "F-721"
+      ],
+      "user_story": "As an administrator, I want an archived building to stay as it is, so that nobody works on it by mistake.",
+      "acceptance": [
+        {
+          "given": "an archived building, and every route that changes something for a building, a point, a period or a journal",
+          "when": "each is called by an administrator",
+          "then": "each is refused and says that the building is in the archive, except bringing it back, and nothing has changed (BLDG-23)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the same building",
+          "when": "every route that reads or downloads is called",
+          "then": "each answers as before (BLDG-22)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a route that changes something and doesn't ask whether it may",
+          "when": "the suite runs",
+          "then": "it fails and names the route",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "an archived point beside one in use",
+          "when": "the same routes are called for both",
+          "then": "those of the archived one are refused, those of the other work (BLDG-23)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a period that is to be closed in a ticked list",
+          "when": "its building is archived before its turn",
+          "then": "it stays open with this reason, and the others are closed",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-727",
+      "title": "A stand-in plays the state register of verifications",
+      "milestone": "M7",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-005"
+      ],
+      "user_story": "As a developer, I want a register that answers as I tell it, so that no test ever asks the real one.",
+      "acceptance": [
+        {
+          "given": "a made-up device that was verified twice, and one that was found unfit",
+          "when": "the stand-in is asked by number and type, for a span of years",
+          "then": "it answers in the shape of the real register, with day, last valid day and whether the device passed",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "a number that it holds as `№ 104418`",
+          "when": "it is asked for `104418`, and for `*104418*`",
+          "then": "only the second finds it, as at the real one (BLDG-31)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "the stand-in is told to be late, silent or wrong",
+          "when": "it is asked",
+          "then": "it is, and it lists every request that reached it with all its parts",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "the settings of tests, development and the test server",
+          "when": "they are read",
+          "then": "each names the stand-in; production has neither its image nor its address",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/customers/buildings-and-meters.md#good-when",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/research/metering-rules.md#looking-a-device-up-in-the-register"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-728",
+      "title": "A device is looked for in the register, and a person picks it",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-706",
+        "F-712",
+        "F-727"
+      ],
+      "user_story": "As a journal keeper, I want to find our sensor in the register, so that I needn't look for its paper.",
+      "acceptance": [
+        {
+          "given": "an organisation that hasn't agreed",
+          "when": "a keeper looks for a device",
+          "then": "it is refused, and nothing reached the stand-in (BLDG-09, BLDG-29)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "one that has",
+          "when": "a keeper looks for the flow meter by its type and number",
+          "then": "what reached the stand-in is type, number and a span of years, with no name, address or company in any part of the request (BLDG-29)",
+          "source": "docs/spec/customers/buildings-and-meters.md#must-never-happen"
+        },
+        {
+          "given": "three devices that fit",
+          "when": "the answer is read and one is picked",
+          "then": "each has type, number and date; the picked one's verification is stored with the person who picked it (BLDG-10)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "nothing that fits",
+          "when": "the answer is read",
+          "then": "it says so, and a typed date is stored as always (BLDG-10)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "the register is silent, and then answers with something broken",
+          "when": "a keeper looks for a device",
+          "then": "both times the answer says within the time of a request that it can't be reached; it doesn't say that a verification is missing (BLDG-13)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "keepers of three organisations look at the same moment",
+          "when": "the stand-in's list is read",
+          "then": "it was asked one question after the other, each over six years (BLDG-31)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/customers/buildings-and-meters.md#must-never-happen",
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/research/metering-rules.md#looking-a-device-up-in-the-register"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-729",
+      "title": "Newer verifications come from the register by themselves",
+      "milestone": "M7",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-102",
+        "F-728"
+      ],
+      "user_story": "As a journal keeper, I want a new verification to be there without my typing, so that the warning ends when its reason does.",
+      "acceptance": [
+        {
+          "given": "a device that was picked, and a newer verification of it in the stand-in",
+          "when": "the next morning comes, and its news twice",
+          "then": "it is taken over once, and the record of changes names `платформа` (BLDG-11)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "the register has found the device unfit",
+          "when": "the morning comes",
+          "then": "the device says so with the day, dates and days without a verification are what they were, and `metering.verification_changed.v1` is published (BLDG-11)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "a typed date, and another one in the register",
+          "when": "the morning comes, and a keeper chooses a day later",
+          "then": "both stand there and the typed one counts until the choice, then the chosen one (BLDG-12)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "the register is silent for three mornings",
+          "when": "they come, and a period is closed meanwhile",
+          "then": "nothing waited and nobody was told that a verification is missing; on the fourth it is taken over (BLDG-13)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "the agreement is taken back, and a device that nobody picked",
+          "when": "the morning comes",
+          "then": "nothing reaches the stand-in for either (BLDG-09, BLDG-10)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-730",
+      "title": "That the register calls a device unfit is told at once",
+      "milestone": "M7",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-725",
+        "F-729"
+      ],
+      "user_story": "As a journal keeper, I want to know at once that a sensor failed its check, so that I can replace it before the month ends.",
+      "acceptance": [
+        {
+          "given": "the register has found a device unfit",
+          "when": "the news of it is handled, twice",
+          "then": "keepers and administrators have one message that leads to the building, and the next mail names it (BLDG-11)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "that message",
+          "when": "a later verification is entered; in another run the device is changed",
+          "then": "it goes by itself both times (MSG-13)",
+          "source": "docs/spec/journal/notifications.md#must-never-happen"
+        },
+        {
+          "given": "the same device in a closed and in an open period",
+          "when": "both are asked for",
+          "then": "no figure and no state has changed (BLDG-11)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-731",
+      "title": "The page for signing up, and the one after the letter was sent",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-320",
+        "F-701",
+        "F-702"
+      ],
+      "user_story": "As a journal keeper, I want to ask for an account with two fields and a box, so that I can begin this evening.",
+      "acceptance": [
+        {
+          "given": "the form",
+          "when": "it is sent without the box ticked",
+          "then": "nothing goes out, and the page says beside the box what is missing (START-08)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "the form with a name and an address in it",
+          "when": "consent and policy are opened",
+          "then": "each opens in a new window, and what was typed is still there (START-09)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "a newer consent came into force while the page was open",
+          "when": "the form is sent",
+          "then": "the page shows the new text, the box is empty, and name and address are still there (START-10)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "a slip in the address",
+          "when": "the form is sent, and the slip corrected on the page after it",
+          "then": "that page named the address and spoke of the spam; the letter goes to the right address, and can be sent again (START-04)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the door is closed before the launch",
+          "when": "the page is opened, and an address is sent that isn't named",
+          "then": "it says above the form who may sign up, and the answer leads whoever was invited to their letter (START-07)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the mail server is down",
+          "when": "the form is sent",
+          "then": "the page promises no more than is true, and says how to write to us (INST-29, INST-31)",
+          "source": "docs/spec/operations/installation.md#mail"
+        },
+        {
+          "given": "the page at 1100 by 530 and at 320 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/customers/first-day.md#pages"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/customers/first-day.md#pages",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-732",
+      "title": "Behind the letter one chooses a password, then names the organisation",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-321",
+        "F-324",
+        "F-529",
+        "F-731"
+      ],
+      "user_story": "As a journal keeper, I want to be led from my letter to the next step, so that I never wonder what to do.",
+      "acceptance": [
+        {
+          "given": "the link of the letter",
+          "when": "it is opened, and a password chosen",
+          "then": "one is signed in and stands on the first steps (START-03, START-06)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "a link that was used, is too old, or was replaced by a newer letter",
+          "when": "it is opened",
+          "then": "the page says so and offers a new letter (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal"
+        },
+        {
+          "given": "somebody without an organisation",
+          "when": "they sign in",
+          "then": "they land on the first steps, which also say that a colleague who works here can invite them (START-06)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        },
+        {
+          "given": "the first steps without an organisation",
+          "when": "the name is typed and the organisation created",
+          "then": "the time zone was proposed from the browser with the time it is there now, the sentence about the offer stands beside the button with its link, and nothing else was asked (START-13, START-16)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "the button is pressed twice, and the connection breaks after the first time",
+          "when": "it is back",
+          "then": "there is one organisation (START-33)",
+          "source": "docs/spec/customers/first-day.md#must-never-happen"
+        },
+        {
+          "given": "somebody who belongs to an organisation already, and a platform administrator without one",
+          "when": "each signs in",
+          "then": "the first lands on the month, the second on the device profiles (START-06)",
+          "source": "docs/spec/customers/first-day.md#signing-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal",
+        "docs/spec/customers/first-day.md#the-organisation",
+        "docs/spec/customers/first-day.md#must-never-happen",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/account/README.md",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-733",
+      "title": "The organisation changes its name and zone, and a second one is added",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-322",
+        "F-324",
+        "F-703",
+        "F-706"
+      ],
+      "user_story": "As an administrator, I want our name, zone and the register in one place, so that I find them when something changes.",
+      "acceptance": [
+        {
+          "given": "the tab for general things",
+          "when": "the name is changed",
+          "then": "the page said before that journals which exist keep the old one, and after saving the top bar has the new one (START-15)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "another time zone",
+          "when": "it is chosen",
+          "then": "beside it stands the time it is there now (START-13)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "the switch for the register",
+          "when": "it is turned on, and off again",
+          "then": "it says before what leaves us and what doesn't, and who turned it on and when (BLDG-09)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they open the tab",
+          "then": "they can read name and zone, and nothing offers to change them (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a user with one organisation",
+          "when": "they add another from the menu of organisations",
+          "then": "they stand in the new one, with its own first steps, and the first is one click away (START-14)",
+          "source": "docs/spec/pages/journeys-and-pages.md#for-everybody"
+        },
+        {
+          "given": "a changed name that isn't saved",
+          "when": "the tab is left",
+          "then": "it asks first (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-organisation",
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#for-everybody",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/organisation/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-734",
+      "title": "A building is added by hand, and the opening day answers at once",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-325",
+        "F-533",
+        "F-709",
+        "F-713"
+      ],
+      "user_story": "As an administrator, I want to see what my old journal's last day means while I type, so that I notice a wrong one before it costs money.",
+      "acceptance": [
+        {
+          "given": "each row of `first_periods` in `first_day.json`",
+          "when": "its opening day and closing day are typed",
+          "then": "before anything is saved, the page has the first journal's days and their number, and which day stays in the old journal (START-18)",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "the opening day is after today, and one is months back",
+          "when": "each is typed",
+          "then": "the first is refused at its field, the second says how many journals there will be",
+          "source": "docs/spec/customers/first-day.md#the-opening-day"
+        },
+        {
+          "given": "each row of `typed_totals` in `first_day.json`",
+          "when": "it is typed as an opening reading and the field is left",
+          "then": "the field shows the value of the row, or asks where the row has none (START-21, PAGE-12)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the four readings",
+          "when": "they are about to be typed",
+          "then": "the hint names the cell of the sample's form for each, says that F10 and G10 are cubic metres, and what to do without an old journal (START-20, START-22)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "a return volume with a digit left out",
+          "when": "the meter is saved",
+          "then": "the page asks once more and shows both volumes; a yes saves them (START-24)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the connection breaks after the building and before the meter",
+          "when": "it is back, and the button is pressed again",
+          "then": "there is one building, and only the meter is still to be saved, with everything typed there (START-17, START-33)",
+          "source": "docs/spec/customers/first-day.md#the-first-building"
+        },
+        {
+          "given": "a point whose display counts in MWh, and hot water without a returning pipe",
+          "when": "each is added",
+          "then": "the first asks for the heat twice, the second for no return volume (START-19)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/customers/first-day.md#the-first-building",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-735",
+      "title": "From a file without a meter one adds its building, and comes back to it",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-532",
+        "F-626",
+        "F-718",
+        "F-734"
+      ],
+      "user_story": "As an administrator, I want to begin with the file, so that I know whether you can read my meter before I type anything.",
+      "acceptance": [
+        {
+          "given": "`history.csv` and no building",
+          "when": "the page of the file is opened",
+          "then": "it names model, number and last day, and leads to adding a building, to a building that exists, or to dropping the file (START-01)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "adding a building from there",
+          "when": "the page is opened",
+          "then": "number and model stand there from the file, and what the file suggests about the system stands there to be confirmed",
+          "source": "docs/spec/customers/first-day.md#from-sign-up-to-the-first-journal"
+        },
+        {
+          "given": "the archive begins on 9 October, and the opening day is the 5th",
+          "when": "it is typed",
+          "then": "the page says from which day on an archive is needed, names the three days, says that nothing can estimate them, and until when the meter still has them",
+          "source": "docs/spec/customers/first-day.md#the-archive-it-needs"
+        },
+        {
+          "given": "a file with running totals",
+          "when": "the opening readings are typed",
+          "then": "the meter's own stand beside them, and the typed ones count (START-25)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the building is saved",
+          "when": "the file has been read",
+          "then": "one is back at the file, which says what it has done (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal"
+        },
+        {
+          "given": "a journal keeper with a file of an unknown meter",
+          "when": "they open it",
+          "then": "they can put the meter at a building that exists, and read who can add a new one",
+          "source": "docs/spec/customers/first-day.md#the-first-building"
+        },
+        {
+          "given": "the meter's model has no profile",
+          "when": "the page of the file is opened",
+          "then": "it says so before anything was typed, and offers to hand the file to us (START-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/customers/first-day.md#from-sign-up-to-the-first-journal",
+        "docs/spec/customers/first-day.md#the-archive-it-needs",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal",
+        "docs/spec/customers/first-day.md#the-first-building",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-736",
+      "title": "The first steps stand where the month will be, until the first is closed",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-322",
+        "F-732",
+        "F-735"
+      ],
+      "user_story": "As a journal keeper, I want to see what comes next on my first evening, so that I get to my journal without asking anybody.",
+      "acceptance": [
+        {
+          "given": "an organisation and nothing else",
+          "when": "the month is opened",
+          "then": "organisation, building, meter, archive and first journal stand as steps, the first is ticked, and the next one has the only button",
+          "source": "docs/spec/customers/first-day.md#the-first-steps"
+        },
+        {
+          "given": "the archive was dropped before there is a building",
+          "when": "the list is looked at",
+          "then": "its step is ticked, and the building is the next one",
+          "source": "docs/spec/customers/first-day.md#the-first-steps"
+        },
+        {
+          "given": "the first period is closed",
+          "when": "the month is opened",
+          "then": "the page of the month stands there",
+          "source": "docs/spec/customers/first-day.md#the-first-steps"
+        },
+        {
+          "given": "a viewer, and a keeper who hides the list",
+          "when": "each opens the month",
+          "then": "the viewer never sees it; for the keeper it is gone, and the month says what is missing",
+          "source": "docs/spec/customers/first-day.md#the-first-steps"
+        },
+        {
+          "given": "the pages of files and of buildings with nothing in them",
+          "when": "each is opened",
+          "then": "it says what will stand there and leads to the step that is missing (PAGE-05)",
+          "source": "docs/spec/customers/first-day.md#the-first-steps"
+        },
+        {
+          "given": "the list, with an archive that waits, on a phone",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request; beside it stand inviting a colleague and for how long it is free",
+          "source": "docs/spec/customers/first-day.md#pages"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#the-first-steps",
+        "docs/spec/customers/first-day.md#pages",
+        "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-737",
+      "title": "One building after the other, each with what the last one had",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-539",
+        "F-735"
+      ],
+      "user_story": "As an administrator, I want to add the second building in two minutes, so that forty-nine more fit into an afternoon.",
+      "acceptance": [
+        {
+          "given": "five archives dropped at once",
+          "when": "the first building is added, and then the others",
+          "then": "each needs only its address, its opening day and four readings typed (START-28)",
+          "source": "docs/spec/customers/first-day.md#good-when"
+        },
+        {
+          "given": "a building with supplier, contract number, responsible person, telephone, days and the place of its readings",
+          "when": "the next one is added",
+          "then": "these are filled in and marked as taken over from that building, and each can be changed (START-28)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "the same",
+          "when": "address, number, opening day and readings are looked at",
+          "then": "none was taken over from the last building (START-28)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "one building is saved",
+          "when": "the page is read",
+          "then": "it says at once which days its file brought, what is missing and the heat of the first period, and offers the next archive (START-29)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "three of five are added",
+          "when": "the browser is closed, and the list opened the next day",
+          "then": "the other two stand there with number, model and days (START-27)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "the button is pressed twice",
+          "when": "the buildings are counted",
+          "then": "there is one (START-33)",
+          "source": "docs/spec/customers/first-day.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#good-when",
+        "docs/spec/customers/first-day.md#adding-many-buildings",
+        "docs/spec/customers/first-day.md#must-never-happen",
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-738",
+      "title": "The page of the buildings, and which of them lacks something",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-325",
+        "F-723"
+      ],
+      "user_story": "As a journal keeper, I want all our buildings on one page, so that I find one and see what is missing.",
+      "acceptance": [
+        {
+          "given": "50 buildings, five of which lack something",
+          "when": "the page is opened and only these are chosen",
+          "then": "there are five, each says what is missing, and the page says that it is filtered and how many there are in all (PAGE-04)",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "an archived building",
+          "when": "the page is opened, and then the archive asked for",
+          "then": "at first only its number is there, then the building itself, marked as archived",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "a part of an address, and one of a serial number",
+          "when": "each is typed",
+          "then": "the buildings that fit are there (PAGE-08)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a building of the list",
+          "when": "it is opened and the arrow back pressed",
+          "then": "the same filter and the same place are there (FLOW-04)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "no building yet, and a viewer",
+          "when": "the page is opened",
+          "then": "it says what will stand there; only an administrator is offered to add one (PAGE-05, PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the page on a phone, while loading and after a failure",
+          "when": "each is compared with its picture",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-739",
+      "title": "The page of a building says what is missing, and has its months and its history",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-326",
+        "F-433",
+        "F-533",
+        "F-704",
+        "F-722",
+        "F-723"
+      ],
+      "user_story": "As a journal keeper, I want everything we know about a building on one page, so that I can answer a call from the supplier.",
+      "acceptance": [
+        {
+          "given": "a building without a contract number and with settings to look at after a new device",
+          "when": "its page is opened",
+          "then": "both stand first, each with the way to solve it (BLDG-19)",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "the sample with its thirteen months",
+          "when": "the page is opened",
+          "then": "its meters stand there with the gap in time, and its periods with days, heat, state and journal, each a link",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "a building that exists",
+          "when": "an administrator changes its address, and a keeper its due day",
+          "then": "the page says before that the address counts for journals made afterwards; the keeper isn't offered the address (PAGE-06)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "changes to this building and to another",
+          "when": "its history is opened",
+          "then": "only its own stand there, each with person and moment",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        },
+        {
+          "given": "one part of the page can't be loaded",
+          "when": "the page is opened",
+          "then": "this part says so, and the others work (PAGE-07)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the page at 1100 by 530, on a phone and in the dark theme",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-740",
+      "title": "Another point with its own device, and a number that stands elsewhere",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-720",
+        "F-734"
+      ],
+      "user_story": "As a journal keeper, I want to add the second device of a building, so that both have their journals.",
+      "acceptance": [
+        {
+          "given": "a building with one point",
+          "when": "a second is added with its device, name and opening readings",
+          "then": "each has its own tab, and the month has a row for each",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a number that is in use with the same model",
+          "when": "it is typed and saved",
+          "then": "the field names the building that has it and leads there, and everything else typed is still there (BLDG-01, FLOW-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the same number on another model",
+          "when": "it is saved",
+          "then": "the page asks whether it is another device and why two can have one number; a yes saves it (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a file that two devices can read",
+          "when": "its page is opened",
+          "then": "it names both buildings, and one choice reads it (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a name that the building has already",
+          "when": "it is saved",
+          "then": "the field says so",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-741",
+      "title": "Old journals on the page of their building",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-721",
+        "F-739"
+      ],
+      "user_story": "As a journal keeper, I want to put our old sheets beside the building, so that I needn't search the shared folder.",
+      "acceptance": [
+        {
+          "given": "the page of a building",
+          "when": "an old journal is dropped there with a note",
+          "then": "it stands there with name, note, person and day, and can be downloaded",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "the same file again, and one that is too large",
+          "when": "each is dropped",
+          "then": "the page says that the first is there already, and why the second can't be kept (INST-16)",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "one that was added by mistake",
+          "when": "it is hidden with a reason",
+          "then": "the question says that it is kept until the organisation's data is deleted, and then it is gone from the list (PAGE-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        },
+        {
+          "given": "a viewer",
+          "when": "they open the page",
+          "then": "they can download it, and nothing offers to add or hide one (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "no old journal",
+          "when": "the page is opened",
+          "then": "it says what may be kept here, and that nothing is read out of it (PAGE-05)",
+          "source": "docs/spec/customers/buildings-and-meters.md#old-journals"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#old-journals",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/behaviour.md#dropping-files",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-742",
+      "title": "Correcting number and model, with what follows before it is saved",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-714",
+        "F-719",
+        "F-739"
+      ],
+      "user_story": "As a journal keeper, I want to see what a corrected number does before I save it, so that I don't empty a month by mistake.",
+      "acceptance": [
+        {
+          "given": "a building with days of three files, and October closed and sent",
+          "when": "another number is typed",
+          "then": "before saving the dialog has how many days go and from when to when, that the files wait for their own meter, that October needs a corrected journal, and that typed days stay",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "the number of another building",
+          "when": "it is typed",
+          "then": "the dialog names that building, and offers to correct both if the two were exchanged, with what follows for each (BLDG-30)",
+          "source": "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number"
+        },
+        {
+          "given": "the way to a correction",
+          "when": "it is opened",
+          "then": "it says that slips are corrected here, and leads to another meter or a reset if that is what happened",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "a correction without a reason, and then with one",
+          "when": "it is saved",
+          "then": "the first time the field asks for it, and what was typed is still there; the second time it is done",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "a file that waits because the meter has another model",
+          "when": "its page is opened",
+          "then": "it names both models and leads to the correction; after that one is back at the file, which has been read (FLOW-02)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#a-wrong-serial-number",
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-743",
+      "title": "Correcting the opening readings or the opening day",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-714",
+        "F-715",
+        "F-719",
+        "F-739"
+      ],
+      "user_story": "As a journal keeper, I want to see what another beginning does to my journals, so that I correct the right thing.",
+      "acceptance": [
+        {
+          "given": "October and November closed",
+          "when": "another opening heat is typed",
+          "then": "before saving the dialog names both as needing a corrected journal",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "October open, and the file with the 5th read",
+          "when": "the opening day is moved from the 5th to the 4th",
+          "then": "before saving the dialog has the new first journal with its days, that the 5th comes from a file that is here, and that this day must not stand in the old journal",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "open periods with a split or a moved end",
+          "when": "another opening day is typed",
+          "then": "the dialog names what will be lost (DAYS-11)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the first period is closed",
+          "when": "the way to a correction is opened",
+          "then": "it says why the day can't be changed any more, and leads to archiving the point and adding it anew",
+          "source": "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed"
+        },
+        {
+          "given": "`30.087` as the supply volume",
+          "when": "it is typed and the field is left",
+          "then": "the field asks, and nothing is saved (START-21)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#correcting-what-was-typed",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-744",
+      "title": "Verifications on the page of a building and of a period",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-630",
+        "F-725",
+        "F-739"
+      ],
+      "user_story": "As a journal keeper, I want to answer whether a meter is still valid from one page, so that I needn't look for the papers.",
+      "acceptance": [
+        {
+          "given": "a calculator and four sensors, one of them out of date",
+          "when": "the page of the building is opened",
+          "then": "the expired one is named first with its days, and that the supplier may bill without the meter; each other has its last day",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        },
+        {
+          "given": "a sensor without a date",
+          "when": "the page is opened",
+          "then": "it says that no date was given, and nothing warns (BLDG-03)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a new date that begins nine days after the old one ended",
+          "when": "it is typed",
+          "then": "before saving the dialog names the days that stay without one, and that a passed check speaks for the readings in between (BLDG-06)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a sensor that was replaced",
+          "when": "the new one is entered from the same dialog",
+          "then": "both stand there, the old one with its last day (BLDG-08)",
+          "source": "docs/spec/customers/buildings-and-meters.md#verification"
+        },
+        {
+          "given": "a period with an expired verification",
+          "when": "its page, and the question before closing it, are opened",
+          "then": "both name the device and its days, and the period can be closed (BLDG-05)",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        },
+        {
+          "given": "a message about a verification",
+          "when": "it is pressed",
+          "then": "one stands where the new date can be entered (FLOW-05)",
+          "source": "docs/spec/pages/journeys-and-pages.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#good-when",
+        "docs/spec/customers/buildings-and-meters.md#verification",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-745",
+      "title": "Looking a device up in the register, and choosing between two dates",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-730",
+        "F-744"
+      ],
+      "user_story": "As a journal keeper, I want to take a date from the register with two clicks, so that I don't mistype it.",
+      "acceptance": [
+        {
+          "given": "an organisation that hasn't agreed",
+          "when": "an administrator looks a device up, and then a keeper",
+          "then": "the administrator reads what leaves us and what doesn't before agreeing; the keeper reads who can agree (BLDG-09)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "several devices that fit",
+          "when": "the answer is there",
+          "then": "each has type, number and date, one is picked, and the page says that later ones come by themselves (BLDG-10, BLDG-11)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "nothing fits, and the register doesn't answer",
+          "when": "each answer is read",
+          "then": "both lead to typing the date, and the second says that nothing has to wait (BLDG-10, BLDG-13)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "a typed date and another one of the register",
+          "when": "the page of the building is opened",
+          "then": "both stand there with where they come from, and one is chosen (BLDG-12)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        },
+        {
+          "given": "a device that the register calls unfit",
+          "when": "the page is opened",
+          "then": "it says so with the day, that no journal has changed, and leads to entering another device (BLDG-11)",
+          "source": "docs/spec/customers/buildings-and-meters.md#looking-it-up"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#looking-it-up",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-746",
+      "title": "A building goes into the archive, and comes back",
+      "milestone": "M7",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-716",
+        "F-720",
+        "F-724",
+        "F-739"
+      ],
+      "user_story": "As an administrator, I want to know what I leave behind when I archive a building, so that I can finish it first.",
+      "acceptance": [
+        {
+          "given": "October closed with two estimated days and not handed in",
+          "when": "archiving is asked for",
+          "then": "the question names the journal and the estimated heat out of that of the month, says that nobody will be reminded, and can still be answered with yes (BLDG-21, PAGE-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "an archived building",
+          "when": "its page is opened",
+          "then": "it says since when and by whom, what is undone and which files wait; everything can be read and nothing offers to change it (BLDG-22, BLDG-23)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a building that was away for three months",
+          "when": "it is brought back",
+          "then": "the dialog offers to go on, with the empty months by name, or to record the meter anew, with the gap and new opening readings (BLDG-26)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "its number stands at another building now",
+          "when": "it is brought back",
+          "then": "nothing has changed, and the dialog names that building and leads to it (BLDG-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they open the page of a building with two points",
+          "then": "they can archive a point, and nothing offers to archive the building (PAGE-06)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-747",
+      "title": "A browser goes from signing up to the first journal",
+      "milestone": "M7",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-116",
+        "F-736"
+      ],
+      "user_story": "As an owner, I want the way of a stranger gone through before each merge, so that nobody is lost on the first evening.",
+      "acceptance": [
+        {
+          "given": "an empty browser, `history.csv` and the readings of the sheet `10.26`",
+          "when": "somebody signs up, drops the file, adds building and meter from it, and closes October",
+          "then": "its journal is `form_october.json`, and every step led to the next (FLOW-01)",
+          "source": "docs/spec/customers/first-day.md#good-when"
+        },
+        {
+          "given": "the same with building and meter typed first, and the file last",
+          "when": "October is closed",
+          "then": "its figures equal `october.json` (START-01)",
+          "source": "docs/spec/customers/first-day.md#build-order"
+        },
+        {
+          "given": "the letter is opened twice, the connection is cut between building and meter, and the offer is replaced while the form is open",
+          "when": "the way is gone through",
+          "then": "nobody has to begin anew, and there is one account, one organisation and one building (START-33)",
+          "source": "docs/spec/customers/first-day.md#good-when"
+        },
+        {
+          "given": "the file has days before 6 October, and 22 and 23 October are missing",
+          "when": "the first period is looked at",
+          "then": "no day before the 6th counts, and only the last two are estimated (START-31)",
+          "source": "docs/spec/customers/first-day.md#must-never-happen"
+        },
+        {
+          "given": "the account and the organisation",
+          "when": "the stored versions are looked at",
+          "then": "each has the version, moment and person of consent and offer (START-32)",
+          "source": "docs/spec/customers/first-day.md#must-never-happen"
+        }
+      ],
+      "covers": [
+        "the first day"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#good-when",
+        "docs/spec/customers/first-day.md#build-order",
+        "docs/spec/customers/first-day.md#must-never-happen",
+        "docs/spec/pages/journeys-and-pages.md#1-from-sign-up-to-the-first-journal",
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-748",
+      "title": "A browser drops five files, and adds the building that one of them lacks",
+      "milestone": "M7",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-633",
+        "F-737"
+      ],
+      "user_story": "As an owner, I want a folder with every kind of trouble tried in a browser, so that one bad file never holds up the rest.",
+      "acceptance": [
+        {
+          "given": "five files: two of meters that are there, one of them twice, one of an unknown meter, and one that can't be read",
+          "when": "they are dropped at once",
+          "then": "two are accepted, one is named as repeated, and the other two say what they wait for or why they were refused",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the file of the unknown meter",
+          "when": "its building is added from it",
+          "then": "the file has been read without a second upload, and the answer to the upload counts the new building (MONTH-01)",
+          "source": "docs/spec/journal/month.md#reading-the-file"
+        },
+        {
+          "given": "five archives of five new meters",
+          "when": "they are dropped, and the buildings added one after the other",
+          "then": "each needed its address, the opening day, four readings and nothing else typed",
+          "source": "docs/spec/customers/first-day.md#good-when"
+        }
+      ],
+      "covers": [
+        "many files"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/customers/first-day.md#good-when",
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/customers/first-day.md#adding-many-buildings",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-749",
+      "title": "A browser corrects, verifies, archives and brings back a building",
+      "milestone": "M7",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-726",
+        "F-733",
+        "F-738",
+        "F-741",
+        "F-742",
+        "F-743",
+        "F-745",
+        "F-746"
+      ],
+      "user_story": "As an owner, I want the rare steps of a building tried in a browser, so that they work on the day somebody needs them.",
+      "acceptance": [
+        {
+          "given": "two meters with their numbers exchanged, and October closed for one",
+          "when": "both are corrected",
+          "then": "each building has its own days, and one closed period needs a corrected journal",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        },
+        {
+          "given": "a sensor whose verification ends on 10 November 2026",
+          "when": "the clock goes past it, November is closed, and a new date is entered",
+          "then": "the warning came in time, the period named the days, and the new date ended the warning and not the gap",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        },
+        {
+          "given": "a building with a journal not handed in and two estimated days",
+          "when": "it is archived, and brought back after three months",
+          "then": "both were named before; afterwards its months are there and a file that waited is read",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        },
+        {
+          "given": "an old journal",
+          "when": "it is added and downloaded",
+          "then": "it comes back byte for byte",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "another telephone number",
+          "when": "it is entered, and a journal is made",
+          "then": "the new journal has it, and the files from before are the same byte for byte",
+          "source": "docs/spec/customers/buildings-and-meters.md#good-when"
+        }
+      ],
+      "covers": [
+        "buildings and meters",
+        "old journals"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#good-when",
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
     }
   ],
   "left_out": [
