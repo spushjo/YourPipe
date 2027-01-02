@@ -1,4 +1,4 @@
-"""Tests of the kit's own tools. Run: python3 -m unittest discover -s tools/kit/tests"""
+"""Tests of the kit's own tools. Run: python3 tools/kit/side_by_side.py"""
 import atexit
 import contextlib
 import io
@@ -19,6 +19,7 @@ sys.path.insert(0, str(KIT))
 
 import check  # noqa: E402
 import journal_check  # noqa: E402
+import side_by_side  # noqa: E402
 import slice_check  # noqa: E402
 import spec_form  # noqa: E402
 import spec_lists  # noqa: E402
@@ -670,6 +671,7 @@ class Stamp(Repo):
         self.assertEqual(self.run_check("stamp")[0], 0, "a feature may add its own checks")
         for text, words in {
             MAKEFILE.replace(" slice-check", ""): "no longer runs `slice_check.py imports`",
+            MAKEFILE + "\nkit-tests:\n\t@echo fine\n": "no longer runs `side_by_side.py`",
             MAKEFILE + "\nkit-check:\n\t@echo fine\n": "no longer runs `config_check.py`",
             MAKEFILE.replace(last, f"{last}\n\t@echo one more check"): "goes on after the record",
             MAKEFILE.replace(last, ""): "goes on after the record",
@@ -680,6 +682,19 @@ class Stamp(Repo):
                 self.assertEqual(code, 1, out)
                 self.assertIn(words, out)
                 self.assertEqual(self.run_check("stamp", "--verify")[0], 1)
+
+
+class SideBySide(unittest.TestCase):
+    def test_a_test_that_fails_breaks_or_does_not_run_fails_the_whole(self):
+        good = "import unittest\nclass A(unittest.TestCase):\n    def test_a(self): pass\n    def test_b(self): pass\n"
+        for name, text, code, words in (("good", good, 0, "2 tests passed"), ("fails", good.replace("b(self): pass", "b(self): self.fail('red')"), 1, "red"),
+                                        ("broken", "import nothing_of_that_name\n", 1, "nothing_of_that_name"), ("empty", "", 1, "no tests"),
+                                        ("lost", good + "import os\nif os.path.samefile('.', os.path.dirname(__file__)): os._exit(0)  # only in the process that should run it\n", 1, "2 tests were found and 0 ran")):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                write(Path(tmp), {f"test_side_{name}.py": text})
+                got, out = quiet(side_by_side.main, Path(tmp))
+                self.assertEqual(got, code, out)
+                self.assertIn(words, out)
 
 
 class Ci(unittest.TestCase):
