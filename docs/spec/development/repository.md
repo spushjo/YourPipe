@@ -22,6 +22,7 @@ Read this when: you create a file, add a target, or change how the platform is b
 | `frontend/src/shared/i18n/ru/<module>.json` | texts, also for the error codes of the module |
 | `deploy/` | `compose.yaml`, `compose.dev.yaml` (only PostgreSQL and `pdf`), `compose.test.yaml` ([test server](../operations/installation.md#the-test-server)), `Caddyfile`, `server.Dockerfile` with a second target `test` ([why](testing.md#the-clock-of-the-journeys)), `web.Dockerfile` with its start script, `release.sh`, `rehearse.sh`, `ready.sh`, `reset-test.sh` |
 | `tests/e2e/` | journeys through the whole product in a browser |
+| `tests/hooks/` | what the commit hooks refuse, repair and let through |
 | `tools/reference/` | the answer key for numbers |
 
 `MODULES` and `PUBLIC` in `tools/kit/kit.mk` already have these names.
@@ -32,7 +33,7 @@ The kit's targets exist. The first features add these; those marked * become par
 
 | Target | Does |
 | --- | --- |
-| `deps` | downloads Go modules and frontend packages |
+| `deps` | downloads Go modules and frontend packages, and switches on the [commit hooks](git-and-ci.md#commits) |
 | `db` | starts PostgreSQL and `pdf` from `deploy/compose.dev.yaml` and waits until they answer; `test-go` and `e2e` need them |
 | `dev` | migrates, then runs the program, the stand-ins and Vite, which forwards `/api` to the program and draws the public pages on request |
 | `sample` | fills the running `dev` with the [sample](test-cases.md#the-sample-as-a-customer), or with `URL=` the [test server](../operations/installation.md#the-test-server) |
@@ -40,6 +41,8 @@ The kit's targets exist. The first features add these; those marked * become par
 | `gen`, `gen-check` * | writes the generated files; fails if they are stale |
 | `lint` *, `format` | golangci-lint, ESLint, Stylelint, shellcheck, actionlint |
 | `typecheck` * | `vue-tsc` |
+| `commit-check` * | the commit hooks do what [Commits](git-and-ci.md#commits) says |
+| `title-check` | the title of the pull request is a good commit title. It asks GitHub, so only CI runs it beside `verify` |
 | `test-go` * | all of `backend/tests`; `ingestion` in a process of its own is tested once it runs in one (D-56) |
 | `test-fe` * | every story in a browser, with accessibility checks |
 | `upgrade-test` * | the tests of `origin/main` on the schema of this branch, and the tests of this branch on a database made by `origin/main` and upgraded |

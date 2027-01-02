@@ -139,7 +139,7 @@ One workflow, `.github/workflows/ci.yml`, for every pull request. A job runs Mak
 - `e2e` keeps pictures and traces of a failed journey for 7 days, so that a session can look at them.
 - Jobs of a pull request may only read, the repository and the pull request, and have no secrets. Actions of others are pinned by commit.
 
-Until there is product code there is one job, `verify`, which runs `make verify`.
+Until there is product code there is one job, `verify`, which runs `make title-check` and `make verify`.
 
 Two workflows stand beside it. `images.yml` runs after a merge into `main` that changed `backend/`, `frontend/` or `deploy/`, and when a person starts it for a milestone's branch, so that the owner can try it on the test server before merging. It is the only one that may write packages. `weekly.yml` does [what Operations asks](../operations/running.md#releasing) and keeps its result in one issue, which it opens or updates.
 

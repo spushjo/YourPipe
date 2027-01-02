@@ -36,6 +36,7 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 
 | Command | Does |
 | --- | --- |
+| `make deps` | once in a fresh clone: installs the packages and switches on the commit hooks |
 | `make verify` | the gate before every pull request; CI runs the same |
 | `make models`, `make usage` | apply the model settings; show what they cost |
 | `make start RUN=spec` | open a stage with its model |
@@ -78,7 +79,7 @@ Begin with `--max 1`, then 3, and look at `make usage` before a large night: nob
 
 ## On another machine
 
-Claude Code 2.1.353 or newer, Node 26, Python 3.12 or newer, GNU make and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` and features with a page need the claude.ai account that can open [the product's design](docs/design/README.md). The account's connectors, such as Google Drive and Figma, are off in this repository (`disableClaudeAiConnectors` in `.claude/settings.json`): no session has used one, and an unattended one has no business in your Drive. `make verify` should pass.
+Claude Code 2.1.353 or newer, Node 26, Go 1.27, Python 3.12 or newer, GNU make, shellcheck and the GitHub CLI, signed in with `gh auth login`; on Windows, Git Bash. Open `claude` once in the folder and accept that you trust it, or it ignores the permissions set here. `/screens` and features with a page need the claude.ai account that can open [the product's design](docs/design/README.md). The account's connectors, such as Google Drive and Figma, are off in this repository (`disableClaudeAiConnectors` in `.claude/settings.json`): no session has used one, and an unattended one has no business in your Drive. `make verify` should pass.
 
 ## Where things are
 
