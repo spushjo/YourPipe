@@ -134,6 +134,12 @@
           "when": "`server -migrate` runs",
           "then": "each attempt gives up after 2 seconds; after ten it stops, and the version that was serving still answers (OPS-16)",
           "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a module made for the test, with its package, a migration and its line in `app.go`",
+          "when": "`server -migrate` runs and the program starts",
+          "then": "its schema, its role and its route are there, and nothing else under `backend/` was changed for it",
+          "source": "docs/spec/system/architecture.md#adding-a-module"
         }
       ],
       "covers": [],
@@ -334,7 +340,8 @@
         "docs/spec/operations/installation.md#mail",
         "docs/spec/operations/installation.md#what-is-logged",
         "docs/spec/system/architecture.md#which-module-does-what",
-        "docs/adr/0008-work-at-a-set-time.md#decision"
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/spec/system/architecture.md#adding-a-module"
       ],
       "passes": false
     },
@@ -627,7 +634,8 @@
         "docs/spec/system/architecture.md#locks",
         "docs/spec/system/data-model.md#the-main-records",
         "docs/spec/customers/access.md#the-record-of-changes",
-        "docs/adr/0004-configuration-and-drivers.md#decision"
+        "docs/adr/0004-configuration-and-drivers.md#decision",
+        "docs/spec/system/architecture.md#adding-a-module"
       ],
       "passes": false
     },
@@ -739,7 +747,8 @@
         "docs/spec/system/architecture.md#which-module-does-what",
         "docs/spec/system/architecture.md#the-path-of-an-event",
         "docs/spec/invariants.md#a-repeat",
-        "docs/spec/invariants.md#data-of-others"
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/system/architecture.md#adding-a-module"
       ],
       "passes": false
     },
@@ -900,7 +909,8 @@
         "docs/spec/system/data-model.md#the-main-records",
         "docs/spec/system/data-model.md#the-states-of-a-period",
         "docs/spec/system/architecture.md#modules",
-        "docs/spec/system/architecture.md#events"
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#adding-a-module"
       ],
       "passes": false
     },
@@ -2041,7 +2051,8 @@
         "docs/spec/meters/models-and-forms.md#a-second-form",
         "docs/spec/meters/models-and-forms.md#trying-and-publishing",
         "docs/adr/0009-pdf-from-the-excel-file.md#decision",
-        "docs/adr/0009-pdf-from-the-excel-file.md#tried"
+        "docs/adr/0009-pdf-from-the-excel-file.md#tried",
+        "docs/spec/system/architecture.md#adding-a-module"
       ],
       "passes": false
     },
@@ -3548,6 +3559,12 @@
           "when": "its journal is filled",
           "then": "row 50 is empty",
           "source": "docs/spec/journal/printed-journal.md#the-form"
+        },
+        {
+          "given": "only the paper of November",
+          "when": "the printed days of Q, V1, V2, М1 and М2 are added up, and each sum is taken from row 11",
+          "then": "each sum is that of row 49, and each difference is the one that the line for October on the second sheet gives",
+          "source": "docs/spec/journal/printed-journal.md#good-when"
         }
       ],
       "covers": [],
@@ -4144,6 +4161,12 @@
           "when": "somebody who didn't plant it looks at its page",
           "then": "each is named there",
           "source": "docs/spec/journal/month.md#good-when"
+        },
+        {
+          "given": "October and November as this way leaves them, with the day that was typed",
+          "when": "each day of both is opened",
+          "then": "each names its file and line, or who typed it and why, or the days it is the mean of, and none is without an origin (I-07)",
+          "source": "docs/spec/overview.md#the-promise"
         }
       ],
       "covers": [
@@ -6566,7 +6589,8 @@
         "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
         "docs/spec/journal/month.md#what-keeps-a-period-open",
         "docs/spec/system/api.md#the-requests-that-count",
-        "docs/spec/customers/access.md#the-record-of-changes"
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/journal/hard-months.md#the-cases-at-a-glance"
       ],
       "passes": false
     },
@@ -7252,7 +7276,8 @@
         "docs/spec/operations/installation.md#the-test-server",
         "docs/spec/development/repository.md#make-targets",
         "docs/spec/journal/period-days.md#the-days-a-period-has",
-        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/comparison.md#how-it-is-compared"
       ],
       "passes": false
     },
@@ -22005,6 +22030,26 @@
     {
       "what": "docs/spec/system/scenarios.md#what-was-left-out",
       "why": "Lists what the architecture was not chosen for. It demands nothing."
+    },
+    {
+      "what": "docs/spec/overview.md#the-problem",
+      "why": "Says why the product exists. It demands nothing that the other documents don't give a rule for."
+    },
+    {
+      "what": "docs/spec/overview.md#who-uses-it",
+      "why": "Describes people, so that a builder knows them. What each of them may do stands in `customers/access`, which M3 builds."
+    },
+    {
+      "what": "docs/spec/overview.md#what-it-leaves-out",
+      "why": "Lists what isn't built. What it calls prepared is held by features of its own, such as quantities for water in F-012 and forms as templates in F-504."
+    },
+    {
+      "what": "docs/spec/journal/month.md#pages",
+      "why": "One sentence above the three pages: the text counts where a picture differs. The pages themselves are built in M0 to M2."
+    },
+    {
+      "what": "docs/spec/system/architecture.md#taking-a-module-out",
+      "why": "Comes with our own fetching of readings (D-56, D-11), as the heading itself says. Until then the rule that calls go through contracts keeps it possible, and F-006 builds that."
     }
   ]
 }
