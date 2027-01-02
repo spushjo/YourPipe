@@ -21936,6 +21936,48 @@
       "passes": false
     },
     {
+      "id": "F-962",
+      "title": "Trials and first payments are counted in total, and lead to no page",
+      "milestone": "M9",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-829",
+        "F-903"
+      ],
+      "user_story": "As an owner, I want to know how many try the product and how many pay, so that I see whether it finds customers without storing where each came from.",
+      "acceptance": [
+        {
+          "given": "two payers whose trials began in one month, one of them with two organisations; then one pays by invoice, the other by card, and the first pays again a month later",
+          "when": "the numbers of each month are asked for",
+          "then": "they are two trials and two first payments over all organisations, and the second payment of the first isn't among them",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        },
+        {
+          "given": "the same payers, whose sign-ups began on two public pages",
+          "when": "every table and the answer are searched for these pages",
+          "then": "no row and no number leads from a trial or a payment to a page (LAUNCH-05, SITE-13)",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        },
+        {
+          "given": "organisations, companies and people with marked names",
+          "when": "the numbers are read, and then every declared route is looked at",
+          "then": "none of the names is in them, and no route gives them: only a command on the server does (LAUNCH-03)",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/launch.md#whether-it-succeeds",
+        "docs/spec/pages/public-site.md#what-we-measure",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/system/architecture.md#which-module-does-what"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-961",
       "title": "A command counts whether journals are honest now, and names nobody",
       "milestone": "M9",
@@ -21944,7 +21986,8 @@
       "depends_on": [
         "F-216",
         "F-424",
-        "F-903"
+        "F-903",
+        "F-962"
       ],
       "user_story": "As an owner, I want the same faults counted that we found in the old journal, so that I know whether the product does its work.",
       "acceptance": [
@@ -21979,9 +22022,9 @@
           "source": "docs/spec/operations/launch.md#whether-it-succeeds"
         },
         {
-          "given": "organisations, buildings and people with marked names, and sign-ups that began on two pages",
+          "given": "organisations, buildings and people with marked names, sign-ups that began on two pages, trials and first payments",
           "when": "what it prints is read",
-          "then": "it has numbers by month over all organisations, the sign-ups by page, and none of the names (LAUNCH-03)",
+          "then": "it has numbers by month over all organisations, the sign-ups by page, trials and first payments in total, and none of the names (LAUNCH-03)",
           "source": "docs/spec/operations/launch.md#whether-it-succeeds"
         }
       ],
