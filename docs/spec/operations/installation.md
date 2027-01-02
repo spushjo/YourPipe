@@ -36,7 +36,7 @@ How it is kept running is in [Running the platform](running.md).
 
 ### The test server
 
-- `INST-04` **It must hold no customer's data, no real card, no real mail** (D-40). The sample's files are the exception, so nobody outside the studio gets the password (D-15, a default).
+- `INST-04` **It must hold no customer's data, no real card, no real mail** (D-40). The sample's files are the exception, so nobody outside the studio gets the password.
 - `INST-05` The password must be asked before every address, that of the stand-ins too, where the links of all mails can be read.
 - `INST-06` **The sample comes from outside:** no image holds a customer's file. One command fills a running installation over HTTP, by the same code as the [tests](../development/test-cases.md#the-sample-as-a-customer). Emptying the database first is a script on that server, and it refuses to run in production.
 
