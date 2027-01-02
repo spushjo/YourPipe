@@ -43,6 +43,10 @@
       "Bash(git push * --force*)",
       "Bash(git push * main)",
       "Bash(git push *:main)",
+      "Bash(git push * milestone/*)",
+      "Bash(git push *:milestone/*)",
+      "Bash(git push *:refs/heads/main)",
+      "Bash(git push *:refs/heads/milestone/*)",
       "Bash(git push *--no-verify*)",
       "Bash(git commit *--no-verify*)",
       "Bash(git commit -n *)"
@@ -61,6 +65,21 @@
             ],
             "timeout": 20,
             "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "acceptance-checker",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/verdict.mjs"
+            ],
+            "timeout": 20
           }
         ]
       }

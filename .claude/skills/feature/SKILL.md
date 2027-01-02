@@ -19,6 +19,10 @@ You build one feature, from its failing test to its open pull request. Often nob
 
 !`python3 tools/kit/check.py stage --require build`
 
+Features and fixes that begin now belong to this branch, called the base below:
+
+!`python3 tools/kit/check.py base --new`
+
 Newest commits on main:
 
 !`git log --oneline -12 origin/main 2>/dev/null || git log --oneline -12`
@@ -31,13 +35,13 @@ The request, empty for the next feature: $ARGUMENTS
 
 ## 1. Start
 
-1. `git fetch origin`, and work from `origin/main`. You may be in a worktree, where `main` itself can't be checked out.
-2. Choose the feature: the one named, or the first in `docs/backlog/feature_list.json` whose `passes` is false, whose dependencies pass, and which has no open pull request. Then see what exists of it, with `gh pr list --state all --search "head:feat/F-NNN"`, `git branch --all --list '*F-NNN*'` and `git status`:
-   - an open pull request: continue on its branch, from its comments, its red checks or its conflict with `main`;
+1. `git fetch origin`, and work from the base. While a milestone is being built it is `origin/milestone/M0`, `M1` and so on: there the features of the milestone collect, and `main` gets them all at once when the owner has tried them. You may be in a worktree, where the base itself can't be checked out.
+2. Choose the feature: the one named, or the first in the base's `docs/backlog/feature_list.json` whose `passes` is false, whose dependencies pass, and which has no open pull request. Then see what exists of it, with `gh pr list --state all --search "head:feat/F-NNN"`, `git branch --all --list '*F-NNN*'` and `git status`:
+   - an open pull request: continue on its branch, from its comments, its red checks or its conflict with the base. If it is a draft, `gh pr ready` once its question is answered and the work is done;
    - a merged one, while `passes` is false: a part is done, and its Handover says what remains. Build that on a new branch;
    - a branch without a pull request: a session ran out of budget. Go on from its work if it is sound.
-3. `git switch -c feat/F-NNN-<short-title> origin/main`, or `fix/<topic>` for a fix.
-4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, `main` is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
+3. `git switch -c feat/F-NNN-<short-title> <base>`, or `fix/<topic>` for a fix. A fix that customers wait for starts from `origin/main` instead, and only if the owner says so.
+4. `make deps` if there is such a target, then `make verify`. If it fails before you changed anything, the base is broken: your work today is a `fix/` pull request that repairs it, and nothing else.
 5. Read `docs/spec/invariants.md`, which holds for every feature, `docs/spec/system/data-model.md` if you store something, `docs/spec/system/frontend.md` if you build a page and `docs/design/behaviour.md` for a component that stands there, the sections in `spec_refs`, the ADRs they cite, and the Handover of the pull requests this feature depends on. Read the code you will change before you decide how.
 
 6. **For a high-risk feature, write its design first**, one page, before any code: copy `docs/backlog/design-template.md` to `docs/backlog/designs/F-NNN.md`, commit it, and link it in the pull request. It is where a wrong idea costs a paragraph instead of a night. If somebody is watching, show it and end with `Status: WAITING`; otherwise go on. If the building proves it wrong, correct the page in the same commit.
@@ -73,7 +77,9 @@ What the spec leaves open is yours to choose, on purpose: tables, requests, code
 1. Delete the scratch tests by name. Don't use `git clean`; it also deletes ignored files you did not make.
 2. If every criterion holds, set this feature's `passes` to true. Nothing else in that file may change.
 3. Commit as `feat(<module>): <what a user can do now> (F-NNN)`, which is the pull request's title too, then run `make verify` on the committed state. It records the pass, and the record is what counts.
-4. Push the branch and open the pull request with the template. Show the red and green runs, the reviewers' verdicts, and the choices you made. If you learned something later sessions need, write it under "Rule proposals". A person merges.
+4. Push the branch and open the pull request into the base: `gh pr create --base milestone/M0`, or `main` if that is the base. Use the template. Show the red and green runs, the reviewers' verdicts, and the choices you made. "Look here first" is what the owner reads of your work, collected with that of all other features, so write there what somebody who tries the product has to judge, and nothing else. If you learned something later sessions need, write it under "Rule proposals".
+
+   Don't merge. In an unattended run a script does it, after it has looked up CI and the `acceptance-checker`'s own last verdict; into `main` only a person merges.
 5. Wait for CI with `gh pr checks <link> --watch`. If it is red or did not start, `docs/spec/development/git-and-ci.md`, "When a check is red", says what to do.
 
 ## 5. Stop

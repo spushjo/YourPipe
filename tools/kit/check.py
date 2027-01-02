@@ -7,11 +7,12 @@
     python3 tools/kit/check.py spec                        links, headers, order, rule numbers, open decisions in docs/spec and docs/adr
     python3 tools/kit/check.py backlog [--against main]    the feature list, and what a branch changed in it
     python3 tools/kit/check.py protected [--against main]  files this branch may not change, and strays in the root
+    python3 tools/kit/check.py base [--new]                what this branch is compared with; --new: where a feature or fix that begins now belongs
     python3 tools/kit/check.py stamp [--verify]            record, or confirm, that `make verify` passed on this commit
     python3 tools/kit/check.py ci PULL_REQUEST_LINK        whether CI passed on this commit, and what to do if it didn't
     python3 tools/kit/check.py github                      whether GitHub protects main as docs/spec/development/git-and-ci.md says
 
-Approved means merged: a stage counts only when its output is on main, and only a person merges.
+Approved means merged: a stage counts only when its output is on main, and only a person merges there.
 Exit 0 when all is well, 1 on a finding or a malformed file, 3 when a gate is closed. Standard library only.
 """
 from __future__ import annotations
@@ -59,6 +60,7 @@ DECISIONS = "docs/discovery/decisions.md"
 QUESTIONS = "docs/discovery/questions.md"
 FEATURES = "docs/backlog/feature_list.json"
 STATUSES = {"decided", "default", "open"}
+MILESTONES = "milestone/"  # the branches that collect the features of one milestone until a person merges them into main
 TOPICS = [*(d.rpartition("/")[2] for d in DOCUMENTS), "system", "development"]  # what a decision can block besides a stage: a document by its name without the folder
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
 GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
@@ -92,6 +94,33 @@ class Repo:
 
     def branch(self) -> str:
         return os.environ.get("GITHUB_HEAD_REF") or (self.git("branch", "--show-current") or "").strip()
+
+
+# ---------------------------------------------------------------- milestones
+
+def under_construction(repo: Repo) -> str | None:
+    """The first milestone with a feature that main doesn't have yet."""
+    text = repo.on(repo.main_ref(), FEATURES)
+    return next((f["milestone"] for f in load_features(text) if not f["passes"]), None) if text else None
+
+
+def start_point(repo: Repo) -> str:
+    """Where a feature or a fix that begins now branches from, and where its pull request goes: the branch of the milestone
+    under construction, which the night runner makes, or main as long as there is none."""
+    ref = f"origin/{MILESTONES}{under_construction(repo)}"
+    return ref if repo.git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}") else repo.main_ref()
+
+
+def base(repo: Repo, branch: str) -> str:
+    """What a branch is compared with: the milestone branch whose features it holds already, else main."""
+    main = repo.main_ref()
+    if branch.startswith(MILESTONES):
+        return main
+    for ref in (repo.git("for-each-ref", "--format=%(refname:short)", f"refs/remotes/origin/{MILESTONES}") or "").split():
+        fork = (repo.git("merge-base", "HEAD", ref) or "").strip()
+        if fork and repo.git("merge-base", "--is-ancestor", fork, main) is None:
+            return ref
+    return main
 
 
 # ---------------------------------------------------------------- decisions and stages
@@ -380,7 +409,12 @@ def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
             bad += [f"{f['id']} sends its session to {n} words of the specification, at most {READ}: name headings instead of documents, or cut it"
                     for f in features if (n := to_read(docs, f)) > READ]
     branch = branch or repo.branch()
-    before = repo.on(against, FEATURES) if against else None
+    before = None
+    if against:  # what this branch changed, not what others have finished since it began
+        fork = (repo.git("merge-base", against, "HEAD") or "").strip()
+        if not fork:
+            raise Broken(f"can't compare with {against}; is it fetched?")
+        before = repo.on(fork, FEATURES)
     if before is not None and not branch.startswith("backlog/"):
         old, new = {f["id"]: f for f in load_features(before)}, {f["id"]: f for f in features}
         if list(old) != list(new):
@@ -392,7 +426,7 @@ def backlog(repo: Repo, against: str | None, branch: str | None) -> int:
                 flipped.append(i)
             elif changed:
                 bad.append(f"{i}: {', '.join(changed)} changed; a feature branch may only set passes to true")
-        if len(flipped) > 1:
+        if len(flipped) > 1 and not branch.startswith(MILESTONES):
             bad.append(f"passes was set for {', '.join(sorted(flipped))}; one pull request delivers one feature")
     print("\n".join(bad) if bad else f"{len(features)} features, {sum(f['passes'] for f in features)} pass")
     if not bad:
@@ -464,11 +498,13 @@ def stamp(repo: Repo, verify: bool) -> int:
 # ---------------------------------------------------------------- GitHub: CI on a pull request, and the lock on main
 
 CHECK = "verify"  # the one check main requires, whatever jobs stand behind it
+UNFINISHED = "CI has not finished"
+NEVER_RAN = "GitHub did not start CI"
 NOT_STARTED = "was not started"  # GitHub's words when the account has no minutes or no valid payment; such a job "fails" in seconds
 
 
 def gh(repo: Repo, *args: str):
-    """What the GitHub CLI answers, read as JSON. It only ever reads."""
+    """What the GitHub CLI answers, read as JSON. Callers only read with it; what changes something stands in night_run.py."""
     exe = shutil.which("gh")
     if not exe:
         raise Broken("the GitHub CLI (gh) is not installed")
@@ -483,13 +519,13 @@ def gh(repo: Repo, *args: str):
 
 def ci_problem(pull: dict, head: str, notes) -> str | None:
     """Why this pull request is not ready to be handed over, with the next step, or None. `notes` fetches a job's messages."""
-    link = pull["url"]
+    link, into = pull["url"], pull.get("baseRefName") or "main"
     if pull["state"] == "MERGED":
         return None
     if pull["headRefOid"] != head:
         return f"the pull request holds {pull['headRefOid'][:8]} and you are on {head[:8]}: push your last commit, then wait for CI"
     if pull["mergeable"] == "CONFLICTING":
-        return ("it conflicts with main, and GitHub runs no CI while it does: `git fetch origin`, `git merge origin/main`, "
+        return (f"it conflicts with {into}, and GitHub runs no CI while it does: `git fetch origin`, `git merge origin/{into}`, "
                 "settle the conflict so that both changes keep their meaning, run `make verify` and push")
     checks = [c for c in pull["statusCheckRollup"] or [] if c.get("__typename") == "CheckRun"]
     failed = [c for c in checks if c["status"] == "COMPLETED" and c["conclusion"] not in ("SUCCESS", "SKIPPED", "NEUTRAL")]
@@ -497,21 +533,40 @@ def ci_problem(pull: dict, head: str, notes) -> str | None:
         job = failed[0]["detailsUrl"].rstrip("/").rsplit("/", 1)[-1]
         said = next((n for n in notes(job) if NOT_STARTED in n), None)
         if said:
-            return (f"GitHub did not start CI: \"{said}\" Only the owner can change that. Running it again won't help. "
+            return (f"{NEVER_RAN}: \"{said}\" Only the owner can change that. Running it again won't help. "
                     "End with `Status: BLOCKED`, this message as evidence and `Needed from: owner`")
         run = re.search(r"/runs/(\d+)", failed[0]["detailsUrl"])
         return (f"CI failed in {', '.join(sorted({c['name'] for c in failed}))}: read it with `gh run view {run[1] if run else '<run>'} --log-failed`, "
                 "repair the cause, run `make verify` and push")
     if not any(c["name"] == CHECK and c["status"] == "COMPLETED" for c in checks):
-        return f"CI has not finished: wait with `gh pr checks {link} --watch`"
+        return f"{UNFINISHED}: wait with `gh pr checks {link} --watch`"
     return None
+
+
+def misdirected(repo: Repo, pull: dict) -> str | None:
+    """A feature that goes past the branch of its milestone would reach main one by one again."""
+    if pull["state"] != "OPEN" or not (pull.get("headRefName") or "").startswith("feat/"):
+        return None
+    belongs = start_point(repo).removeprefix("origin/")
+    if pull["baseRefName"] == belongs:
+        return None
+    return (f"the pull request goes into {pull['baseRefName']}, and features belong into {belongs} now: `gh pr edit {pull['url']} --base {belongs}`, "
+            f"`git merge origin/{belongs}`, run `make verify` and push")
+
+
+def verdict(repo: Repo, branch: str) -> dict | None:
+    """What the acceptance-checker said last about the work on a branch, as .claude/hooks/verdict.mjs kept it on this machine:
+    the verdict and the commit it looked at."""
+    folder = (repo.git("rev-parse", "--path-format=absolute", "--git-common-dir") or "").strip()
+    file = Path(folder) / "kit-verdicts" / f"{branch.replace('/', '__')}.json"
+    return json.loads(file.read_text(encoding="utf-8")) if folder and file.is_file() else None
 
 
 def ci(repo: Repo, link: str) -> int:
     head = (repo.git("rev-parse", "HEAD") or "").strip()
-    pull = gh(repo, "pr", "view", link, "--json", "url,state,headRefOid,mergeable,statusCheckRollup")
+    pull = gh(repo, "pr", "view", link, "--json", "url,state,headRefOid,headRefName,baseRefName,mergeable,statusCheckRollup")
     place = re.search(r"github\.com/([\w.-]+/[\w.-]+)/pull/", link)
-    problem = ci_problem(pull, head, lambda job: [n["message"] for n in gh(repo, "api", f"repos/{place[1] if place else '{owner}/{repo}'}/check-runs/{job}/annotations")])
+    problem = misdirected(repo, pull) or ci_problem(pull, head, lambda job: [n["message"] for n in gh(repo, "api", f"repos/{place[1] if place else '{owner}/{repo}'}/check-runs/{job}/annotations")])
     print(problem or ("merged already" if pull["state"] == "MERGED" else f"CI passed on {head[:8]}"))
     return 1 if problem else 0
 
@@ -554,6 +609,7 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--branch")
     s = sub.add_parser("stamp")
     s.add_argument("--verify", action="store_true")
+    sub.add_parser("base").add_argument("--new", action="store_true")
     sub.add_parser("ci").add_argument("link")
     sub.add_parser("github")
     a = p.parse_args(argv)
@@ -567,6 +623,9 @@ def main(argv: list[str] | None = None) -> int:
             return backlog(repo, a.against, a.branch)
         if a.what == "protected":
             return protected(repo, a.against or repo.main_ref(), a.branch)
+        if a.what == "base":
+            print(start_point(repo) if a.new else base(repo, repo.branch()))
+            return 0
         if a.what == "ci":
             return ci(repo, a.link)
         if a.what == "github":

@@ -1,44 +1,55 @@
 # Git and CI
 
-Summary: how a change travels from a branch to `main`, and how git shows what is finished, under way or stuck: names of branches and commits, what a pull request holds, what happens when `main` moves on, what GitHub enforces, which checks CI runs and when, what a red check asks of a session, and what CI may cost.
+Summary: how a change travels from a branch to `main`, a feature by way of its milestone; where progress stands; names of branches and commits; what a pull request holds, what GitHub enforces, which checks CI runs and when, what a red one asks of a session, and what CI may cost.
 Read this when: you want to know how far the work is, you open or repair a pull request, a check is red or never ran, you add a Make target or a CI job, or something that is merged has to be taken back.
 
 The steps of a session are in its skill, the Make targets in [Make targets](repository.md#make-targets), what each test must catch in [Kinds of tests](testing.md#kinds-of-tests), and everything after the merge in [Releasing](../operations/running.md#releasing). A rule without a source is my own choice.
 
-Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red. For 14 of them the cause was the same. On 18 December 2026 its jobs had used about 2 000 billed minutes, which is what GitHub's free plan includes. From then on no job started, every check was red within seconds, and in the next 20 hours 14 pull requests were merged without any check, the preparation of its first release among them. One broke `main`, and a later feature had to begin on the branch that repaired it. The fifteenth, F-046, had a test job that really failed. It happened here too, with pull request 3.
+Most of it answers one finding. In [WTrain](../../adr/0006-what-comes-from-wtrain.md), 15 of 59 merged pull requests went in while CI was red, 14 of them for one cause: on 18 December 2026 its jobs had used the 2 000 billed minutes of GitHub's free plan. No job started any more, 14 were merged without any check, and one broke `main`. It happened here too.
 
 ## The path of a change
 
-1. A session branches from `origin/main` and commits there. Nobody pushes to `main`.
+1. A session branches from `origin/main`, or a milestone, and commits there. Nobody pushes to `main`.
 2. `make verify` passes on the last commit, and leaves a record of it.
 3. The session pushes, opens the pull request and waits for CI. It reports DONE only when CI has passed on exactly this commit: CI runs on Linux from a clean copy, and finds what a session's own machine hides. A hook looks this up (`check.py ci`).
-4. A person reads and merges (D-06).
-5. The merge builds the images. A person [releases](../operations/running.md#releasing) them.
+4. A feature goes into the branch of its milestone, and a script merges it there. Anything else goes into `main`.
+5. A person merges into `main` (D-06): a finished milestone after trying it, other work after reading it.
+6. The merge builds the images. A person [releases](../operations/running.md#releasing) them.
+
+**A milestone's branch.** One by one, 400 features would wait for the owner, and whatever depends on them too. So they collect on `milestone/M0`, `M1` and so on, and the owner judges the milestone. `tools/kit/night_run.py` does it; no session pushes there.
+
+- It begins as a copy of `main`, and each run first brings in what came to `main` since.
+- **A feature goes in when the script has found** that its pull request holds the milestone's newest commit, that `verify` passed on its last one and, for high risk, that the last verdict of the `acceptance-checker` is PASS. A hook keeps that verdict as the checker gave it. The one on `/code-review` is the session's own word.
+- A conflict or a red check gets one more session. Then the feature is set aside: its pull request stays open with the reason, what needs it waits, the rest goes on.
+- **When all are in, one pull request goes into `main`,** with what to try; `--deliver` sends a part earlier. What the owner finds wrong becomes a `fix/` pull request into the milestone, which the owner merges.
+
+The price: a wrong idea can spread before a person sees it.
 
 ## Where progress stands
 
-There is no progress file, on purpose. Git and GitHub know the answer already. A file that every session has to keep is wrong after the first one that forgets, and two sessions of the same night would both change it.
+There is no progress file: one that every session keeps is wrong after the first that forgets.
 
 | Question | Where the answer is |
 | --- | --- |
 | Which stage is next | `python3 tools/kit/check.py stage`. It counts what is on `main` |
-| Which features are finished, and which can start | `make backlog-check`, from `passes` in `docs/backlog/feature_list.json`. The pull request that builds a feature also sets its `passes`, so it becomes true with the merge that brings the code |
-| What is waiting for the owner | `gh pr list`. A draft waits for an answer, any other for a review |
+| Which features are finished, and which can start | `make backlog-check`, from `passes` in `docs/backlog/feature_list.json`. The pull request that builds a feature also sets its `passes`, so it becomes true with the merge that brings the code, first in the milestone |
+| How far the milestone is | `make night`, which also says what would start next |
+| What is waiting for the owner | `gh pr list`. A draft waits for an answer, one into `main` for a review |
 | What became of one feature | `gh pr list --state all --search "head:feat/F-NNN"`, also after its branch is gone |
 | How far a session came that broke off | the commits on its branch |
-| What was done, and why | `git log origin/main`: one commit for each pull request, with its description |
+| What was done, and why | `git log --no-merges origin/main`: one commit for each pull request, with its description |
 
-**Squashing hides the single steps, not the progress.** What counts as finished is a merged pull request, and each is one commit on `main`. The steps stay with the pull request on GitHub, also after its branch is deleted: `gh pr view <number> --json commits`. But git doesn't recognise a squashed branch as merged: `git branch --merged` leaves it out, and work that goes on there conflicts with its own earlier part. So nobody continues on a merged branch; ask GitHub, not git, whether it was merged.
+**Squashing hides the single steps, not the progress.** They stay with the pull request on GitHub, also after its branch is deleted: `gh pr view <number> --json commits`. But git doesn't recognise a squashed branch as merged, and work that goes on there conflicts with its own earlier part. So nobody continues on a merged branch; ask GitHub, not git, whether it was merged.
 
-This holds as long as sessions do three things:
+This holds while sessions do three things:
 
-- **Commit after each step that works, and push.** Until then the work exists on one machine only, and whoever goes on after a session that ran out of budget sees nothing of it. A push without a pull request starts no CI.
-- **Say in the Handover what remains.** A large feature may take several pull requests; WTrain's largest took seven. After such a part is merged, `passes` is still false and no pull request is open, so the feature looks new. The next session finds the earlier parts with the fourth line above, reads what remains, and goes on in a new branch.
+- **Commit after each step that works, and push.** Until then it exists on one machine only, and whoever goes on after a session that broke off sees nothing of it. A push without a pull request starts no CI.
+- **Say in the Handover what remains.** A large feature may take several pull requests. After a part is merged, `passes` is still false and no pull request is open, so the feature looks new. The next session finds the earlier parts as the table says, reads what remains, and goes on in a new branch.
 - **Put what lasts into a file.** Only what is unfinished belongs into the Handover.
 
 ## Branches
 
-- One branch for one piece of work, however many sessions it takes, from `origin/main`, never from another open branch. A feature that needs an unmerged one is not ready, and the backlog doesn't offer it.
+- One branch for one piece of work, however many sessions it takes, from `origin/main`, or for a feature or a fix from the milestone that is being built (`python3 tools/kit/check.py base --new`), never from another open branch. A feature that needs an unmerged one is not ready, and the backlog doesn't offer it.
 - The name is `<stage or type>/<topic>`, for a feature `feat/F-NNN-<topic>`. The part before the slash decides which files may change (`tools/kit/protected.json`).
 - `spike/` branches are for measuring and are never merged. An ADR that quotes one names its commit.
 - GitHub deletes a branch when it is merged.
@@ -51,27 +62,25 @@ Conventional Commits: `type(scope): what is different now`, at most 72 character
 - **Scopes:** a module's name, or `platform`, `frontend`, `deploy`, `reference`, `spec`, `adr`, `discovery`, `design`, `backlog`, `kit`, `deps`.
 - A feature's title ends with its number: `feat(periods): close a period (F-012)`, or `(F-012, part 2)` when it takes several pull requests. After the squash, the title is all that `git log --oneline` shows.
 
-On the branch commits are a session's own notes. They may be many, and one in the middle may be red. What stays is one commit for each pull request, so **the pull request's title has to be a good commit title**, and that is what CI checks.
+On the branch, commits are a session's own notes, and one in the middle may be red. What stays is one commit for each pull request, so **the pull request's title has to be a good commit title**, and that is what CI checks.
 
-Hooks on the session's machine: `pre-commit` formats and lints the staged files, `commit-msg` checks the title. There is no `pre-push` hook. WTrain ran its tests there; here the record of `make verify` already does that job, and a push of unfinished work, to keep it safe, should cost nothing.
+Hooks on the session's machine: `pre-commit` formats and lints the staged files, `commit-msg` checks the title. There is no `pre-push` hook: the record of `make verify` does that job, and a push of unfinished work, to keep it safe, should cost nothing.
 
 ## Pull requests
 
 - One feature, one fix or one stage. About 600 changed lines without generated files; a larger feature was cut wrong, and its coherent part comes first.
 - The template asks for the evidence, the choices to judge and the Handover. A draft means that a person has to settle something first.
-- **Squash merge only.** `main` gets one commit for each pull request, each of which passed `make verify`. So `git bisect` works, and one `git revert` takes a feature back. The description becomes the commit's text, and `git log` shows the evidence without GitHub.
-- Agents don't merge, approve or change GitHub's settings. `.claude/settings.json` denies the commands.
+- **Squash, except a milestone.** Each pull request becomes one commit, which passed `make verify`; a milestone brings those of its features along in a merge commit. So `git bisect` works, and one `git revert` takes a feature back. The description becomes the commit's text, and `git log` shows the evidence without GitHub.
+- Sessions don't merge, approve or change GitHub's settings. `.claude/settings.json` denies the commands.
 
 ## When main has moved
 
-`main` accepts only a branch that contains its newest commit. Two features can each be right and wrong together, for example when one tightens a rule the other relies on, and here such a mistake would end up in what people pay.
+`main` accepts only a branch that contains its newest commit, and so does a milestone; below, `main` stands for both. Two features can each be right and wrong together, for example when one tightens a rule the other relies on, and here such a mistake would end up in what people pay.
 
 - **Merge `origin/main` into the branch; never rebase one that is pushed.** A rebase needs a forced push, which is denied, because it can destroy work that exists nowhere else. The extra merge commit disappears in the squash.
 - **No conflict:** whoever merges presses "Update branch" on GitHub and waits for CI. No session is needed.
 - **A conflict:** GitHub runs no CI at all while there is one. Start the same stage again with its name, for example `/feature F-012`. The session merges `origin/main`, settles the conflict so that both changes keep their meaning, and runs `make verify`. A generated file is never merged by hand: take either side, then run `make gen`.
-- After a night with several pull requests, merge them one after the other, the one that others wait for first. Each update costs one run of CI. Different modules rarely conflict ([S-07](../system/scenarios.md): none of 14 pairs).
-
-A merge queue would do this by itself. GitHub offers it to organisations only, and this repository belongs to a person.
+- In a milestone the night runner does all this. Each update costs one run of CI. Different modules rarely conflict ([S-07](../system/scenarios.md): none of 14 pairs).
 
 ## Taking a merged change back
 
@@ -88,7 +97,7 @@ A rule in a prompt holds until a session overlooks it. These hold always. The fi
 | Changes to `main` | through a pull request only, administrators included | agents use an account that could push |
 | Required check | `verify`, and only if it comes from GitHub Actions | a red pull request can be merged, as 15 were |
 | Branch up to date before merging | yes | two good changes break `main` together |
-| Merge methods | squash only | red commits from the middle of the work reach `main` |
+| Merge methods | squash, and a merge commit for a milestone | red commits from the middle of the work reach `main`, or a milestone becomes one commit nobody can take apart |
 | Forced push, deleting `main` | refused | history can be lost |
 | Text of a squash commit | title and description of the pull request | a list of notes instead of the evidence |
 | Delete merged branches | yes | |
@@ -98,7 +107,7 @@ A rule in a prompt holds until a session overlooks it. These hold always. The fi
 
 1. General, Danger Zone: make the repository private.
 2. Rules, Rulesets, New ruleset, Import a ruleset: take `.github/main-ruleset.json`.
-3. General, Pull Requests: allow squash merging only, with "Pull request title and description" as the text, and switch on "Automatically delete head branches".
+3. General, Pull Requests: allow merge commits and squash merging, both with "Pull request title and description" as the text, not rebase merging, and switch on "Automatically delete head branches".
 4. Run `make github-check`. It has to find nothing.
 
 `make github-check` asks GitHub whether `main` is locked, whether `verify` is required and whether the repository is private. The night runner asks the same and does not start otherwise.
@@ -122,7 +131,8 @@ One workflow, `.github/workflows/ci.yml`, for every pull request. A job runs Mak
 
 - **Few jobs, not one for each target.** GitHub rounds every job up to a full minute and each one prepares its machine again. WTrain's 19 jobs were billed 32 minutes for 21 minutes of work.
 - **`verify` needs `if: always()` and all other jobs in `needs`.** Otherwise GitHub skips it when another job fails, and [a skipped job counts as passed](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions).
-- **`kit` runs first, in about half a minute, and decides which of the others follow,** from the files that differ from `main`. A job of its own for that would cost a minute each time. If it can't tell, everything runs. A change to `Makefile`, `tools/kit/kit.mk` or `.github/` runs everything.
+- **The base is the branch the pull request goes into,** `main` or a milestone: `make verify BASE="origin/$GITHUB_BASE_REF"`. Compared with `main`, each feature would answer for all before it.
+- **`kit` runs first, in about half a minute, and decides which of the others follow,** from the files that differ from the base. A job of its own for that would cost a minute each time. If it can't tell, everything runs. A change to `Makefile`, `tools/kit/kit.mk` or `.github/` runs everything.
 - The title is asked from GitHub when the check runs, so that a corrected title needs only a second run and no commit.
 - **CI may not do less than `make verify`.** The feature that splits the job adds a test to `make kit-check`: every target that `verify` depends on is run by a job, and every job is among those `verify` waits for.
 - Nothing runs again after the merge except the images: the branch was up to date, so the same files have just passed.
@@ -132,7 +142,7 @@ One workflow, `.github/workflows/ci.yml`, for every pull request. A job runs Mak
 
 Until there is product code there is one job, `verify`, which runs `make verify`.
 
-Two workflows stand beside it. `images.yml` runs after a merge that changed `backend/`, `frontend/` or `deploy/`, and is the only one that may write packages. `weekly.yml` does [what Operations asks](../operations/running.md#releasing) and keeps its result in one issue, which it opens or updates.
+Two workflows stand beside it. `images.yml` runs after a merge into `main` that changed `backend/`, `frontend/` or `deploy/`, and when a person starts it for a milestone's branch, so that the owner can try it on the test server before merging. It is the only one that may write packages. `weekly.yml` does [what Operations asks](../operations/running.md#releasing) and keeps its result in one issue, which it opens or updates.
 
 ## When a check is red
 
@@ -145,7 +155,7 @@ Two workflows stand beside it. `images.yml` runs after a merge that changed `bac
 | The same check is red on `main` | nothing else is built until a `fix/` pull request has repaired it |
 | GitHub did not start the job: "The job was not started because…" | stop with `Status: BLOCKED`, needed from the owner. A second run won't help |
 
-**Nothing is merged without CI,** also when it is only the account that stands in the way. That is how WTrain's 14 were merged. The night runner stops after two such sessions, so unchecked work doesn't pile up.
+**Nothing is merged without CI,** also when it is only the account that stands in the way. That is how WTrain's 14 were merged. The night runner stops at the first such job, so unchecked work doesn't pile up.
 
 Never a way to green: skipping or loosening a test, removing a job or a target, a wider tolerance, `--no-verify`. `REVIEW.md` treats each as an important finding.
 
