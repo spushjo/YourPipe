@@ -12,6 +12,7 @@ CENT, DAY_HOURS, LIMIT_DAYS, LIMIT_HOURS = Decimal("0.01"), Decimal(24), 15, 360
 D = Decimal
 KELL = [D("999.83952"), D("16.945176"), D("-7.9870401e-3"), D("-46.170461e-6"), D("105.56302e-9"), D("-280.54253e-12")]
 QUANTITIES = ("v1", "v2", "m1", "m2", "heat", "hours")
+MWH = D("1.163")  # MWh in a Gcal (D-60)
 
 
 def rounded(x: Decimal, step: Decimal = CENT) -> Decimal:
@@ -36,13 +37,21 @@ class Span:
 
     first: dt.date
     last: dt.date
-    used: dict[str, Decimal]  # of QUANTITIES, those the meter counts
+    used: dict[str, Decimal]  # of QUANTITIES, those the meter counts, and "mwh" if it counts heat so
+    by_hand: bool = False  # between two readings a person typed
+    failed: tuple[dt.date, ...] = ()  # of a meter read by hand: the days on which the keeper says that it failed (D-61)
 
     def count(self) -> int:
         return (self.last - self.first).days + 1
 
     def lost(self) -> Decimal:
         return DAY_HOURS * self.count() - self.used["hours"] if "hours" in self.used else D(0)
+
+    def lost_on(self, day: dt.date) -> Decimal | None:
+        """Of a meter read by hand: the hours the display is short of belong to the days the keeper named, at most 24 to each. Of any other day nobody knows them."""
+        if day not in self.failed:
+            return None
+        return shares(max(D(0), min(self.lost(), DAY_HOURS * len(self.failed))), len(self.failed))[self.failed.index(day)]
 
 
 @dataclass
@@ -65,7 +74,13 @@ class Day:
             return None
         if self.masses and name in ("m1", "m2"):
             return self.masses[name == "m2"]
+        if name == "lost" and self.by_hand():
+            return self.span.lost_on(self.day)
         return {"m1": lambda: supply_mass(r), "m2": lambda: return_mass(r), "lost": lambda: None if r.hours is None else DAY_HOURS - r.hours}.get(name, lambda: getattr(r, name))()
+
+    def by_hand(self) -> bool:
+        """A share of what the display counted between two typed readings (D-47)."""
+        return self.span is not None and self.span.by_hand
 
     def measured(self) -> bool:
         """What the meter counted, for this day alone or together with its neighbours."""
@@ -76,6 +91,8 @@ class Day:
 
     def counting_cause(self) -> str | None:
         """A cause counts only while the day has a reading that lost more than an hour; late readings can make it void."""
+        if self.by_hand():
+            return self.cause
         lost = self.source == "reading" and not normal(self.reading) or self.source == "spread" and self.span.lost() > 1  # nobody knows on which of its days
         return self.cause if lost else None
 
@@ -105,17 +122,21 @@ class Period:
     settled: list[Settlement] = field(default_factory=list)
     system: str = "closed"  # or open: means are weighted by mass (D-45)
 
+    def quantities(self) -> tuple[str, ...]:
+        return (*QUANTITIES, "mwh") if "mwh" in self.opening else QUANTITIES
+
     def settlement(self, name: str) -> Decimal:
-        return sum((s.difference(name) for s in self.settled), D(0))
+        return sum((s.difference(name) for s in self.settled if name in s.measured), D(0))
 
     def total(self, name: str, days=None) -> Decimal | None:
-        """None for what this meter doesn't measure: it has no opening reading either."""
+        """None for what this meter doesn't measure: it has no opening reading either. And for the lost hours of a meter read by hand, unless the keeper said that it failed (D-61)."""
         if self.opening.get("hours" if name == "lost" else name) is None:
             return None
-        return sum((d.value(name) or D(0) for d in (self.days if days is None else days) if d.reading), D(0))
+        found = [d.value(name) for d in (self.days if days is None else days) if d.reading]
+        return None if name == "lost" and found and not any(x is not None for x in found) else sum((x or D(0) for x in found), D(0))
 
     def closing(self) -> dict[str, Decimal | None]:
-        return {q: None if self.opening[q] is None else self.opening[q] + self.total(q) + self.settlement(q) for q in QUANTITIES}
+        return {q: None if self.opening[q] is None else self.opening[q] + self.total(q) + self.settlement(q) for q in self.quantities()}
 
     def worked(self) -> list[Day]:
         """Days with real readings on which water flowed: the only ones a mean is made of (D-34)."""
@@ -203,8 +224,8 @@ def spread(span: Span, like: list[Reading] = ()) -> dict[dt.date, Day]:
     for i in range(span.count()):
         day = span.first + dt.timedelta(days=i)
         r = Reading(day, (), *(parts[q][i] if q in parts else None for q in ("hours", "heat", "v1", "v2")), mean(lambda r: r.t1), mean(lambda r: r.t2),
-                    m1=parts["m1"][i] if "m1" in parts else None, m2=parts["m2"][i] if "m2" in parts else None)
-        out[day] = Day(day, "spread", r, span=span)
+                    m1=parts["m1"][i] if "m1" in parts else None, m2=parts["m2"][i] if "m2" in parts else None, mwh=parts["mwh"][i] if "mwh" in parts else None)
+        out[day] = Day(day, "spread", r, span=span, cause="meter_failed" if day in span.failed else None)
     return out
 
 

@@ -103,7 +103,7 @@ All of it is shown at once, with its days and the way out.
 | a corrected journal for the period before is marked as sent | D-25 |
 | a returned journal of the period before is replaced | our choice |
 
-**Never a reason:** estimated days, the line for October (D-41), empty contract data (D-20), an expired verification (D-46). They are said before closing.
+**Never a reason:** estimated days, the line for October (D-41), empty contract data (D-20), an expired verification (D-46), [hours that don't fit](../meters/kinds-of-metering.md#hours-that-dont-fit) at a meter read by hand (D-61). They are said before closing.
 
 ## Closing
 

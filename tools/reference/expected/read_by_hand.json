@@ -3,29 +3,32 @@
   "first_day": "2026-09-24",
   "last_day": "2026-10-23",
   "opening": {
-   "supply_volume": "25310",
+   "supply_volume": "408450",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1204.3",
-   "hours_worked": "9120"
+   "heat": "7547.85",
+   "hours_worked": "45209",
+   "heat_mwh": "8776.57"
   },
   "closing": {
-   "supply_volume": "32410",
+   "supply_volume": "414603.7",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1275.45",
-   "hours_worked": "9840"
+   "heat": "7618.98",
+   "hours_worked": "45906",
+   "heat_mwh": "8859.3"
   },
   "totals": {
-   "supply_volume": "7100",
+   "supply_volume": "6153.7",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "71.15",
-   "hours_worked": "720",
-   "hours_lost": "0"
+   "heat": "71.13",
+   "hours_worked": "697",
+   "heat_mwh": "82.73",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -36,7 +39,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "71.15",
+  "period_heat": "71.13",
   "days": [
    {
     "day": "2026-09-24",
@@ -46,9 +49,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -56,7 +59,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-25",
@@ -66,9 +70,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -76,7 +80,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-26",
@@ -86,9 +91,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -96,7 +101,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-09-27",
@@ -106,9 +112,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -116,7 +122,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-28",
@@ -126,9 +133,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -136,7 +143,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-29",
@@ -146,9 +154,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -156,7 +164,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-30",
@@ -166,9 +175,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -176,7 +185,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-01",
@@ -186,9 +196,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -196,7 +206,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-02",
@@ -206,9 +217,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -216,7 +227,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-03",
@@ -226,9 +238,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -236,7 +248,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-04",
@@ -246,9 +259,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -256,7 +269,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-05",
@@ -266,9 +280,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -276,7 +290,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-06",
@@ -286,9 +301,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -296,7 +311,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-07",
@@ -306,9 +322,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -316,7 +332,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-08",
@@ -326,9 +343,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -336,7 +353,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-09",
@@ -346,9 +364,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -356,7 +374,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-10",
@@ -366,9 +385,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -376,7 +395,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-11",
@@ -386,9 +406,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -396,7 +416,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-12",
@@ -406,9 +427,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -416,7 +437,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-13",
@@ -426,9 +448,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -436,7 +458,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-14",
@@ -446,9 +469,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -456,7 +479,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-15",
@@ -466,9 +490,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -476,7 +500,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-16",
@@ -486,9 +511,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -496,7 +521,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-17",
@@ -506,9 +532,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -516,7 +542,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-18",
@@ -526,9 +553,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -536,7 +563,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-19",
@@ -546,9 +574,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -556,7 +584,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-20",
@@ -566,9 +595,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -576,7 +605,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-21",
@@ -586,9 +616,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -596,7 +626,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-22",
@@ -606,9 +637,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -616,7 +647,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-23",
@@ -626,9 +658,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -636,7 +668,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    }
   ]
  },
@@ -644,29 +677,32 @@
   "first_day": "2026-09-24",
   "last_day": "2026-10-05",
   "opening": {
-   "supply_volume": "25310",
+   "supply_volume": "408450",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1204.3",
-   "hours_worked": "9120"
+   "heat": "7547.85",
+   "hours_worked": "45209",
+   "heat_mwh": "8776.57"
   },
   "closing": {
-   "supply_volume": "28150",
+   "supply_volume": "410911.48",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1232.76",
-   "hours_worked": "9408"
+   "heat": "7576.3",
+   "hours_worked": "45487.8",
+   "heat_mwh": "8809.66"
   },
   "totals": {
-   "supply_volume": "2840",
+   "supply_volume": "2461.48",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "28.46",
-   "hours_worked": "288",
-   "hours_lost": "0"
+   "heat": "28.45",
+   "hours_worked": "278.8",
+   "heat_mwh": "33.09",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -677,7 +713,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "28.46",
+  "period_heat": "28.45",
   "days": [
    {
     "day": "2026-09-24",
@@ -687,9 +723,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -697,7 +733,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-25",
@@ -707,9 +744,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -717,7 +754,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-26",
@@ -727,9 +765,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -737,7 +775,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-09-27",
@@ -747,9 +786,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -757,7 +796,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-28",
@@ -767,9 +807,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -777,7 +817,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-29",
@@ -787,9 +828,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -797,7 +838,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-09-30",
@@ -807,9 +849,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -817,7 +859,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-01",
@@ -827,9 +870,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -837,7 +880,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-02",
@@ -847,9 +891,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -857,7 +901,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-03",
@@ -867,9 +912,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -877,7 +922,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-04",
@@ -887,9 +933,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -897,7 +943,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-05",
@@ -907,9 +954,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -917,7 +964,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    }
   ]
  },
@@ -925,29 +973,32 @@
   "first_day": "2026-10-06",
   "last_day": "2026-10-23",
   "opening": {
-   "supply_volume": "28150",
+   "supply_volume": "410911.48",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1232.76",
-   "hours_worked": "9408"
+   "heat": "7576.3",
+   "hours_worked": "45487.8",
+   "heat_mwh": "8809.66"
   },
   "closing": {
-   "supply_volume": "32410",
+   "supply_volume": "414603.7",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1275.45",
-   "hours_worked": "9840"
+   "heat": "7618.98",
+   "hours_worked": "45906",
+   "heat_mwh": "8859.3"
   },
   "totals": {
-   "supply_volume": "4260",
+   "supply_volume": "3692.22",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "42.69",
-   "hours_worked": "432",
-   "hours_lost": "0"
+   "heat": "42.68",
+   "hours_worked": "418.2",
+   "heat_mwh": "49.64",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -958,7 +1009,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "42.69",
+  "period_heat": "42.68",
   "days": [
    {
     "day": "2026-10-06",
@@ -968,9 +1019,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -978,7 +1029,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-07",
@@ -988,9 +1040,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -998,7 +1050,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-08",
@@ -1008,9 +1061,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1018,7 +1071,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-09",
@@ -1028,9 +1082,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1038,7 +1092,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-10",
@@ -1048,9 +1103,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1058,7 +1113,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-11",
@@ -1068,9 +1124,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1078,7 +1134,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-12",
@@ -1088,9 +1145,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1098,7 +1155,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-13",
@@ -1108,9 +1166,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1118,7 +1176,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-14",
@@ -1128,9 +1187,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1138,7 +1197,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-15",
@@ -1148,9 +1208,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1158,7 +1218,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-16",
@@ -1168,9 +1229,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1178,7 +1239,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-17",
@@ -1188,9 +1250,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1198,7 +1260,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-18",
@@ -1208,9 +1271,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1218,7 +1281,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.38",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-19",
@@ -1228,9 +1292,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1238,7 +1302,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-20",
@@ -1248,9 +1313,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1258,7 +1323,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-21",
@@ -1268,9 +1334,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1278,7 +1344,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.75"
    },
    {
     "day": "2026-10-22",
@@ -1288,9 +1355,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "23.24",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1298,7 +1365,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    },
    {
     "day": "2026-10-23",
@@ -1308,9 +1376,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "23.23",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1318,7 +1386,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "2.37",
+    "heat_mwh": "2.76"
    }
   ]
  },
@@ -1326,29 +1395,32 @@
   "first_day": "2026-09-24",
   "last_day": "2026-10-05",
   "opening": {
-   "supply_volume": "25310",
+   "supply_volume": "408450",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1204.3",
-   "hours_worked": "9120"
+   "heat": "7547.85",
+   "hours_worked": "45209",
+   "heat_mwh": "8776.57"
   },
   "closing": {
-   "supply_volume": "28150",
+   "supply_volume": "410911.5",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1221.38",
-   "hours_worked": "9408"
+   "heat": "7564.93",
+   "hours_worked": "45497",
+   "heat_mwh": "8796.43"
   },
   "totals": {
-   "supply_volume": "2840",
+   "supply_volume": "2461.5",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
    "heat": "17.08",
    "hours_worked": "288",
-   "hours_lost": "0"
+   "heat_mwh": "19.86",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -1370,8 +1442,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1379,7 +1451,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-09-25",
@@ -1390,8 +1463,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1399,7 +1472,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.43"
+    "heat": "1.43",
+    "heat_mwh": "1.65"
    },
    {
     "day": "2026-09-26",
@@ -1410,8 +1484,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1419,7 +1493,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-09-27",
@@ -1430,8 +1505,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1439,7 +1514,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.65"
    },
    {
     "day": "2026-09-28",
@@ -1450,8 +1526,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1459,7 +1535,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.43"
+    "heat": "1.43",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-09-29",
@@ -1470,8 +1547,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1479,7 +1556,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.65"
    },
    {
     "day": "2026-09-30",
@@ -1490,8 +1568,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1499,7 +1577,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-10-01",
@@ -1510,8 +1589,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1519,7 +1598,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.43"
+    "heat": "1.43",
+    "heat_mwh": "1.65"
    },
    {
     "day": "2026-10-02",
@@ -1530,8 +1610,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1539,7 +1619,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-10-03",
@@ -1550,8 +1631,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1559,7 +1640,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.65"
    },
    {
     "day": "2026-10-04",
@@ -1570,8 +1652,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1579,7 +1661,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.43"
+    "heat": "1.43",
+    "heat_mwh": "1.66"
    },
    {
     "day": "2026-10-05",
@@ -1590,8 +1673,8 @@
     ],
     "status": [],
     "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1599,7 +1682,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "1.42"
+    "heat": "1.42",
+    "heat_mwh": "1.65"
    }
   ]
  },
@@ -1607,29 +1691,32 @@
   "first_day": "2026-10-06",
   "last_day": "2026-10-23",
   "opening": {
-   "supply_volume": "28150",
+   "supply_volume": "410911.5",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1221.38",
-   "hours_worked": "9408"
+   "heat": "7564.93",
+   "hours_worked": "45497",
+   "heat_mwh": "8796.43"
   },
   "closing": {
-   "supply_volume": "32410",
+   "supply_volume": "414603.7",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1275.45",
-   "hours_worked": "9840"
+   "heat": "7618.98",
+   "hours_worked": "45906",
+   "heat_mwh": "8859.3"
   },
   "totals": {
-   "supply_volume": "4260",
+   "supply_volume": "3692.2",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "54.07",
-   "hours_worked": "432",
-   "hours_lost": "0"
+   "heat": "54.05",
+   "hours_worked": "409",
+   "heat_mwh": "62.87",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -1640,7 +1727,7 @@
   },
   "correction": "0",
   "supplier_heat": null,
-  "period_heat": "54.07",
+  "period_heat": "54.05",
   "days": [
    {
     "day": "2026-10-06",
@@ -1650,9 +1737,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1660,7 +1747,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-07",
@@ -1670,9 +1758,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1680,7 +1768,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3.01",
+    "heat_mwh": "3.5"
    },
    {
     "day": "2026-10-08",
@@ -1690,9 +1779,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.73",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1700,7 +1789,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-09",
@@ -1710,9 +1800,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1720,7 +1810,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-10",
@@ -1730,9 +1821,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1740,7 +1831,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-11",
@@ -1750,9 +1842,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1760,7 +1852,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3.01",
+    "heat_mwh": "3.5"
    },
    {
     "day": "2026-10-12",
@@ -1770,9 +1863,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.73",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1780,7 +1873,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-13",
@@ -1790,9 +1884,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1800,7 +1894,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-14",
@@ -1810,9 +1905,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1820,7 +1915,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3.01",
+    "heat_mwh": "3.5"
    },
    {
     "day": "2026-10-15",
@@ -1830,9 +1926,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1840,7 +1936,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-16",
@@ -1850,9 +1947,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1860,7 +1957,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-17",
@@ -1870,9 +1968,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.73",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1880,7 +1978,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-18",
@@ -1890,9 +1989,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1900,7 +1999,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3.01",
+    "heat_mwh": "3.5"
    },
    {
     "day": "2026-10-19",
@@ -1910,9 +2010,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1920,7 +2020,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-20",
@@ -1930,9 +2031,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1940,7 +2041,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-21",
@@ -1950,9 +2052,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.73",
+    "hours_lost": null,
+    "supply_volume": "205.13",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1960,7 +2062,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    },
    {
     "day": "2026-10-22",
@@ -1970,9 +2073,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.66",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -1980,7 +2083,8 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3.01"
+    "heat": "3.01",
+    "heat_mwh": "3.5"
    },
    {
     "day": "2026-10-23",
@@ -1990,9 +2094,9 @@
      "2026-10-23"
     ],
     "status": [],
-    "hours_worked": "24",
-    "hours_lost": "0",
-    "supply_volume": "236.67",
+    "hours_worked": "22.72",
+    "hours_lost": null,
+    "supply_volume": "205.12",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2000,37 +2104,41 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "3"
+    "heat": "3",
+    "heat_mwh": "3.49"
    }
   ]
  },
- "lost_20_hours_failed": {
-  "first_day": "2026-09-24",
-  "last_day": "2026-10-23",
+ "too_many_hours": {
+  "first_day": "2025-09-24",
+  "last_day": "2025-10-23",
   "opening": {
-   "supply_volume": "25310",
+   "supply_volume": "331396.8",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1204.3",
-   "hours_worked": "9120"
+   "heat": "6216.18",
+   "hours_worked": "35967",
+   "heat_mwh": "7228.12"
   },
   "closing": {
-   "supply_volume": "32410",
+   "supply_volume": "342756.6",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "1275.45",
-   "hours_worked": "9820"
+   "heat": "6350.99",
+   "hours_worked": "37143",
+   "heat_mwh": "7384.9"
   },
   "totals": {
-   "supply_volume": "7100",
+   "supply_volume": "11359.8",
    "return_volume": null,
    "supply_mass": null,
    "return_mass": null,
-   "heat": "71.15",
-   "hours_worked": "700",
-   "hours_lost": "20"
+   "heat": "134.81",
+   "hours_worked": "1176",
+   "heat_mwh": "156.78",
+   "hours_lost": null
   },
   "settlements": [],
   "means": {
@@ -2039,22 +2147,21 @@
    "temperature_difference": null,
    "flow_difference": null
   },
-  "correction": "2.03",
+  "correction": "0",
   "supplier_heat": null,
-  "period_heat": "73.18",
+  "period_heat": "134.81",
   "days": [
    {
-    "day": "2026-09-24",
+    "day": "2025-09-24",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2062,20 +2169,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-09-25",
+    "day": "2025-09-25",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2083,20 +2190,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-09-26",
+    "day": "2025-09-26",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2104,20 +2211,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-09-27",
+    "day": "2025-09-27",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2125,20 +2232,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-09-28",
+    "day": "2025-09-28",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2146,20 +2253,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-09-29",
+    "day": "2025-09-29",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2167,20 +2274,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-09-30",
+    "day": "2025-09-30",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2188,20 +2295,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-01",
+    "day": "2025-10-01",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2209,20 +2316,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-02",
+    "day": "2025-10-02",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2230,20 +2337,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-03",
+    "day": "2025-10-03",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2251,20 +2358,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-04",
+    "day": "2025-10-04",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2272,20 +2379,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-05",
+    "day": "2025-10-05",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2293,20 +2400,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-06",
+    "day": "2025-10-06",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2314,20 +2421,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-07",
+    "day": "2025-10-07",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2335,20 +2442,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-08",
+    "day": "2025-10-08",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2356,20 +2463,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-09",
+    "day": "2025-10-09",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2377,20 +2484,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-10",
+    "day": "2025-10-10",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2398,20 +2505,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-11",
+    "day": "2025-10-11",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2419,20 +2526,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-12",
+    "day": "2025-10-12",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2440,20 +2547,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-13",
+    "day": "2025-10-13",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2461,20 +2568,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-14",
+    "day": "2025-10-14",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2482,20 +2589,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-15",
+    "day": "2025-10-15",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2503,20 +2610,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-16",
+    "day": "2025-10-16",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2524,20 +2631,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-17",
+    "day": "2025-10-17",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2545,20 +2652,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-18",
+    "day": "2025-10-18",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2566,20 +2673,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-19",
+    "day": "2025-10-19",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2587,20 +2694,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-20",
+    "day": "2025-10-20",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2608,20 +2715,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.38"
+    "heat": "4.49",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-21",
+    "day": "2025-10-21",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2629,20 +2736,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
    },
    {
-    "day": "2026-10-22",
+    "day": "2025-10-22",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.34",
-    "hours_lost": "0.66",
-    "supply_volume": "236.66",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2650,20 +2757,20 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.5",
+    "heat_mwh": "5.22"
    },
    {
-    "day": "2026-10-23",
+    "day": "2025-10-23",
     "source": "spread",
     "spread_over": [
-     "2026-09-24",
-     "2026-10-23"
+     "2025-09-24",
+     "2025-10-23"
     ],
-    "cause": "meter_failed",
     "status": [],
-    "hours_worked": "23.33",
-    "hours_lost": "0.67",
-    "supply_volume": "236.67",
+    "hours_worked": "39.2",
+    "hours_lost": null,
+    "supply_volume": "378.66",
     "return_volume": null,
     "supply_mass": null,
     "return_mass": null,
@@ -2671,7 +2778,2097 @@
     "supply_temperature": null,
     "return_temperature": null,
     "temperature_difference": null,
-    "heat": "2.37"
+    "heat": "4.49",
+    "heat_mwh": "5.23"
+   }
+  ]
+ },
+ "too_few_hours": {
+  "first_day": "2025-12-24",
+  "last_day": "2026-01-23",
+  "opening": {
+   "supply_volume": "354998.9",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6668.18",
+   "hours_worked": "38609",
+   "heat_mwh": "7753.7"
+  },
+  "closing": {
+   "supply_volume": "361435.6",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6879.13",
+   "hours_worked": "39304",
+   "heat_mwh": "7999.04"
+  },
+  "totals": {
+   "supply_volume": "6436.7",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "210.95",
+   "hours_worked": "695",
+   "heat_mwh": "245.34",
+   "hours_lost": null
+  },
+  "settlements": [],
+  "means": {
+   "supply_temperature": null,
+   "return_temperature": null,
+   "temperature_difference": null,
+   "flow_difference": null
+  },
+  "correction": "0",
+  "supplier_heat": null,
+  "period_heat": "210.95",
+  "days": [
+   {
+    "day": "2025-12-24",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-25",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-26",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-27",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-28",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-29",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-30",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-31",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-01",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-02",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-03",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-04",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-05",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-06",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-07",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-08",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-09",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-10",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-11",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-12",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-13",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-14",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-15",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-16",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-17",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-18",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-19",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-20",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-21",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-22",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-23",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   }
+  ]
+ },
+ "failed_one_day": {
+  "first_day": "2025-12-24",
+  "last_day": "2026-01-23",
+  "opening": {
+   "supply_volume": "354998.9",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6668.18",
+   "hours_worked": "38609",
+   "heat_mwh": "7753.7"
+  },
+  "closing": {
+   "supply_volume": "361435.6",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6879.13",
+   "hours_worked": "39304",
+   "heat_mwh": "7999.04"
+  },
+  "totals": {
+   "supply_volume": "6436.7",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "210.95",
+   "hours_worked": "695",
+   "heat_mwh": "245.34",
+   "hours_lost": "24"
+  },
+  "settlements": [],
+  "means": {
+   "supply_temperature": null,
+   "return_temperature": null,
+   "temperature_difference": null,
+   "flow_difference": null
+  },
+  "correction": "7.28",
+  "supplier_heat": null,
+  "period_heat": "218.23",
+  "days": [
+   {
+    "day": "2025-12-24",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "cause": "meter_failed",
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-25",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-26",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-27",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-28",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-29",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-30",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-31",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-01",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-02",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-03",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-04",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-05",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-06",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-07",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-08",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-09",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-10",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-11",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-12",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-13",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-14",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-15",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-16",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-17",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-18",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-19",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-20",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-21",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-22",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-23",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   }
+  ]
+ },
+ "failed_three_days": {
+  "first_day": "2025-12-24",
+  "last_day": "2026-01-23",
+  "opening": {
+   "supply_volume": "354998.9",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6668.18",
+   "hours_worked": "38609",
+   "heat_mwh": "7753.7"
+  },
+  "closing": {
+   "supply_volume": "361435.6",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "6879.13",
+   "hours_worked": "39304",
+   "heat_mwh": "7999.04"
+  },
+  "totals": {
+   "supply_volume": "6436.7",
+   "return_volume": null,
+   "supply_mass": null,
+   "return_mass": null,
+   "heat": "210.95",
+   "hours_worked": "695",
+   "heat_mwh": "245.34",
+   "hours_lost": "49"
+  },
+  "settlements": [],
+  "means": {
+   "supply_temperature": null,
+   "return_temperature": null,
+   "temperature_difference": null,
+   "flow_difference": null
+  },
+  "correction": "14.87",
+  "supplier_heat": null,
+  "period_heat": "225.82",
+  "days": [
+   {
+    "day": "2025-12-24",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "cause": "meter_failed",
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-25",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "cause": "meter_failed",
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-26",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "cause": "meter_failed",
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-27",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-28",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-29",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2025-12-30",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2025-12-31",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-01",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-02",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-03",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-04",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-05",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-06",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-07",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-08",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-09",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-10",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-11",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-12",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-13",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-14",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-15",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-16",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.41",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-17",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-18",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-19",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-20",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-21",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
+   },
+   {
+    "day": "2026-01-22",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.63",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.81",
+    "heat_mwh": "7.92"
+   },
+   {
+    "day": "2026-01-23",
+    "source": "spread",
+    "spread_over": [
+     "2025-12-24",
+     "2026-01-23"
+    ],
+    "status": [],
+    "hours_worked": "22.42",
+    "hours_lost": null,
+    "supply_volume": "207.64",
+    "return_volume": null,
+    "supply_mass": null,
+    "return_mass": null,
+    "flow_difference": null,
+    "supply_temperature": null,
+    "return_temperature": null,
+    "temperature_difference": null,
+    "heat": "6.8",
+    "heat_mwh": "7.91"
    }
   ]
  }
