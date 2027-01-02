@@ -27,7 +27,7 @@ Choices without a source are mine.
 | `june_*.json`, `september_*.json`, `failed_*.json`, `exactly_15_days.json`, `over_15_days.json`, `*_lost_hours.json` | [hard months](../journal/hard-months.md), day by day. `waits_for_supplier_heat` names the figure a period can't be closed without |
 | `export_second_model.csv`, `second_model.json`, `read_by_hand.json`, `october_gap_with_totals.json`, `november_spread_over_end.json`, `october_repeated.json`, `open_system.json` | [other meters](../meters/models-and-forms.md#good-when), [counted otherwise](../meters/kinds-of-metering.md), mostly made up. A spread day has the source `spread` and, in `spread_over`, the days it was spread over |
 | `heat_jumps.json` | the days on which the page [offers to split](../journal/period-days.md#the-days-a-period-has) |
-| `form_*.json` | what stands in the cells and on the second sheet ([which journal](../journal/printed-journal.md#the-form)) |
+| `form_*.json`, `second_form_*.json` | what stands in the cells and on the second sheet of the two forms ([which journal](../journal/printed-journal.md#what-a-test-compares)) |
 | `comparison.json`, `estimate_error.json`, `volume_as_mass.json` | what the documents quote; no test needs them |
 | `screen.json` | [figures and dates](../pages/working-pages.md#figures-and-dates): what a field makes of what is typed, and how a page writes a value (made up) |
 | `month_round.json` | [many buildings](../journal/many-buildings.md): made-up periods with their groups, what an upload leaves missing, which of two files counts, and the mornings of the [reminder](../journal/notifications.md#the-reminder-before-the-date) |
@@ -73,11 +73,11 @@ Every release passes them. Files are those of [Where expected numbers come from]
 | It fails on 14 October, with and without the supplier's figure; the file ends on the 21st and it ran again | `failed_10_days.json`, `failed_10_days_supplier.json`, `failed_then_unread.json` |
 | An estimated day turns out to have lost 14 hours, with each cause | `november_lost_hours.json`; `october_lost_hours.json`, `november_after_lost_hours.json` |
 | All 13 periods | `journals.json`, every value of every day |
-| The printed forms | `form_*.json`; and no number 0 where nothing was measured |
+| The printed forms | `form_*.json`, `second_form_*.json`; and no number 0 where nothing was measured |
 | Heat in GJ, t1 and t2 exchanged, V1 and V2 exchanged in a profile | the number of days on which each check asks, from `heat_check.json` |
 | A second meter model is set up in the interface and its file is read | `second_model.json`, `form_second_model.json`, `form_hot_water.json` |
 | 12 and 13 October are missing, and the file has running totals; the same over the end of October | `october_gap_with_totals.json`, `november_spread_over_end.json` |
-| A month read by hand, whole and split | `read_by_hand.json`, `form_read_by_hand.json` |
+| A month read by hand, whole and split; with too many and too few hours, and no cause asked; the keeper says that the meter failed | `read_by_hand.json`, `form_read_by_hand.json`, `form_read_by_hand_failed.json` |
 | An open system: the day of D-45, and the means weighted by mass | `open_system.json` |
 | A supplier who wants days repeated | `october_repeated.json`, `form_october_repeated.json` |
 | A water meter with running totals | `water.json` |

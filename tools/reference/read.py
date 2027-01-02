@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "docs/discovery/sources"
 WORKBOOK = SOURCES / "journal_reports_example.xlsx"
 EXPORT = SOURCES / "one_input_example1.csv"
+BY_HAND = SOURCES / "journal_by_hand_example.xlsx"
 
 MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
@@ -34,6 +35,7 @@ class Reading:
     m1: Decimal | None = None  # recorded by the meter itself (D-19)
     m2: Decimal | None = None
     constant: str | None = None  # the code with which the meter says that it used a constant for a sensor
+    mwh: Decimal | None = None  # the heat as a meter counts it that doesn't count in Gcal (D-60)
 
 
 def number(text: str | None) -> Decimal:
@@ -51,9 +53,9 @@ def excel_day(text: str) -> dt.date:
     return (dt.datetime(1899, 12, 30) + dt.timedelta(days=float(text))).date()
 
 
-def workbook() -> dict[str, dict[str, str]]:
+def workbook(path: Path = WORKBOOK) -> dict[str, dict[str, str]]:
     """Every sheet as {cell: stored text}, in the workbook's order."""
-    with zipfile.ZipFile(WORKBOOK) as z:
+    with zipfile.ZipFile(path) as z:
         strings = ["".join(t.text or "" for t in si.iter(f"{MAIN}t")) for si in ET.fromstring(z.read("xl/sharedStrings.xml"))]
         target = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
         sheets: dict[str, dict[str, str]] = {}

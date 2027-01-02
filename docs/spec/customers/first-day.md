@@ -110,7 +110,7 @@ An opening day further back makes all periods since then; the page says how many
 
 ### The opening readings
 
-What the meter had counted by the end of the opening day: heat, both volumes, hours worked. A person types them (D-30). What else is asked, or left out, follows from [what the point measures](../meters/kinds-of-metering.md#what-the-meter-measures): tonnes where the meter records them, no return volume where there is none.
+What the meter had counted by the end of the opening day: heat, both volumes, hours worked. A person types them (D-30). What else is asked, or left out, follows from [what the point measures](../meters/kinds-of-metering.md#what-the-meter-measures): tonnes where the meter records them, no return volume where there is none, [heat twice](../meters/kinds-of-metering.md#a-meter-read-by-hand) where a display doesn't count in Gcal.
 
 - `START-19` **From the last journal that was handed in, also if the display says something else.** Journals come back for [totals that don't fit](../../discovery/evidence.md#what-a-keeper-told-us), and a supplier in Minsk [demands in writing](../../research/people-and-alternatives.md#moving-in-from-excel) that a report opens as the last one closed.
 - `START-20` **The hint names the cell**, for the form of the sample: heat P10, supply F10, return G10, hours S10, in the row "на конец". F10 and G10 stand under "тонны" and are cubic metres (E-06): they are typed as volume, and the tonnes begin at 0 (D-19, a default until a supplier objects, Q-06).

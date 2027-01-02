@@ -9,8 +9,8 @@ from decimal import Decimal
 
 from cases import DAY1, FIRST, LAST, first_opening, november, october, period_json, text
 from form import form
-from read import Reading, export
-from rules import QUANTITIES, D, Period, Span, computed_heat, full, period, rounded, settle, spread, supply_mass
+from read import BY_HAND, Reading, excel_day, export, number, workbook
+from rules import MWH, QUANTITIES, D, Period, Span, computed_heat, full, period, rounded, settle, spread, supply_mass
 
 GJ = D("4.1868")
 OCT = lambda day: dt.date(2026, 10, day)  # noqa: E731
@@ -122,29 +122,44 @@ def spread_over_the_end() -> Period:
     return with_shares(period(LAST + DAY1, dt.date(2026, 11, 23), rows[len(sent.days) - 2:], sent.closing(), before=rows[:len(sent.days) - 2], settled=line), [span], rows)
 
 
-START, END = dt.date(2026, 9, 23), LAST  # the two readings of D-47
-OPENED = {"heat": D("1204.30"), "v1": D("25310.00"), "v2": None, "m1": None, "m2": None, "hours": D("9120.00")}  # made up
+Shown = dict[str, Decimal]  # what the display shows at the end of a day: heat in MWh, supply volume, hours
 
 
-def by_hand(first: dt.date, last: dt.date, readings: list[tuple[dt.date, str, str, str]], cause: str | None = None) -> Period:
-    """A period of a meter read by hand (D-47): each reading is heat, volume and hours the display shows at the end of that day."""
-    before, opening, days = (START, OPENED), dict(OPENED), {}
-    for day, *shown in readings:
-        now = OPENED | dict(zip(("heat", "v1", "hours"), map(D, shown)))
-        days |= spread(Span(before[0] + DAY1, day, {q: now[q] - before[1][q] for q in now if now[q] is not None}))
+def sheet_by_hand(name: str) -> tuple[tuple[dt.date, Shown], tuple[dt.date, Shown], Decimal]:
+    """The two readings of a sheet of the meter read by hand, and the running total in Gcal its journal opened with. Only the first and the last row of a sheet were read (E-16)."""
+    cells = workbook(BY_HAND)[name]
+    end = max(r for r in range(11, 45) if cells.get(f"A{r}") and cells.get(f"B{r}"))
+    row = lambda r: (excel_day(cells[f"A{r}"]), {"mwh": number(cells[f"B{r}"]), "v1": number(cells[f"E{r}"]), "hours": number(cells[f"I{r}"])})  # noqa: E731
+    return row(10), row(end), rounded(number(cells["C10"]))
+
+
+def by_hand(first: dt.date, last: dt.date, opened: tuple[dt.date, Shown], gcal: Decimal, readings: list[tuple[dt.date, Shown]], failed: tuple[dt.date, ...] = ()) -> Period:
+    """A period of a meter read by hand (D-47). `gcal`: the running total of the last journal, which goes on by what the display counted since, / 1.163 and rounded to 0.01, so that every column of the paper adds up (D-60). `failed`: the days on which the keeper says that the meter failed (D-61)."""
+    with_heat = lambda shown: shown | {"heat": gcal + rounded((shown["mwh"] - opened[1]["mwh"]) / MWH)}  # noqa: E731
+    opening = {"v2": None, "m1": None, "m2": None} | with_heat(opened[1])
+    before, days = (opened[0], opening), {}
+    for day, shown in readings:
+        now = with_heat(shown)
+        days |= spread(Span(before[0] + DAY1, day, {q: now[q] - before[1][q] for q in now}, True, tuple(x for x in failed if before[0] < x <= day)))
         before = (day, now)
     earlier = [d for x, d in days.items() if x < first]
     opening = {q: None if x is None else x + sum((d.value(q) for d in earlier), D(0)) for q, x in opening.items()}
-    return Period(first, last, opening, [replace(d, cause=cause) for x, d in days.items() if first <= x <= last])
+    return Period(first, last, opening, [d for x, d in days.items() if first <= x <= last])
 
 
 def hand_cases() -> dict[str, Period]:
-    end = (END, "1275.45", "32410.00", "9840.00")
-    middle = (dt.date(2026, 10, 5), "1221.38", "28150.00", "9408.00")
-    whole, one, two = (START + DAY1, END), (START + DAY1, FIRST - DAY1), (FIRST, END)
-    return {"whole": by_hand(*whole, [end]), "first_part": by_hand(*one, [end]), "second_part": by_hand(*two, [end]),
+    """Three sheets of the meter read by hand, each as the platform's first journal; the reading of 5 October 2026 and the failures are made up."""
+    def sheet(name: str, **more) -> Period:
+        opened, end, gcal = sheet_by_hand(name)
+        return by_hand(opened[0] + DAY1, end[0], opened, gcal, [end], **more)
+    opened, end, gcal = sheet_by_hand("10.26")
+    middle = (FIRST - DAY1, {"mwh": D("8796.43"), "v1": D("410911.5"), "hours": D(45497)})
+    one, two = (opened[0] + DAY1, FIRST - DAY1, opened, gcal), (FIRST, end[0], opened, gcal)
+    christmas = tuple(dt.date(2025, 12, 24) + k * DAY1 for k in range(3))
+    return {"whole": sheet("10.26"), "first_part": by_hand(*one, [end]), "second_part": by_hand(*two, [end]),
             "first_part_read": by_hand(*one, [middle, end]), "second_part_read": by_hand(*two, [middle, end]),
-            "lost_20_hours_failed": by_hand(*whole, [(*end[:3], "9820.00")], "meter_failed")}
+            "too_many_hours": sheet("10.25"), "too_few_hours": sheet("01.26"),
+            "failed_one_day": sheet("01.26", failed=christmas[:1]), "failed_three_days": sheet("01.26", failed=christmas)}
 
 
 def repeated() -> Period:
@@ -167,7 +182,8 @@ def open_system() -> dict:
 
 def meter_cases() -> dict[str, object]:
     made, hand = second_model(), hand_cases()
-    return {"second_model": {n: period_json(p) for n, p in made.items()}, "october_gap_with_totals": period_json(gap_with_totals()),
+    made_up = {"form_read_by_hand_failed": form(hand["failed_three_days"], opening="журнал за декабрь")}
+    return made_up | {"second_model": {n: period_json(p) for n, p in made.items()}, "october_gap_with_totals": period_json(gap_with_totals()),
             "november_spread_over_end": period_json(spread_over_the_end()),
             "read_by_hand": {n: period_json(p) for n, p in hand.items()}, "october_repeated": period_json(repeated()), "open_system": open_system(),
             "form_second_model": form(made["1"]), "form_hot_water": form(made["2"]), "form_read_by_hand": form(hand["second_part"], splits=((FIRST, "начало отопления"),)), "form_october_repeated": form(repeated())}

@@ -9,7 +9,7 @@ from read import Reading, archive, excel_day, export, number, workbook
 from rules import DAY_HOURS, QUANTITIES, D, Period, density, full, mass, normal, period, rounded, settle
 from screen import screen
 
-NAMES = {"v1": "supply_volume", "v2": "return_volume", "m1": "supply_mass", "m2": "return_mass", "heat": "heat", "hours": "hours_worked"}
+NAMES = {"v1": "supply_volume", "v2": "return_volume", "m1": "supply_mass", "m2": "return_mass", "heat": "heat", "hours": "hours_worked", "mwh": "heat_mwh"}
 DAY1 = dt.timedelta(days=1)
 RESET = "06.26"  # the first sheet after the running totals began again (E-07)
 FIRST, LAST = dt.date(2026, 10, 6), dt.date(2026, 10, 23)  # the first period of the sample on the platform
@@ -60,10 +60,12 @@ def day_json(d) -> dict:
         out["cause"] = d.cause
     r = d.reading
     t1, t2 = (None, None) if d.span else (r.t1, r.t2)  # nobody read a temperature for a share
-    out |= {"status": list(r.status) if d.source == "reading" else [], "hours_worked": text(r.hours), "hours_lost": text(d.value("lost")),
+    out |= {"status": list(r.status) if d.source == "reading" else [], "hours_worked": text(r.hours), "hours_lost": None if d.by_hand() else text(d.value("lost")),
             "supply_volume": text(r.v1), "return_volume": text(r.v2), "supply_mass": text(d.value("m1")), "return_mass": text(d.value("m2")),
             "flow_difference": text(None if r.v1 is None or r.v2 is None else r.v1 - r.v2), "supply_temperature": text(t1), "return_temperature": text(t2),
             "temperature_difference": text(None if t1 is None or t2 is None else t1 - t2), "heat": text(r.heat)}
+    if r.mwh is not None:
+        out["heat_mwh"] = text(r.mwh)
     if r.constant:
         out["constant"] = r.constant
     return out
@@ -71,9 +73,9 @@ def day_json(d) -> dict:
 
 def period_json(p: Period) -> dict:
     waits = [x for x in p.needs_supplier() if x not in p.supplier]
-    totals = lambda d: {NAMES[q]: text(d[q]) for q in QUANTITIES}  # noqa: E731
+    totals = lambda d: {NAMES[q]: text(d[q]) for q in (*QUANTITIES, "mwh") if q in d}  # noqa: E731
     return {"first_day": p.first.isoformat(), "last_day": p.last.isoformat(), "opening": totals(p.opening), "closing": totals(p.closing()),
-            "totals": totals({q: p.total(q) for q in QUANTITIES}) | {"hours_lost": text(p.total("lost"))},
+            "totals": totals({q: p.total(q) for q in p.quantities()}) | {"hours_lost": text(p.total("lost"))},
             "settlements": [{"first_day": s.first.isoformat(), "last_day": s.last.isoformat(), "days": [x.isoformat() for x in s.days], "estimated": totals(s.estimated), "measured": totals(s.measured),
                              "difference": totals({q: s.difference(q) for q in QUANTITIES})} for s in p.settled],
             "means": means(p), "correction": text(p.correction()), "supplier_heat": {x: text(v) for x, v in p.supplier.items()} or None, "period_heat": text(p.heat()),
