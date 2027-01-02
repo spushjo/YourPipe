@@ -14958,6 +14958,3592 @@
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
+    },
+    {
+      "id": "F-801",
+      "title": "A company gets its trial, and every date of a subscription follows from it",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-302"
+      ],
+      "user_story": "As an administrator, I want to know until when everything works, so that no journal is lost over a date.",
+      "acceptance": [
+        {
+          "given": "a user without a subscription",
+          "when": "they create their first organisation on 1 October 2026, and then a second one",
+          "then": "one building is free, its last day is at the latest that of `only October is made` in `trials` of `money.json`; the second organisation joins the same subscription (SUB-01)",
+          "source": "docs/spec/customers/first-day.md#the-organisation"
+        },
+        {
+          "given": "each row of `works_until` in `money.json`",
+          "when": "the clock stands on the last day, and then on the next",
+          "then": "the answer says that everything works, and then that one can only read and download",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "the program was down from before the last of these days until after it",
+          "when": "the first request comes, and no timer has run",
+          "then": "the answer is the right one (SUB-08, SUB-24)",
+          "source": "docs/spec/customers/subscription.md#must-never-happen"
+        },
+        {
+          "given": "somebody who only accepted an invitation",
+          "when": "they create an organisation of their own a year later",
+          "then": "their trial begins on that day",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "a payer with organisations in Vladivostok and in Moscow, the first of them covered first",
+          "when": "the last day ends",
+          "then": "it ends for both at midnight in Vladivostok",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "an administrator who doesn't pay, a keeper, and an administrator of another organisation",
+          "when": "each asks for the subscription of the organisation",
+          "then": "the first gets the paid number, the used one, the date and the payer's name; the keeper is refused, the third is answered as for an id that doesn't exist",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/first-day.md#the-organisation",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/adr/0007-users-and-organisations.md#decision",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-802",
+      "title": "A stand-in plays the bank: it pays, refuses, is late, silent or wrong",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-005"
+      ],
+      "user_story": "As a developer, I want a bank that does what I tell it, so that every way a payment can go is tried before real money is.",
+      "acceptance": [
+        {
+          "given": "a payment that was started at it",
+          "when": "its page is opened and \"paid\", \"refused\" or nothing is chosen",
+          "then": "it sends the program the message of the real bank, signed, and answers a question about this payment in the same way; after nothing it does neither",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "it was told to be late, to send its message twice, to sign it wrongly or to name another sum",
+          "when": "a payment is answered",
+          "then": "it does just that",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        },
+        {
+          "given": "a card that was stored, and a later charge without a page",
+          "when": "the charge is asked for, and then the card is to be forgotten",
+          "then": "the charge is answered as it was told; afterwards it holds nothing of the card",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "whatever has reached it",
+          "when": "its list is read",
+          "then": "each request stands there with all its parts, that of a receipt with buyer, INN and mark",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        },
+        {
+          "given": "the settings and images of production",
+          "when": "they are read",
+          "then": "there is neither the stand-in nor its address",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/operations/installation.md#the-test-server"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-803",
+      "title": "It is said what a company or some of its buildings still owe",
+      "milestone": "M8",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-724"
+      ],
+      "user_story": "As an administrator, I want to see what is left undone in all buildings at once, so that I don't close the door on a journal that is due.",
+      "acceptance": [
+        {
+          "given": "an organisation of several buildings, among them October of the sample, closed with two estimated days and not handed in",
+          "when": "it is asked what closing it leaves undone",
+          "then": "each building is named as before archiving, October with its estimated heat out of that of the month as in `october.json` (LEAVE-13)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "two of its buildings",
+          "when": "it is asked what just these two still owe",
+          "then": "the answer has them and no third",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a building that owes nothing",
+          "when": "it is asked with the others",
+          "then": "it says that everything is handed in",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "a building of another organisation among those named",
+          "when": "the answer comes",
+          "then": "it is treated like one that doesn't exist (I-01)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-804",
+      "title": "All data of an organisation are asked for, and come as one file or not at all",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303",
+        "F-313"
+      ],
+      "user_story": "As an administrator, I want everything we have here in one file, so that we can show it in three years without you.",
+      "acceptance": [
+        {
+          "given": "a member of each role",
+          "when": "they ask for the download and leave the page",
+          "then": "a ZIP is made that holds organisation, buildings with the archived ones, members with their roles from when to when, this module's part of the record, what support looked at, and \"Прочтите.txt\"; a mail says that it is ready (LEAVE-08)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "one part is made to fail",
+          "when": "the download is made",
+          "then": "there is no file at all, and the person is told (LEAVE-08)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a download that is ready",
+          "when": "another member, an administrator, and the one who asked but has left since, each fetches it",
+          "then": "all are answered as for an id that doesn't exist (LEAVE-07)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a keeper, and an administrator with and without the wish for addresses",
+          "when": "each asks",
+          "then": "only the file of the administrator who wished has email addresses, and none has an open invitation (LEAVE-06, LEAVE-27)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "one is being made for a person",
+          "when": "they ask for another; and for a new one on the eighth day",
+          "then": "the first time they are told that one is running, the second time the old one is gone and a new one is made (LEAVE-07)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a building named `=1+1`",
+          "when": "its list is read byte by byte",
+          "then": "it has semicolons, decimal commas and days as , and the name can't run as a formula (LEAVE-09, INST-11)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a download that was asked for, and support in a visit",
+          "when": "the record of changes is read, and support asks for one",
+          "then": "the first stands there; support is refused (LEAVE-11, ACC-15)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/operations/installation.md#limits"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-805",
+      "title": "What a term costs and for which days, said before anything is paid",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-311",
+        "F-801"
+      ],
+      "user_story": "As a payer, I want to see the sum and the days beforehand, so that I can have it approved.",
+      "acceptance": [
+        {
+          "given": "each row of `terms` in `money.json`",
+          "when": "it is asked on that day what the term would be",
+          "then": "first and last day are those of the file (SUB-11, SUB-13)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        },
+        {
+          "given": "the prices at the start, and ten buildings for a year",
+          "when": "the sum is asked for",
+          "then": "it is `ten_for_a_year` of `charged`; from `invoice_from` on, and not below, the answer offers an invoice",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a platform administrator changes the price of a year",
+          "when": "the sum is asked for a minute before and a minute after",
+          "then": "it has changed, the history has both prices, and a term that was paid keeps its own (PAY-01)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a page that shows the old sum",
+          "when": "it is sent after the price, the number or the day has changed",
+          "then": "it is refused, nothing is stored, and the answer has the new sum (PAY-02)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "no price for a meter; then one is set",
+          "when": "it is asked what can be bought",
+          "then": "meters are missing from the first answer and are in the second (SUB-02)",
+          "source": "docs/spec/customers/subscription.md#what-is-counted"
+        },
+        {
+          "given": "everybody but a platform administrator",
+          "when": "they set a price",
+          "then": "they are refused",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-806",
+      "title": "The trial ends with the journal of a second month",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-215",
+        "F-801"
+      ],
+      "user_story": "As an administrator, I want to see two months before I pay, so that I know what becomes of an estimate.",
+      "acceptance": [
+        {
+          "given": "each case of `trials` in `money.json`",
+          "when": "its journals are made on their days",
+          "then": "last day and end of everything are those of the file (SUB-04, SUB-05)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "a trial with October made",
+          "when": "it is asked what making November's journal would do",
+          "then": "the answer says that it ends the trial and until when everything works; for a second part of October it says that nothing ends (SUB-06)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "the news of November's journal comes twice, and a day late",
+          "when": "it is handled",
+          "then": "the last day is the day on which the journal was made, once (INV-04)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "a user whose trial ran out, and one who pays already",
+          "when": "each makes further journals",
+          "then": "no date of either moves",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "a subscription in a trial that covers two organisations, one of them without a building",
+          "when": "the journal of a second month is made",
+          "then": "the trial ends for both",
+          "source": "docs/spec/customers/subscription.md#what-is-counted"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-807",
+      "title": "The payer names the company and asks for an invoice",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-805"
+      ],
+      "user_story": "As a payer, I want an invoice in our company's name, so that bookkeeping can pay it.",
+      "acceptance": [
+        {
+          "given": "each row of `inn` in `money.json`",
+          "when": "it is typed as the payer's INN",
+          "then": "it is taken or refused as the file says; for twelve digits nothing is stored until the payer has said that they are a sole trader's (PAY-04)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "a company without a KPP, and details without an email for documents",
+          "when": "each is saved",
+          "then": "each is refused with its field",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "four buildings for a year, and then three",
+          "when": "an invoice is asked for, with the offer that holds",
+          "then": "the first request is stored with sum, details and version of the offer, and platform administrators get a mail; the second is refused (PAY-20, PAY-26)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a request for an invoice",
+          "when": "the same request comes again with its id, and then the payer withdraws it",
+          "then": "there was one; afterwards there is none, and no date has moved (INV-01, PAY-21)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "an administrator who doesn't pay, and support in a visit",
+          "when": "each reads the company's details, and asks for an invoice in the payer's place",
+          "then": "both are refused (PAY-06, PAY-07)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "reading only has begun",
+          "when": "the payer asks for an invoice",
+          "then": "they can",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-808",
+      "title": "The download has every meter and every reading there ever was",
+      "milestone": "M8",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-712",
+        "F-804"
+      ],
+      "user_story": "As a bookkeeper, I want each day with where it came from, so that I can answer for a number years later.",
+      "acceptance": [
+        {
+          "given": "a day that was read, corrected by hand, read again and chosen",
+          "when": "the download is made",
+          "then": "every version stands in the list with source, file and line or person, and reason, and it says which one counts",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a building with a reset meter and an archived point",
+          "when": "the lists of points and meters are opened",
+          "then": "both meters are there with opening readings, where these were read, and verifications; the archived point too",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "the sample with October",
+          "when": "somebody adds up the days of October that count and have a reading",
+          "then": "the sum is that of the same days in `october.json`",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "organisation B with the same serial number",
+          "when": "the download of A is made",
+          "then": "no row of B is in it (LEAVE-27)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        },
+        {
+          "given": "the process dies in the middle, and the event comes twice",
+          "when": "it starts again",
+          "then": "there is one file with each row once",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-809",
+      "title": "The download has every uploaded file as it came",
+      "milestone": "M8",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-517",
+        "F-608",
+        "F-804"
+      ],
+      "user_story": "As a journal keeper, I want our archives back as we sent them, so that the proof of each day is in our own hands.",
+      "acceptance": [
+        {
+          "given": "files that were read, wait, were refused or dropped, and one that was handed over",
+          "when": "the download is made",
+          "then": "each is there byte for byte, with who uploaded it and when, and what became of it",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "two files of the same name",
+          "when": "the ZIP is unpacked",
+          "then": "both are there, and the list says which is which",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "the line and the file that a reading names in the list of readings",
+          "when": "somebody follows them",
+          "then": "they lead to that file in the ZIP (I-07)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "a file name that begins with `=`, and one that tries to leave its folder",
+          "when": "the ZIP is unpacked and the list opened in Excel",
+          "then": "every file lies inside the folder of the files, and the name is a text (INST-11)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a file of organisation B",
+          "when": "the download of A is searched for a word of it",
+          "then": "it isn't there (LEAVE-27)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-810",
+      "title": "The download has the figures of every closed month, each version",
+      "milestone": "M8",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-408",
+        "F-415",
+        "F-602",
+        "F-804"
+      ],
+      "user_story": "As a bookkeeper, I want October's heat without the platform, so that I can show what residents paid for.",
+      "acceptance": [
+        {
+          "given": "October of the sample, closed",
+          "when": "the download is made",
+          "then": "its heat, sums, means and every day with its origin are those of `october.json`, with the two estimated days named as such (LEAVE-05)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a period that was closed anew",
+          "when": "its list is opened",
+          "then": "both versions stand there, and which one holds",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a cause with its act, a supplier's figure with its document, a note, a split and another closing day",
+          "when": "the lists are opened",
+          "then": "each is there with person, moment and reason, and the act byte for byte",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a period that is still open",
+          "when": "the download is made",
+          "then": "it isn't among the closed figures, and its readings are in their own list",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "organisation B with the same meter number and month",
+          "when": "the download of A is made",
+          "then": "nothing of B is in it (LEAVE-27)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-811",
+      "title": "The download has every journal in both formats, with its marks",
+      "milestone": "M8",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-528",
+        "F-619",
+        "F-721",
+        "F-804"
+      ],
+      "user_story": "As an administrator, I want the papers we handed in, so that an auditor gets them without asking you.",
+      "acceptance": [
+        {
+          "given": "October sent, corrected and sent again, and a returned month that was made again",
+          "when": "the download is made",
+          "then": "each journal is there as Excel and PDF, byte for byte the stored ones, with all its marks and the reason of the return",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "an old journal, and one that was hidden",
+          "when": "the download is made",
+          "then": "both are there as they came, and the list says that one is hidden",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a contract number that was changed twice, and a supplier in the archive",
+          "when": "their lists are opened",
+          "then": "every value there ever was stands there, from when to when",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "a journal whose files are being made at that moment",
+          "when": "the download is made",
+          "then": "the journal is in it complete, or the download has failed; never is it there by half (LEAVE-08)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "organisation B",
+          "when": "the download of A is searched for the names of its supplier and building",
+          "then": "neither is there (LEAVE-27)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-812",
+      "title": "A test finds what the download forgot, and October can be counted from it",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-808",
+        "F-809",
+        "F-810",
+        "F-811"
+      ],
+      "user_story": "As an owner, I want to be told when something new isn't in the download, so that no customer finds the gap in three years.",
+      "acceptance": [
+        {
+          "given": "the tables that belong to an organisation",
+          "when": "one is added that no part of the ZIP names",
+          "then": "the test fails and names it (LEAVE-12)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "the unpacked ZIP of the sample and nothing else",
+          "when": "a script follows \"Прочтите.txt\" to the days of October that count",
+          "then": "their sum is the heat of `october.json`, and the estimated days are named (LEAVE-05)",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "a marked word in each text field of organisation A, with a payer who covers both",
+          "when": "the ZIP of B is searched",
+          "then": "none of them is in it (LEAVE-27)",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "each module's part is made to fail in its turn",
+          "when": "the download is asked for",
+          "then": "there is never a file, and the failure stands where the person looks (LEAVE-08)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "the members' names and the record of changes",
+          "when": "both are read in the ZIP",
+          "then": "every kind of entry of the table is there, and no email address unless it was asked for (LEAVE-06)",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-813",
+      "title": "We make the invoice, enter the money, and the term begins",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-807"
+      ],
+      "user_story": "As a platform administrator, I want the dates computed for me, so that an invoice gives the same days as a card.",
+      "acceptance": [
+        {
+          "given": "a request for an invoice",
+          "when": "a platform administrator puts the invoice with it",
+          "then": "the payer can fetch it and gets a mail without the file; it says until which day the price holds, 10 calendar days on (PAY-20, PAY-21, INST-28)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "each row of `terms` in `money.json`, as an invoice",
+          "when": "its day and sum are entered",
+          "then": "the term was shown before saving, and is that of the file; everything works again at once (PAY-22, SUB-10)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a sum that differs by one kopeck",
+          "when": "it is entered",
+          "then": "nothing is saved, and the answer names both sums (PAY-22)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a payment that was entered",
+          "when": "the payer changes the company's details, and then opens the payment",
+          "then": "it has those of its day, and a later one has the new ones (PAY-05, PAY-28)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "a payment by invoice, and its closing document added a week later",
+          "when": "the payer looks at the payment before and after",
+          "then": "first it says when the document comes, then the file is there as it was put in (PAY-25)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a platform administrator",
+          "when": "they look for a payer by the exact email, and by a part of it",
+          "then": "the first finds name, company and payments and no organisation; the second finds nothing (ACC-04)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-814",
+      "title": "Money that comes late buys days, and a wrong entry is taken back",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-813"
+      ],
+      "user_story": "As a platform administrator, I want a slip of mine undone with its days, so that nobody works for money that never came.",
+      "acceptance": [
+        {
+          "given": "a payment that was entered by mistake",
+          "when": "it is withdrawn, without and with a reason",
+          "then": "without one it is refused; with one its term is gone, the dates are those from before, and payment and reason stay on record (PAY-24)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a request that the payer withdrew, or whose ten days are over",
+          "when": "the transfer comes all the same and is entered",
+          "then": "it buys what it was for; if those days are paid by now, the days after them (PAY-12)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the same transfer",
+          "when": "it is entered by two platform administrators at the same moment",
+          "then": "there is one payment and one term",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "a term that was bought by invoice",
+          "when": "its last day comes",
+          "then": "it doesn't renew (PAY-24)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a withdrawn payment whose term covers buildings that were added in it",
+          "when": "it is withdrawn",
+          "then": "nothing of the buildings is deleted, and what one can do follows from the dates (SUB-08)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/invariants.md#two-at-once"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-815",
+      "title": "At the limit nothing can be added, and everything else goes on",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-705",
+        "F-813"
+      ],
+      "user_story": "As a payer, I want the number I paid for to hold, so that no colleague runs up a bill.",
+      "acceptance": [
+        {
+          "given": "two organisations of one subscription with one place left",
+          "when": "two hundred buildings are added in both at once",
+          "then": "one is added, the others are refused, and the used number is the paid one (SUB-03)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the limit is reached",
+          "when": "somebody adds a building, and a keeper uploads, closes and sends in the others",
+          "then": "the first is refused and told the paid number and who pays, the rest works as before (SUB-03)",
+          "source": "docs/spec/customers/subscription.md#what-is-counted"
+        },
+        {
+          "given": "the limit is reached",
+          "when": "a building is archived, and another one added at once",
+          "then": "it can be (SUB-03, BLDG-22)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the process dies between the claim of a place and the storing of the building",
+          "when": "the same request comes again",
+          "then": "there is one building and one place is used",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        },
+        {
+          "given": "an address that the organisation has already, and a taken id",
+          "when": "each is added at one place below the limit",
+          "then": "it is refused, and the place is free again",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        },
+        {
+          "given": "the command that fills an installation with a month of 300 buildings",
+          "when": "it runs against an empty one",
+          "then": "it pays for them over HTTP like a customer, and ends well",
+          "source": "docs/spec/operations/installation.md#stand-ins"
+        }
+      ],
+      "covers": [
+        "I-08"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/adr/0007-users-and-organisations.md#decision",
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-816",
+      "title": "A point counts if meters are paid for, and a new device never does",
+      "milestone": "M8",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-708",
+        "F-815"
+      ],
+      "user_story": "As an administrator, I want to replace a meter without paying twice, so that a broken device costs only the device.",
+      "acceptance": [
+        {
+          "given": "a subscription that counts meters, and one that counts buildings, both at their limit",
+          "when": "a second point is added to a building of each",
+          "then": "the first is refused, the second is accepted (SUB-02)",
+          "source": "docs/spec/customers/subscription.md#what-is-counted"
+        },
+        {
+          "given": "a subscription that counts meters, at its limit",
+          "when": "a meter is replaced, and another one reset",
+          "then": "both are done, and the used number is the same (DAYS-18)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "an archived building with two points, and one place left where meters are counted",
+          "when": "it is brought back",
+          "then": "it is refused and says why, and nothing of it has come back; with two places it is back whole (BLDG-25)",
+          "source": "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+        },
+        {
+          "given": "the last place",
+          "when": "two administrators bring back two buildings at the same moment",
+          "then": "one is back, the other is refused, and the number holds (I-08)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the process dies after the place was claimed",
+          "when": "the request comes again",
+          "then": "the point is there once and has one place",
+          "source": "docs/adr/0007-users-and-organisations.md#decision"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back",
+        "docs/adr/0007-users-and-organisations.md#decision",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/api.md#the-requests-that-count"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-817",
+      "title": "After the last day one can read, pay and leave, and nothing else",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-316",
+        "F-613",
+        "F-705",
+        "F-813"
+      ],
+      "user_story": "As a payer, I want everything back the moment I pay, so that a late transfer costs me nothing but the days.",
+      "acceptance": [
+        {
+          "given": "each column of the table of what stops",
+          "when": "the requests of this module are made in it",
+          "then": "each works or is refused as its row says, and a refusal says since when and who pays",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "another module asks whether something may be changed",
+          "when": "it asks on the last day on which everything works, and on the next",
+          "then": "first yes, then no with this reason (SUB-08)",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "reading only",
+          "when": "the payer pays by invoice",
+          "then": "the next request of a keeper works, without a timer having run (SUB-10)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "an organisation that is read-only, and a mail about its work that waits",
+          "when": "the morning comes",
+          "then": "none goes out; the one that an invoice is there does (SUB-09, MSG-06)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "reading only, and a keeper whose administrator has gone",
+          "when": "they ask for the role, get it by silence, and accept and remove members",
+          "then": "asking, the role, and removing work; a new invitation is refused (ACC-02)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/new-administrator.md#members-ask-for-the-role"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-818",
+      "title": "Every request is tried on the day after everything has ended",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-726",
+        "F-816",
+        "F-817"
+      ],
+      "user_story": "As an owner, I want no way around the last day and none that locks a payer out, so that both sides can trust the date.",
+      "acceptance": [
+        {
+          "given": "an organisation in its trial, paid, in the days after, and reading only",
+          "when": "every declared route is called in each",
+          "then": "what changes something works or is refused as the table says, in all modules; nothing that was refused has changed anything",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "the same organisation, reading only",
+          "when": "every route that reads or downloads is called, the full download among them",
+          "then": "each answers as before (D-23)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "a route that changes something and stands in no row of the table",
+          "when": "the suite runs",
+          "then": "it fails and names the route",
+          "source": "docs/spec/system/api.md#what-all-requests-share"
+        },
+        {
+          "given": "a file that was taken on the last day",
+          "when": "its reading begins on the next",
+          "then": "it is read, and its days are there (SUB-08)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "every timer and every event stands still",
+          "when": "the clock passes the last day, and then a payment is entered",
+          "then": "work has ended and begins again all the same (SUB-24)",
+          "source": "docs/spec/customers/subscription.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/subscription.md#must-never-happen",
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/development/testing.md#the-isolation-suite"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-819",
+      "title": "A term is bought in the trial, or ahead, and its places work when they should",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-806",
+        "F-815"
+      ],
+      "user_story": "As a payer, I want to pay on the day I have the approval, so that the days I still have aren't lost.",
+      "acceptance": [
+        {
+          "given": "a trial, and ten buildings for a year bought in it",
+          "when": "nine buildings are added on the same day",
+          "then": "they can be; the answer names the latest first day of the term (SUB-12)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        },
+        {
+          "given": "the first row of `terms` in `money.json`",
+          "when": "the journal of the second month is made on that day",
+          "then": "the term has the days of the row (SUB-11)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        },
+        {
+          "given": "a running term with 15 days left that renews, with 14 days left, and one that doesn't renew with 200",
+          "when": "a further term is bought in each",
+          "then": "the first is refused, the other two are accepted; a second one ahead is refused (SUB-14)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        },
+        {
+          "given": "a term of ten ahead of one of five, which is used up",
+          "when": "a sixth building is added the day before, and on its first day",
+          "then": "first it is refused, then it is accepted, whether or not a timer has run (SUB-14, SUB-24)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        },
+        {
+          "given": "each renewal by hand of a term that began on 31 January 2027",
+          "when": "it is bought month after month",
+          "then": "its days are those of `terms`, and the last day goes back to the one before the 31st where a month has one (SUB-13)",
+          "source": "docs/spec/customers/subscription.md#terms"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/subscription.md#must-never-happen",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-820",
+      "title": "The page of the subscription says until when, for how many, and what comes next",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-324",
+        "F-806",
+        "F-817"
+      ],
+      "user_story": "As a payer, I want one page that says how I stand, so that I never have to ask you.",
+      "acceptance": [
+        {
+          "given": "a trial, a paid year, the days after, and reading only",
+          "when": "the payer opens the page in each",
+          "then": "paid number, used number and last day stand first, then what comes next: when the trial ends, until when everything works, or since when one can only read",
+          "source": "docs/spec/customers/subscription.md#pages"
+        },
+        {
+          "given": "a trial",
+          "when": "the page is read",
+          "then": "it says that a second month's journal ends it, the latest day, and that a term bought now begins after it (SUB-06, SUB-12)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "an administrator who doesn't pay, and a keeper",
+          "when": "each opens it",
+          "then": "the first sees numbers, date and who pays, and what only that person can do; the keeper sees who can tell them more, and no number (PAY-07)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "payments, one of them failed",
+          "when": "the page is read",
+          "then": "each has day, what for, sum, state, and its paper or when it comes; a failed one says why (PAY-25)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "the payer's company",
+          "when": "it is changed",
+          "then": "the page says before that the change counts for later documents (PAY-05)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "the page at 1100 by 530, on a phone, in the dark theme, loading and failed",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#pages",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-821",
+      "title": "Choosing number and length, naming the company, and asking for an invoice",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-820"
+      ],
+      "user_story": "As a payer, I want to see the sum before I send anything, so that our director can approve it.",
+      "acceptance": [
+        {
+          "given": "a trial with one building",
+          "when": "the payer chooses ten buildings and a year",
+          "then": "sum, first and last day stand there, that all ten work at once, and how many are in use",
+          "source": "docs/spec/customers/paying.md#pages"
+        },
+        {
+          "given": "a number below the buildings in use",
+          "when": "it is typed",
+          "then": "the page says how many will only be readable, and from when (SUB-19)",
+          "source": "docs/spec/customers/paying.md#pages"
+        },
+        {
+          "given": "each row of `inn` in `money.json`, typed with a pause",
+          "when": "the field is left",
+          "then": "a slip is named at the field; twelve digits ask whose they are, and a private person is told that we sell to companies and sole traders (PAY-04)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "a sum from 5 000 ₽ on, and one below",
+          "when": "the page is looked at",
+          "then": "only the first has \"Получить счёт\"; after pressing it the page says that it prolongs nothing and that a transfer takes days (PAY-21)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "an invoice that was asked for, and one that is there",
+          "when": "the page is opened",
+          "then": "the first can be withdrawn; the second can be fetched and has the day until which the price holds",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "the price has changed since the page was opened",
+          "when": "the button is pressed",
+          "then": "nothing was asked for, and the new sum stands beside the old one (PAY-02)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-822",
+      "title": "A strip says what a lapse stops, who pays, and how to go on",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-323",
+        "F-820"
+      ],
+      "user_story": "As a journal keeper, I want to know why I can't close, so that I call the right person at once.",
+      "acceptance": [
+        {
+          "given": "the days after the paid date, and reading only",
+          "when": "payer, administrator and keeper open the month",
+          "then": "each has the strip with the day; the payer is led to the subscription, the two others read who pays and who can take over (SUB-09)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "reading only",
+          "when": "October, a file and a building are opened",
+          "then": "everything can be read and downloaded, and what has stopped says so where it stood (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a half-typed day",
+          "when": "the last day ends meanwhile, and it is saved",
+          "then": "it is refused and said why; what was typed is still there, and can be saved once the payment is in (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "an open page, the pointer on a button",
+          "when": "the strip comes",
+          "then": "nothing moves until pointer and keys rest (PAGE-28)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "the payment was entered",
+          "when": "the page is brought up to date",
+          "then": "strip and refusals are gone without signing in again (SUB-10)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "an organisation nobody covers any more",
+          "when": "the strip is read",
+          "then": "it says until when one can work, that nothing can be added, and that an administrator can take it over (SUB-22)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/design/screens/frame/README.md",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-823",
+      "title": "Our page of the payments: what waits for us, a payer, and the prices",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-330",
+        "F-529",
+        "F-814"
+      ],
+      "user_story": "As a platform administrator, I want one list of what waits for me, so that no invoice lies for a week.",
+      "acceptance": [
+        {
+          "given": "three requests of different age",
+          "when": "the page is opened",
+          "then": "they stand with payer, sum and day, the oldest first",
+          "source": "docs/spec/customers/paying.md#pages"
+        },
+        {
+          "given": "a request for an invoice",
+          "when": "the invoice is put with it, and later the money entered",
+          "then": "before saving the dialog has the new term and until when everything works; a sum that differs is named and can't be saved (PAY-22)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a payment entered by mistake",
+          "when": "it is taken back",
+          "then": "a reason is asked for, and the question says which days go with it (PAY-24, PAGE-25)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "the exact email of a payer, and one that nobody has",
+          "when": "each is looked for",
+          "then": "the first has name, company, paid number and payments, and no organisation; the second says that there is nobody (ACC-04)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "another price",
+          "when": "it is saved",
+          "then": "the dialog said that it counts at once and for no paid term, and the history has it (PAY-01)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a closing document",
+          "when": "it is added to a payment that is a week old",
+          "then": "the payer sees it there (PAY-25)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "the page and its dialogs",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-824",
+      "title": "From the next term on fewer buildings, and the payer names which stay",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-819"
+      ],
+      "user_story": "As a payer, I want to drop the buildings we lost and keep the rest working, so that I pay for what we have.",
+      "acceptance": [
+        {
+          "given": "ten buildings, a next term for eight, and two that weren't named",
+          "when": "its first day comes",
+          "then": "these two can only be read, with all their points, and the others work (SUB-15)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the same with six named, and with none",
+          "when": "its first day comes",
+          "then": "those added first fill up to eight; with none named the two added last are locked (SUB-16)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the timer hasn't run on that morning",
+          "when": "a day is typed in a building that isn't to stay",
+          "then": "it is refused all the same (SUB-24)",
+          "source": "docs/spec/customers/subscription.md#must-never-happen"
+        },
+        {
+          "given": "a term bought by hand for fewer units than are in use, and one that counts meters",
+          "when": "it begins",
+          "then": "the same rules hold (SUB-19)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a payer who covers an organisation they don't belong to",
+          "when": "they choose what stays",
+          "then": "they see the number of its buildings and no address, and there the order of adding decides (SUB-20)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "buildings were locked",
+          "when": "the record of changes is read, and one of them is archived and downloaded",
+          "then": "each locking is an entry as \"платформа\"; both can be done",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/subscription.md#must-never-happen",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/api.md#what-all-requests-share"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-825",
+      "title": "For 14 days the payer swaps buildings, and more places open them again",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-824"
+      ],
+      "user_story": "As a payer, I want to mend a wrong choice, so that one tick doesn't cost us a year.",
+      "acceptance": [
+        {
+          "given": "a term that began on 1 January with two locked buildings",
+          "when": "the payer swaps one on the 14th, and again on the 15th",
+          "then": "the first is done at once, the second is refused until the next term (SUB-17)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "three locked buildings",
+          "when": "one more place comes, once without a word of the payer and once with a name",
+          "then": "the one added first is unlocked, the second time the one named (SUB-18)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a locked building, and a place that became free because another was archived",
+          "when": "nobody does anything, and then the payer gives it",
+          "then": "it stays locked, and is open after the payer's word, also after the 14 days (SUB-18)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "an administrator who doesn't pay",
+          "when": "they swap two buildings",
+          "then": "they are refused (PAY-07)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "two windows of the payer with different choices",
+          "when": "both are saved at the same moment",
+          "then": "no more buildings work than are paid for, and who came second is shown what holds (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-826",
+      "title": "A payer stops covering an organisation, and it has its days",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-817"
+      ],
+      "user_story": "As an administrator, I want to hear at once that nobody pays for us any more, so that I can take over in time.",
+      "acceptance": [
+        {
+          "given": "a paid subscription that covers two organisations",
+          "when": "the payer gives one up",
+          "then": "its administrators are told at once; the other one goes on, and the places are free",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "the one that was given up, on 5 October 2026",
+          "when": "it is used on the following days",
+          "then": "everything works until the day that `works_until` has for that date, except adding a building; then one can only read (SUB-22)",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "a subscription that was paid until 4 October 2026",
+          "when": "an organisation is given up on the 12th",
+          "then": "its days count from the 4th",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "an administrator who doesn't pay",
+          "when": "they give it up in the payer's place",
+          "then": "they are refused (PAY-07)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        },
+        {
+          "given": "the payer leaves the organisation, or is removed",
+          "when": "the next day comes",
+          "then": "it is covered as before, until the paid date (D-36)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "it was given up",
+          "when": "the record of changes is read",
+          "then": "it has an entry with the payer's name",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-827",
+      "title": "An administrator takes an organisation into their own subscription",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-819",
+        "F-826"
+      ],
+      "user_story": "As an administrator, I want to pay in place of somebody who has left, so that our journals don't depend on them.",
+      "acceptance": [
+        {
+          "given": "an organisation with 50 buildings, one of them locked, and a term of 49 of the one who takes it",
+          "when": "it is taken over, and then with 50",
+          "then": "the first is refused and says how many are needed; after the second all 50 work (SUB-21)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "an administrator without a subscription",
+          "when": "they take it over and ask for the invoice in one step",
+          "then": "the organisation moves when the money is entered, not before (SUB-21)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "a taking over that was done",
+          "when": "the former payer looks",
+          "then": "they were told by mail, and their dates and payments are what they were (SUB-21)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "a user who never had a trial",
+          "when": "they take over an organisation without paying",
+          "then": "it is refused, and no trial begins (SUB-07)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "a keeper, and an administrator of another organisation",
+          "when": "each takes it over",
+          "then": "the first is refused, the second is answered as for an id that doesn't exist",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "two administrators",
+          "when": "they take it over at the same moment",
+          "then": "it belongs to one of the two, the other is told, and nobody's places are counted twice (I-08)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-828",
+      "title": "A payment by card is begun for the sum one has seen",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-802",
+        "F-807"
+      ],
+      "user_story": "As a payer, I want to be charged exactly what stood beside the button, so that I can trust the page with our card.",
+      "acceptance": [
+        {
+          "given": "ten buildings for a year",
+          "when": "the payer begins to pay",
+          "then": "the bank is asked for the sum of `ten_for_a_year` with a receipt marked as prepayment that names company and INN, and the program never receives a card number (PAY-14)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a request without a choice between renewing and paying once",
+          "when": "it is sent",
+          "then": "it is refused, and the bank hears nothing (PAY-09)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "one payment of each kind",
+          "when": "the bank's list is read",
+          "then": "only the one that renews asks it to keep the card (PAY-09)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "no offer is accepted, or not the one that holds",
+          "when": "the payer pays",
+          "then": "nothing is charged, and the answer names the version that holds (I-17, PAY-08)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "tax system and rate aren't set",
+          "when": "ten buildings for a month are to be paid",
+          "then": "the card isn't offered and neither is an invoice, and the answer says that this sum can't be paid yet (PAY-14, PAY-26)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the request comes twice, and from another administrator",
+          "when": "it is answered",
+          "then": "there is one payment at the bank; the other administrator is refused (PAY-07, INV-01)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        }
+      ],
+      "covers": [
+        "I-17"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/api.md#the-requests-that-count"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-829",
+      "title": "Only the bank's final answer ends a payment, and it counts once",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-813",
+        "F-828"
+      ],
+      "user_story": "As a payer, I want one term for one charge, however badly the line is, so that no money is lost between you and the bank.",
+      "acceptance": [
+        {
+          "given": "a payment the bank has answered with \"paid\"",
+          "when": "its message comes, comes again, and the program asks as well",
+          "then": "there is one term, and its days are those of `terms` by the bank's day (PAY-12, SUB-11)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a message with a wrong signature, and one with another sum",
+          "when": "each comes",
+          "then": "nothing changes, and neither is answered as taken (PAY-13)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the bank is silent, answers with an error, or says \"in progress\"",
+          "when": "hours pass",
+          "then": "the payment stays unanswered and is asked about again; no second one, no added building and no renewal can be charged meanwhile (PAY-10, PAY-11)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the bank has said that nothing was charged",
+          "when": "the payer comes back",
+          "then": "they can go on with this payment or begin anew (PAY-11)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a request that never reached the bank",
+          "when": "it is looked at",
+          "then": "it has failed at once, and one can pay again (PAY-10)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the program is killed right after the bank has charged",
+          "when": "it starts again",
+          "then": "the payment is found, and its term begins without the payer's doing",
+          "source": "docs/spec/customers/paying.md#good-when"
+        },
+        {
+          "given": "a payment that went through",
+          "when": "the payer opens it",
+          "then": "it has its receipt or says when it comes, its VAT rate and the company of its day (PAY-25, PAY-14)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#good-when",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-830",
+      "title": "A payment the bank is silent about is settled by one of us",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-814",
+        "F-829"
+      ],
+      "user_story": "As a platform administrator, I want to see what hangs at the bank, so that a payer isn't locked out of paying.",
+      "acceptance": [
+        {
+          "given": "a payment unanswered for 24 hours",
+          "when": "a platform administrator asks what waits for us",
+          "then": "it stands there with payer, sum and age, beside requests for invoices (PAY-10)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "such a payment",
+          "when": "it is settled as paid, and another one as not paid, without and with a reason",
+          "then": "without one each is refused; then the first has its term as after the bank's answer, and the second lets the payer pay again (PAY-10)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "one that was settled as not paid, or that the payer gave up",
+          "when": "the bank says \"paid\" after all",
+          "then": "it buys what it was for, or the days after them if those are covered, and stands among what waits for us (PAY-12)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "one settled as paid",
+          "when": "the bank's message comes an hour later",
+          "then": "nothing changes (PAY-12)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "an invoice that was asked for",
+          "when": "the payer pays by card meanwhile, and the transfer comes too",
+          "then": "the card ends the request; the transfer buys the days after those, and stands among what waits for us (PAY-23)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a payer",
+          "when": "they settle their own payment",
+          "then": "they are refused",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/operations/running.md#the-list-of-the-morning",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-831",
+      "title": "Paying by card, and what the page says until the bank has answered",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-821",
+        "F-829"
+      ],
+      "user_story": "As a payer, I want a page that never guesses, so that I don't pay twice out of worry.",
+      "acceptance": [
+        {
+          "given": "the page for paying",
+          "when": "it is opened",
+          "then": "neither \"Продлевать автоматически\" nor \"Оплатить один раз\" is chosen; beside the first stand sum, day and how to stop, beside the button the days and the sentence on the offer (PAY-08, PAY-09)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "nothing is chosen",
+          "when": "one tries to pay",
+          "then": "the page says what is missing, and nothing was sent (PAGE-17)",
+          "source": "docs/spec/system/frontend.md#forms"
+        },
+        {
+          "given": "the way back from the bank, before the bank's message",
+          "when": "the page of the payment is opened, closed, and opened again",
+          "then": "it says that we wait, that one may leave, and that nothing else is charged; then, by itself, that it is paid and for which days (PAY-10, PAGE-19)",
+          "source": "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop"
+        },
+        {
+          "given": "the bank said that nothing was charged",
+          "when": "the page is opened",
+          "then": "one can go on or begin anew (PAY-11)",
+          "source": "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop"
+        },
+        {
+          "given": "a card that was refused",
+          "when": "the page is opened",
+          "then": "it says why in words, that nothing was charged, and leads back with everything typed still there",
+          "source": "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop"
+        },
+        {
+          "given": "the whole way by keyboard alone, and on a phone",
+          "when": "it is gone through",
+          "then": "one is back at the month (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop",
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-832",
+      "title": "No room, and the last free journal, are said before one begins",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-628",
+        "F-737",
+        "F-815",
+        "F-821"
+      ],
+      "user_story": "As an administrator, I want to know that there is no room before I type an address, so that no work is wasted.",
+      "acceptance": [
+        {
+          "given": "a trial with its one building, and four files of other meters",
+          "when": "adding a building is opened",
+          "then": "the page says so before anything can be typed, and leads to paying for five; the files go on waiting (START-30)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "the same for an administrator who doesn't pay",
+          "when": "it is opened",
+          "then": "it names who pays (START-30)",
+          "source": "docs/spec/customers/first-day.md#adding-many-buildings"
+        },
+        {
+          "given": "the payment went through",
+          "when": "one comes back",
+          "then": "one stands where one wanted to add the building (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "the last place goes to a colleague while the form is filled in",
+          "when": "it is saved",
+          "then": "it is refused and said why, and everything typed is still there (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a trial with October made",
+          "when": "November is to be closed, on its page and in a ticked list",
+          "then": "the question says that this journal ends the trial, and until when everything works (SUB-06)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        },
+        {
+          "given": "a second part of October",
+          "when": "it is to be closed",
+          "then": "the question says nothing of the trial (SUB-05)",
+          "source": "docs/spec/customers/subscription.md#the-trial"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/first-day.md#adding-many-buildings",
+        "docs/spec/customers/subscription.md#the-trial",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/design/screens/buildings/README.md",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-833",
+      "title": "An organisation is closed, and its administrators read it for three years",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-312",
+        "F-315",
+        "F-826"
+      ],
+      "user_story": "As an administrator, I want to end it for the company and still show our readings, so that nobody can blame us later.",
+      "acceptance": [
+        {
+          "given": "the organisation `УК «Пример»`",
+          "when": "an administrator types `УК \"Пример\"` with their password, then a wrong name, then a wrong password",
+          "then": "only the first closes it, and there is no request that opens it again",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "two administrators, a keeper, an open invitation, an open access for support and a request for the role",
+          "when": "it is closed on 15 March 2027",
+          "then": "the two can read and download, the keeper is out at the next request, the rest has ended, and nobody can be let in any more (LEAVE-14, ACC-18, ADMIN-06)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "a closing on 15 March 2027, and one on 29 February 2028",
+          "when": "it is asked until when the data is kept",
+          "then": "until 15 March 2030, and 28 February 2031 (LEAVE-16)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "a closed organisation, a day before and after that day",
+          "when": "the program's own role tries to delete each kind of record of it",
+          "then": "the database refuses (I-13, LEAVE-17)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "a subscription that covers nothing else, and one that covers a second organisation",
+          "when": "it is closed",
+          "then": "its buildings count in neither any more, and the second organisation has the places (LEAVE-15)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "two requests to close at the same moment, and one that comes again",
+          "when": "they are answered",
+          "then": "there is one closing and one entry in the record (INV-02)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [
+        "I-13"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/new-administrator.md#members-ask-for-the-role",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-834",
+      "title": "Buildings are added in a running term for the days that are left",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-819",
+        "F-829"
+      ],
+      "user_story": "As a payer, I want to add one building in the middle of a year, so that I pay for the days it is here.",
+      "acceptance": [
+        {
+          "given": "`one_more` in `charged` of `money.json`, and the last day of June",
+          "when": "one building is added on each day",
+          "then": "charged is the sum of the file, and the place works once it is paid (PAY-03)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "the price was changed since the term began",
+          "when": "one is added",
+          "then": "it costs the term's price (PAY-01)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a term that was bought ahead, and a trial with a term that waits",
+          "when": "one is added in each",
+          "then": "the payment has the days left and the coming term in full (PAY-03)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a stored card, and none",
+          "when": "one is added",
+          "then": "with a card it is charged without the bank's page, for the sum that was shown; without one the payer is sent there (PAY-09)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the sum has changed since the page showed it, or another payment is unanswered",
+          "when": "the button is pressed",
+          "then": "nothing is charged, and the answer says why (PAY-02, PAY-11)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a paid date that has passed, while everything still works",
+          "when": "one is to be added",
+          "then": "it is refused, and the answer leads to the next term (PAY-03)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-835",
+      "title": "Adding buildings to a running term",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-831",
+        "F-834"
+      ],
+      "user_story": "As a payer, I want to add one building with one look at the sum, so that the keeper can go on at once.",
+      "acceptance": [
+        {
+          "given": "`one_more` in `charged` of `money.json`",
+          "when": "one building is added on that day",
+          "then": "days, sum and the new number stand there before the button, and the button names the sum",
+          "source": "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop"
+        },
+        {
+          "given": "a stored card",
+          "when": "it is pressed",
+          "then": "it is charged without another page, and the page says when the building can be added (PAY-09)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the sum has changed meanwhile",
+          "when": "it is pressed",
+          "then": "nothing was charged, the new sum stands there and has to be pressed anew (PAY-02)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a term that waits",
+          "when": "one building is added",
+          "then": "both parts of the sum stand there, for the days left and for the coming term (PAY-03)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "the connection breaks after pressing",
+          "when": "it is back",
+          "then": "the page says what happened, and hasn't sent it again by itself (PAGE-19)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a payer by invoice who wants one building more",
+          "when": "the dialog is opened",
+          "then": "there is the card, and a word on why no invoice (PAY-26)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-836",
+      "title": "At 10:00 on the paid date the card is charged, once",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-829"
+      ],
+      "user_story": "As a payer, I want the next term to come by itself, so that nobody has to think of it on the 23rd.",
+      "acceptance": [
+        {
+          "given": "a subscription that renews, paid until 27 February 2027",
+          "when": "it is 10:00 on that day in its time zone",
+          "then": "the card is charged for the next term, whose days are those of `its renewal` in `terms`",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "the timer runs twice, in two processes, and the program is killed right after the charge",
+          "when": "it starts again",
+          "then": "the bank has one charge and there is one term (PAY-18, PAY-27)",
+          "source": "docs/spec/customers/paying.md#must-never-happen"
+        },
+        {
+          "given": "the bank refuses the card",
+          "when": "the days pass",
+          "then": "it is tried on the 3rd, 7th and 14th day after the paid date, not in between and not afterwards; the term bought by one of them starts where the old one ended",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "the card was charged on the 3rd day and the bank is silent",
+          "when": "the 7th day comes",
+          "then": "nothing is charged (PAY-11)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "the price was raised after the reminder, and in another case before it",
+          "when": "the card is charged",
+          "then": "it is the sum the reminder named (PAY-01)",
+          "source": "docs/spec/customers/paying.md#prices-and-sums"
+        },
+        {
+          "given": "a subscription that covers nothing any more, and one that was paid once",
+          "when": "its last day comes",
+          "then": "the bank gets no request (SUB-23, PAY-09)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        }
+      ],
+      "covers": [
+        "I-14"
+      ],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/customers/paying.md#must-never-happen",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/subscription.md#terms",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-837",
+      "title": "Not renewing and removing the card work until the moment of the charge",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-824",
+        "F-836"
+      ],
+      "user_story": "As a payer, I want to stop it with one step, so that I needn't write to anybody.",
+      "acceptance": [
+        {
+          "given": "a subscription that renews the same day",
+          "when": "the payer says \"Не продлевать\" at 9:59, and in another case removes the card",
+          "then": "the bank gets no charge, and nothing else has changed (PAY-16)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "a charge that was refused on the paid date",
+          "when": "the payer stops it on the 2nd day",
+          "then": "none of the three repeats comes (PAY-16)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "a card that is removed while the bank is silent, and one that is replaced",
+          "when": "it is looked at here and at the bank",
+          "then": "here it is gone at once, there as soon as the bank answers; of the new one there are only the bank's name for it and four digits (PAY-16)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "eleven buildings, renewing for a year",
+          "when": "the payer changes to eight and to a month on the last morning",
+          "then": "that is what is charged at 10:00 (PAY-19)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "the payer stops it at the very moment of the charge",
+          "when": "both are done",
+          "then": "either nothing was charged, or the answer says that it was; never is a stopped one charged later (PAY-27)",
+          "source": "docs/spec/customers/paying.md#must-never-happen"
+        },
+        {
+          "given": "an administrator who doesn't pay",
+          "when": "they stop the renewal and remove the card",
+          "then": "both are refused (PAY-07)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/customers/paying.md#must-never-happen",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/invariants.md#two-at-once"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-838",
+      "title": "Not renewing, removing the card, and choosing which buildings stay",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-803",
+        "F-825",
+        "F-831",
+        "F-837"
+      ],
+      "user_story": "As a payer, I want to stop or shrink it in one place, so that I don't have to look for it.",
+      "acceptance": [
+        {
+          "given": "a subscription that renews",
+          "when": "its page is opened",
+          "then": "day, hour, sum and card stand there, with stopping, fewer buildings and removing the card beside them (PAY-16)",
+          "source": "docs/spec/customers/subscription.md#pages"
+        },
+        {
+          "given": "\"Не продлевать\"",
+          "when": "it is pressed",
+          "then": "the page says at once that nothing will be charged and until when everything works, and nobody tries to talk one out of it (PAY-16)",
+          "source": "docs/spec/customers/leaving.md#purpose"
+        },
+        {
+          "given": "ten buildings and a next term for eight",
+          "when": "the payer ticks those that stay",
+          "then": "each of the others says what it still owes, and the page from when it can only be read and until when one may swap (SUB-15, SUB-17)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a payer who covers an organisation they don't belong to",
+          "when": "they choose",
+          "then": "it stands there with its number of buildings and no address (SUB-20)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the tenth day of the new term",
+          "when": "one locked building is swapped for another",
+          "then": "it is done and said; on the fifteenth day the page says from when it can be done again (SUB-17)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "300 buildings",
+          "when": "the choice is made by keyboard, with a search",
+          "then": "it can be, and the page always says how many are ticked of how many",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#pages",
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/customers/leaving.md#purpose",
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-839",
+      "title": "Files wait for a locked building, and those of a closed company are dropped",
+      "milestone": "M8",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-720",
+        "F-825",
+        "F-833"
+      ],
+      "user_story": "As a journal keeper, I want the files I sent meanwhile read by themselves, so that an unlocked building has its days.",
+      "acceptance": [
+        {
+          "given": "a locked building",
+          "when": "a file of its meter is uploaded",
+          "then": "it waits and says for what, and no day has changed",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the same file",
+          "when": "the building is unlocked, and the news of it comes twice",
+          "then": "it is read by itself, once (INV-04)",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "a file with two inputs, one at a locked building",
+          "when": "it is uploaded, and the building unlocked later",
+          "then": "neither input has a day before, both have them after (I-12)",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "files that wait for a meter, a profile or a choice",
+          "when": "the organisation is closed",
+          "then": "they are dropped, keep their bytes, and can be downloaded (LEAVE-15)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "a file whose reading has begun",
+          "when": "the organisation is closed in that moment",
+          "then": "it is read whole or dropped whole (I-12)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/subscription.md#until-when-everything-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-840",
+      "title": "The months in between are there after a payment, and end with a closed company",
+      "milestone": "M8",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-716",
+        "F-825",
+        "F-833"
+      ],
+      "user_story": "As a journal keeper, I want the months that passed while nobody paid, so that I can fill them from the archive.",
+      "acceptance": [
+        {
+          "given": "an organisation that was read-only from November 2026 to January 2027",
+          "when": "the payment is there, and the meter's archive is uploaded",
+          "then": "November, December and January stand there, each day in one of them, and can be closed (SUB-10, I-05)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "a building that was locked for two months",
+          "when": "it is unlocked, and the news of it comes twice",
+          "then": "the periods up to the running one are there, each once",
+          "source": "docs/spec/system/architecture.md#events"
+        },
+        {
+          "given": "a closed organisation",
+          "when": "the mornings of the next two months come",
+          "then": "no period has begun (LEAVE-15)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "a locked building",
+          "when": "somebody names a cause, splits and closes one of its periods",
+          "then": "each is refused and says that the building is locked; its periods can be read",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a period that is being closed on the evening of the last day",
+          "when": "midnight passes before it is stored",
+          "then": "it is closed whole or not at all, and the answer is true",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/invariants.md#two-at-once"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-841",
+      "title": "A lapse stops no list that was confirmed, and no mail asks for what can't be done",
+      "milestone": "M8",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-615",
+        "F-726",
+        "F-825",
+        "F-833"
+      ],
+      "user_story": "As a journal keeper, I want what I confirmed finished, so that the last evening before a lapse isn't lost.",
+      "acceptance": [
+        {
+          "given": "a ticked list of twenty periods that was confirmed on the last day",
+          "when": "midnight passes after the fifth",
+          "then": "all twenty are closed and have their journals (MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "the same list",
+          "when": "the organisation is closed after the fifth",
+          "then": "the list stops, and the result names the others with this reason",
+          "source": "docs/spec/system/architecture.md#events"
+        },
+        {
+          "given": "a list with a period of a locked building",
+          "when": "it is confirmed",
+          "then": "this one stays open and says why, the others are closed",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a locked building and one that works, each with a journal that is due",
+          "when": "the mornings before the date come",
+          "then": "the mail names only the second (MSG-06)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "an organisation that is read-only, with a journal due",
+          "when": "the payment comes between the two mornings",
+          "then": "the next mail names it as it is then, once (MSG-11)",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-842",
+      "title": "Taking an organisation over, giving it up, and leaving as the one who pays",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-322",
+        "F-821",
+        "F-822",
+        "F-827"
+      ],
+      "user_story": "As an administrator, I want to take the payment over in a few steps, so that we go on without the colleague who left.",
+      "acceptance": [
+        {
+          "given": "an administrator whose colleague pays for 50 buildings",
+          "when": "they take it over from the strip, the subscription and the organisation",
+          "then": "each leads to the same question: how many are needed, the sum, that the colleague is told and gets nothing back by this (SUB-21)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "no subscription of one's own",
+          "when": "it is confirmed",
+          "then": "one goes on to paying with the number filled in, and the page says that the organisation moves once it is paid",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "a payer",
+          "when": "they give an organisation up",
+          "then": "the question says until when it works and that its administrators are told (SUB-22)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "the member who pays",
+          "when": "an administrator removes them, and in another case they leave",
+          "then": "the question says that they pay, until when, and that somebody has to take it over (ACC-10)",
+          "source": "docs/spec/customers/access.md#members-and-invitations"
+        },
+        {
+          "given": "a keeper",
+          "when": "they open strip and organisation",
+          "then": "nothing offers to take over, and they read who can (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the dialogs",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/design/screens/organisation/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-843",
+      "title": "A locked building says why, and can be read, downloaded and put away",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-746",
+        "F-838",
+        "F-839",
+        "F-840",
+        "F-841"
+      ],
+      "user_story": "As a journal keeper, I want to see why a building is locked, so that I ask the one who can open it.",
+      "acceptance": [
+        {
+          "given": "a locked building",
+          "when": "its page, one of its periods and the list of buildings are opened",
+          "then": "each says that it is locked and who pays; everything can be read and downloaded, and nothing offers to change it",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "a file that waits for it",
+          "when": "its page is opened",
+          "then": "it says for what it waits and who can solve it (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "an administrator",
+          "when": "they archive it",
+          "then": "it is done, and the page says that the payer gives the free place, if there is one (SUB-18)",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the payer opens it from its page",
+          "when": "it is unlocked",
+          "then": "the waiting files are read, and the months in between stand there",
+          "source": "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on"
+        },
+        {
+          "given": "the month",
+          "when": "it is opened",
+          "then": "the building isn't among those one can close, and the page says that there is a locked one (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/subscription.md#fewer-buildings-from-the-next-term-on",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/buildings/README.md",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-844",
+      "title": "Each date of a subscription is told once, to whom it concerns",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-819",
+        "F-826",
+        "F-836"
+      ],
+      "user_story": "As a payer, I want to hear of a charge before it comes, so that none surprises me.",
+      "acceptance": [
+        {
+          "given": "four subscriptions: one renews, one doesn't, one has a term ahead, one whose card is refused",
+          "when": "the clock goes from 20 days before the paid date to 20 days after",
+          "then": "each row of the table under \"Renewal\" has sent its mail on its day to those it names, and no other mail went out",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "a trial that no second journal ends, and one that a journal ends",
+          "when": "the clock goes on",
+          "then": "the first is told 7 days and 1 day before its latest end, the second at once (PAY-15)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "the reminder of a renewal that went out only on the paid date, because mail was down",
+          "when": "it is 10:00",
+          "then": "the card is charged three days after the reminder, not before (PAY-17)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "an outage of five days over the paid date",
+          "when": "the program is back",
+          "then": "one charge, and one mail that says what is true then (PAY-18)",
+          "source": "docs/spec/customers/paying.md#renewal"
+        },
+        {
+          "given": "a payer who pays by invoice",
+          "when": "the reminders come",
+          "then": "they say that it doesn't renew (PAY-24)",
+          "source": "docs/spec/customers/paying.md#by-invoice"
+        },
+        {
+          "given": "a reminder of a charge",
+          "when": "it is read",
+          "then": "it has sum, day, the card's last digits and how to stop, one link, and it leads where that can be done (FLOW-05)",
+          "source": "docs/spec/pages/journeys-and-pages.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-845",
+      "title": "All data of the organisation: asking, waiting, fetching",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-733",
+        "F-812"
+      ],
+      "user_story": "As an administrator, I want to fetch everything without writing to you, so that we are never tied to you.",
+      "acceptance": [
+        {
+          "given": "the general tab of the organisation",
+          "when": "each role opens it",
+          "then": "each can ask for all data; only an administrator is offered the addresses (LEAVE-06)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "it was asked for",
+          "when": "the page is left and opened again, by the same person and by a colleague",
+          "then": "the first sees that it is being made, and that a mail will come; the colleague sees nothing of it (LEAVE-07, LEAVE-08)",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "it is ready, it has failed, and its seven days are over",
+          "when": "the page is opened",
+          "then": "it can be fetched and says until when; it says that there is no file because a part is missing, and offers it again; it says that it is gone",
+          "source": "docs/spec/customers/leaving.md#the-full-download"
+        },
+        {
+          "given": "reading only",
+          "when": "the page is opened",
+          "then": "it can be asked for as before (D-23)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "the states on a computer and a phone",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/customers/leaving.md#pages",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/organisation/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-846",
+      "title": "Whoever leaves during a paid year sees the sum before asking for it",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-819",
+        "F-836"
+      ],
+      "user_story": "As a payer, I want to know what I get back, so that I can decide when to stop.",
+      "acceptance": [
+        {
+          "given": "both rows of `returned` in `money.json`",
+          "when": "the payer names that last day",
+          "then": "the sum is that of the file, for each payment apart",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a year bought ahead that hasn't begun, and a paid month",
+          "when": "the sum is asked for",
+          "then": "the year is in it whole, the month with nothing",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a last day before today",
+          "when": "it is named",
+          "then": "it is refused (LEAVE-01)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a request of 31 August 2027",
+          "when": "three days pass before we look at it",
+          "then": "its sum is the same, and everything works as before (LEAVE-01, LEAVE-02)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "an open request on a day on which the card would be charged",
+          "when": "it is 10:00, and later the payer withdraws the request",
+          "then": "nothing was charged; the subscription is as it was before, and the missed renewal isn't made up for (LEAVE-02)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "an administrator who doesn't pay",
+          "when": "they ask for the money",
+          "then": "they are refused (PAY-07)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#money-back",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/development/test-cases.md#where-expected-numbers-come-from",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-847",
+      "title": "Money that went back is noted, and the last day becomes the paid date",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-830",
+        "F-846"
+      ],
+      "user_story": "As a platform administrator, I want to note a return in one step, so that the dates follow without me.",
+      "acceptance": [
+        {
+          "given": "a request for the money",
+          "when": "a platform administrator looks at it, and notes day and reason",
+          "then": "before, they saw to which payment how much goes back; afterwards the named day is the paid date and terms bought ahead have ended (LEAVE-01, LEAVE-02)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "the last day of the request lies ten days back",
+          "when": "it is noted",
+          "then": "the usual days count from the last day that was named, not from today (LEAVE-02)",
+          "source": "docs/spec/customers/subscription.md#until-when-everything-works"
+        },
+        {
+          "given": "the bank has refused the return",
+          "when": "nothing is noted",
+          "then": "everything is as before, and the request still waits for us (LEAVE-03)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a payment of which a part went back already",
+          "when": "more than the rest is to be noted",
+          "then": "it is refused (LEAVE-03)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "the same request",
+          "when": "two platform administrators note it at the same moment",
+          "then": "it is noted once",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "it was noted",
+          "when": "the payer opens the payment",
+          "then": "it has the sum, the day and the receipt of the return, or says when that comes (LEAVE-04)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#money-back",
+        "docs/spec/customers/subscription.md#until-when-everything-works",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-848",
+      "title": "Asking for the money back, with the sum before the question",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-831",
+        "F-846"
+      ],
+      "user_story": "As a payer, I want to see the sum and the last day together, so that I know what I agree to.",
+      "acceptance": [
+        {
+          "given": "both rows of `returned` in `money.json`",
+          "when": "the payer types that last day",
+          "then": "each payment stands there with its days and its sum, and the sum of them all",
+          "source": "docs/spec/customers/leaving.md#pages"
+        },
+        {
+          "given": "the same",
+          "when": "the day is changed by keyboard and by the calendar",
+          "then": "sum and the day until which everything works follow (LEAVE-01)",
+          "source": "docs/spec/customers/leaving.md#pages"
+        },
+        {
+          "given": "the question",
+          "when": "it is read",
+          "then": "it says that no card is charged from now on, that the money goes back to where it came from, and \"как написано в оферте\" (LEAVE-04)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a request that was sent",
+          "when": "the page is opened",
+          "then": "sum and day stand there, it can be withdrawn, and nothing offers to charge the card (LEAVE-02)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a subscription by the month, and one with a year ahead",
+          "when": "the page is opened",
+          "then": "the first says that a month isn't returned; the second has the coming year whole",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "a paid year that covers nothing any more, because the only organisation was given up",
+          "when": "the page is opened",
+          "then": "it says that nothing renews, and offers the money for the rest (SUB-23)",
+          "source": "docs/spec/customers/subscription.md#who-covers-an-organisation"
+        },
+        {
+          "given": "the dialog on a phone",
+          "when": "it is compared with its picture",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#money-back",
+        "docs/spec/customers/leaving.md#pages",
+        "docs/spec/customers/leaving.md#purpose",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/subscription/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-849",
+      "title": "We settle what the bank is silent about, and note the money that went back",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-823",
+        "F-847"
+      ],
+      "user_story": "As a platform administrator, I want each finding to say what to look at, so that I can't enter it wrongly.",
+      "acceptance": [
+        {
+          "given": "a payment unanswered for more than a day",
+          "when": "it is opened",
+          "then": "the dialog says where to look, and asks whether the money was charged and for a reason; without either it can't be saved (PAY-10)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a payment that the bank called paid after it was given up",
+          "when": "the page is opened",
+          "then": "it stands among what waits for us, with what it has bought (PAY-12)",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a request for money back",
+          "when": "it is opened",
+          "then": "it says how much goes back to which payment and where, to do it at the bank first, and to note nothing if the bank refuses (LEAVE-03)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "it was noted",
+          "when": "the list is read",
+          "then": "it is gone from there, and stands at the payer with sum, day and reason (LEAVE-01)",
+          "source": "docs/spec/customers/leaving.md#money-back"
+        },
+        {
+          "given": "another administrator has settled it meanwhile",
+          "when": "it is saved",
+          "then": "the page says so and shows what holds (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/leaving.md#money-back",
+        "docs/spec/customers/paying.md#pages",
+        "docs/spec/customers/leaving.md#pages",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-850",
+      "title": "Closing an organisation, and reading it afterwards",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-803",
+        "F-822",
+        "F-833",
+        "F-845"
+      ],
+      "user_story": "As an administrator, I want to see what I leave behind before I close, so that nothing is lost by mistake.",
+      "acceptance": [
+        {
+          "given": "an organisation with journals that are due, an estimate nobody will settle and a file that waits",
+          "when": "closing is opened",
+          "then": "the dialog has all of it by building, offers all data, and says who loses access and until when it can be read (LEAVE-13)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "its name without the right letters, and a wrong password",
+          "when": "each is sent",
+          "then": "the field says so, and nothing was closed",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "it was closed",
+          "when": "an administrator opens the month, a period and a journal",
+          "then": "everything can be read and downloaded, nothing offers to change it, and a strip says when it was closed and until when it can be read (LEAVE-14)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        },
+        {
+          "given": "a keeper with an open page",
+          "when": "they press anything after the closing",
+          "then": "the page says that the access has ended, and shows nothing of the organisation",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "the dialog and the strip",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/customers/leaving.md#pages",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/design/screens/organisation/README.md",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-851",
+      "title": "A person removes their account, and only their name stays where it is needed",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-833",
+        "F-837",
+        "F-846"
+      ],
+      "user_story": "As a journal keeper, I want my data gone when I change jobs, so that nobody writes to me about buildings I left.",
+      "acceptance": [
+        {
+          "given": "the only administrator of an organisation that isn't closed",
+          "when": "they remove their account",
+          "then": "it is refused, and the answer names the organisation (LEAVE-18)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "a keeper who typed a day, with two sessions, a stored card and an open link",
+          "when": "they remove it with their password",
+          "then": "email, password, sessions, links and card are gone at once, the card at the bank too; the day still has their name (LEAVE-21, LEAVE-22)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "a payer with a renewing year",
+          "when": "it is asked what removing would do, and then it is done",
+          "then": "the answer has the covered organisations, until when, and what could come back; afterwards they work until their day, and the bank gets no charge, however long the clock runs (LEAVE-19, LEAVE-29)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "the last one who can read a closed organisation",
+          "when": "they ask what follows",
+          "then": "the answer says that nobody can read it from then on (LEAVE-20)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "an address whose account was removed",
+          "when": "somebody signs up with it",
+          "then": "they get a new account with nothing of the old one, and a trial (LEAVE-23)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "a person who never belonged to an organisation",
+          "when": "they remove their account",
+          "then": "the name is gone at once (LEAVE-22)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#removing-an-account",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-852",
+      "title": "What we keep about people goes on its day, and leaves a proof",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-308",
+        "F-851"
+      ],
+      "user_story": "As an owner, I want each erasing proven, so that we can answer the authority without keeping what was erased.",
+      "acceptance": [
+        {
+          "given": "each row of the table of what we keep that has a day of its own",
+          "when": "the clock stands a day before that day, and a day after",
+          "then": "the first time it is there, the second time it is gone",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "a payment of 15 January 2027 with its company",
+          "when": "the clock goes to 31 December 2032, and a day on",
+          "then": "it is there, then gone",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "an account that was removed, and an invitation that ran out",
+          "when": "the proofs are read, in the database and in the log",
+          "then": "each has the id, which kinds of data, why and the day, and neither a name nor an address (LEAVE-25)",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "the process dies between the erasing and its proof",
+          "when": "it starts again",
+          "then": "both are there",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "every table",
+          "when": "it is searched for an IP address after a day of use",
+          "then": "there is none (LEAVE-24)",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "a column for data about a person that the table of what we keep doesn't name",
+          "when": "the test runs",
+          "then": "it fails and names the column (LEAVE-26)",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/customers/leaving.md#removing-an-account",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/adr/0008-work-at-a-set-time.md#decision",
+        "docs/spec/customers/leaving.md#must-never-happen"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-853",
+      "title": "A letter about somebody's data is answered by a command, and erased stays erased",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-852"
+      ],
+      "user_story": "As an owner, I want to answer a person within the law's days, so that a letter never becomes a complaint.",
+      "acceptance": [
+        {
+          "given": "a person with an account, a session and a payment",
+          "when": "the command is asked for their email, and for an address nobody has",
+          "then": "it prints everything that is held under this address; then that there is nothing",
+          "source": "docs/spec/customers/leaving.md#letters-about-personal-data"
+        },
+        {
+          "given": "somebody who can't sign in any more",
+          "when": "one of us removes the account by command",
+          "then": "the same is gone as if they had done it, with the same proof",
+          "source": "docs/spec/customers/leaving.md#letters-about-personal-data"
+        },
+        {
+          "given": "a month with erasures",
+          "when": "its act is printed",
+          "then": "it has each proof of the month, ready to sign (LEAVE-25)",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        },
+        {
+          "given": "the database of the day before the removal, and the proofs from the log",
+          "when": "it is restored and the command run",
+          "then": "the person is erased again, and a closed organisation is closed (LEAVE-28)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        },
+        {
+          "given": "a search of every table and of the bank's stand-in for name, address and card of somebody who removed their account",
+          "when": "it runs before and after restoring",
+          "then": "the name is only in the records, the address only in details of payments that named it",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#letters-about-personal-data",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/customers/leaving.md#removing-an-account",
+        "docs/spec/operations/recovery.md#when-the-server-is-lost"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-854",
+      "title": "Removing one's account, with what follows said first",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-327",
+        "F-848",
+        "F-850",
+        "F-851"
+      ],
+      "user_story": "As a journal keeper, I want to remove my account myself, so that I needn't ask anybody.",
+      "acceptance": [
+        {
+          "given": "the only administrator of an organisation",
+          "when": "they open it",
+          "then": "the page says why it can't be done yet, names the organisation, and leads to both ways on (LEAVE-18)",
+          "source": "docs/spec/customers/leaving.md#pages"
+        },
+        {
+          "given": "a payer",
+          "when": "they open it",
+          "then": "until when their organisations are covered, that nothing more is charged, and what could come back stand there, with the way to ask for it first (LEAVE-19)",
+          "source": "docs/spec/customers/leaving.md#pages"
+        },
+        {
+          "given": "the last one who can read a closed organisation",
+          "when": "they open it",
+          "then": "it says that nobody can read it from then on (LEAVE-20)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "a wrong password, and then the right one",
+          "when": "each is sent",
+          "then": "the first is named at the field; after the second one is signed out everywhere, and the page says that it is done",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "a keeper of an organisation",
+          "when": "they read the question",
+          "then": "it says that their name stays in its records and everything else goes (LEAVE-22)",
+          "source": "docs/spec/customers/leaving.md#removing-an-account"
+        },
+        {
+          "given": "the three dialogs",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/leaving.md#removing-an-account",
+        "docs/spec/customers/leaving.md#pages",
+        "docs/spec/customers/leaving.md#purpose",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-855",
+      "title": "The head of a company writes to us, and the old administrator may object",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-827"
+      ],
+      "user_story": "As a platform administrator, I want to find the company by its INN alone, so that I learn nothing about anybody else.",
+      "acceptance": [
+        {
+          "given": "an organisation with one member, paid for with an INN",
+          "when": "the INN is typed exactly, and with one digit less",
+          "then": "the first answer has its name and that it has one member, nothing else; the second has nothing (ADMIN-11)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "an organisation that another company paid for before, and that somebody took over since",
+          "when": "the earlier INN is typed, and then the later one",
+          "then": "only the later one leads to it (ADMIN-10)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "an organisation with two members, a closed one, one that never paid, and an unknown INN",
+          "when": "each letter is entered",
+          "then": "none can go on, and the answer to the sender is the same text, byte for byte (ADMIN-14, ADMIN-15)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a letter that fits",
+          "when": "it is entered",
+          "then": "the old administrator gets a mail; the address isn't shown to us (ADMIN-11)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "the link of that mail, without signing in",
+          "when": "it is opened, and then the button pressed",
+          "then": "opening changes nothing; the button ends it, and only a new letter begins the days anew (ADMIN-12)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a letter with an objection",
+          "when": "the organisation's record of changes is read",
+          "then": "it has the letter's date, the INN, who of us checked it, and the objection, and not the letter itself",
+          "source": "docs/spec/customers/new-administrator.md#what-is-recorded"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#the-company-writes-to-us",
+        "docs/spec/customers/new-administrator.md#what-is-recorded",
+        "docs/spec/customers/new-administrator.md#must-never-happen",
+        "docs/spec/customers/subscription.md#who-covers-an-organisation",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/operations/installation.md#mail"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-856",
+      "title": "On the third working day the new administrator may be invited",
+      "milestone": "M8",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-855"
+      ],
+      "user_story": "As an administrator, I want to get into my company's account within a week, so that the next journal goes out.",
+      "acceptance": [
+        {
+          "given": "a mail to the old administrator on Thursday, 22 October 2026",
+          "when": "one of us invites the address on the 26th, and on the 27th",
+          "then": "the first is refused, the second is done (ADMIN-12, ADMIN-13)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a mail sent before the holidays of the new year, and a Saturday that the government made a working day",
+          "when": "the third working day is asked for",
+          "then": "it is the one of the official calendar, in Moscow time (ADMIN-12)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a year whose calendar isn't there",
+          "when": "somebody is to be invited in it",
+          "then": "it is refused, and the answer says why (ADMIN-12)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a second member who joined meanwhile, an objection, and the address of a platform administrator",
+          "when": "the invitation is tried in each case",
+          "then": "each is refused, and nobody was let in (ADMIN-13, ADMIN-17)",
+          "source": "docs/spec/customers/new-administrator.md#must-never-happen"
+        },
+        {
+          "given": "an objection and the invitation at the same moment",
+          "when": "both are done",
+          "then": "one of the two holds, and both sides are told which (ADMIN-16)",
+          "source": "docs/spec/customers/new-administrator.md#must-never-happen"
+        },
+        {
+          "given": "an organisation that is read-only",
+          "when": "the invitation is sent and accepted",
+          "then": "the new one is administrator, and the old one keeps the role until they remove it (ADMIN-13)",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#the-company-writes-to-us",
+        "docs/spec/customers/new-administrator.md#what-is-recorded",
+        "docs/spec/customers/new-administrator.md#must-never-happen",
+        "docs/spec/customers/new-administrator.md#good-when",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-857",
+      "title": "A company's letter on our page, and the objection from the mail",
+      "milestone": "M8",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-330",
+        "F-331",
+        "F-856"
+      ],
+      "user_story": "As a platform administrator, I want to be led through a letter step by step, so that nobody gets in by a mistake of mine.",
+      "acceptance": [
+        {
+          "given": "a letter with its INN, day and address",
+          "when": "it is entered without the word that it was compared with the register",
+          "then": "it can't go on (ADMIN-09)",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "a letter that fits",
+          "when": "the old administrator was written to",
+          "then": "the page has the three steps, the day from which one can invite, and the button doesn't work before it (ADMIN-13)",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "a letter that doesn't fit",
+          "when": "it is entered",
+          "then": "the page says that nobody can be invited and that the answer to the sender is always the same (ADMIN-15)",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "the mail to the old administrator, on a phone and without signing in",
+          "when": "its link is opened",
+          "then": "the page says who asks, for which organisation, from which day, and has one button (ADMIN-12)",
+          "source": "docs/spec/customers/new-administrator.md#pages"
+        },
+        {
+          "given": "an objection, a missing calendar, and a letter after its days",
+          "when": "the page is opened in each",
+          "then": "it says what holds and what to do next",
+          "source": "docs/spec/customers/new-administrator.md#the-company-writes-to-us"
+        },
+        {
+          "given": "the pages",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/new-administrator.md#the-company-writes-to-us",
+        "docs/spec/customers/new-administrator.md#pages",
+        "docs/spec/customers/access.md#pages",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/platform/README.md",
+        "docs/design/screens/account/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-858",
+      "title": "A browser goes through a year of paying, and the clock with it",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-832",
+        "F-835",
+        "F-842",
+        "F-843",
+        "F-844"
+      ],
+      "user_story": "As an owner, I want a year of a customer gone through before each merge, so that nobody is charged wrongly or locked out.",
+      "acceptance": [
+        {
+          "given": "a trial with October made",
+          "when": "somebody pays for ten buildings by card, adds an eleventh, and the clock goes to the renewal",
+          "then": "each sum and day is that of `money.json`, and every page led to the next (FLOW-01)",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the next term for fewer buildings, and a card that is refused",
+          "when": "the clock goes on over the three repeats to reading only",
+          "then": "the locked ones can be read, the strip names the day, and closing a period works on the last day and not on the next",
+          "source": "docs/spec/customers/subscription.md#good-when"
+        },
+        {
+          "given": "reading only",
+          "when": "it is paid",
+          "then": "the keeper closes the month that is due, in the same browser",
+          "source": "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid"
+        },
+        {
+          "given": "each row of `works_until` in `money.json`",
+          "when": "the clock stands on the last day and on the next",
+          "then": "a period is closed on the first and refused on the second",
+          "source": "docs/spec/customers/subscription.md#good-when"
+        },
+        {
+          "given": "each row of `terms`, and the sums of `charged`",
+          "when": "paying is opened on that day",
+          "then": "they stand on the page before the button is pressed",
+          "source": "docs/spec/customers/paying.md#good-when"
+        }
+      ],
+      "covers": [
+        "paying"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/customers/subscription.md#good-when",
+        "docs/spec/customers/paying.md#good-when",
+        "docs/spec/customers/subscription.md#what-stops-when-nobody-has-paid",
+        "docs/spec/pages/journeys-and-pages.md#6-paying-so-that-work-doesnt-stop",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-859",
+      "title": "Whatever the bank does, there is one charge and one term",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-833",
+        "F-837",
+        "F-844",
+        "F-847"
+      ],
+      "user_story": "As a payer, I want your mistakes and the bank's not to become mine, so that I can leave the card with you.",
+      "acceptance": [
+        {
+          "given": "a payment whose message comes twice, late, before the payer is back, and never",
+          "when": "each is gone through",
+          "then": "one term and one charge, and what nobody can tell stands among what waits for us",
+          "source": "docs/spec/customers/paying.md#good-when"
+        },
+        {
+          "given": "the program, the bank and the database each die after every step of a payment and of a renewal",
+          "when": "they come back",
+          "then": "one charge, one term, and no payment is lost",
+          "source": "docs/spec/customers/paying.md#good-when"
+        },
+        {
+          "given": "a renewal at 10:00",
+          "when": "it is stopped, the card is removed, and the only organisation is closed, each just before",
+          "then": "the bank gets no request (PAY-27)",
+          "source": "docs/spec/customers/paying.md#good-when"
+        },
+        {
+          "given": "a payer of two organisations who belongs to one",
+          "when": "every route is called that shows a subscription, a payment or a choice",
+          "then": "of the other one they get its name and the number of units, and nothing else (I-01)",
+          "source": "docs/spec/development/testing.md#the-isolation-suite"
+        },
+        {
+          "given": "a payment with a marked company, INN and address, and every route",
+          "when": "it is called by everybody but the payer and platform administrators",
+          "then": "none of the words comes back, and none is in the log (PAY-06)",
+          "source": "docs/spec/customers/paying.md#who-pays"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/paying.md#good-when",
+        "docs/spec/customers/paying.md#must-never-happen",
+        "docs/spec/customers/paying.md#who-pays",
+        "docs/spec/development/testing.md#the-isolation-suite",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/customers/subscription.md#must-never-happen"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-860",
+      "title": "A browser asks for an invoice, and later for the money",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-848",
+        "F-849"
+      ],
+      "user_story": "As an owner, I want the way without a bank gone through, so that a company that pays by transfer is served as well.",
+      "acceptance": [
+        {
+          "given": "four buildings for a year",
+          "when": "the payer asks for an invoice, one of us makes it and enters the money, and the closing document is added",
+          "then": "the payer fetches both papers, and sum and days are those of `money.json`",
+          "source": "docs/spec/customers/paying.md#good-when"
+        },
+        {
+          "given": "ten buildings, paid for all of 2027, and an eleventh from 15 June",
+          "when": "they leave with the last day 31 August, and three days pass before we note it",
+          "then": "the sum is that of `returned`, and everything works until the day the page named",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "the same by keyboard alone",
+          "when": "it is gone through",
+          "then": "it can be, and no step ends without saying what comes next (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "the payments of this payer",
+          "when": "each is opened",
+          "then": "each has a paper, or the day on which it comes (PAY-25)",
+          "source": "docs/spec/customers/paying.md#good-when"
+        }
+      ],
+      "covers": [
+        "an invoice, money back"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/customers/paying.md#good-when",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/customers/leaving.md#money-back"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-861",
+      "title": "A browser takes everything out, closes the company, and removes an account",
+      "milestone": "M8",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-853",
+        "F-854"
+      ],
+      "user_story": "As an owner, I want the way out gone through like the way in, so that leaving is as easy as we promise.",
+      "acceptance": [
+        {
+          "given": "the sample with October, old journals and an act",
+          "when": "all data are asked for, fetched and unpacked",
+          "then": "each kind of file is there, the journal's files are the stored ones byte for byte, and October's days add up to `october.json`",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "the organisation with two administrators and a keeper",
+          "when": "one closes it",
+          "then": "the keeper is out at the next click; the other administrator downloads after a lapse and a year later",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "one of the two administrators",
+          "when": "they remove their account, and every table and the bank's stand-in are searched",
+          "then": "the name is only in the records, and the address only in details of payments that named it",
+          "source": "docs/spec/customers/leaving.md#good-when"
+        },
+        {
+          "given": "the database of the day before",
+          "when": "it is restored, and the proofs are used on it",
+          "then": "the person is gone again, and the organisation is closed (LEAVE-28)",
+          "source": "docs/spec/customers/leaving.md#must-never-happen"
+        },
+        {
+          "given": "the other administrator, signed in",
+          "when": "they open closed months, files and history",
+          "then": "all can be read, and the strip has both days (LEAVE-14)",
+          "source": "docs/spec/customers/leaving.md#closing-an-organisation"
+        }
+      ],
+      "covers": [
+        "leaving"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/customers/leaving.md#good-when",
+        "docs/spec/customers/leaving.md#must-never-happen",
+        "docs/spec/customers/leaving.md#closing-an-organisation",
+        "docs/spec/customers/leaving.md#removing-an-account"
+      ],
+      "passes": false
     }
   ],
   "left_out": [
