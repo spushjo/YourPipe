@@ -39,10 +39,10 @@ spec-critic        = { model = "sonnet", effort = "high" }
 domain-auditor     = { model = "sonnet", effort = "high" }
 acceptance-checker = { model = "sonnet", effort = "high" }
 
-# Unattended runs. Options of night_run.py win over these for one night.
+# Unattended runs. Options of night_run.py win over these for one run.
 [night]
-features = 1          # how many to start
+features = 1          # how many to start; what a finished one makes ready follows in the same run
 parallel = 1          # how many at once, never two in one module
-feature_budget = 10   # most dollars for one feature
-total_budget = 30     # most dollars for the night
+feature_budget = 10   # most dollars for one session
+total_budget = 30     # most dollars for the whole run
 fallback = []         # models to use while the chosen one is overloaded, for example ["sonnet"]; empty: none

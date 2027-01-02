@@ -541,8 +541,76 @@ class Backlog(Repo):
         self.assertIn("acceptance", self.run_check("backlog", "--against", "main")[1])
         self.put(feature("F-001", passes=True), feature("F-002", passes=True))
         self.assertIn("one feature", self.run_check("backlog", "--against", "main")[1])
+        git(self.root, "switch", "-q", "-c", "milestone/M0")
+        self.assertEqual(self.run_check("backlog", "--against", "main")[0], 0, "a milestone brings many")
+        self.put(feature("F-001", passes=True, risk="high"), feature("F-002", passes=True))
+        self.assertIn("F-001: passes, risk changed", self.run_check("backlog", "--against", "main")[1])
+        self.put(feature("F-001", passes=True), feature("F-002", passes=True))
         git(self.root, "switch", "-q", "-c", "backlog/reorder")
         self.assertEqual(self.run_check("backlog", "--against", "main")[0], 0)
+
+
+    def test_what_others_finished_meanwhile_is_not_this_branchs_change(self):
+        self.put(feature("F-001"), feature("F-002"))
+        self.commit()
+        git(self.root, "branch", "feat/F-001-x")
+        self.put(feature("F-001"), feature("F-002", passes=True))
+        self.commit()
+        git(self.root, "switch", "-q", "feat/F-001-x")
+        self.put(feature("F-001", passes=True), feature("F-002"))
+        self.commit()
+        code, out = self.run_check("backlog", "--against", "main")
+        self.assertEqual(code, 0, out)
+        code, out = self.run_check("backlog", "--against", "origin/gone")
+        self.assertEqual(code, 1)
+        self.assertIn("is it fetched?", out)
+
+
+class Milestones(Repo):
+    """Where a piece of work begins, and what it is compared with."""
+
+    def setUp(self):
+        super().setUp()
+        self.add({"docs/backlog/feature_list.json": backlog(feature("F-001"), feature("F-101", milestone="M1"))})
+        self.remote("main")
+
+    def remote(self, branch, commit="HEAD"):
+        git(self.root, "update-ref", f"refs/remotes/origin/{branch}", commit)
+
+    def base(self, *args):
+        code, out = self.run_check("base", *args)
+        self.assertEqual(code, 0, out)
+        return out.strip()
+
+    def test_work_belongs_to_the_open_milestone(self):
+        self.assertEqual(self.base("--new"), "origin/main", "nobody has begun M0")
+        self.remote("milestone/M0")
+        self.remote("milestone/M1")
+        self.assertEqual(self.base("--new"), "origin/milestone/M0")
+        self.add({"docs/backlog/feature_list.json": backlog(feature("F-001", passes=True), feature("F-101", milestone="M1"))})
+        self.remote("main")
+        self.assertEqual(self.base("--new"), "origin/milestone/M1", "M0 is on main, its branch counts no more")
+
+    def test_a_branch_is_compared_with_the_milestone_it_holds(self):
+        git(self.root, "switch", "-q", "-c", "milestone/M0")
+        self.add({"a.txt": "finished in M0"})
+        self.remote("milestone/M0")
+        self.assertEqual(self.base(), "origin/main", "the milestone itself goes into main")
+        git(self.root, "switch", "-q", "-c", "feat/F-002-x")
+        self.add({"b.txt": "x"})
+        self.assertEqual(self.base(), "origin/milestone/M0")
+        git(self.root, "switch", "-q", "main")
+        git(self.root, "switch", "-q", "-c", "kit/x")
+        self.add({"c.txt": "x"})
+        self.assertEqual(self.base(), "origin/main", "work from main doesn't answer for the milestone")
+
+    def test_a_feature_that_goes_past_its_milestone_is_sent_back(self):
+        self.remote("milestone/M0")
+        repo = check.Repo(str(self.root))
+        pull = {"url": "https://github.com/o/r/pull/9", "state": "OPEN", "headRefName": "feat/F-001-x", "baseRefName": "main"}
+        self.assertIn("gh pr edit https://github.com/o/r/pull/9 --base milestone/M0", check.misdirected(repo, pull))
+        for fine in ({"baseRefName": "milestone/M0"}, {"headRefName": "kit/x"}, {"headRefName": "fix/x"}, {"state": "MERGED"}):
+            self.assertIsNone(check.misdirected(repo, pull | fine))
 
 
 class Protected(Repo):
@@ -630,6 +698,7 @@ class Ci(unittest.TestCase):
         for words, why in {
             "push your last commit": self.problem(self.job(), headRefOid="0" * 40),
             "git merge origin/main": self.problem(self.job(), mergeable="CONFLICTING"),
+            "git merge origin/milestone/M0": self.problem(self.job(), mergeable="CONFLICTING", baseRefName="milestone/M0"),
             "gh run view 51 --log-failed": self.problem(self.job("backend", "FAILURE"), self.job(conclusion="FAILURE"), notes=["Process completed with exit code 2."]),
             "failed in backend": self.problem(self.job("backend", "CANCELLED"), self.job(conclusion=None, status="IN_PROGRESS")),
             "--watch": self.problem(self.job("kit"), self.job(conclusion=None, status="IN_PROGRESS")),

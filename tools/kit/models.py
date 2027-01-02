@@ -172,7 +172,7 @@ def start(settings: dict, words: str) -> int:
     risk = "normal"
     if words.split(" ")[0] == "feature":
         repo = check.Repo(str(ROOT))
-        text = repo.on(repo.main_ref(), check.FEATURES)
+        text = repo.on(check.start_point(repo), check.FEATURES)
         features = check.load_features(text) if text else []
         asked = re.search(r"F-\d{3}", words)
         found = [f for f in features if f["id"] == asked[0]] if asked else check.ready(features)

@@ -1,7 +1,7 @@
 // Tests of .claude/hooks, run as Claude Code runs them: JSON on stdin, exit code 2 blocks. Run: node --test tools/kit/tests/
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -137,6 +137,20 @@ test("finished work needs a green CI on the commit it hands over", () => {
   assert.match(stop(["pr"], message).stderr, /push your last commit/);
   pull("SUCCESS");
   assert.equal(stop(["pr"], message).status, 0);
+});
+
+test("the checker's own verdict is kept for the commit it looked at", () => {
+  on("feat/F-009-x");
+  const kept = () => JSON.parse(readFileSync(join(repo, ".git/kit-verdicts/feat__F-009-x.json"), "utf8"));
+  const says = (last_assistant_message, over = {}, env = {}) => hook("verdict.mjs", [], { agent_type: "acceptance-checker", last_assistant_message, ...over }, env);
+  assert.equal(says("| a | PASS |\n\n**Verdict: PASS**").status, 0);
+  assert.deepEqual([kept().verdict, kept().commit], ["PASS", git("rev-parse", "HEAD").trim()]);
+  says("It said Verdict: PASS before.\n\nVerdict: **FAIL**");
+  assert.equal(kept().verdict, "FAIL", "the last word counts");
+  says("Every criterion is PASS.");
+  assert.equal(kept().verdict, "NONE", "a table is no verdict");
+  assert.equal(says("Verdict: PASS", { cwd: tmpdir() }, { CLAUDE_PROJECT_DIR: repo }).status, 0);
+  assert.equal(kept().verdict, "PASS", "a checker that ended in a folder of its own is still heard");
 });
 
 test("saying that make verify passed is not enough", () => {

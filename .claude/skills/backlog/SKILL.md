@@ -15,7 +15,7 @@ hooks:
           args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.mjs", "pr"]
 ---
 
-You plan the work for sessions that run at night. Each takes one feature, has nobody to ask, and stops when its pull request is open. Only a person merges, and only merged work unlocks what depends on it. So one night can build no more than what is ready in the evening: the shape of this backlog decides how fast the product appears.
+You plan the work for sessions that run at night. Each takes one feature, has nobody to ask, and stops when its pull request is open. A script then merges it into the branch of its milestone, which unlocks what depends on it, and a person merges the finished milestone into `main`. Two sessions never work in one module at the same time. So the length of the chains and the spread over modules decide how fast the product appears, and the size of a milestone how much the owner has to try at once.
 
 !`python3 tools/kit/check.py stage --require backlog`
 

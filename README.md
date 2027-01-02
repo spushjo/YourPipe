@@ -6,7 +6,7 @@ A web platform that turns meter archives into the monthly heat journal a buildin
 
 ## How work moves
 
-Work moves through seven stages. Each is a command in Claude Code and ends in a pull request. **Merging is your approval**: the next stage checks that the earlier work is on `main` and refuses to start if it isn't.
+Work moves through seven stages. Each is a command in Claude Code and ends in a pull request. **Merging into `main` is your approval**: the next stage checks that the earlier work is on `main` and refuses to start if it isn't.
 
 | Type | What happens | Needs you | What you judge |
 | --- | --- | --- | --- |
@@ -15,20 +15,20 @@ Work moves through seven stages. Each is a command in Claude Code and ends in a 
 | `/spec` | Changes the specification where a decision, such as `/spec D-16`, a comment or a gap touches it. It is written; numbers are computed from your real files first. | no | the points the pull request names |
 | `/screens` | Changes or extends the product's own design: your comments, a new page, a part that is missing. | to say what looks wrong | whether it looks right |
 | `/backlog` | Cuts the specification into features that can be built in parallel, a topic or two in each session. | to type `/clear` and `/backlog` again until it says DONE | the order, and what was left out |
-| `/feature` | Builds one feature, test first, checked by agents that did not build it. | no | the pull request |
+| `/feature` | Builds one feature, test first, checked by agents that did not build it. The [night runner](#building-without-you) starts it for you, one after the other. | no | the milestone, by trying it |
 | `/retro` | Every week or two: turns what went wrong into at most five changes to the prompts, checks and models. | for a question or two | whether the changes make sense |
 
 An answer always goes through `/discover` first, whether it is yours or the customer's; `/spec` then carries it into the documents. `docs/discovery/decisions.md` says which document waits for which decision.
 
 ## Which model does what
 
-[`.claude/models.toml`](.claude/models.toml) decides it: model and effort for every stage, for features by risk, and for each reviewer, plus the limits of a night. To change something:
+[`.claude/models.toml`](.claude/models.toml) decides it: model and effort for every stage, for features by risk, and for each reviewer, plus the limits of a run. To change something:
 
 1. On a branch `kit/<topic>`, edit the file and run `make models`. It copies the choices to where Claude Code reads them and shows the result.
 2. Commit and merge. `make verify` fails while the copies differ from the file.
 3. After ten runs or more, compare with `make usage`: cost per finished feature, by model, and where the money went.
 
-To try a model for one night without changing anything: `python3 tools/kit/night_run.py --model sonnet`.
+To try a model for one run without changing anything: `python3 tools/kit/night_run.py --model sonnet`.
 
 Start longer stages with `make start RUN=spec`. That opens Claude Code with the right model and effort for the whole session. If you type `/spec` in a session that is already open, Claude Code uses the stage's choice for the first turn only, then goes back to `[default]`, or to what you picked with `/model` and `/effort` in that session.
 
@@ -39,24 +39,42 @@ Start longer stages with `make start RUN=spec`. That opens Claude Code with the 
 | `make verify` | the gate before every pull request; CI runs the same |
 | `make models`, `make usage` | apply the model settings; show what they cost |
 | `make start RUN=spec` | open a stage with its model |
-| `make night` | show what an unattended run would do now |
+| `make night` | show what the night runner would do now, and change nothing |
 | `make github-check` | show whether GitHub protects `main` and keeps the repository private |
 | `make help` | list the rest |
 
-## A night without you
+## Building without you
 
-Unattended building starts after `/backlog` is merged and `main` is [locked](docs/spec/development/git-and-ci.md#what-github-enforces).
+The night runner builds the features of a milestone one after the other and collects them on a branch of their own, `milestone/M0`. You try the finished milestone and merge it: about ten merges instead of 400. [How it decides what goes in](docs/spec/development/git-and-ci.md#the-path-of-a-change).
+
+**Once, before the first run:** `make github-check` has to find nothing. [What GitHub enforces](docs/spec/development/git-and-ci.md#what-github-enforces) says what to click.
+
+**Start it** in a terminal, in this folder, on a machine that stays awake. Close nothing and use the machine as usual; each session works in a copy of its own.
 
 ```sh
-make night                                        # what would run, and whether it is safe
-python3 tools/kit/night_run.py                    # a night as .claude/models.toml sets it: one feature to begin with
-python3 tools/kit/night_run.py --max 4 --parallel 2 --total 40 --until 07:00    # other limits for one night
+make night                                        # changes nothing: what would start, and whether it is safe
+python3 tools/kit/night_run.py                    # as .claude/models.toml sets it: one feature
+python3 tools/kit/night_run.py --max 20 --parallel 3 --total 150 --until 07:00    # a real night
 ```
 
-- In the morning, `runs/<date and time>/report.md` says what to review, what is stuck and why, and what it cost.
-- Begin with one feature, then three. The limits, 10 dollars for a feature and 30 for a night, are guesses until `make usage` has a few to compare. On a subscription they only bound the usage.
-- Every session gets its own copy of the code, no two work in the same module, and the night ends after two failures in a row. For the first nights, use a machine that holds nothing else of value.
-- Keep merging by hand until about twenty normal-risk pull requests in a row needed no repair. Then you have grounds to let GitHub merge those. High-risk ones stay with you: reported numbers, isolation between organisations, access, money and stored data.
+| Option | Means |
+| --- | --- |
+| `--max 20` | start at most 20 features. What a finished one makes ready follows in the same run |
+| `--parallel 3` | three sessions at once, never two in one module |
+| `--budget 10`, `--total 150` | most dollars for one session and for the run, by Claude Code's own estimate. On a subscription they only bound the usage |
+| `--until 07:00` | start nothing new after this time; what runs is finished |
+| `F-012 F-015` | only these |
+| `--deliver` | build nothing, and open the milestone's pull request with what is finished |
+
+**Stop it** with Ctrl+C. Nothing is lost that a session has pushed, and the same command goes on from there. It also stops by itself: when the milestone is finished, after three features in a row that didn't get in, or when your plan's limit is reached.
+
+**In the morning** read `runs/<date and time>/report.md`:
+
+- *Try it, and merge*: the milestone is finished. Its pull request lists what to try. Merge it with **"Create a merge commit"**, then start the runner again for the next one.
+- *Needs a decision or a look*: a feature was set aside. Write your answer into its pull request and run `python3 tools/kit/night_run.py F-012`. If the answer changes a rule, `/discover` and `/spec` come first.
+- Something in the milestone is wrong: `/feature fix: what is wrong`. Merge the pull request it opens; it goes into the milestone too.
+
+Begin with `--max 1`, then 3, and look at `make usage` before a large night: nobody knows yet what a feature costs. The first runs belong on a machine that holds nothing else of value.
 
 ## On another machine
 

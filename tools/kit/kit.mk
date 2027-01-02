@@ -1,6 +1,7 @@
 # The kit's targets. The root Makefile includes this file; product targets go in the root Makefile.
 PYTHON ?= python3
-BASE ?= $(shell git rev-parse --verify --quiet origin/main >/dev/null && echo origin/main || echo main)
+# What this branch is compared with: its milestone's branch, or main. CI says it, because a pull request names it.
+BASE ?= $(shell $(PYTHON) tools/kit/check.py base 2>/dev/null || echo main)
 # Where backend modules live, and the package each opens to the others. Set both in the root Makefile, after the include, if /architect decides otherwise; the environment is ignored, because Windows sets PUBLIC itself.
 MODULES = backend/internal/modules
 PUBLIC = contract
@@ -48,5 +49,5 @@ prompt-tests: ## The reviewers against seven cases with known answers (uses your
 	$(if $(filter 1 2,$(RUNS)),,$(error RUNS is 1 or 2))
 	"$(shell $(PYTHON) tools/kit/models.py claude)" plugin eval .claude --no-publish $(EVAL_SHELL) --case '$(CASE)' --runs $(RUNS) --ablation $(ARMS) --judge-model sonnet -j 6
 
-night: ## What an unattended run would do now; start one with python3 tools/kit/night_run.py
+night: ## What the night runner would do now; start it with python3 tools/kit/night_run.py
 	$(PYTHON) tools/kit/night_run.py --dry-run
