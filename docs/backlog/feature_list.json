@@ -938,6 +938,12 @@
           "when": "its stored password is looked at",
           "then": "it is Argon2id with at least 19 MiB, 2 passes and 1 thread",
           "source": "docs/spec/customers/signing-in.md#signing-in"
+        },
+        {
+          "given": "a session that has ended, and a browser that still has both cookies",
+          "when": "anything is asked for with them",
+          "then": "the answer says that one isn't signed in, and deletes `yp_in`",
+          "source": "docs/spec/pages/public-site.md#who-is-signed-in-already"
         }
       ],
       "covers": [],
@@ -18542,6 +18548,1466 @@
         "docs/spec/customers/leaving.md#must-never-happen",
         "docs/spec/customers/leaving.md#closing-an-organisation",
         "docs/spec/customers/leaving.md#removing-an-account"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-901",
+      "title": "Public pages are finished HTML, with head, foot, contacts, and one for no such page",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-035"
+      ],
+      "user_story": "As a visitor, I want to see at once who sells this and how to write to them, so that I can trust the page.",
+      "acceptance": [
+        {
+          "given": "the built files, and a browser with scripts switched off",
+          "when": "`/kontakty/` is opened",
+          "then": "headline, text, links, title and description are there, and the menu opens on a phone (SITE-08)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the same files",
+          "when": "`/kontakty/` and the foot of another page are read",
+          "then": "the first has the places for name, INN, ОГРНИП, address, telephone and email of the seller, the foot those for name, INN and ОГРНИП; none of them is a value from the repository (SITE-02)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "every page that is built",
+          "when": "its head and its end are looked at",
+          "then": "\"Попробовать бесплатно\" stands in both, leads to signing up, and no other button has its weight",
+          "source": "docs/spec/pages/public-site.md#whom-it-has-to-convince"
+        },
+        {
+          "given": "the cookie `yp_in`, and then none",
+          "when": "`/kontakty/` is opened",
+          "then": "the head says \"Открыть\", and then \"Войти\"",
+          "source": "docs/spec/pages/public-site.md#who-is-signed-in-already"
+        },
+        {
+          "given": "the page for 404",
+          "when": "it is opened",
+          "then": "it leads to the first page and to the articles",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "`make dev` runs",
+          "when": "a public page is asked for after its component was changed",
+          "then": "it is drawn with the change, and no file had to be built",
+          "source": "docs/spec/development/repository.md#make-targets"
+        },
+        {
+          "given": "head, foot and both pages at 1280 and 360 px, in both themes",
+          "when": "they are compared with their pictures, and used by keyboard and at 320 px",
+          "then": "each difference is named in the pull request, and everything can be reached and read (SITE-14, SITE-18)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#purpose",
+        "docs/spec/pages/public-site.md#whom-it-has-to-convince",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/pages/public-site.md#who-is-signed-in-already",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/development/repository.md#repository-layout",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision",
+        "docs/adr/0011-public-pages-as-finished-html.md#measured",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-902",
+      "title": "Whoever isn't signed in may ask for the prices, and for nothing else",
+      "milestone": "M9",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-805"
+      ],
+      "user_story": "As a visitor, I want the price that holds today, so that I don't count with an old one.",
+      "acceptance": [
+        {
+          "given": "the prices at the start, and nobody signed in",
+          "when": "`GET /accounts/site` is asked for",
+          "then": "it has the price of a building by the month and by the year, and names no person and no organisation",
+          "source": "docs/adr/0011-public-pages-as-finished-html.md#decision"
+        },
+        {
+          "given": "a platform administrator has changed the price of a year",
+          "when": "it is asked for again",
+          "then": "it has the new price, and the one for a month is as before",
+          "source": "docs/spec/pages/public-content.md#prices-on-a-page"
+        },
+        {
+          "given": "no price for a meter",
+          "when": "it is asked for",
+          "then": "meters are missing from the answer, and no 0 stands for them",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the answer",
+          "when": "its headers are read",
+          "then": "it may be kept for a while, as the only answer of the program that may (INST-22)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#prices-on-a-page",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/customers/subscription.md#what-is-counted",
+        "docs/spec/system/api.md",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-903",
+      "title": "A finished sign-up is counted by the day under the page where it began",
+      "milestone": "M9",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As an owner, I want to know which page brings people, so that I write more of what helps them.",
+      "acceptance": [
+        {
+          "given": "a sign-up that began on `/spravka/punkt-61/` and came from yandex.ru",
+          "when": "the password is chosen",
+          "then": "this day has one more under `/spravka/punkt-61/|yandex.ru` (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "the same, but the link of the letter is never used",
+          "when": "the day is over",
+          "then": "nothing was counted",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "the same sign-up, at each step",
+          "when": "every table is searched for the page and the word",
+          "then": "they stand beside a day and a number, and nowhere beside an address, a name or an id (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "an address that isn't one of ours, and a word with markup or of a thousand characters",
+          "when": "somebody signs up with it",
+          "then": "the account is there, and neither was counted or stored (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "two people who finish at the same moment, and one who sends the last step twice",
+          "when": "all are answered",
+          "then": "two more are counted, not one and not three",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#what-we-measure",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/operations/installation.md#what-is-logged"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-904",
+      "title": "The image serves the public pages with our names, also while the program is down",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-030",
+        "F-901"
+      ],
+      "user_story": "As an owner, I want one image for the test server and production, so that what I tried is what opens.",
+      "acceptance": [
+        {
+          "given": "the settings of two installations",
+          "when": "the same image is started with each",
+          "then": "every public page has the address, the name and the seller of its own; a name with `&`, a quotation mark and a backslash is shown as it is",
+          "source": "docs/adr/0011-public-pages-as-finished-html.md#decision"
+        },
+        {
+          "given": "a setting of the seller is missing",
+          "when": "the image is started",
+          "then": "it doesn't start and names the setting; without `SITE_NAME` it starts as \"YourPipe\"",
+          "source": "docs/spec/operations/installation.md#settings"
+        },
+        {
+          "given": "the program is stopped, and then answers only after a minute",
+          "when": "`/kontakty/` is opened",
+          "then": "it is there at once and can be read (SITE-19, INST-23)",
+          "source": "docs/spec/pages/public-site.md#must-never-happen"
+        },
+        {
+          "given": "an address that no page has, and `/kontakty` without the last `/`",
+          "when": "each is asked for",
+          "then": "the first answers 404 with our page and every header of the table, never the first page; the second leads on for good (SITE-11, INST-24)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the addresses of the product's pages in its router, in the table and in the `Caddyfile`",
+          "when": "one is added to the router alone",
+          "then": "a test fails and names it",
+          "source": "docs/adr/0011-public-pages-as-finished-html.md#consequences"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#must-never-happen",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision",
+        "docs/adr/0011-public-pages-as-finished-html.md#measured",
+        "docs/adr/0011-public-pages-as-finished-html.md#consequences"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-905",
+      "title": "Offer, policy and consent can be read, each version at its own address",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-701",
+        "F-731",
+        "F-901"
+      ],
+      "user_story": "As a payer, I want to read the offer I have accepted, so that I can hold somebody to it.",
+      "acceptance": [
+        {
+          "given": "the three texts, in one of them a paragraph with a list, a link and a number",
+          "when": "each page is opened with scripts switched off",
+          "then": "every word of the file stands there in its order, and nothing else among them (SITE-03)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "two versions of the offer",
+          "when": "`/oferta/` and the address with the day of the older one are opened",
+          "then": "the first has the newer one with its day and leads to the older; the second still has the older text, word for word (SITE-03)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "a text that is a draft",
+          "when": "it is opened",
+          "then": "\"Черновик\" stands at its top (SITE-03)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "the form for signing up",
+          "when": "consent and policy are opened from it",
+          "then": "each leads to its page, and its version is the one the program stores (START-09, START-11)",
+          "source": "docs/spec/customers/first-day.md#consent-and-offer"
+        },
+        {
+          "given": "a long text",
+          "when": "its contents are used by keyboard and on a phone",
+          "then": "the part one reads is marked, and on a phone the contents unfold without a script",
+          "source": "docs/design/components.md#on-the-public-pages-only"
+        },
+        {
+          "given": "the page at 1280 and 360 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-906",
+      "title": "The page of the prices answers how many, how long and how much",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901",
+        "F-902"
+      ],
+      "user_story": "As an owner of a managing company, I want the price for my buildings without asking, so that I can decide today.",
+      "acceptance": [
+        {
+          "given": "the prices at the start",
+          "when": "34 buildings and a month are chosen, and then 10 and a year",
+          "then": "the first sum is 5 100 ₽, the second `ten_for_a_year` of `charged` in `money.json`",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        },
+        {
+          "given": "two prices of which the year saves another share than today's",
+          "when": "the page is opened",
+          "then": "what the year saves follows from the two (CLAIM-08)",
+          "source": "docs/spec/pages/public-content.md#prices-on-a-page"
+        },
+        {
+          "given": "the answer with the prices takes five seconds",
+          "when": "the page is open meanwhile",
+          "then": "nothing else stands in their place, and nothing moves when they come (CLAIM-06)",
+          "source": "docs/spec/pages/public-content.md#prices-on-a-page"
+        },
+        {
+          "given": "the program is down, or answers without a price, or scripts are switched off",
+          "when": "the page is opened",
+          "then": "it says so and how to reach us; no old price, no 0 and no sum stands there (CLAIM-07)",
+          "source": "docs/spec/pages/public-content.md#prices-on-a-page"
+        },
+        {
+          "given": "the page",
+          "when": "it is read from head to foot",
+          "then": "trial, who can buy, paying, renewal, money back and no longer paying stand there as in the table of the claims, and nothing has to be unfolded; VAT and meters aren't mentioned",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "a window of 1100 by 530",
+          "when": "the number is changed by the field, by the slider and by keyboard",
+          "then": "number and sum are in sight together (SITE-16)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "the page at 1280 and 360 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#prices-on-a-page",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/pages/public-site.md#good-when",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/customers/paying.md#prices-and-sums",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-907",
+      "title": "Every page has its own title, its place in the sitemap and a picture for links",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901"
+      ],
+      "user_story": "As a visitor with a question, I want the result in the search to say what the page answers, so that I open the right one.",
+      "acceptance": [
+        {
+          "given": "two pages with the same title, or with the same description",
+          "when": "the pages are built",
+          "then": "the build fails and names both (SITE-09)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the built pages with the one for 404 and two versions of the offer",
+          "when": "the sitemap is read",
+          "then": "it has every page but the one for 404 and the earlier version (SITE-10)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "a page whose text has changed, and one whose text hasn't",
+          "when": "both are built on a later day",
+          "then": "only the first has another day of its last change (SITE-10)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the marks for search engines on a page",
+          "when": "each value in them is looked for in its text",
+          "then": "each stands there to be read (SITE-09)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "a headline that changed after its picture for links was made",
+          "when": "`make verify` runs, then `make site-pictures`, then `make verify`",
+          "then": "the first run fails and names the page, the second passes",
+          "source": "docs/adr/0011-public-pages-as-finished-html.md#decision"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision",
+        "docs/adr/0011-public-pages-as-finished-html.md#consequences"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-908",
+      "title": "Only production may be listed, and each page has one address",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-904",
+        "F-907"
+      ],
+      "user_story": "As an owner, I want the search to find our real pages and only those, so that nobody lands on made-up companies.",
+      "acceptance": [
+        {
+          "given": "the image with `SITE_INDEXED=no`, and with `yes`",
+          "when": "robots.txt and a public page are asked for",
+          "then": "the first time everything is forbidden; the second time the pages may be listed, and the sitemap is named (SITE-12)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "`SITE_INDEXED=yes`",
+          "when": "a page of the product is asked for",
+          "then": "its answer has `noindex`, and robots.txt doesn't forbid it (SITE-12)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the name of the site with `http`, with `www.`, and without the last `/`",
+          "when": "each is asked for",
+          "then": "each leads to the one address, which stands in the sitemap too (SITE-11)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "a page that was renamed",
+          "when": "its old address is asked for",
+          "then": "it leads to the new one for good (SITE-01)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "the test server",
+          "when": "any address is asked for",
+          "then": "the answer forbids search engines to list it (INST-33)",
+          "source": "docs/spec/operations/installation.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/operations/installation.md#must-never-happen",
+        "docs/spec/operations/installation.md#the-test-server",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-909",
+      "title": "CI opens every public page: without scripts, on a slow phone, and each of its links",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-904",
+        "F-907"
+      ],
+      "user_story": "As a visitor with a slow phone, I want the page within seconds, so that I don't go back to the search.",
+      "acceptance": [
+        {
+          "given": "every address of the sitemap, scripts switched off",
+          "when": "each is opened",
+          "then": "it has a headline, text and links; no link leads nowhere, and no page is missing from the sitemap (SITE-08)",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        },
+        {
+          "given": "a planted page that is empty without its script, one with a dead link, and one that no sitemap names",
+          "when": "`make e2e` runs with each",
+          "then": "it fails and names the page",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        },
+        {
+          "given": "a phone with 1.6 Mbit/s, 150 ms and a processor four times slower",
+          "when": "every page is opened, and its controls are pressed",
+          "then": "largest part, layout shift and time to an answer are within the table",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "a page whose script, or all before one scrolls, is heavier than the table allows",
+          "when": "`make build` runs",
+          "then": "it fails and names page, weight and limit",
+          "source": "docs/spec/system/targets.md#size"
+        },
+        {
+          "given": "every page in both themes at 1280, 1100 and 320 px",
+          "when": "contrast, overflow and access by screen reader are checked",
+          "then": "each word has the contrast asked for, also under the pointer, and none crosses an edge (SITE-15, SITE-18)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "the program is stopped, slow, or has no price",
+          "when": "every page is opened",
+          "then": "all is readable, and the browser reports no breach of the headers (SITE-19, INST-25)",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#good-when",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#must-never-happen",
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/spec/system/targets.md#size",
+        "docs/spec/system/targets.md#speed",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/development/git-and-ci.md#what-ci-runs"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-910",
+      "title": "The first page says what one gets, what stays with them, and what it costs",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-906"
+      ],
+      "user_story": "As an owner of a managing company, I want to know within a minute whether this fits, so that I don't lose an evening.",
+      "acceptance": [
+        {
+          "given": "a window of 1100 by 530",
+          "when": "`/` is opened",
+          "then": "it says what one gets from what, and \"Попробовать бесплатно\" is in sight; the price for 34 buildings is two clicks away",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        },
+        {
+          "given": "the page",
+          "when": "it is read from head to foot",
+          "then": "first come that the meter's file is enough, without a modem or a server, and that every number can be explained; that we don't fetch readings and don't hand the journal in stands there as plainly; saved time isn't claimed (CLAIM-02, CLAIM-03)",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the same page",
+          "when": "it is searched for customers, reviews, logos, numbers of users, \"№ 1\" and a promise to residents",
+          "then": "there is none (CLAIM-04)",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the part with the price",
+          "when": "it is used",
+          "then": "it asks how many buildings and how long, and has no choice of what is counted (SITE-07)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "scripts are switched off",
+          "when": "a question is opened, and the page read",
+          "then": "the answer unfolds, and everything but the price is there (SITE-08)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "the answer on whether the supplier takes the journal",
+          "when": "it is read",
+          "then": "it says which forms there are and that one asks the supplier about calculated days, never that they will take it",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the three cards, the questions and the rest at 1280, 768 and 360 px, in both themes",
+          "when": "they are compared with their pictures, and opened and closed",
+          "then": "each difference is named in the pull request; only what was pressed moves (SITE-17)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#purpose",
+        "docs/spec/pages/public-site.md#whom-it-has-to-convince",
+        "docs/spec/pages/public-site.md#the-first-page",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/pages/public-site.md#good-when",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-content.md#prices-on-a-page",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-911",
+      "title": "The address of the site leads whoever is signed in to their work",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-904",
+        "F-910"
+      ],
+      "user_story": "As a journal keeper, I want to type the name of the site and be at work, so that I don't pass the advertising each day.",
+      "acceptance": [
+        {
+          "given": "a signed-in keeper, and a stranger",
+          "when": "each opens `/`",
+          "then": "the keeper comes to `/start`, the stranger sees the first page",
+          "source": "docs/spec/pages/public-site.md#who-is-signed-in-already"
+        },
+        {
+          "given": "the signed-in keeper",
+          "when": "they open `/?site`",
+          "then": "they see the first page",
+          "source": "docs/spec/pages/public-site.md#who-is-signed-in-already"
+        },
+        {
+          "given": "somebody who signs in and out again in the same browser",
+          "when": "`/` is opened before, between and after",
+          "then": "each time it is the right page, because no browser has kept the answer (INST-22)",
+          "source": "docs/spec/operations/installation.md#what-the-proxy-answers"
+        },
+        {
+          "given": "a session that ended by itself, and a browser that still has `yp_in`",
+          "when": "`/` is opened, and then once more",
+          "then": "the first time the product asks to sign in, the second time the first page is there",
+          "source": "docs/spec/pages/public-site.md#who-is-signed-in-already"
+        },
+        {
+          "given": "a made-up `yp_in` without a session",
+          "when": "`/` is opened",
+          "then": "nothing of anybody is shown: the product asks to sign in (SIGN-03)",
+          "source": "docs/spec/customers/signing-in.md#sessions"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#who-is-signed-in-already",
+        "docs/spec/operations/installation.md#what-the-proxy-answers",
+        "docs/spec/customers/signing-in.md#sessions",
+        "docs/spec/pages/working-pages.md#addresses",
+        "docs/adr/0011-public-pages-as-finished-html.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-912",
+      "title": "The window on the first page reads six archives and lets one correct a day",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-910"
+      ],
+      "user_story": "As a journal keeper, I want to try it on the page itself, so that I see whether it thinks the way I do.",
+      "acceptance": [
+        {
+          "given": "motion is switched on",
+          "when": "the page is opened",
+          "then": "the six archives are read by themselves, once, and nothing else on the page moves without a press (SITE-17)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "the six buildings of `window` in `site.json`",
+          "when": "their archives are read",
+          "then": "heat and number of estimated days of each are those of the file, and no figure of the scene is typed in the code (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the day of `to_check`",
+          "when": "it is corrected without a reason, and then with one",
+          "then": "without one it can't be saved, as in the product; with one the heat of the building is `period_heat_after`, and the day is marked as typed (SITE-04)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "the window",
+          "when": "a file of one's own is dropped on it",
+          "then": "it is neither opened nor sent, and a sentence says where to upload it; \"Дома и числа выдуманы\" stands beside (SITE-05)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "a window of 1100 by 530",
+          "when": "the day is opened and corrected by mouse, and by keyboard alone",
+          "then": "the button, the row it changes and the panel are in sight together (SITE-16)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "scripts are switched off, and less motion is wished for",
+          "when": "the page is opened with each",
+          "then": "both times the month stands there as it is after the archives were read",
+          "source": "docs/design/motion.md#the-public-pages"
+        },
+        {
+          "given": "the three states of the window in both themes, and on a phone",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#the-first-page",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/journal/many-buildings.md#the-page-of-the-month",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#motion",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-913",
+      "title": "In the window one closes the months and reads the finished journal",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-912"
+      ],
+      "user_story": "As a journal keeper, I want to see the paper before I sign up, so that I know what my supplier gets.",
+      "acceptance": [
+        {
+          "given": "the window with one day that has to be checked",
+          "when": "the button for closing is pressed before and after the day was corrected",
+          "then": "first it closes the five that can be closed and the sixth still waits; then all six are ready (SITE-04)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "all six are closed",
+          "when": "the journal is opened",
+          "then": "its days, totals, means and both readings are those of `november` in `site.json`, and the two estimated days and the typed one are marked as on the paper (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the journal",
+          "when": "it is opened and closed by keyboard, and read at 360 px",
+          "then": "Esc closes it, the focus is back on what opened it, and every cell can be reached",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        },
+        {
+          "given": "the scene",
+          "when": "it is gone through to the end",
+          "then": "nothing in it is sent anywhere, and nothing it did is there after the page is opened anew",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "the window with all closed, and the journal",
+          "when": "they are compared with their pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#the-first-page",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/many-buildings.md#the-page-of-the-month",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-914",
+      "title": "Four steps show how a month goes, to the line in December",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-910"
+      ],
+      "user_story": "As a journal keeper, I want to see what happens with the last days, so that I can explain it to my supplier.",
+      "acceptance": [
+        {
+          "given": "step 1",
+          "when": "it is opened",
+          "then": "the files have the days that `window` in `site.json` leaves them, and one of a meter that isn't there says so",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "step 2 with the three lines of `bad_lines`",
+          "when": "it is opened, one day typed and the corrected file uploaded",
+          "then": "each line stands as it is in the file with the cell that is wrong; afterwards all three days are read (SITE-04)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "step 3",
+          "when": "the journal is marked as sent",
+          "then": "it says so, and the journal can be opened",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "step 4",
+          "when": "the real readings come",
+          "then": "November keeps its sum, the two points move, and December gets `line_in_december`; there is no \"Закрыть заново\" and no corrected journal (SITE-06)",
+          "source": "docs/spec/pages/public-site.md#the-first-page"
+        },
+        {
+          "given": "the steps",
+          "when": "each is opened by mouse and by keyboard",
+          "then": "only the room between the titles moves, the cards keep their size, and no digit runs (SITE-17)",
+          "source": "docs/design/motion.md#the-public-pages"
+        },
+        {
+          "given": "scripts are switched off",
+          "when": "the page is read",
+          "then": "the four steps with their sentences are there (SITE-08)",
+          "source": "docs/spec/pages/public-site.md#being-found"
+        },
+        {
+          "given": "each step in both themes, and on a phone",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#the-first-page",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#motion",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-915",
+      "title": "The browser remembers for this visit where it began, and says so at the sign-up",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-731",
+        "F-901",
+        "F-903"
+      ],
+      "user_story": "As an owner, I want the page that won somebody to be known without following them, so that no bar about cookies is needed.",
+      "acceptance": [
+        {
+          "given": "a visitor who comes from yandex.ru to `/spravka/punkt-61/`, reads the prices and signs up",
+          "when": "the password is chosen",
+          "then": "what is sent names the article and `yandex.ru`, not the prices (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "an address with `utm_source`, and a page they came from",
+          "when": "somebody signs up",
+          "then": "the word goes along and not the host (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "the same browser",
+          "when": "it is closed and opened again at the prices",
+          "then": "the visit begins there, and nothing of the earlier one is left (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        },
+        {
+          "given": "every public page",
+          "when": "everything it asks for is listed",
+          "then": "nothing goes to another host (SITE-13)",
+          "source": "docs/spec/pages/public-site.md#what-we-measure"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-site.md#what-we-measure",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/system/frontend.md#where-state-lives"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-916",
+      "title": "The guide explains the journal's form, column by column",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901"
+      ],
+      "user_story": "As a visitor with a question about the journal, I want each column explained, so that I can fill it in or check it.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the whole form on the page",
+          "when": "a column is chosen by mouse, by keyboard and on a phone",
+          "then": "its name, its unit and what it holds stand there, and the column is marked",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`november` in `site.json`",
+          "when": "the page is read",
+          "then": "every day, total, mean and reading of the form is the one in the file, and opening plus days is closing (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the table of the columns",
+          "when": "it is compared with the profile of the Эльф-03",
+          "then": "each column has the name the archive gives it, or says that it is computed or isn't in the archive",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the part on what to check",
+          "when": "it is read",
+          "then": "it has copied days, empty rows in means, lost hours shown as 0, cubic metres as tonnes and rounded readings, each with a wrong cell and the right value",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page at 1280 and 360 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages",
+        "docs/design/motion.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-917",
+      "title": "The article on last days without readings, and the page that lists all answers",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901"
+      ],
+      "user_story": "As a journal keeper, I want to know what to do with the two missing days, so that my journal doesn't come back.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the article",
+          "when": "its first paragraph is read",
+          "then": "it says to fetch the archive again first, and then the two other ways",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`november` and `line_in_december` in `site.json`",
+          "when": "the page is read",
+          "then": "the two days, their three sources, the sum, what the meter later says and the line in December are those of the file (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the article",
+          "when": "it is searched for what is law, what is our rule and what one asks the supplier",
+          "then": "the three are kept apart; it says that no law provides for estimating",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page",
+          "when": "it is read to the end",
+          "then": "it says that it is an explanation and no legal advice, and has the day of its last change",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`/spravka/`",
+          "when": "it is opened",
+          "then": "it has the guide and every article that is there, and none that isn't",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "the page at 1280 and 360 px, in both themes",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-918",
+      "title": "The article on point 61 and lost hours",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-917"
+      ],
+      "user_story": "As a visitor with a question about the journal, I want point 61 explained in figures, so that I know whether heat is added.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`point_61` in `site.json`",
+          "when": "the page is read",
+          "then": "hours lost, heat measured and heat by the formula are those of the file, once with the heat off and once with a failed meter (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the article",
+          "when": "it is read",
+          "then": "above 360 hours the supplier calculates, a failure is reported within a day, courts disagree on what a managing company owes, and the limit of one hour is called ours",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "each point of the law it quotes",
+          "when": "its link is followed",
+          "then": "it leads to the law or to what our research took the words from",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page",
+          "when": "it is read to the end",
+          "then": "it says that it is an explanation and no legal advice, and has the day of its last change",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/research/metering-rules.md#lost-hours",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-919",
+      "title": "The article on cubic metres and tonnes",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-917"
+      ],
+      "user_story": "As a journal keeper, I want to turn the meter's volume into mass, so that the tonnes in my journal are tonnes.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "21 November in `site.json`, and `density.json`",
+          "when": "the page is read",
+          "then": "volume, temperature and mass are those of the files, and so is every density in the table (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the article",
+          "when": "it is read",
+          "then": "it says how one goes on after an old journal with cubic metres in its tonnes",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page",
+          "when": "it is read to the end",
+          "then": "it says that it is an explanation and no legal advice, and has the day of its last change",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/numbers.md#mass",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-920",
+      "title": "The article on the mean temperature and its empty rows",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-917"
+      ],
+      "user_story": "As a journal keeper, I want a formula for my sheet, so that empty rows no longer pull the mean down.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`mean_supply_temperature` in `site.json`",
+          "when": "the page is read",
+          "then": "the right mean and the one with empty rows as 0 are those of the file (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the formula with `СРЗНАЧЕСЛИ` from the article",
+          "when": "it is used in a sheet with the 31 days of the example, two of them empty",
+          "then": "it gives the right mean",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the article",
+          "when": "it is read",
+          "then": "it says that ours is the plain mean of the days on which water flowed, for a closed system, that point 20 weights by mass, and that one asks the supplier which one they want",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page",
+          "when": "it is read to the end",
+          "then": "it says that it is an explanation and no legal advice, and has the day of its last change",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-921",
+      "title": "The article on replacing a meter in the middle of a month",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-917"
+      ],
+      "user_story": "As a journal keeper, I want to know what to note when the meter is replaced, so that no heat is lost or counted twice.",
+      "acceptance": [
+        {
+          "given": "the words for this page in the research",
+          "when": "the page is built",
+          "then": "its headline is made of them; if they aren't there, the page isn't begun, and the session says that the owner has to look them up",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`replacement` in `site.json`",
+          "when": "the page is read",
+          "then": "last day and closing of the old meter, the day between, and opening and first day of the new one are those of the file (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#where-the-figures-come-from"
+        },
+        {
+          "given": "the article",
+          "when": "it is read",
+          "then": "it says to note the old meter's last whole day and the new one's readings on the day its act is signed, and that the supplier calculates the days between",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the page",
+          "when": "it is read to the end",
+          "then": "it says that it is an explanation and no legal advice, and has the day of its last change",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/research/public-pages.md#being-found",
+        "docs/design/screens/public-site/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-922",
+      "title": "The page of what it does, along a month, and what it doesn't",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901"
+      ],
+      "user_story": "As a journal keeper, I want to see all that it does in the order of my month, so that I find what I would miss.",
+      "acceptance": [
+        {
+          "given": "the page",
+          "when": "it is read",
+          "then": "it goes along a month from the file to the sent journal, and says as plainly that we don't fetch readings and don't hand the journal in (CLAIM-03)",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "each sentence about the product",
+          "when": "the feature that keeps it is looked for",
+          "then": "there is one, and it is released (CLAIM-01)",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the sentences on missing days, later readings, the reminder and the data",
+          "when": "they are compared with the table of the claims",
+          "then": "each says what the table says; the reminder has no \"за два дня\"",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "the page at 1280, 360 and 320 px, in both themes",
+          "when": "it is looked at beside the other public pages",
+          "then": "it is made of the same parts, without illustration and without a dense table (SITE-14)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-content.md#purpose",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-923",
+      "title": "The pages of the meters that can be read",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-901"
+      ],
+      "user_story": "As a journal keeper, I want to know whether my meter's file can be read, so that I don't sign up for nothing.",
+      "acceptance": [
+        {
+          "given": "the device profiles that come with the program",
+          "when": "they are compared with the pages below `/pribory/`",
+          "then": "each has its page, and no other model has one or is called readable (CLAIM-01)",
+          "source": "docs/spec/pages/public-site.md#addresses"
+        },
+        {
+          "given": "the profile of the Эльф-03",
+          "when": "its page is read",
+          "then": "it has every column that is read and those that aren't, says that dates may stand month first, and that the meaning of the status codes is ours",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "the same page",
+          "when": "it is searched for how the archive is taken out of the device",
+          "then": "it doesn't say, as long as nobody who does it has told us",
+          "source": "docs/spec/pages/public-content.md#what-the-articles-say"
+        },
+        {
+          "given": "`/pribory/`",
+          "when": "somebody with another model reads it",
+          "then": "it says to upload a file, that it waits and that we set it up, and promises no time; that files are CSV, XLS or XLSX with a row for each day, not hourly ones",
+          "source": "docs/spec/pages/public-content.md#claims"
+        },
+        {
+          "given": "both pages at 1280, 360 and 320 px, in both themes",
+          "when": "they are looked at beside the other public pages",
+          "then": "they are made of the same parts (SITE-14, SITE-18)",
+          "source": "docs/spec/pages/public-site.md#look-and-weight"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-content.md#what-the-articles-say",
+        "docs/spec/pages/public-site.md#addresses",
+        "docs/spec/pages/public-site.md#look-and-weight",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/design/screens/public-site/README.md",
+        "docs/design/components.md#on-the-public-pages-only",
+        "docs/design/sizes.md#the-public-pages"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-924",
+      "title": "A test finds every claim on its pages, and no figure that nobody computed",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-905",
+        "F-909",
+        "F-913",
+        "F-914",
+        "F-916",
+        "F-918",
+        "F-919",
+        "F-920",
+        "F-921",
+        "F-922",
+        "F-923"
+      ],
+      "user_story": "As an owner, I want a changed rule to fail the page that repeats it, so that nobody can write \"you promised\".",
+      "acceptance": [
+        {
+          "given": "every row of the table of the claims",
+          "when": "the built pages are searched for it",
+          "then": "it is found on the pages that speak of it, and \"30 дней\" on none",
+          "source": "docs/spec/pages/public-content.md#good-when"
+        },
+        {
+          "given": "a planted page with 69.41 Gcal, and one with a typed price",
+          "when": "`make e2e` runs with each",
+          "then": "it fails and names page and figure (CLAIM-05)",
+          "source": "docs/spec/pages/public-content.md#good-when"
+        },
+        {
+          "given": "every number with a unit on every page",
+          "when": "it is looked for",
+          "then": "it equals `site.json`, `density.json` or a rule named in the table",
+          "source": "docs/spec/pages/public-content.md#good-when"
+        },
+        {
+          "given": "address, organisation, serial number, people and supplier of the sample",
+          "when": "every page and every file of the image is searched for them",
+          "then": "there is none (CLAIM-09)",
+          "source": "docs/spec/pages/public-content.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/public-content.md#good-when",
+        "docs/spec/pages/public-content.md#claims",
+        "docs/spec/pages/public-content.md#must-never-happen",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/development/testing.md#kinds-of-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-925",
+      "title": "A browser goes from an article to the prices, the offer and a finished sign-up",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-905",
+        "F-906",
+        "F-909",
+        "F-915",
+        "F-918"
+      ],
+      "user_story": "As a visitor with a question about the journal, I want the way from the answer to the trial to hold, so that I can begin at once.",
+      "acceptance": [
+        {
+          "given": "prices that a platform administrator has set a minute ago",
+          "when": "a visitor without an account goes from the article on point 61 to the prices",
+          "then": "they see those prices",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same visitor",
+          "when": "they read the offer, sign up with the consent and choose a password",
+          "then": "they stand on the first steps, and the day has one more under that article",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same way by keyboard alone, and at 360 px",
+          "when": "it is gone through",
+          "then": "it can be, and no step ends without saying what comes next",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        },
+        {
+          "given": "the program is stopped after the article was opened",
+          "when": "the visitor goes on to the prices and the offer",
+          "then": "both can be read, and the place of the price says how to reach us (CLAIM-07)",
+          "source": "docs/spec/pages/public-site.md#good-when"
+        },
+        {
+          "given": "each page on the way",
+          "when": "what the browser reports is read",
+          "then": "no breach of the headers and no request to another host (INST-25)",
+          "source": "docs/spec/operations/installation.md#headers-of-every-answer"
+        }
+      ],
+      "covers": [
+        "the public pages"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/pages/public-site.md#good-when",
+        "docs/spec/pages/public-site.md#what-we-measure",
+        "docs/spec/pages/public-content.md#prices-on-a-page",
+        "docs/spec/customers/first-day.md#signing-up",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
     }
