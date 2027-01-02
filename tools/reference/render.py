@@ -216,12 +216,31 @@ def shares(c: dict) -> str:
 def hand(c: dict) -> str:
     h = c["read_by_hand"]
     span = lambda p: f"{date(p['first_day'])[:5]} to {date(p['last_day'])}"  # noqa: E731
-    row = lambda label, p: [label, span(p), n(p["opening"]["heat"]), n(p["closing"]["heat"]), f"**{n(p['period_heat'])}**"]  # noqa: E731
+    row = lambda label, p: [label, span(p), n(p["totals"]["heat_mwh"]), n(p["opening"]["heat"]), n(p["closing"]["heat"]), f"**{n(p['period_heat'])}**"]  # noqa: E731
     days = Counter(n(d["heat"]) for d in h["whole"]["days"])
-    lost = h["lost_20_hours_failed"]
-    return (table(["Heat, Gcal", "Period", "Opens at", "Closes at", "Heat of the period"], [
-        row("two readings", h["whole"]), row("split, nobody read on 5 October", h["first_part"]), row("", h["second_part"]), row("split, 1 221.38 read on 5 October", h["first_part_read"]), row("", h["second_part_read"])])
-        + f"\n\nIn the first row {' and '.join(f'{k} days have {v}' for v, k in sorted(days.items()))}. If the display had counted only {n(lost['totals']['hours_worked'], 0)} hours and the keeper said that the meter had failed, point 61 would add {n(lost['correction'])} Gcal.")
+    opens, closes, read = h["whole"]["opening"]["heat_mwh"], h["whole"]["closing"]["heat_mwh"], h["first_part_read"]["closing"]["heat_mwh"]
+    return (table(["Heat", "Period", "MWh counted", "Opens at, Gcal", "Closes at, Gcal", "Gcal of the period"], [
+        row(f"the display shows {n(opens)}, then {n(closes)} MWh", h["whole"]), row("split, nobody read on 5 October", h["first_part"]), row("", h["second_part"]), row(f"split, {n(read)} read on 5 October", h["first_part_read"]), row("", h["second_part_read"])])
+        + f"\n\nIn the first row {' and '.join(f'{k} days have {v}' for v, k in sorted(days.items()))}.")
+
+
+def hand_hours(c: dict) -> str:
+    """Hours that don't fit, and what the keeper's word that the meter failed adds (D-61)."""
+    h = c["read_by_hand"]
+    row = lambda label, p: [label, f"{n(p['totals']['hours_worked'], 0)} of {24 * len(p['days'])}", n(p["totals"]["hours_lost"], 0), n(p["correction"]), f"**{n(p['period_heat'])}**"]  # noqa: E731
+    return table(["", "Hours counted", "Lost hours", "Point 61 adds, Gcal", "Gcal of the period"], [
+        row("October 2025, the keeper says nothing", h["too_many_hours"]), row("January 2026, the keeper says nothing", h["too_few_hours"]),
+        row("January 2026, it failed on 24 December", h["failed_one_day"]), row("January 2026, it failed from 24 to 26 December", h["failed_three_days"])])
+
+
+def second_form(c: dict) -> str:
+    """The rows by which the journals of two months fit together."""
+    def rows(label: str, name: str) -> list[list[str]]:
+        f = c[name]
+        end = max(int(k[1:]) for k in f if k[0] == "A" and k[1:].isdigit() and int(k[1:]) < 46)
+        cells = lambda r: [n(f[f"{k}{r}"]) if f[f"{k}{r}"] else "empty" for k in "BCEI"]  # noqa: E731
+        return [[f"{label}, row 10: {date(f['A10'])}", *cells(10)], [f"last day, row {end}: {date(f[f'A{end}'])}", *cells(end)], ["`Итого`, row 46", *cells(46)]]
+    return table(["", "MWh", "Gcal", "V1, m³", "Hours"], rows("the sample's November in this form", "second_form_november") + rows("read by hand, 6 to 23 October", "second_form_read_by_hand"))
 
 
 def open_system(c: dict) -> str:
@@ -353,5 +372,5 @@ def site(c: dict) -> str:
 
 
 BLOCKS = {"density": density, "mass-example": mass_example, "periods-table": periods_table, "comparison": comparison, "start": start, "october": october, "settled": settled, "three-ways": three_ways, "per-day": per_day, "journey": journey, "what-changed": what_changed, "june": june,
-          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "returned": returned, "trials": trials, "works-until": works_until, "terms": terms, "invoices": invoices, "lost-hours": codes, "shares": shares, "hand": hand, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
+          "hard-october": hard_october, "late-lost-hours": late_lost_hours, "heat-jumps": heat_jumps, "heat-check": heat_check, "elf-import": elf_import, "water": water, "money": money, "returned": returned, "trials": trials, "works-until": works_until, "terms": terms, "invoices": invoices, "lost-hours": codes, "shares": shares, "hand": hand, "hand-hours": hand_hours, "second-form": second_form, "open-system": open_system, "second-model": second_model, "screen": screen, "groups": groups, "after-upload": after_upload, "due-mails": due_mails,
           "first-periods": first_periods, "typed-totals": typed_totals, "old-journal": old_journal, "verification": verification, "site": site}

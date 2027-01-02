@@ -174,6 +174,15 @@ Proposals from the research on [metering rules](../research/metering-rules.md), 
 | Репетиция восстановления | The monthly restoring on the spare server, from the kit alone | rehearsal |
 | Утренняя сводка | The one silent message each morning with everything that needn't wake anybody | list of the morning |
 
+## From the second supplier's form
+
+| Russian | Meaning | Name |
+| --- | --- | --- |
+| Посуточная с нарастанием | The running total at the end of a day, as the form prints it for every day | running total |
+| Тепловая энергия, MWh | Heat in the unit of the display; ÷ 1.163 gives Gcal (D-60) | heat in MWh |
+| м.куб/ч, under the heading `Объем теплоносителя` | How much water flows in an hour. The form calls it volume and calls the volume `Расход`; go by the unit | flow rate |
+| Абонент | Who buys the heat; on this form the managing company | organisation |
+
 ## Status codes seen
 
 | Code | Meaning, to confirm |

@@ -43,7 +43,7 @@ Only the last row is real. The others are made from October's days, and the supp
 
 D-18, a default until a supplier answers Q-05.
 
-- `HARD-01` **Each day that lost more than 1 hour must have a cause**, for one day or several at once. Until a keeper has named it, the period stays open. A smaller loss is printed and adds nothing.
+- `HARD-01` **Each day that lost more than 1 hour must have a cause**, for one day or several at once. Until a keeper has named it, the period stays open. A smaller loss is printed and adds nothing. A meter read by hand is [never asked about](../meters/kinds-of-metering.md#hours-that-dont-fit) (D-61).
 - `HARD-02` There are two. **`heat_off`**: no heat came, for repair, in summer, or before the building was connected. Nothing is added. **`meter_failed`**: heat may have flowed and the meter didn't measure, because it was broken, without power or taken away. The formula applies to all hours these days lost.
 - `HARD-03` **No cause may be proposed.** The status codes stand beside the days and decide nothing: 24 of the sample's 34 days with lost hours carry a code [that courts have argued about](../../research/metering-rules.md#lost-hours). Before saving, the keeper must see what each cause makes of the period's heat.
 - `HARD-04` **The platform should ask for the signed act**, for either cause, as a file or a photo, and keeps it with the period. It may be added after sending too. A missing one is said and stops nothing.

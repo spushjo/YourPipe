@@ -196,29 +196,91 @@ The methodology is order 99/пр of the Ministry of Construction, 17 March 2014,
 
 ## Two more buildings
 
-Two journals of the same keeper, given to us on 30 December 2026. They hold a name, a telephone and a contract number, so they are not in `sources/` yet ([what is missing](questions.md#files-that-would-settle-more-than-any-answer)). `journal_check.py` doesn't know their columns: of its messages on the first file only those about dates, copied days and rounded carries are right, on the second none. The figures here were computed on that day.
+Two journals of the same keeper, given to us on 30 December 2026. Name, telephone and contract number were removed before they came into the repository. `journal_check.py` knows the sample's columns only: on the first file its messages about dates, copied days and rounded carries are right and the others are not, the second it skips. The figures here were computed on 30 December 2026 and again from the cleaned files on 2 January 2027.
 
-**The first: a ТВ-7** (`New Microsoft Excel Worksheet.xlsx`, SHA-256 `d55ec6bd…`), 15 sheets, 30 September 2025 to 23 October 2026. The sample's form, with other columns in the pasted archive: date, hours worked, hours without counting, V1, V2, M1, M2, t1, t2, their difference, heat. No status codes.
+**The first: a ТВ-7** (`sources/journal_tv7_example.xlsx`), 15 sheets, 30 September 2025 to 23 October 2026. The sample's form, with other columns in the pasted archive (V to AF): date, hours worked, hours without counting, V1, V2, M1, M2, t1, t2, their difference, heat. No status codes. It is a copy pasted into a journal, not an untouched export.
 
-**The second: a meter read by hand** (`New Microsoft Excel Worksheet (2).xlsx`, SHA-256 `550d2cc1…`), 13 sheets, 23 September 2025 to 23 October 2026. Another supplier's form: running totals for each day in MWh and Gcal (× 0.86), m³, temperatures, hours. No return volume, no masses.
+**The second: a meter read by hand** (`sources/journal_by_hand_example.xlsx`), 13 sheets, 23 September 2025 to 23 October 2026. [Another supplier's form](#the-second-suppliers-form-cell-by-cell): running totals for each day in MWh and Gcal, m³, temperatures, hours. No return volume, no masses.
 
 | No. | Finding | Where | Size |
 | --- | --- | --- | --- |
 | E-11 | A journal holds nine days of the next period, 27 September to 5 October 2026, in place of 24 August to 1 September. The same rows stand in the next journal. | first file, `09.26` rows 15 to 23, and `10.26` rows 15 to 23 | 13.25 Gcal reported twice; 24 August to 1 September and 24 to 26 September are nowhere |
-| E-12 | The next sheet opens with other totals than the one before closed with. | first file, `10.26` row 9 against `09.26` row 10 | +0.26 Gcal, +364.6 t, +10 h |
+| E-12 | The next sheet opens with other totals than the one before closed with. | first file, `10.26` row 9 against `09.26` row 10 | +0.26 Gcal, +364.6 and +445.1 t, +10 h, and the volumes 3 714.4 and 3 793.8 m³ lower |
 | E-13 | The number of the device changes, and the totals go on. | first file, B3: 14015691 in `10.25 2` and `11.25`, 20-120438 from `12.25` on | replaced, or a slip: not known |
 | E-14 | Copied last days, unmarked, as in E-01. | first file, 5 of 15 sheets | 6 days |
 | E-15 | Days without flow count 24 hours worked. | first file, 17 to 29 June 2026, `06.26` and `07.26` | 13 days at 22 to 27 °C; `07.26` has 61.00 °C mean supply temperature with them, 70.94 °C without |
-| E-16 | The days are not measured. The heat rises in equal steps from the first reading to the last. | second file, all 13 sheets; `06.26` has three different steps and days with none | October 2026: 71.15 Gcal in 30 steps of 2.372 |
+| E-16 | The days are not measured. The heat rises in equal steps from the first reading to the last. | second file, all 13 sheets; `06.26` has three different steps and days with none | October 2026: 82.73 MWh in 30 steps of 2.758 |
 | E-17 | The supply temperatures repeat from month to month, in the same order. | second file, column F | 30 of 31 values of `10.26` are those of `09.26` |
 | E-18 | Where the tariff changes, the heat is split by counting days. | second file, `10.26` C46 = C40 − C22 | 42.69 of 71.15 Gcal, 60 %, for 6 to 23 October. In the sample's building the same days took 76 % |
+| E-19 | The hours worked rise by more than the period has: the meter was read on [other days than the sheet says](#when-the-meter-read-by-hand-was-read). | second file, column I of `10.25`, `11.25`, `03.26`, `05.26`, `06.26` | 456, 4, 94, 4 and 21 h too many |
+| E-20 | The first journal spreads the heat of about 49 days over 30. | second file, `10.25`: 1 176 h since the opening reading | 134.83 Gcal; 107.86 of them, 24 of 30 steps, are reported for 30 September to 23 October. Spread over 49 days it would be 66.04 |
+| E-21 | The temperatures don't fit the heat. From May 2026 on the difference is typed as 7 °C on every day, also beside 69 and 49 °C. | second file, column H; `10.26` row 40 | October 2026: heat and volume give a mean difference of 11.8 °C |
+| E-22 | The title names another month. | second file, `10.26` G3 | September for October |
 
 What they show about our rules:
 
 - The ТВ-7 measures mass itself. On 166 of the 373 rows with flow M1 and M2 are equal to the last digit: the meter evens them out. The heat agrees with M1 × (t1 − t2) within 2.3 % on every row, so this system is closed.
 - The volumes of its two pipes differ by more than 2 % on 321 of these rows and by more than 4 % on 182, the masses by more than 4 % on 50. A question above 4 %, computed from the volumes, as [the research](../research/readings-quality.md#our-checks-tried-on-real-days) proposes, would be asked every second day. The specification has to find another limit.
-- Both split October at the 5th and the 6th, like the sample, and the first splits May at the 4th and the 5th.
+- Both split October at the 5th and the 6th, like the sample, and both split May at the 4th and the 5th.
 - The first file's last sheet, `10.26 2`, has readings up to its last day, 23 October. An export at the right time is possible there.
+- In the second file heat and volume stand still from 24 May to 2 June 2026. In the sample's building the meter reported nothing from 26 May to 1 June. Two buildings at once speak for a heat supply that was off. The second meter counted its hours all the same: 741 in June's 720.
+
+### When the meter read by hand was read
+
+Only the last row of a sheet holds a reading. The rows between add 24 hours a day by formula, so the last one jumps: by 480 h in `10.25`, 118 in `03.26`, 1 in `10.26`.
+
+The counter itself is right. From 23 October 2025 to 23 October 2026 it rose by 8 763 h, and the year has 8 760. The differences of the single months cancel out, and each running sum lies within 4 hours of whole days. So somebody read the meter at about the same time of day, on the day of the sheet or up to two days beside it:
+
+| Sheet | Last day on the sheet | Hours counted | Hours of the period | Difference | Running sum | Read, by the hours |
+| --- | --- | --- | --- | --- | --- | --- |
+| `10.25` | 23.10.2025 | 1 176 | 720 | +456 | starts here | the opening reading about 4 September, not the 23rd |
+| `11.25` | 23.11.2025 | 748 | 744 | +4 | +4 | that day |
+| `12.25` | 23.12.2025 | 718 | 720 | −2 | +2 | that day |
+| `01.26` | 23.01.2026 | 695 | 744 | −49 | −47 | 21 January |
+| `02.26` | 23.02.2026 | 744 | 744 | 0 | −47 | unknown: the hours are a formula |
+| `03.26` | 23.03.2026 | 766 | 672 | +94 | +47 | 25 March |
+| `04.26` | 23.04.2026 | 720 | 744 | −24 | +23 | 24 April |
+| `05.26` | 23.05.2026 | 724 | 720 | +4 | +27 | 24 May |
+| `06.26` | 22.06.2026 | 741 | 720 | +21 | +48 | 24 June |
+| `07.26` | 22.07.2026 | 698 | 720 | −22 | +26 | 23 July |
+| `08.26` | 23.08.2026 | 768 | 768 | 0 | +26 | unknown: the hours are a formula |
+| `09.26` | 23.09.2026 | 744 | 744 | 0 | +26 | unknown: typed, and exactly the hours of the period |
+| `10.26` | 23.10.2026 | 697 | 720 | −23 | +3 | that day |
+
+- The days are counted from 23 October 2025 and suppose that the meter never stood still. If it was read on another day then, all days move with it. Nobody has confirmed them.
+- October 2025 is 19 whole days too long, to the hour. Its volume says the same: 378.7 m³ a day over 30 days, 231.8 over 49, where the other months lie between 134 and 255.
+- No hours were lost either. Too few hours in five months come from the same shifted days.
+
+### The second supplier's form, cell by cell
+
+Sheet `10.26` of `sources/journal_by_hand_example.xlsx`, columns A to H on one upright A4 page, the same cells on all 13 sheets. The text is the supplier's, misspelt words too.
+
+| Cells | Content | To know |
+| --- | --- | --- |
+| G3, H3 | `октябрь`; `2026 г.` | typed (E-22) |
+| B4, B5 | `Абонент`, `Адрес`, each with a line beside it (D4 to E4, D5 to H5) | emptied for us |
+| A7 | `Договор №` | emptied for us |
+| A8 (merged to A9) | `Дата` | |
+| B8, B9 | `Тепловая энергия, MWh`; `Посуточная с наростанием Qпод.` | the running total at the end of the day, 2 decimals |
+| C8, C9 | `Тепловая энергия, Гкал`; the same words | B × 0.86, 2 decimals; typed in row 10 |
+| D8, D9 | `Объем теплоносителя`; `м.куб/ч` | the heading says volume, the unit and the values are a flow rate; 1 decimal |
+| E8, E9 | `Расход теплоносителя  V1`; `м.куб` | the heading says flow, the values are the running total of supply volume; 1 decimal |
+| F8 (merged to H8), F9, G9, H9 | `Температура 0С`; `T под.`, `T обр.`, `ΔT` | shown without decimals |
+| I8 (merged to I9) | `Время наработки, часов` | the running total of hours. At 94 % our Excel puts this column on a page of its own; whether the supplier gets it is not known |
+| row 10 | the opening reading, dated with the last day of the period before | looks like a day |
+| rows 11 to 44 | the days, room for 34 | 28 to 32 are used |
+| F45, G45, H45 | `T под.ср.`, `T обр.ср.`, `ΔTср.` | |
+| A46; B46, C46, E46, I46 | `Итого`; closing minus opening reading | |
+| D46, F46, G46, H46 | means of rows 10 to 41 | they count the opening row and hidden rows, and leave out row 42, which `08.26` uses |
+| A48 to E48; F48 | `49.64 *0,86= 42.69 Гкал`; `м.куб` | the factor is printed; no number belongs to `м.куб` |
+| A51, F51 | the company and the supplier, each with a line for a signature (D51, G51) | no date, no words of acceptance |
+| J to O | the keeper's sums, outside the form | no print area is set, so Excel prints them on further pages |
+
+- **It has no place for** the mark of a day, a settlement, the supplier's figure, a correction for lost hours, lost hours, return volume, masses, or the model and number of the meter. What goes where is D-62.
+- When a month is split, the rows of the other part are hidden, and the day before the part stands as its opening row. In `10.26` that is 5 October in row 22; row 46 then counts from there, by a formula changed by hand. The sheet keeps only the part that was printed last.
+- Apart from the last rows nothing in D, F, G and H looks read. At a mean flow rate of 10.62 m³/h October 2026 would have 7 648 m³, and the total rose by 6 153.7.
+
+**How much the factor matters.** The 13 sheets have 1 631.18 MWh: 1 402.81 Gcal with × 0.86, 1 402.56 with ÷ 1.163. The running total is 1.36 Gcal apart by now: 7 547.85 and 7 546.49 on 23 September 2026.
 
 ## What the owner told us
 

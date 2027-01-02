@@ -7,12 +7,14 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 - **Q-01 (D-16). Which estimate does the supplier accept for a day without readings, and for how many days?** We offer a new export first, then an earlier end, then the mean of the last three full days, marked, for up to 15 days. For 22 and 23 October 2026 that gives 5.50 Gcal, the meter later said 5.59. [No rule we found](../research/metering-rules.md#reading-window-deadline-and-missing-days) allows estimating days on which the meter worked. Above 15 days we take the supplier's figure for the unread days only, 5.97 + 40.00 in the example of D-16, and send a corrected journal when the readings turn up. Get the answers in writing from one supplier.
 - **Q-24 (D-41). Does the supplier accept the difference as a line in the next journal?** November 2026 would show 93.04 Gcal and +0.09 for October. The keeper wants it that way, and [the trade does it](../research/people-and-alternatives.md#the-last-days-of-the-month). If the supplier insists on a corrected October, D-25 applies to estimates again.
 - **Q-25 (D-42). What does the supplier bill while a meter is out of order?** Housing law says [the mean of 12 months](../research/metering-rules.md#a-meter-that-failed-or-whose-verification-expired) for the days without the meter. We use the formula of point 61 until their figure is there. For ten days of October 2026 that is 27.95 Gcal, and the working meter measured 25.73.
-- **Q-05 (D-18). When does the supplier correct lost hours?** The keeper thinks that the heat was off from 26 May to 1 June 2026, so nothing is added; otherwise it would be 8.82 Gcal. Does the supplier accept a person's word for days above one hour, or only a signed act? Which status codes count?
+- **Q-05 (D-18). When does the supplier correct lost hours?** The keeper thinks that the heat was off from 26 May to 1 June 2026, so nothing is added; otherwise it would be 8.82 Gcal. A second building speaks for it: its heat total stood still from 24 May to 2 June. Does the supplier accept a person's word for days above one hour, or only a signed act? Which status codes count?
 - **Q-06 (D-19). Does the supplier use the tonnes columns for anything?** In the sample they held cubic metres, 2.9 % more than the mass. We will print the mass. Would the change make them ask questions, and do they accept that the tonnes start again at 0 while the old total goes on in the boxes for volume?
 - **Q-20 (D-33). Does the closing reading include the correction for lost hours?** For June 2026 that would be 8.82 Gcal. We keep it out, so that the reading stays comparable with the meter, and count it in the period's total.
 - **Q-21 (D-34). How does the supplier want the mean temperatures?** We print the plain mean of the days on which water flowed. Point 20 of the methodology weights by mass. For November 2026 the mean return temperature is about 58 °C plain and about 61.5 °C weighted.
 - **Q-03 (D-17). Which day does the contract name as the end of a period?** The keeper follows "a set schedule" of the supplier, and housing law has the meter read from the 23rd to the 25th. Three buildings end on the 22nd or 23rd.
-- **Q-38. What happened in the building with the ТВ-7?** Its September 2026 journal holds nine days of October's (E-11), and from December 2025 on it names another device, while the totals go on (E-13). Was the device replaced, and what did the supplier bill for September?
+- **Q-46 (D-60, D-62). Does the second supplier accept what we change in their form?** Gcal are MWh ÷ 1.163 instead of × 0.86: 71.13 for October 2026 where the old way gives 71.15. Nobody has told us whether the factor is the supplier's rule or the keeper's. Explanations stand on a second sheet, and for a meter read by hand the temperatures and the flow rate stay empty, where the old journals were always full. The message is below.
+- **Q-47 (D-61). Who reads the meter in the building without a connection, and on which day?** By its hours it was read up to two days beside the day on the sheet, and [the opening reading of October 2025](evidence.md#when-the-meter-read-by-hand-was-read) is about 19 days older than it says. What did the journal of September 2025 close with, and did the supplier get the page with the hours?
+- **Q-38. What happened in the building with the ТВ-7?** Its September 2026 journal holds nine days of October's (E-11), and the next one opens with volumes 3 714 m³ lower (E-12). From December 2025 on it names another device, while the totals go on (E-13). Was the device replaced, and what did the supplier bill for September?
 
 ## The journal itself
 
@@ -35,9 +37,9 @@ For `/discover`, in the order of what a wrong guess would cost. Each says what t
 
 ## Files that would settle more than any answer
 
-An export of the ТВ-7 as it comes from the website of the service, daily and hourly; exports of every other model; a journal the supplier accepted and one it returned; the supplier's own requirements; the contract's section on metering; the last verification and the act of admission of one unit; an example of a corrected bill.
+**First: an export of the ТВ-7 as it comes from the website of the service, daily and hourly.** What we have, `journal_tv7_example.xlsx`, is its archive pasted into a journal. It doesn't show how the file begins, where the device's number stands, or how the codes are written, and the profile promised in D-21 waits for that.
 
-The two journals of [the second visit](evidence.md#two-more-buildings) are not in the repository yet. The owner removes the name, the telephone and the contract number and copies them to `docs/discovery/sources/`.
+Then: exports of every other model; a journal the supplier accepted and one it returned; the supplier's own requirements; the contract's section on metering; the last verification and the act of admission of one unit; an example of a corrected bill.
 
 ## Messages ready to send
 
@@ -52,6 +54,15 @@ The two journals of [the second visit](evidence.md#two-more-buildings) are not i
 > 5. В графах «т» мы печатаем массу, а не кубометры, и начинаем её с нуля, а прежний итог продолжаем в м³. Удобно ли вам это? Среднюю температуру считать простой или взвешенной по массе?
 > 6. До какого числа, в какой форме и как сдавать журнал: на бумаге, файлом по почте? Почему вы чаще всего возвращаете журналы?
 
+**To the second supplier, whose form has MWh and Gcal.** It names no building.
+
+> Здравствуйте! Мы готовим программу, в которой управляющие компании ведут журналы учёта тепла, и хотим, чтобы журнал по вашей форме вам подходил. Ответьте, пожалуйста, письменно на несколько вопросов.
+>
+> 1. Прибор считает в MWh, а в журнале нужны Гкал. Мы делим на 1,163. Пример: 82,73 MWh — это 71,13 Гкал, а при умножении на 0,86 было бы 71,15. Подходит ли вам деление на 1,163?
+> 2. Если показания снимают вручную раз в месяц, мы распределяем расход по дням поровну и пишем об этом на втором листе, а температуры и расход в м³/ч оставляем пустыми. Примете ли вы такой журнал?
+> 3. Если нужно пояснение или перерасчёт за прошлый месяц, оно стоит на втором листе, а на первом есть ссылка на него. Перерасчёт входит в «Итого» и в показания последнего дня. Удобно ли вам это?
+> 4. Есть ли у вас образец формы и требования к журналу? До какого числа и как его сдавать?
+
 **To the keeper.**
 
 > Здравствуйте! Спасибо, ваши ответы очень помогли. Осталось несколько вопросов.
@@ -63,6 +74,8 @@ The two journals of [the second visit](evidence.md#two-more-buildings) are not i
 > 5. В том же доме с декабря 2025 указан другой номер прибора. Его меняли?
 > 6. Какой день конца периода указан в договоре? Можно посмотреть раздел об учёте?
 > 7. Что подключено ко второму входу Эльф-03, который считает воду?
+> 8. В доме, где прибор читают вручную: кто снимает показания и в какой день? По часам наработки похоже, что в марте 2026 их сняли около 25-го числа, а начальные показания за октябрь 2025 — около 4 сентября: за 30 дней набралось 1176 часов. Какими показаниями закончился журнал за сентябрь 2025?
+> 9. В том же журнале Гкал считаются как MWh × 0,86. Это требование поставщика? Получает ли он страницу со временем наработки?
 
 **To the first three customers.**
 

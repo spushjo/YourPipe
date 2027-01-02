@@ -49,7 +49,7 @@ D-43 and D-47. Between two known totals the meter has counted everything, whoeve
 - `KIND-06` **There must be totals of everything the profile reads that adds up**: heat, volumes, masses, hours. If one is missing, the gap is estimated as usual, so that a day has one origin (I-03).
 - `KIND-07` Each share must be rounded so that the days up to any day add up to the rounded part of the whole; the last takes the exact rest (our choice).
 - `KIND-08` It must bear the mark `распределено`, never `расчёт`. The limit of 15 days doesn't apply. A share must feed no estimate and no mean. Its temperatures are empty; where we compute the mass, the mean temperature of the full days beside the gap serves for that alone.
-- `KIND-09` It counts as measured in the formula of [point 61](../numbers.md#lost-hours-and-the-suppliers-figure). If the hours of all the days it was spread over fall short by more than one, [the cause](../journal/hard-months.md#the-cause-of-lost-hours) is asked once for all of them, because nobody knows on which they were lost (our choice, after D-18).
+- `KIND-09` It counts as measured in the formula of [point 61](../numbers.md#lost-hours-and-the-suppliers-figure). If the hours of all the days it was spread over fall short by more than one, [the cause](../journal/hard-months.md#the-cause-of-lost-hours) is asked once for all of them, because nobody knows on which they were lost (our choice, after D-18). A meter [read by hand](#a-meter-read-by-hand) is never asked about (D-61).
 - `KIND-10` If shares take the place of estimated days of a closed period, they must be settled like readings (D-41). Readings that later take the place of shares change no sum if the gap lay inside one closed period, and nothing happens (D-43). If it reached over the end, the difference becomes a line in the next journal too (our choice; no decision speaks of it).
 
 <!-- BEGIN GENERATED: shares -->
@@ -93,27 +93,44 @@ D-47. Somebody writes down what the display shows, once a month. The old journal
 
 - `KIND-12` **The metering point is marked "снимается вручную".** The keeper types a reading: the day, and the running totals of heat, supply volume and hours, in the unit of the display. What the meter doesn't show stays empty, on the paper too. A photo can be added.
 - `KIND-13` A reading is what the meter had counted by the end of that day, like the opening readings. **Its days are [shares](#spreading-a-gap-with-running-totals)** of the difference to the reading before.
+- `KIND-20` **A display in MWh or GJ has a running total of its own beside the journal's** (D-60). What it counted since the opening reading, [turned into Gcal](models-and-forms.md#what-a-profile-has-to-be-able-to-say) and rounded to 0.01, is added to the Gcal the last journal closed with. Always from the opening reading on, never month by month: then every column of the paper adds up and no rounding piles up (our choice). So the opening readings must ask for heat twice: as the display showed it, and in Gcal from that journal; without one the second follows from the first. The whole total must never be converted: the old journals used × 0.86, and 7 547.85 would become 7 546.49. MWh must be kept beside Gcal and spread and totalled like them, because [a form](../journal/printed-journal.md#the-second-suppliers-form) prints both.
 - `KIND-14` **A reading needn't fall on the closing day.** Read on the 25th, it covers the 23rd as well. Until there is one from the period's last day or later, the period is open. The way out is a reading, an [earlier end](../journal/month.md#missing-days-at-the-end), or the [supplier's figure](../journal/hard-months.md#the-suppliers-figure); it must never be an estimate, for there is no full day to make one from.
 - `KIND-15` **When a period is split**, the page should ask for a reading of the day before. Without one the shares stand, and the paper must say so.
 - `KIND-16` A temperature somebody read stands on its day and must enter no mean.
-- `KIND-17` A typed total may be changed only with a reason, like [a typed day](../numbers.md#which-value-counts). One that has more hours than went by is refused, and so is a lower one than before, unless [a reset is recorded](../journal/period-days.md#a-meter-that-is-replaced-or-reset).
+- `KIND-17` A typed total may be changed only with a reason, like [a typed day](../numbers.md#which-value-counts). A lower one than before is refused, unless [a reset is recorded](../journal/period-days.md#a-meter-that-is-replaced-or-reset).
 - `KIND-18` Files for such a point must be read as well. A day with its own reading keeps it, and the rest is spread.
 
-The two readings of heat and the split are those of D-47; the reading of 5 October, the volumes and the hours are made up:
+The readings are those of [the second file](../../discovery/evidence.md#two-more-buildings), only that of 5 October is made up:
 
 <!-- BEGIN GENERATED: hand -->
-| Heat, Gcal | Period | Opens at | Closes at | Heat of the period |
-| --- | --- | --- | --- | --- |
-| two readings | 24.09 to 23.10.2026 | 1 204.30 | 1 275.45 | **71.15** |
-| split, nobody read on 5 October | 24.09 to 05.10.2026 | 1 204.30 | 1 232.76 | **28.46** |
-|  | 06.10 to 23.10.2026 | 1 232.76 | 1 275.45 | **42.69** |
-| split, 1 221.38 read on 5 October | 24.09 to 05.10.2026 | 1 204.30 | 1 221.38 | **17.08** |
-|  | 06.10 to 23.10.2026 | 1 221.38 | 1 275.45 | **54.07** |
+| Heat | Period | MWh counted | Opens at, Gcal | Closes at, Gcal | Gcal of the period |
+| --- | --- | --- | --- | --- | --- |
+| the display shows 8 776.57, then 8 859.30 MWh | 24.09 to 23.10.2026 | 82.73 | 7 547.85 | 7 618.98 | **71.13** |
+| split, nobody read on 5 October | 24.09 to 05.10.2026 | 33.09 | 7 547.85 | 7 576.30 | **28.45** |
+|  | 06.10 to 23.10.2026 | 49.64 | 7 576.30 | 7 618.98 | **42.68** |
+| split, 8 796.43 read on 5 October | 24.09 to 05.10.2026 | 19.86 | 7 547.85 | 7 564.93 | **17.08** |
+|  | 06.10 to 23.10.2026 | 62.87 | 7 564.93 | 7 618.98 | **54.05** |
 
-In the first row 25 days have 2.37 and 5 days have 2.38. If the display had counted only 700 hours and the keeper said that the meter had failed, point 61 would add 2.03 Gcal.
+In the first row 27 days have 2.37 and 3 days have 2.38.
 <!-- END GENERATED -->
 
 `KIND-19` **No entry without a connection.** The number is written on paper or photographed in the basement and typed upstairs.
+
+### Hours that don't fit
+
+By its hours the meter of the second file was read [up to two days beside the day on the sheet](../../discovery/evidence.md#when-the-meter-read-by-hand-was-read), and an opening reading was 19 days old (E-19, E-20). D-61:
+
+- `KIND-21` **Too many or too few hours stop nothing.** If the hours counted between two readings differ by more than 1 from those of the days (our limit), the page must say so before closing: how many were counted, how many the days have, and that the meter was probably read on another day. It must ask for no cause and no other day, add no heat, and put no such note on the paper. The hours are spread as they were counted, so a day may have 39.20 of them. Lost hours stay empty, not 0, because nobody knows of any.
+- `KIND-22` **Heat may be added only if the keeper says by themselves that the meter failed, and on which days.** Then [the formula or the supplier's figure](../journal/hard-months.md#the-suppliers-figure) applies as to any failed meter. These days lost the hours that the counted ones are short of 24 a day between the two readings, but at most 24 each, divided evenly among them (our reading of D-18 and D-61). If none are short, the formula adds nothing. The shares of heat stay as they are.
+
+<!-- BEGIN GENERATED: hand-hours -->
+|  | Hours counted | Lost hours | Point 61 adds, Gcal | Gcal of the period |
+| --- | --- | --- | --- | --- |
+| October 2025, the keeper says nothing | 1 176 of 720 | – | 0.00 | **134.81** |
+| January 2026, the keeper says nothing | 695 of 744 | – | 0.00 | **210.95** |
+| January 2026, it failed on 24 December | 695 of 744 | 24 | 7.28 | **218.23** |
+| January 2026, it failed from 24 to 26 December | 695 of 744 | 49 | 14.87 | **225.82** |
+<!-- END GENERATED -->
 
 ## Good when
 
@@ -122,7 +139,7 @@ In the first row 25 days have 2.37 and 5 days have 2.38. If the display had coun
 | Whoever reads by hand types three numbers and is done | October 2026 from its two readings to the paper in under a minute |
 | The inspector gets a day's share with a calculator | from the second sheet of `form_read_by_hand.json` alone |
 
-Pictures: [typing a reading](../../design/screens/period/hand-reading.png), [the month before](../../design/screens/period/hand-period.png) and [after it](../../design/screens/period/hand-period-read.png), [splitting it](../../design/screens/period/hand-split.png), [what a point measures](../../design/screens/buildings/point-kind.png). The first shows the reading before with its day, and what the new one makes of heat and heat per day before it is saved; the last, what follows for checks and means.
+Pictures, made before D-60 and D-61, so where one differs, this text counts: [typing a reading](../../design/screens/period/hand-reading.png), [the month before](../../design/screens/period/hand-period.png) and [after it](../../design/screens/period/hand-period-read.png), [splitting it](../../design/screens/period/hand-split.png), [what a point measures](../../design/screens/buildings/point-kind.png). The first shows the reading before with its day, and what the new one makes of heat and heat per day before it is saved; the last, what follows for checks and means.
 
 ## Build order
 
@@ -132,7 +149,7 @@ Parts 1 to 3 stand in [Meter models and journal forms](models-and-forms.md#build
 | --- | --- | --- |
 | 4. Open systems | hot water on a journal, with weighted means | `open_system.json`, `form_hot_water.json` |
 | 5. Totals | 12 and 13 October spread; a gap over the end of October | `october_gap_with_totals.json`, `november_spread_over_end.json` |
-| 6. By hand | the month whole and split, with and without the reading between | `read_by_hand.json`, `form_read_by_hand.json` |
+| 6. By hand | the month whole and split, with and without the reading between; hours that don't fit; a meter that failed | `read_by_hand.json`, `form_read_by_hand.json`, `form_read_by_hand_failed.json` |
 
 ## Open questions
 

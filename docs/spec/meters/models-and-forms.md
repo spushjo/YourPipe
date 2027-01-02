@@ -49,7 +49,7 @@ It describes and never computes: a profile with formulas would be a program with
 - `MODEL-05` **It may be published only with** the day, heat, hours worked, and for each pipe a temperature and either volume or mass. Without hours nobody could tell a day without heat from a day without a meter.
 - `MODEL-06` **`heat` must be all the heat of the input.** The ТВ7 has `Qтв` for that, beside `Q12` for the heating pipes alone and `Qг` for hot water. The wrong one loses the hot water, and no check sees it in an open system.
 - `MODEL-07` **The unit in the file must count before the profile.** The same ТВ7 writes Gcal or GJ, by a setting. If the file names another unit than the profile, it waits for a second profile of the model; it must never be converted on a guess.
-- `MODEL-08` GJ ÷ 4.1868, MWh ÷ 1.163, litres ÷ 1 000, minutes ÷ 60, then rounded to 6 decimals.
+- `MODEL-08` GJ ÷ 4.1868, MWh ÷ 1.163 (D-60: for every form, also where the old journals used × 0.86), litres ÷ 1 000, minutes ÷ 60, then rounded to 6 decimals.
 - `MODEL-09` Two models must not share a name, nor another name people type for them. A model may have several profiles, because several programs read it out.
 
 ### Files as programs write them
@@ -82,13 +82,14 @@ Heating and hot water often go through one heat calculator, each with its own pi
 
 ## A second form
 
-A template is an Excel workbook with placeholders in its cells, and a short definition. Whoever knows the supplier's form prepares it in Excel. What [the paper owes its reader](../journal/printed-journal.md) holds for every form: the marks, empty instead of 0, the second sheet, no leftovers of another workbook (E-09).
+A template is an Excel workbook with placeholders in its cells, and a short definition. Whoever knows the supplier's form prepares it in Excel. What [the paper owes its reader](../journal/printed-journal.md) holds for every form: each day nobody read is explained, empty instead of 0, the second sheet, no leftovers of another workbook (E-09). The second form, [cell by cell](../journal/printed-journal.md#the-second-suppliers-form), is the one of D-62.
 
 | A template has to be able to place | Because |
 | --- | --- |
 | every figure of the [sample's form](../journal/printed-journal.md#the-form), for the period and for each day | it is the first template |
-| the running totals at the end of **each day**, and heat in MWh beside Gcal | the second supplier's form has them ([evidence](../../discovery/evidence.md#two-more-buildings)) |
+| the running totals at the end of **each day**, in MWh beside Gcal. The two have [their own opening readings](kinds-of-metering.md#a-meter-read-by-hand), so neither total is the other ÷ 1.163 | the second supplier's form has them (D-60) |
 | contract data it names itself, each with a Russian label, and whether a missing one brings a warning | every contract asks for others (D-20) |
+| for the marks, the settlement and whatever is added to the measured heat: its place on the page, or that it stands on the second sheet only; and the line that points there | the second supplier's form has no place for them (D-62) |
 | its own words for the marks, and how many days it has room for | the sample's has 34 |
 
 - `MODEL-18` **The way of estimating belongs to the form** (D-16): the mean of the last three full days, or the last full days repeated in their order, as many as are missing. 22 and 23 October would be the 20th and 21st again. If fewer full days are in reach than are missing, they begin again with the first (our choice). A gap with full days on both sides stays with [D-43](../numbers.md#days-without-readings). Another form or way counts for open periods only.
@@ -140,10 +141,9 @@ Parts 4 to 6 stand in [Kinds of metering](kinds-of-metering.md#build-order).
 | 1. Profiles | the second model goes in without a release | `second_model.json` |
 | 2. XLS and XLSX | the sample's days from both, a value shown rounded, a damaged file, one with a password | `readings_export.json` |
 | 3. Two inputs | two journals of one device | `form_second_model.json`, `form_hot_water.json` |
-| 7. Forms | a second form printed; the other way of estimating | `form_october_repeated.json` |
+| 7. Forms | the second supplier's form printed; the other way of estimating | `second_form_*.json`, `form_october_repeated.json` |
 
 ## Open questions
 
 - What an untouched export of the ТВ-7 looks like. D-21 promises its profile, and we have only a copy pasted into a journal.
-- The second supplier's form, cell by cell: the journal isn't in the repository yet.
 - Which other models the 100 buildings have (Q-39).
