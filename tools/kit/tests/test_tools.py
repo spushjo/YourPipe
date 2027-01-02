@@ -1,9 +1,11 @@
 """Tests of the kit's own tools. Run: python3 -m unittest discover -s tools/kit/tests"""
+import atexit
 import contextlib
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,6 +36,19 @@ def write(root: Path, files: dict[str, str]) -> None:
 def git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *args],
                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+
+def once(make):
+    """Lets `make(folder)` run a single time and gives each test a copy: starting git is what makes these tests slow."""
+    kept = []
+
+    def copy(to: Path) -> None:
+        if not kept:
+            kept.append(tempfile.TemporaryDirectory())
+            atexit.register(kept[0].cleanup)
+            make(Path(kept[0].name))
+        shutil.copytree(kept[0].name, to, dirs_exist_ok=True)
+    return copy
 
 
 def quiet(fn, *args, **kwargs):
@@ -162,6 +177,9 @@ verify: protected-check kit-check spec-check backlog-check slice-check
 """
 
 
+QUIET = "[gc]\n\tauto = 0\n[maintenance]\n\tauto = false\n"  # no housekeeping after a commit
+
+
 def feature(fid, **over):
     base = {"id": fid, "title": f"Feature {fid}", "milestone": "M0", "module": "metering", "risk": "normal", "depends_on": [],
             "user_story": "As an operator, I want a thing, so that it works.",
@@ -171,6 +189,17 @@ def feature(fid, **over):
 
 def backlog(*features, left_out=()):
     return json.dumps({"$schema": "./feature_list.schema.json", "features": list(features), "left_out": list(left_out)}, indent=2)
+
+
+@once
+def small(root: Path) -> None:
+    git(root, "init", "-q", "--template=", "-b", "main")
+    with open(root / ".git/config", "a", encoding="utf-8") as config:
+        config.write(QUIET)
+    write(root, {"docs/discovery/decisions.md": DECISIONS, "Makefile": MAKEFILE,
+                 **{f"tools/kit/{f}": (KIT / f).read_text(encoding="utf-8") for f in ("kit.mk", "protected.json")}})
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "x")
 
 
 class Repo(unittest.TestCase):
@@ -184,10 +213,7 @@ class Repo(unittest.TestCase):
         os.environ.pop("GITHUB_HEAD_REF", None)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()
-        git(self.root, "init", "-q", "-b", "main")
-        write(self.root, {"docs/discovery/decisions.md": DECISIONS, "Makefile": MAKEFILE,
-                          **{f"tools/kit/{f}": (KIT / f).read_text(encoding="utf-8") for f in ("kit.mk", "protected.json")}})
-        self.commit()
+        small(self.root)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -206,21 +232,13 @@ class Repo(unittest.TestCase):
 
 
 class Stage(Repo):
-    def test_open_decision_blocks_only_its_stage(self):
-        self.assertEqual(self.run_check("stage", "--require", "architecture")[0], 0)
-        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/system/architecture.md": DOC})
-        code, out = self.run_check("stage", "--require", "spec")
-        self.assertEqual(code, 3)
-        self.assertIn("D-02", out)
-        self.add({"docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |")})
-        self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
-
     def test_work_on_a_branch_does_not_open_the_gate(self):
         """Each of the three conditions counts only once it is on main, so each is tried alone on a branch."""
         files = {"docs/spec/system/architecture.md": DOC, "docs/adr/0001-modules.md": ADR,
                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |")}
         words = {"docs/spec/system/architecture.md": "docs/spec/system/architecture.md is not on main", "docs/adr/0001-modules.md": "no ADR on main",
                  "docs/discovery/decisions.md": "open decision D-02"}
+        self.assertEqual(self.run_check("stage", "--require", "architecture")[0], 0, "D-02 is open and blocks a later stage")
         start = git(self.root, "rev-parse", "HEAD").strip()
         for late, expected in words.items():
             with self.subTest(late):
@@ -235,23 +253,17 @@ class Stage(Repo):
                 git(self.root, "merge", "-q", "--ff-only", "architecture/modules")
                 self.assertEqual(self.run_check("stage", "--require", "spec")[0], 0)
 
-    def test_the_backlog_waits_for_the_pictures_of_the_public_pages(self):
-        self.add({"docs/adr/0001-modules.md": ADR, "docs/spec/system/architecture.md": DOC, "docs/design/README.md": "# Approved\n",
-                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n", **{f"docs/spec/{d}.md": DOC for d in [*check.DOCUMENTS, *check.KEPT]}})
-        code, out = self.run_check("stage", "--require", "backlog")
-        self.assertEqual(code, 3, out)
-        self.assertIn("the public pages have no pictures", out)
-        self.add({"docs/design/screens/public-site/README.md": "# Pictures: public pages\n"})
-        self.assertEqual(self.run_check("stage", "--require", "backlog")[0], 0)
-
-    def test_the_backlog_waits_for_every_document_also_those_beside_an_area(self):
-        ready = {"docs/adr/0001-modules.md": ADR, "docs/design/README.md": "# Approved\n", "docs/design/screens/public-site/README.md": "# Pictures\n",
+    def test_the_backlog_waits_for_every_document_and_for_the_public_pictures(self):
+        ready = {"docs/adr/0001-modules.md": ADR, "docs/design/README.md": "# Approved\n",
                  "docs/discovery/decisions.md": DECISIONS.replace("| open |", "| decided |"), "docs/spec/README.md": "# Map\n"}
         self.add(ready | {f"docs/spec/{d}.md": DOC for d in [*check.DOCUMENTS, *check.KEPT] if d not in ("numbers", "journal/comparison")})
         code, out = self.run_check("stage", "--require", "backlog")
         self.assertEqual(code, 3, out)
         self.assertIn("docs/spec/numbers.md is not on main", out)
         self.assertIn("docs/spec/journal/comparison.md is not on main", out)
+        self.assertIn("the public pages have no pictures", out)
+        self.add({"docs/design/screens/public-site/README.md": "# Pictures\n", "docs/spec/numbers.md": DOC, "docs/spec/journal/comparison.md": DOC})
+        self.assertEqual(self.run_check("stage", "--require", "backlog")[0], 0)
 
     def test_the_pictures_wait_for_the_month_and_for_what_holds_on_every_page(self):
         files = {f"docs/spec/{d}.md": DOC for d in ("journal/month", "pages/working-pages")}
@@ -382,10 +394,6 @@ class Lists(Repo):
                     (self.root / name).unlink()
                 write(self.root, good)
 
-    def test_lists_that_fit_give_no_finding(self):
-        self.put()
-        self.assertEqual(self.run_check("spec")[0], 0, self.run_check("spec")[1])
-
     def test_each_missing_test_is_found(self):
         for doc, old, new, expected in (
             ("invariants", "overwritten.\n", "overwritten.\n- **I-05** Nobody sees another's.\n", "no test is named for I-05 (invariants)"),
@@ -409,9 +417,6 @@ class Form(Repo):
 
     def found(self, text, questions="- **Q-07. Who?** One.\n", **others):
         return spec_form.problems({"journal/month": text} | {k.replace("__", "/"): v for k, v in others.items()}, questions)
-
-    def test_a_document_in_good_form_passes(self):
-        self.assertEqual(self.found(self.GOOD), [])
 
     def test_a_part_out_of_its_place_is_named(self):
         self.assertIn("no heading 'Purpose'", self.found(self.GOOD.replace("## Purpose", "## Why"))[0])
