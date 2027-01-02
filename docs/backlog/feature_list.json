@@ -15163,7 +15163,7 @@
         {
           "given": "a building named `=1+1`",
           "when": "its list is read byte by byte",
-          "then": "it has semicolons, decimal commas and days as , and the name can't run as a formula (LEAVE-09, INST-11)",
+          "then": "it has semicolons, decimal commas and days as `22.10.2026`, and the name can't run as a formula (LEAVE-09, INST-11)",
           "source": "docs/spec/customers/leaving.md#the-full-download"
         },
         {
