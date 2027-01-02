@@ -10317,6 +10317,1904 @@
         "docs/spec/development/testing.md#the-clock-of-the-journeys"
       ],
       "passes": false
+    },
+    {
+      "id": "F-601",
+      "title": "A month answers with all its periods, and what keeps each of them open",
+      "milestone": "M6",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-213",
+        "F-413",
+        "F-523"
+      ],
+      "user_story": "As a journal keeper, I want all my buildings of a month in one answer, so that I needn't open fifty pages to see how they stand.",
+      "acceptance": [
+        {
+          "given": "the facts of `periods` in `month_round.json`, without the journals",
+          "when": "October 2026 is asked for",
+          "then": "each of its periods is a row with building, point, days and everything that keeps it open; both parts of the split month have one (MANY-01)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "a period of September that is still open",
+          "when": "October is asked for",
+          "then": "it is there too, with its own month (MANY-02)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "a building without a meter, and one whose days lie between two meters all month",
+          "when": "the month is asked for",
+          "then": "both are named, each with the reason why it has no period (MANY-04)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "a period with read, estimated, typed and missing days, and one of a meter read by hand",
+          "when": "the month is asked for",
+          "then": "each row has heat, heat per day, the last day read and the number of days missing, estimated and typed, the same as the period's own page (MANY-10)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "it is the morning after the last day, and `periods.begin` hasn't run yet",
+          "when": "another module asks for the month",
+          "then": "the periods that should exist by today are counted",
+          "source": "docs/spec/system/architecture.md#events"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#which-periods-it-shows",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-602",
+      "title": "A note stands on a period, and every member sees whose it is",
+      "milestone": "M6",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-305",
+        "F-412"
+      ],
+      "user_story": "As a journal keeper, I want to leave a line on a month, so that my colleague knows that Petrov brings the act on Thursday.",
+      "acceptance": [
+        {
+          "given": "an open period and a closed one",
+          "when": "a keeper writes a note on each",
+          "then": "every member reads it with name and date, and neither figures nor state have changed (MANY-13)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "a note of one keeper",
+          "when": "another keeper changes it, and then removes it",
+          "then": "both are taken, and the record of changes has each step (MANY-13)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "a viewer, and support in a visit",
+          "when": "each writes a note",
+          "then": "both are refused, and both can read the one that is there",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "a period with a note",
+          "when": "it is closed and its journal made",
+          "then": "neither sheet has the note (MANY-13)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "open periods with notes, and another closing day",
+          "when": "the periods are made anew",
+          "then": "the one that begins on the same day has its note still (DAYS-11)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-603",
+      "title": "Each period stands in the one group that says what it needs next",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-216",
+        "F-601"
+      ],
+      "user_story": "As a journal keeper, I want my buildings sorted by what they need, so that I know where to begin and nothing is forgotten.",
+      "acceptance": [
+        {
+          "given": "all periods of `month_round.json`, with their journals, on 24 October 2026",
+          "when": "the month is asked for",
+          "then": "each is in the group the file names, and the groups come in the order of the specification (MANY-05)",
+          "source": "docs/spec/journal/many-buildings.md#the-groups"
+        },
+        {
+          "given": "the same month",
+          "when": "its rows and the buildings without a period are counted",
+          "then": "every building is among them, `without_period` by name, and none is in no group and no list (MANY-04, MANY-35)",
+          "source": "docs/spec/journal/many-buildings.md#must-never-happen"
+        },
+        {
+          "given": "a returned journal and one not sent from September, and one sent and accepted",
+          "when": "October is asked for",
+          "then": "the first two stand before October's with their month, the third doesn't (MANY-02)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "October with something left to do; the same with nothing left in it or before it",
+          "when": "the month is opened without naming one",
+          "then": "the first time it is October, the second time the running one (MANY-03)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "periods with estimated days, without a contract number, and with an answer to a check",
+          "when": "the month is asked for",
+          "then": "none of this changes a group; the row says it (MANY-06, MANY-07)",
+          "source": "docs/spec/journal/many-buildings.md#the-groups"
+        },
+        {
+          "given": "a period that several things keep open, one in `wait`, and a closed one whose files failed",
+          "when": "their rows are asked for",
+          "then": "each names one thing to do first: the first that applies in the table of what keeps a period open; a file; making the files again (MANY-10)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#the-groups",
+        "docs/spec/journal/many-buildings.md#which-periods-it-shows",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/journal/many-buildings.md#must-never-happen",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-604",
+      "title": "The month counts what isn't handed in, what is late, and the days left",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-528",
+        "F-603"
+      ],
+      "user_story": "As a journal keeper, I want to read how much is left and until when, so that I can plan the days before the supplier's date.",
+      "acceptance": [
+        {
+          "given": "the periods of `due` in `month_round.json` with their due days",
+          "when": "their dates are asked for",
+          "then": "each is the `due_date` of the file (MSG-08)",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        },
+        {
+          "given": "a month with late, due and sent journals",
+          "when": "it is asked for",
+          "then": "it says how many aren't handed in, how many of them are late, the next date and the days left; each number equals the rows it leads to, whatever their group (MANY-08)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "buildings without a due day",
+          "when": "the month is asked for",
+          "then": "it says how many these are, and none of them counts as late",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        },
+        {
+          "given": "three periods of one group with two dates",
+          "when": "the group is asked for",
+          "then": "the nearest date comes first, then the address (MANY-08)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "a supplier and a part of an address are chosen, and more rows fit than are answered",
+          "when": "the month is asked for",
+          "then": "the number of each group counts all rows that fit, not those that were loaded (MANY-09)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/system/api.md#what-all-requests-share",
+        "docs/spec/pages/working-pages.md#speed-and-browsers",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-605",
+      "title": "An upload is one thing that everybody finds again, file by file",
+      "milestone": "M6",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-512"
+      ],
+      "user_story": "As a journal keeper, I want fifty files handed in as one thing, so that tomorrow I still find what became of each.",
+      "acceptance": [
+        {
+          "given": "five files in one upload, among them a damaged one and one of an unknown meter",
+          "when": "they are read",
+          "then": "the other three are taken, and the upload says of each what became of it (MANY-14)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "the connection breaks after the third of five files",
+          "when": "the others are sent later with the same upload, and the third once more",
+          "then": "there is one upload with five files, each once (MANY-20)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "one file twice in an upload, and one that came a month ago",
+          "when": "they are uploaded",
+          "then": "the first is named once, the second leads to the record that exists, and neither changes a figure (MANY-19, MONTH-06)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "an upload of yesterday",
+          "when": "a colleague and a viewer open it",
+          "then": "both read who sent it and when, which files were in it, and which metering points each brought days for (MANY-15)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "a file that takes longer than 60 seconds to read, and a small one of the same upload",
+          "when": "both are read",
+          "then": "the first is refused with its reason, and the second is taken (INST-07)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-606",
+      "title": "Of two files of one upload the one that reaches further counts",
+      "milestone": "M6",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-507"
+      ],
+      "user_story": "As a journal keeper, I want the newer archive to win when I drop two of one meter, so that the browser's order doesn't decide what people pay.",
+      "acceptance": [
+        {
+          "given": "the first case of `files_of_one_meter` in `month_round.json`",
+          "when": "both files are read, in one order and in the other",
+          "then": "both times 2.79 Gcal counts for 21 October, and the other value is kept with its origin (MANY-19, I-16)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "a file, and another uploaded an hour later that ends earlier",
+          "when": "both have a value for a day",
+          "then": "the one uploaded later counts (NUM-09)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "the two files of one upload",
+          "when": "the one that ends earlier is read again",
+          "then": "nothing changes, because its place among the uploads stays the same (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a day that a keeper typed before the upload",
+          "when": "both files have another value for it",
+          "then": "the typed one counts, and the keeper is asked once, with the value of the file that reaches further (NUM-11)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-607",
+      "title": "Two files that end on one day and disagree wait for the keeper",
+      "milestone": "M6",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-605",
+        "F-606"
+      ],
+      "user_story": "As a journal keeper, I want to be asked which of two archives is newer when nothing tells, so that the program doesn't guess.",
+      "acceptance": [
+        {
+          "given": "the second case of `files_of_one_meter`",
+          "when": "both are read",
+          "then": "the second waits and names both files and the days on which they differ; until the answer the first counts (MANY-19)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "the same",
+          "when": "the keeper says that the one or the other is newer",
+          "then": "its values count on these days, both files are accepted, and the record of changes has the choice (MANY-19)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "the third case, in which both say the same",
+          "when": "both are read",
+          "then": "nothing is asked, and 2.81 Gcal counts (MANY-19)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "two keepers choose differently at the same moment",
+          "when": "both requests are answered",
+          "then": "one choice is stored, and the other is refused and shown it (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "the same two files in two uploads",
+          "when": "both are read",
+          "then": "nothing is asked, and the later upload counts (NUM-09)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-608",
+      "title": "All files in one list, those that wait on top, and one nobody needs dropped",
+      "milestone": "M6",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-605"
+      ],
+      "user_story": "As a journal keeper, I want to see what came in and what still waits, so that no file lies there unnoticed.",
+      "acceptance": [
+        {
+          "given": "files in every state, from several uploads",
+          "when": "the list is asked for",
+          "then": "each has building, days, state and result; those that wait come first, and their number is there for the month too (MANY-11)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "a scan that waits",
+          "when": "a keeper drops it",
+          "then": "it waits no longer and isn't counted; its bytes are there, no reading has changed, and the record of changes has it",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "a dropped file",
+          "when": "a keeper has it read again",
+          "then": "it is read like any other",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "a file that brought readings, and a viewer with one that waits",
+          "when": "each is to be dropped",
+          "then": "both are refused",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "more files than are answered",
+          "when": "the list is read",
+          "then": "it says how many there are in all (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/pages/working-pages.md#what-every-page-shows"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-609",
+      "title": "After an upload every building is counted once, by what it still lacks",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-604"
+      ],
+      "user_story": "As a journal keeper, I want the answer to fifty files in buildings, so that I know whose archive I have to fetch again.",
+      "acceptance": [
+        {
+          "given": "the periods and buildings of `month_round.json` on 24 October 2026",
+          "when": "the answer is asked for",
+          "then": "its numbers are those of `after_upload` and add up to all buildings; the one with two periods counts once, with the worse (MANY-16)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "a period whose last day is today, read up to yesterday",
+          "when": "the answer is asked for",
+          "then": "the building has every day so far, and it says from when the last one can be had (MANY-17)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "seven buildings whose archive ends too early",
+          "when": "they are asked for",
+          "then": "each has address, serial number, last day read and the days it lacks; the answer says from which day on an archive has them all and how long it is until the date (MANY-18)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "the same list, with an address that begins with `=`",
+          "when": "it is taken along as a file",
+          "then": "all seven are in it, and the address isn't run as a formula (MANY-18, INST-11)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a missing archive that came a day later",
+          "when": "the answer to the first upload is opened",
+          "then": "what its files did is as it was, and what is missing is as it is now (MANY-15)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-610",
+      "title": "Before many are closed, the unusual ones come first, each with the reason",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-604"
+      ],
+      "user_story": "As a journal keeper, I want the odd ones shown to me before I close forty, so that I look at the three that matter.",
+      "acceptance": [
+        {
+          "given": "ticked periods with a supplier's figure, a correction for lost hours, the note of a check, four estimated days, one, a typed day, and ten without anything",
+          "when": "the question is asked for",
+          "then": "they come in the order of the specification, each with its reason, the one with most estimated heat first among its like; the ten are one number (MANY-22)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "all ticked periods have the last day estimated and no contract number",
+          "when": "the question is asked for",
+          "then": "both are said once for all, and no row repeats them (MANY-23)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "a newer archive could still bring these days before the date",
+          "when": "the question is asked for",
+          "then": "it says for how many buildings and from which day on (MANY-24)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "one building with half the heat per day of the others",
+          "when": "the list is sorted by change",
+          "then": "it comes first; each row has its heat per day, that of the period before and the change, and the median change is there (MANY-25)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "the first period of a meter among them",
+          "when": "the question is asked for",
+          "then": "it has no change, and no 0 in its place (PAGE-02)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a period that isn't in `close`, and one that is to be closed anew",
+          "when": "each is among the ticked",
+          "then": "the question leaves them out and names them with the reason (MANY-21)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/journal/many-buildings.md#the-groups",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/journal/corrections.md#a-closed-period-that-needs-correcting",
+        "docs/spec/pages/working-pages.md#confirmations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-611",
+      "title": "Messages reach the members of an organisation, and go with their cause",
+      "milestone": "M6",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-303"
+      ],
+      "user_story": "As a journal keeper, I want to be told what needs me and not what is over, so that I read the messages at all.",
+      "acceptance": [
+        {
+          "given": "another module says something about a building for keepers and administrators",
+          "when": "the members of the organisation ask for their messages",
+          "then": "both roles have it, a viewer doesn't, and a user of another organisation learns nothing of it (MSG-12)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the message's cause is gone",
+          "when": "they ask again",
+          "then": "it is gone for all, without anybody having pressed anything (MSG-13)",
+          "source": "docs/spec/journal/notifications.md#must-never-happen"
+        },
+        {
+          "given": "a newer message about the same thing, and the same thing said of three buildings",
+          "when": "they ask",
+          "then": "the newer one has taken the place of the older, and the three are one line with their number",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "somebody who joins after the message, and somebody who was removed",
+          "when": "each asks",
+          "then": "neither gets it",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the same message twice, and the end of its cause before the message itself",
+          "when": "both have been handled",
+          "then": "the first time there is one, the second time none (INV-04)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "a keeper who was made a viewer a moment ago",
+          "when": "work in the background asks for their role",
+          "then": "it gets the one of now",
+          "source": "docs/spec/system/architecture.md#events"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#modules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-612",
+      "title": "A ticked list is closed on the server, each with the figures that were shown",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-603",
+        "F-611"
+      ],
+      "user_story": "As a journal keeper, I want to confirm once and go home, so that forty months are closed without me.",
+      "acceptance": [
+        {
+          "given": "twenty ticked periods with the figures that were shown, and a file that changes one of them meanwhile",
+          "when": "the list is confirmed",
+          "then": "nineteen are closed, each with its own journal; the one stays open and says that its figures have moved (MANY-26, MANY-34)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "the process dies in the middle, and the event comes twice",
+          "when": "it starts again",
+          "then": "each period is closed once and has one journal (I-09)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the one who confirmed loses the role after the tenth",
+          "when": "the list goes on",
+          "then": "the rest stays open, with this as the reason (MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "a list that is running",
+          "when": "it is stopped",
+          "then": "what is closed stays closed, and the others are named as stopped (MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "one of the periods is closed in a second window at the same moment",
+          "when": "both are done",
+          "then": "there is one closed period and one journal (INV-06)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "the list is done",
+          "when": "its result is asked for, and the record of changes read",
+          "then": "each period that wasn't closed is named with the reason until somebody has seen it; each closing is an entry of its own, under the name of who confirmed (MANY-27, ACC-22)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/journal/many-buildings.md#must-never-happen",
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-613",
+      "title": "At most one mail about work a morning, and none to whoever left or wants none",
+      "milestone": "M6",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-611"
+      ],
+      "user_story": "As a journal keeper, I want one mail a day at most, so that I still read it after three months.",
+      "acceptance": [
+        {
+          "given": "a module hands over the mail of an organisation for a day, and does so twice",
+          "when": "it is sent",
+          "then": "each keeper and administrator got one, as plain text with one link and without a reading (MSG-01, INST-28)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a keeper of two organisations",
+          "when": "they switch the mails about work off for one of them",
+          "then": "they get those of the other only, and keep the messages of both (MSG-04)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a mail that waits, and a keeper who is removed meanwhile",
+          "when": "it is sent",
+          "then": "it doesn't go to them (MSG-07)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "sending is down until the end of the day",
+          "when": "it works again",
+          "then": "the mail about work is dropped, and what it named counts as not said yet; a letter with a link that waited goes out (MSG-05, INST-30)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a mail that was sent",
+          "when": "the module asks what was said",
+          "then": "it gets what that mail named, and nothing of one that was only handed over",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/customers/access.md#members-and-invitations",
+        "docs/adr/0008-work-at-a-set-time.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-614",
+      "title": "Messages about what is due, missing, changed or returned come and go",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-604",
+        "F-611"
+      ],
+      "user_story": "As a journal keeper, I want to hear at once that a sent journal no longer holds, so that I don't hear it from the supplier.",
+      "acceptance": [
+        {
+          "given": "October was sent",
+          "when": "a file with another value for the 21st comes; in one run the month is closed anew, in another the change is undone",
+          "then": "keepers and administrators have a message at once, and both times it goes by itself",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a keeper records that a journal came back, and why",
+          "when": "the members ask for their messages",
+          "then": "all keepers and administrators but the one who recorded it have it; it goes when the journal is made again or the mark taken back",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a period that ended yesterday with two days missing, and one of a meter without a reading from its last day or later",
+          "when": "the morning comes",
+          "then": "both are said, and go when the days are there or the period is closed",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a journal that is due in two days and isn't sent",
+          "when": "the morning comes, and then it is marked as sent",
+          "then": "the message is there and then gone",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "closing day 23, and messages about the period's end",
+          "when": "28 is set",
+          "then": "those about days that are no last day any more are gone",
+          "source": "docs/spec/development/test-cases.md#cases-from-the-real-files"
+        },
+        {
+          "given": "the event about a change comes late, after the change was undone",
+          "when": "it is handled",
+          "then": "there is no message (MSG-13)",
+          "source": "docs/spec/journal/notifications.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/development/test-cases.md#cases-from-the-real-files"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-615",
+      "title": "The mail of the morning says what is new, and each date twice at most",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-613",
+        "F-614"
+      ],
+      "user_story": "As a journal keeper, I want to be reminded two days before the supplier's date, so that no building loses its month.",
+      "acceptance": [
+        {
+          "given": "the periods of `due` in `month_round.json`",
+          "when": "the clock goes over each morning",
+          "then": "a mail names each period on the days of `mails` and on no other (MSG-09, MSG-10)",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        },
+        {
+          "given": "a journal is marked as sent after its first reminder",
+          "when": "the day of the date comes",
+          "then": "it isn't named (MSG-09)",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        },
+        {
+          "given": "sending is down on both mornings",
+          "when": "it works again a day later",
+          "then": "one mail says that the date has passed (MSG-11)",
+          "source": "docs/spec/journal/notifications.md#the-reminder-before-the-date"
+        },
+        {
+          "given": "a month with 50 buildings and a correction, a return and missing days among them",
+          "when": "each of its mornings comes",
+          "then": "there is at most one mail a day, none on a morning without news, and nothing is said twice because nothing changed (MSG-03)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "late, undecided and closable buildings on one morning",
+          "when": "the mail is read",
+          "then": "it has the late ones first, then those that need a decision, each with its state, and one link, to the month (MSG-01)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a meter that was added today with an opening day a year back",
+          "when": "the next morning comes",
+          "then": "none of the periods that were over before is named (MSG-02)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the closing day was changed after a mail had gone out",
+          "when": "the following mornings come",
+          "then": "no day is announced a second time",
+          "source": "docs/spec/development/test-cases.md#cases-from-the-real-files"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#good-when",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/development/test-cases.md#cases-from-the-real-files",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-616",
+      "title": "Whoever handed a file over is told when its model can be read",
+      "milestone": "M6",
+      "module": "ingestion",
+      "risk": "normal",
+      "depends_on": [
+        "F-518",
+        "F-611"
+      ],
+      "user_story": "As a journal keeper, I want to hear when my meter is known here, so that I needn't try the file again every week.",
+      "acceptance": [
+        {
+          "given": "a keeper handed over a file, and its profile is published",
+          "when": "the members ask for their messages",
+          "then": "the keeper has one that leads to the waiting files, and nobody else has it (MODEL-04)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "the same",
+          "when": "the waiting files are read",
+          "then": "the message is gone",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "the event comes twice, and once after the files were read",
+          "when": "it is handled",
+          "then": "there is one message, and in the second case none (INV-04)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "the keeper has left the organisation meanwhile",
+          "when": "the profile is published",
+          "then": "they get nothing (MSG-12)",
+          "source": "docs/spec/journal/notifications.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-617",
+      "title": "One PDF for the printer holds every ticked journal, in the order of the list",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-215",
+        "F-313"
+      ],
+      "user_story": "As a journal keeper, I want to print forty journals with one click, so that the evening doesn't end at the printer.",
+      "acceptance": [
+        {
+          "given": "three journals, the first of two pages and the second of one",
+          "when": "one PDF is asked for",
+          "then": "their pages stand in the order of the list and are those of the stored files; each journal begins on an odd page, so that no two share a sheet (MANY-28)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "the same",
+          "when": "the stored files are compared with those from before",
+          "then": "they are byte for byte the same, and no journal is marked as sent (MANY-28, MANY-31, I-02)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "one whose files are still being made, and one whose files failed",
+          "when": "both are among the ticked",
+          "then": "the answer names them with the reason, and the PDF has the others (MANY-32)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "a viewer, and support in a visit",
+          "when": "each asks for it",
+          "then": "the viewer gets it, support is refused (MANY-33)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "the id of another organisation's journal among the ticked",
+          "when": "the PDF is asked for",
+          "then": "it is answered like one that doesn't exist, and no page of it is there (I-01)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#printing-handing-over-marking",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/adr/0009-pdf-from-the-excel-file.md#decision",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/operations/installation.md#limits"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-618",
+      "title": "One folder holds the Excel files, sorted by supplier",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "normal",
+      "depends_on": [
+        "F-528",
+        "F-617"
+      ],
+      "user_story": "As a journal keeper, I want the Excel files of each supplier in a folder of their own, so that I send each one only theirs.",
+      "acceptance": [
+        {
+          "given": "journals of two suppliers, and one of a building without a supplier",
+          "when": "the folder is asked for",
+          "then": "each supplier has a folder with the files of its journals, named as always and equal to the stored ones; the one without is there too (MANY-29, FORM-15)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "two journals whose files would have the same name, and a supplier whose name has a `/`",
+          "when": "the folder is asked for",
+          "then": "no file is lost and none lies outside its supplier's folder (MANY-29)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "a journal without files, a viewer, and support",
+          "when": "the folder is asked for",
+          "then": "the same holds as for the PDF: named, given, refused; and nothing is marked as sent (MANY-31 to MANY-33)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#printing-handing-over-marking",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/customers/access.md#support-access"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-619",
+      "title": "Several journals are marked on one date, each by its own rules",
+      "milestone": "M6",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-216"
+      ],
+      "user_story": "As a journal keeper, I want to say once that the pile was handed over, so that I don't open forty pages for it.",
+      "acceptance": [
+        {
+          "given": "three journals",
+          "when": "they are marked as sent on 25 November",
+          "then": "each has a mark of its own and an entry in the record of changes (MANY-30, ACC-22)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "the date lies before the last day of one of them",
+          "when": "the three are marked",
+          "then": "this one is refused with its reason, the others are marked (MANY-30, MONTH-14)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "one was made anew after the list was shown",
+          "when": "the list is marked",
+          "then": "it stays unmarked and says why (MANY-30, MANY-34)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "sent journals",
+          "when": "several are marked as accepted, and then several as returned",
+          "then": "the first is taken; the second is refused, because each return needs its reason (MANY-30)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "the answer is lost on the way",
+          "when": "the same request comes again",
+          "then": "it answers with what happened, and each journal has one mark (INV-02)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#printing-handing-over-marking",
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/spec/journal/many-buildings.md#must-never-happen",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/api.md#the-requests-that-count"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-620",
+      "title": "The page of the month names the building to begin with",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-324",
+        "F-325",
+        "F-604",
+        "F-608"
+      ],
+      "user_story": "As a journal keeper, I want to see within ten seconds which building needs me first, so that I don't keep a list beside the product.",
+      "acceptance": [
+        {
+          "given": "the organisation of `month_round.json`",
+          "when": "its month is opened at 1100 by 530",
+          "then": "the numbers at the top, the groups and the first rows are in the picture, and the group shown is the one whose periods need a decision",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        },
+        {
+          "given": "a row whose day 3 November waits for a choice",
+          "when": "its first step is pressed",
+          "then": "this day is open on the page of its period (MANY-10)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "one signs in, or changes the organisation",
+          "when": "the page opens",
+          "then": "it is the month that has something left to do (MANY-03, FLOW-04)",
+          "source": "docs/spec/journal/many-buildings.md#which-periods-it-shows"
+        },
+        {
+          "given": "an empty group, buildings without a period, and files that wait",
+          "when": "the page is read",
+          "then": "the group says whether that is good, the buildings are named below with the reason, and the number of files leads to them (PAGE-05, MANY-04, MANY-11)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "another month is chosen and the answer is slow",
+          "when": "the page is looked at",
+          "then": "no old figure stands under the new month's name (PAGE-03)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "the page while loading, after a failure, and when bringing it up to date failed",
+          "when": "each is compared with its picture",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#the-page-of-the-month",
+        "docs/spec/journal/many-buildings.md#good-when",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/development/repository.md#what-the-first-features-take-from-wtrain",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-621",
+      "title": "Search, suppliers and 300 buildings on the page of the month",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-620"
+      ],
+      "user_story": "As a journal keeper of a large company, I want to narrow the month down, so that 300 buildings are as quick as five.",
+      "acceptance": [
+        {
+          "given": "300 made-up buildings",
+          "when": "the month is opened on the CI machine",
+          "then": "groups and the first 50 rows are there within 2 seconds, and each group's number equals the count of its rows (PAGE-40)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        },
+        {
+          "given": "a supplier and a part of an address are chosen",
+          "when": "the page is read, and its address opened in a second window",
+          "then": "both show the same rows, say that they are filtered, and how many there are in all (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a group scrolled to its fortieth row",
+          "when": "a building is opened and the arrow back pressed",
+          "then": "the same group is there at the same place (FLOW-04)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "the month at 320 px and by keyboard alone",
+          "when": "a group is chosen and its first step opened",
+          "then": "both work without scrolling sideways",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        },
+        {
+          "given": "a row that belongs to another group now, because a file was read",
+          "when": "the pointer rests on the list",
+          "then": "the row moves only after pointer and keys have come to rest (PAGE-28)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/working-pages.md#speed-and-browsers",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/design/behaviour.md#rows-one-can-tick",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-622",
+      "title": "A note is read on the row, and written there or on the period",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-602",
+        "F-620"
+      ],
+      "user_story": "As a journal keeper, I want to write a note where I see the building, so that I needn't open its month for it.",
+      "acceptance": [
+        {
+          "given": "a row without a note",
+          "when": "one is written from the row",
+          "then": "it stands there with name and date once the server has it, and on the page of the period too (MANY-13, PAGE-16)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "a note of a colleague",
+          "when": "a keeper changes it, and a viewer looks at it",
+          "then": "the keeper can change and remove it; the viewer reads it and is offered neither (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a note that is half written",
+          "when": "the connection breaks, or Esc is pressed",
+          "then": "the text is still there, and leaving asks first (PAGE-17, PAGE-18)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the longest note on a row at 320 px",
+          "when": "the page is read",
+          "then": "all of it can be read, and the row's first step is still reached",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/system/frontend.md#forms",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-623",
+      "title": "After a building's last question the next one is offered by name",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-425",
+        "F-620"
+      ],
+      "user_story": "As a journal keeper, I want to go from one building's question to the next, so that I don't return to the list fifty times.",
+      "acceptance": [
+        {
+          "given": "four periods in `decide`, one of them open on the page",
+          "when": "its last question is answered",
+          "then": "the next of the group is offered with its address and how many are left, as in \"Дальше: ул. Садовая, 4. Ещё 3\" (MANY-12)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "the last period of the group",
+          "when": "its last question is answered",
+          "then": "the page says that none is left and leads back to the month (FLOW-01)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "a colleague solves the next building meanwhile",
+          "when": "the offer is pressed",
+          "then": "the one after it opens, and not a building that needs nothing any more (MANY-12)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "a period with two questions",
+          "when": "the first is answered",
+          "then": "its own second question comes first, and no other building is offered yet (MANY-12)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/journal/many-buildings.md#the-groups",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/pages/journeys-and-pages.md#3-the-evening-with-many-buildings",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/system/frontend.md#reading-data",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-624",
+      "title": "Files and folders are dropped on the page, and a bad one holds up none",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-217",
+        "F-620"
+      ],
+      "user_story": "As a journal keeper, I want to drop the whole folder, so that I don't choose fifty files one by one.",
+      "acceptance": [
+        {
+          "given": "a folder with five files",
+          "when": "it is dropped on the month; in a second run the button is used by keyboard alone",
+          "then": "all five arrive as one upload, and each says how far it is (MANY-14)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "an empty file, one of 31 MB and one that came last month among them",
+          "when": "they are chosen",
+          "then": "each of the three is named with what to do or that nothing has changed, and the others are sent",
+          "source": "docs/design/behaviour.md#dropping-files"
+        },
+        {
+          "given": "the connection breaks after the third file",
+          "when": "it comes back",
+          "then": "the page had named the files that were missing, and sends these by itself (MANY-20, PAGE-18)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "files that are on their way, and files that the server has",
+          "when": "one is about to leave the page",
+          "then": "only the first need the page, and it says so (PAGE-21)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a viewer",
+          "when": "they drag a file over the page",
+          "then": "nothing offers to take it (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "fifty files",
+          "when": "a screen reader follows them",
+          "then": "it says how many were taken, and once at the end what became of them (PAGE-34)",
+          "source": "docs/design/behaviour.md#dropping-files"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/design/behaviour.md#dropping-files",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/system/frontend.md#where-state-lives",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-625",
+      "title": "One answer to an upload, counted in buildings, with the list for the round",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-609",
+        "F-624"
+      ],
+      "user_story": "As a journal keeper, I want to read after the upload which buildings still need something, so that I fetch the right archives tomorrow.",
+      "acceptance": [
+        {
+          "given": "the buildings of `month_round.json`, after an upload",
+          "when": "its answer is read",
+          "then": "the numbers are those of `after_upload`, and each leads to its buildings (MANY-16)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "seven archives that end too early",
+          "when": "the answer is read",
+          "then": "they stand together with address, serial number and last day read; a newer file is offered first, with the day from which it has everything, and the list can be taken along (MANY-18)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "files that belong to no building yet",
+          "when": "the answer is read",
+          "then": "their number stands there and leads to them, apart from the buildings (MANY-11)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "the page was closed while files were being read",
+          "when": "it is opened again, by a colleague too",
+          "then": "the answer is there, says how many are still being read, and what is missing is as of now (MANY-15, PAGE-21)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "the answer at 360 px and in the dark theme",
+          "when": "it is compared with its pictures",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/pages/journeys-and-pages.md#3-the-evening-with-many-buildings",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-626",
+      "title": "The page of the files, and the question which of two is newer",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-607",
+        "F-624"
+      ],
+      "user_story": "As a journal keeper, I want to see every file with what became of it, so that I can solve those that wait.",
+      "acceptance": [
+        {
+          "given": "files of three uploads in every state",
+          "when": "the page is opened",
+          "then": "those that wait stand on top with the one thing that solves each; the others stand by upload, with building, days, state and result",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "two files of one meter that end on the same day and differ on the 14th",
+          "when": "the question is opened, and one chosen as newer",
+          "then": "both stand side by side with the values of that day; afterwards neither waits (MANY-19)",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        },
+        {
+          "given": "a scan that waits",
+          "when": "it is dropped",
+          "then": "it says that it isn't needed and can be read again, and the number in the menu is one lower",
+          "source": "docs/spec/system/data-model.md#the-states-of-a-file"
+        },
+        {
+          "given": "no file yet, and none that waits",
+          "when": "the page is opened",
+          "then": "each says what that means and what to do (PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a file of the list",
+          "when": "it is opened and the arrow back pressed",
+          "then": "one is at the same place in the list (FLOW-04)",
+          "source": "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them"
+        },
+        {
+          "given": "the page on a phone, while loading and after a failure",
+          "when": "each is compared with its picture",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-627",
+      "title": "Periods are ticked, and the question shows the odd ones first",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-610",
+        "F-620"
+      ],
+      "user_story": "As a journal keeper, I want to look at what is unusual and confirm the rest, so that closing forty takes a minute and not an hour.",
+      "acceptance": [
+        {
+          "given": "a group `close` with more rows than are loaded",
+          "when": "the box in its head is ticked",
+          "then": "all of them are ticked, and the bar says how many of how many (PAGE-04)",
+          "source": "docs/design/behaviour.md#rows-one-can-tick"
+        },
+        {
+          "given": "ticked rows",
+          "when": "another group, a search or a supplier is chosen",
+          "then": "the ticks are gone, and the page had said so before (PAGE-04)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a building with four estimated days, one with half the heat per day of the others, and one with a supplier's figure among forty",
+          "when": "the question is opened, and then sorted by change",
+          "then": "the first and third stand on top with the reason, and the second is first after sorting",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        },
+        {
+          "given": "what is true of all",
+          "when": "the question is read",
+          "then": "it stands once above the list, with the number of buildings a newer file could still help and the way to their list (MANY-23, MANY-24)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "the question has just opened",
+          "when": "Enter is pressed",
+          "then": "nothing is closed (PAGE-26)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "a viewer, and the groups other than `close`",
+          "when": "the page is looked at",
+          "then": "the viewer has no boxes, and no group offers closing for what can't be closed here (MANY-21, PAGE-06)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/journal/many-buildings.md#good-when",
+        "docs/design/behaviour.md#rows-one-can-tick",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-628",
+      "title": "Closing goes on without the page, and says what stayed open and why",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-612",
+        "F-627"
+      ],
+      "user_story": "As a journal keeper, I want to leave while the server closes, so that I find the result and not a frozen page.",
+      "acceptance": [
+        {
+          "given": "a list of forty is confirmed",
+          "when": "the page is closed and opened again, by a colleague too",
+          "then": "it shows how far the list is, and then its result (PAGE-21, MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "the connection breaks right after confirming",
+          "when": "it comes back",
+          "then": "the page had said that nobody knows yet, and shows what is true; nothing was confirmed twice (PAGE-19)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "a list that runs",
+          "when": "it is stopped",
+          "then": "the page says how many are closed and which aren't (MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "two periods weren't closed",
+          "when": "the result is read",
+          "then": "each is named with its reason and leads to its place; the closed ones lead to printing; it stays until somebody has seen it (MANY-27)",
+          "source": "docs/spec/journal/many-buildings.md#closing-many"
+        },
+        {
+          "given": "one of them because its figures have moved",
+          "when": "it is opened from there",
+          "then": "the new figures are shown, and it can be closed with these (MONTH-10)",
+          "source": "docs/spec/journal/month.md#closing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/journal/month.md#closing",
+        "docs/spec/pages/journeys-and-pages.md#3-the-evening-with-many-buildings",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/design/behaviour.md#rows-one-can-tick",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-629",
+      "title": "One PDF, one folder and one date for all that is ticked",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-618",
+        "F-619",
+        "F-627"
+      ],
+      "user_story": "As a journal keeper, I want to print the pile and mark it with one date, so that after closing there is less than one click for each journal.",
+      "acceptance": [
+        {
+          "given": "journals ticked in `send`",
+          "when": "the PDF and the folder are fetched",
+          "then": "both come, and the page still says that none is sent (MANY-31)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "one whose files are being made",
+          "when": "it is among the ticked",
+          "then": "it is named before the download begins (MANY-32)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "ticked journals",
+          "when": "one date is chosen and confirmed",
+          "then": "the answer says how many are marked and names each that isn't, with its reason (MANY-30)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "journals ticked in `done`",
+          "when": "the bar is read",
+          "then": "it offers the files and \"accepted\", and no return (MANY-30)",
+          "source": "docs/spec/journal/many-buildings.md#printing-handing-over-marking"
+        },
+        {
+          "given": "the connection breaks while the date is saved",
+          "when": "it comes back",
+          "then": "the page looks and says what is true, and sends nothing by itself (PAGE-19)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the last journal of the month is marked",
+          "when": "the page is read",
+          "then": "it says that the month is finished and by when it had to be",
+          "source": "docs/spec/journal/many-buildings.md#the-monthly-round"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#printing-handing-over-marking",
+        "docs/spec/journal/many-buildings.md#the-monthly-round",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/journal/month.md#the-journal-and-its-marks",
+        "docs/design/behaviour.md#rows-one-can-tick",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/design/screens/month/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-630",
+      "title": "The messages: a menu at a desk, a page on a phone, and a switch for the mails",
+      "milestone": "M6",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-318",
+        "F-324",
+        "F-327",
+        "F-613",
+        "F-614",
+        "F-616"
+      ],
+      "user_story": "As a journal keeper, I want what needs me in one place on every page, so that I see it wherever I am.",
+      "acceptance": [
+        {
+          "given": "messages of each kind",
+          "when": "the menu is opened at a desk, and the page on a phone",
+          "then": "each says what it is about and leads to the place where it is solved (FLOW-05)",
+          "source": "docs/spec/pages/journeys-and-pages.md#must-never-happen"
+        },
+        {
+          "given": "a message whose cause is solved on the page behind it",
+          "when": "it is solved",
+          "then": "the message and its number go without a reload",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a user with two organisations",
+          "when": "they look at the messages",
+          "then": "it is clear which organisation each belongs to, and none leads to figures under the other's name (PAGE-03, PAGE-08)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "no message",
+          "when": "the menu is opened",
+          "then": "it says that nothing needs them (PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a keeper of two organisations",
+          "when": "they switch the mails about work off for one",
+          "then": "the page shows it for this one only, and says that the messages stay (MSG-04)",
+          "source": "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+        },
+        {
+          "given": "a message arrives while the pointer rests on the menu",
+          "when": "the menu is looked at",
+          "then": "nothing moves under the pointer, and a screen reader says that something is new (PAGE-28, PAGE-34)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/pages/journeys-and-pages.md#must-never-happen",
+        "docs/spec/pages/journeys-and-pages.md#for-everybody",
+        "docs/spec/pages/journeys-and-pages.md#how-one-moves-between-them",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/design/screens/frame/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-631",
+      "title": "One organisation's evening slows nobody else down",
+      "milestone": "M6",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-605",
+        "F-612"
+      ],
+      "user_story": "As a journal keeper of a small company, I want my file taken at once while a large one closes its month, so that their evening isn't mine.",
+      "acceptance": [
+        {
+          "given": "one organisation has 300 archives of three years being read and 300 periods being closed",
+          "when": "somebody of another one uploads a file",
+          "then": "it is accepted within 5 seconds (S-09)",
+          "source": "docs/spec/system/scenarios.md#architecture-scenarios"
+        },
+        {
+          "given": "the same",
+          "when": "they open the page of a period",
+          "then": "it takes at most twice as long as on an idle system (S-09)",
+          "source": "docs/spec/system/scenarios.md#architecture-scenarios"
+        },
+        {
+          "given": "300 journals of one organisation wait to be made, and then one file of another",
+          "when": "the work is done",
+          "then": "the file didn't wait for the 300 (INST-18)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "`make load-test`",
+          "when": "it runs",
+          "then": "it prints the measured times beside the limits and fails above them; `make verify` doesn't run it",
+          "source": "docs/spec/system/targets.md#speed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/scenarios.md#architecture-scenarios",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/system/targets.md#speed",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/journal/many-buildings.md#good-when",
+        "docs/adr/0002-contracts-and-events.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-632",
+      "title": "A browser does a month of 300 buildings",
+      "milestone": "M6",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-621",
+        "F-622",
+        "F-623",
+        "F-628",
+        "F-629"
+      ],
+      "user_story": "As an owner, I want the round of a large company tried before each merge, so that no building is ever lost in the list.",
+      "acceptance": [
+        {
+          "given": "300 made-up buildings",
+          "when": "a browser opens the month, goes through the groups and looks for an address",
+          "then": "each group's number equals the count of its rows, and the search finds the building",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "three periods in `close`",
+          "when": "they are ticked and closed, fetched as one PDF, and marked with one date",
+          "then": "each has one journal, the PDF has the three, and the month counts three fewer that aren't handed in",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "two periods that ask something",
+          "when": "both are solved one after the other",
+          "then": "the second was reached from the first by its name (MANY-12)",
+          "source": "docs/spec/journal/many-buildings.md#what-must-be-visible"
+        },
+        {
+          "given": "the way was gone",
+          "when": "the pictures of each new page are made",
+          "then": "they show it at 1280 px, in the owner's window and at 360 px, in both themes",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [
+        "many buildings"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/journal/many-buildings.md#good-when",
+        "docs/spec/journal/many-buildings.md#what-must-be-visible",
+        "docs/spec/pages/journeys-and-pages.md#3-the-evening-with-many-buildings",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-633",
+      "title": "Fifty buildings go from their files to the last mark in one evening",
+      "milestone": "M6",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-625",
+        "F-626",
+        "F-628",
+        "F-629"
+      ],
+      "user_story": "As an owner, I want the evening before the date played through with everything that can go wrong, so that nobody closes a building twice or forgets one.",
+      "acceptance": [
+        {
+          "given": "50 buildings, copies of the sample, and a folder in which one file is there twice, one is of an unknown meter and three end early",
+          "when": "the folder is dropped",
+          "then": "the answer adds up to 50 and names what each building still needs",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        },
+        {
+          "given": "all that can be closed is ticked",
+          "when": "the list is closed, printed and marked with one date",
+          "then": "every journal is marked, and after closing there were fewer clicks than journals",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        },
+        {
+          "given": "forty are being closed",
+          "when": "the connection is cut in the middle; in a second run the role is taken away; in a third one of them is closed in another window",
+          "then": "each period is closed once or stays open with its reason, and none is missing from the result",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        },
+        {
+          "given": "four estimated days, half the heat per day and a supplier's figure, each at one building",
+          "when": "the question before closing is opened",
+          "then": "all three are found there in the way the specification says",
+          "source": "docs/spec/journal/many-buildings.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/many-buildings.md#good-when",
+        "docs/spec/journal/many-buildings.md#closing-many",
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/pages/journeys-and-pages.md#3-the-evening-with-many-buildings",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-634",
+      "title": "The clock goes through the end of a month, and each mail is right",
+      "milestone": "M6",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-615",
+        "F-630"
+      ],
+      "user_story": "As an owner, I want the mornings before the date tried before each merge, so that nobody misses one they weren't told of.",
+      "acceptance": [
+        {
+          "given": "the buildings of `month_round.json` with their due days",
+          "when": "the clock goes from 22 to 27 October and from 22 to 27 November 2026",
+          "then": "each morning's mail names the buildings of `due` for that day, once, and no others",
+          "source": "docs/spec/journal/notifications.md#good-when"
+        },
+        {
+          "given": "the same mornings, and a user of another organisation",
+          "when": "all mails are read",
+          "then": "none names a building of an organisation its reader doesn't belong to (MSG-12)",
+          "source": "docs/spec/journal/notifications.md#must-never-happen"
+        },
+        {
+          "given": "the link of such a mail",
+          "when": "it is opened while signed out",
+          "then": "after signing in one is on the month it speaks of (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "a whole made-up month with 50 buildings",
+          "when": "each of its mornings comes",
+          "then": "there is at most one mail a day, and none without news",
+          "source": "docs/spec/journal/notifications.md#good-when"
+        }
+      ],
+      "covers": [
+        "the mail of the morning"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/journal/notifications.md#good-when",
+        "docs/spec/journal/notifications.md#must-never-happen",
+        "docs/spec/journal/notifications.md#the-reminder-before-the-date",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
     }
   ],
   "left_out": [
