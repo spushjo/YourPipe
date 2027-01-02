@@ -12,7 +12,7 @@ What the project may rely on. `/discover` writes this file and nobody else does;
 | D-03 | No meter model is built into the code. A new model is set up by an administrator in the interface, and later the same goes for remotely polled models. | decided | - | owner, 2026-12-26 |
 | D-04 | The limit of D-03: a model that uses a known file format or a known protocol needs only configuration. A new protocol needs one driver, added in one place. | default | - | setup; no configuration can describe a protocol nobody has implemented |
 | D-05 | Customers pay by subscription, counted in buildings or in meters. | decided | - | owner, 2026-12-26 |
-| D-06 | Sessions run mostly unattended. A person reviews and merges every pull request. | decided | - | owner, 2026-12-26 |
+| D-06 | Sessions run mostly unattended. A script merges a feature into the branch of its milestone once CI and the checks for its risk have passed. A person merges everything else, and only a person merges into `main`: each finished milestone after trying it. | decided | - | owner, 2026-12-26; features merged by a script owner, 2027-01-02 |
 | D-07 | The backend is cut into slices, so that parts of it can become separate services later. | decided | - | owner's brief |
 | D-08 | The design is built on the DTF design system, as WTrain's is. | decided | - | owner's brief; WTrain ADR-0023 |
 | D-09 | Only DTF's look is followed. Its name, logo, illustrations, fonts, icon paths and code stay out of the product, because it reproduces a live site that belongs to others. | default | - | setup, after WTrain ADR-0023; have the rights checked before launch |
