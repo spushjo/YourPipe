@@ -7911,7 +7911,7 @@
         {
           "given": "profiles with heat in GJ and in MWh, a volume in litres and hours in minutes",
           "when": "a day with each is read",
-          "then": "the values are divided by 4.1868, 1.163, 1 000 and 60 and rounded to 6 decimals (MODEL-08)",
+          "then": "the values are divided by 4.1868, 1.163, 1 000 and 60 and rounded to 6 decimals (MODEL-08); the MWh are handed on beside the Gcal (KIND-20)",
           "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
         },
         {
@@ -8016,9 +8016,15 @@
       "user_story": "As a platform administrator, I want to prepare a supplier's form in Excel, so that a second form needs no developer.",
       "acceptance": [
         {
-          "given": "a made-up form that places the running totals of each day, heat in MWh beside Gcal, words of its own for the marks, and 40 days",
+          "given": "a made-up form that places the running totals of each day, MWh beside Gcal, words of its own for the marks, and 40 days",
           "when": "it is filled with the figures of `form_october.json`",
-          "then": "each figure stands at the place the workbook gives it; MWh is Gcal × 1.163, and the totals of the last day are the closing readings",
+          "then": "each figure stands at the place the workbook gives it, and the totals of the last day are the closing readings; the cells for MWh are empty, because this meter counts in Gcal",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a form that says that marks, settlement and whatever is added to the measured heat stand on the second sheet only",
+          "when": "it is filled with a month that has all of them",
+          "then": "the first page has none of them and the line that points to the second sheet; there each is explained",
           "source": "docs/spec/meters/models-and-forms.md#a-second-form"
         },
         {
@@ -8081,6 +8087,12 @@
           "source": "docs/spec/customers/first-day.md#the-opening-readings"
         },
         {
+          "given": "a point whose display counts in MWh",
+          "when": "its opening heat is typed as 8 776.57 MWh and 7 547.85 Gcal, and in a second run without the Gcal",
+          "then": "the first time both are kept as typed; the second time 7 546.49 Gcal follow from the MWh (KIND-20)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
           "given": "the days of both inputs of `second_model.json` in one request",
           "when": "the process is killed in the middle, and the request comes again",
           "then": "before there is no day at either point, afterwards all are at both, each once (I-12)",
@@ -8109,7 +8121,8 @@
         "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
         "docs/spec/system/data-model.md#the-main-records",
         "docs/spec/invariants.md#data-of-others",
-        "docs/spec/customers/access.md#the-record-of-changes"
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
       ],
       "passes": false
     },
@@ -8153,6 +8166,12 @@
           "when": "its totals are accepted and its days asked for",
           "then": "the volumes of the days are those of that file, and no new table or column was needed for it",
           "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "days whose heat and whose running total of heat came in MWh",
+          "when": "they are accepted",
+          "then": "both are kept in MWh beside Gcal; for a meter that counts in Gcal there are no MWh, and none are computed (KIND-20)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         }
       ],
       "covers": [],
@@ -8162,7 +8181,8 @@
         "docs/spec/numbers.md#which-value-counts",
         "docs/spec/numbers.md#units-and-rounding",
         "docs/spec/system/data-model.md#what-may-never-change",
-        "docs/spec/system/scenarios.md"
+        "docs/spec/system/scenarios.md",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
       ],
       "passes": false
     },
@@ -8234,9 +8254,21 @@
       "user_story": "As a journal keeper, I want to type what the display showed, so that a building without an archive needs three numbers a month.",
       "acceptance": [
         {
-          "given": "a point marked as read by hand, with the opening readings of `read_by_hand.json` on 23 September 2026",
-          "when": "1 275.45, 32 410.00 and 9 840.00 are typed for 23 October, and the request is sent twice",
-          "then": "there is one reading with person and moment, as totals at the end of that day (KIND-12, KIND-13)",
+          "given": "a point marked as read by hand whose display counts in MWh, with the opening readings of `read_by_hand.json` on 23 September 2026",
+          "when": "8 859.30 MWh, 414 603.7 m³ and 45 906 hours are typed for 23 October, and the request is sent twice",
+          "then": "there is one reading with person and moment, kept in the unit of the display, as totals at the end of that day (KIND-12, KIND-13)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the same, and in a second run a reading of 8 796.43 MWh on 5 October before it",
+          "when": "the running total in Gcal is asked for",
+          "then": "on 23 October it is that of `closing` in `whole` both times, because it is counted from the opening reading; on 5 October it is that of `closing` in `first_part_read` (KIND-20)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a display that shows GJ, with opening readings in GJ and in Gcal",
+          "when": "a reading is typed",
+          "then": "it is kept in GJ, and what the display counted since the opening reading ÷ 4.1868 is added to the Gcal (KIND-20, MODEL-08)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
@@ -8246,21 +8278,15 @@
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
-          "given": "a reading with more hours than went by since the last one; one with less heat than before; one for a day to come",
+          "given": "a reading with less heat than before; one for a day to come; one with 1 176 hours for 30 days",
           "when": "each is typed",
-          "then": "each is refused and says why; the second names recording a reset as the way out (KIND-17)",
-          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+          "then": "the first two are refused and say why, the first with recording a reset as the way out; the third is taken as it is (KIND-17, KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
         },
         {
-          "given": "a reading is there",
-          "when": "it is changed without a reason, and then with one",
-          "then": "the first is refused; after the second the old value is still there with its person, and the record of changes has both (KIND-17)",
-          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
-        },
-        {
-          "given": "a reading that has a later one behind it",
-          "when": "it is changed to more than the later one shows",
-          "then": "it is refused, because the later one would be lower than it (KIND-17)",
+          "given": "a reading with a later one behind it",
+          "when": "it is changed without a reason, then with one, then to more than the later one shows",
+          "then": "only the second is taken; the old value is still there with its person, and the record of changes has both (KIND-17)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
@@ -8268,17 +8294,12 @@
           "when": "each is added to a reading",
           "then": "the photo is kept and handed out as a download only; the large file is refused and says what to do (INST-07, INST-10)",
           "source": "docs/spec/operations/installation.md#files-from-outside"
-        },
-        {
-          "given": "a display that shows GJ",
-          "when": "a reading is typed in that unit",
-          "then": "it is kept as typed with its unit, and its heat in Gcal is the value ÷ 4.1868",
-          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         }
       ],
       "covers": [],
       "spec_refs": [
         "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit",
         "docs/spec/operations/installation.md#files-from-outside",
         "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
         "docs/spec/numbers.md#which-value-counts",
@@ -9062,7 +9083,7 @@
         {
           "given": "the readings of 23 September and 23 October 2026 from `read_by_hand.json`",
           "when": "October is asked for",
-          "then": "every figure is that of `whole`: 71.15 Gcal as the meter counted, 30 shares, and empty temperatures (KIND-13)",
+          "then": "every figure is that of `whole`: 71.13 Gcal and 82.73 MWh as the meter counted, 30 shares, and empty temperatures (KIND-13, KIND-20)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
@@ -9075,12 +9096,6 @@
           "given": "the reading was taken on 25 October",
           "when": "October and November are asked for",
           "then": "October can be closed with the shares up to the 23rd, and November begins with those of the 24th and 25th (KIND-14)",
-          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
-        },
-        {
-          "given": "the display counted 700 of 720 hours",
-          "when": "the keeper names `meter_failed`",
-          "then": "the figures are those of `lost_20_hours_failed`, and one cause was asked for all 30 days (KIND-09)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
@@ -9154,6 +9169,66 @@
       "passes": false
     },
     {
+      "id": "F-543",
+      "title": "Hours that don't fit a meter read by hand stop nothing and ask nothing",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-411",
+        "F-523"
+      ],
+      "user_story": "As a journal keeper, I want a reading taken on another day to hold up nothing, so that no heat is added for hours nobody lost.",
+      "acceptance": [
+        {
+          "given": "the readings of `too_many_hours` in `read_by_hand.json`, and those of `too_few_hours`",
+          "when": "each month is asked for and closed",
+          "then": "every figure is that of the file; no cause was asked, no heat was added, and lost hours are empty and not 0 (KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "the same two months",
+          "when": "they are asked for before closing",
+          "then": "the answer says how many hours were counted, how many the days have, and that the meter was probably read on another day (KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "two readings whose hours differ from those of their days by exactly 1, and two with 1.01",
+          "when": "the month is asked for",
+          "then": "only the second says that the hours don't fit (KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "January 2026 with 695 of 744 hours",
+          "when": "the keeper says that the meter failed on 24 December, and in a second run from the 24th to the 26th",
+          "then": "the figures are those of `failed_one_day` and `failed_three_days`, and the shares of heat are what they were (KIND-22)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "October 2025 with 1 176 of 720 hours",
+          "when": "the keeper says that the meter failed on one day",
+          "then": "the formula adds nothing (KIND-22)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "January 2026, a day on which the meter failed, and the supplier's figure for it",
+          "when": "the month is asked for",
+          "then": "the figure takes the place of the formula, as at any other meter (KIND-22)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-525",
       "title": "Shares and constants stand on the paper with their mark and their sum",
       "milestone": "M5",
@@ -9217,7 +9292,8 @@
       "risk": "high",
       "depends_on": [
         "F-524",
-        "F-525"
+        "F-525",
+        "F-543"
       ],
       "user_story": "As a supplier's inspector, I want to see what was read and what was divided, so that I know how far the days can be trusted.",
       "acceptance": [
@@ -9232,6 +9308,18 @@
           "when": "its second part is closed",
           "then": "cells and lines are those of `form_read_by_hand.json`",
           "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "January 2026 read by hand, of which the keeper said that the meter failed",
+          "when": "it is closed",
+          "then": "cells and lines are those of `form_read_by_hand_failed.json` (FORM-02)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the month of `too_many_hours`",
+          "when": "it is closed",
+          "then": "neither sheet has a note about the hours (KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
         },
         {
           "given": "that second sheet alone",
@@ -9254,7 +9342,63 @@
         "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
         "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
         "docs/spec/journal/printed-journal.md#the-second-sheet",
-        "docs/spec/journal/printed-journal.md#marks"
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-544",
+      "title": "The second supplier's form comes with the program, cell by cell",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-215",
+        "F-504",
+        "F-526"
+      ],
+      "user_story": "As a supplier's inspector, I want my own form with every figure at its old place, so that I can bill from it without learning another one.",
+      "acceptance": [
+        {
+          "given": "November 2026 of the sample, with the line for October",
+          "when": "its journal is made in this form",
+          "then": "cells and lines are those of `second_form_november.json`, and the last day closes the journal with the settlement in it (FORM-17, FORM-18)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "October corrected, and October with 16 days not read and the supplier's figure",
+          "when": "each journal is made in this form",
+          "then": "cells and lines are those of `second_form_october_corrected.json` and `second_form_supplier_heat.json` (FORM-18)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the second part of October 2026, read by hand",
+          "when": "its journal is made in this form",
+          "then": "cells and lines are those of `second_form_read_by_hand.json`, with MWh beside Gcal and the line `÷ 1,163`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the sheet of the supplier and a journal in this form",
+          "when": "both are laid side by side",
+          "then": "labels, borders and widths are the supplier's, the form is one upright A4 page, and temperatures show no decimals (FORM-19)",
+          "source": "docs/spec/journal/printed-journal.md#the-second-suppliers-form"
+        },
+        {
+          "given": "an empty installation, and one on which a person has published a next version of this form",
+          "when": "the program starts",
+          "then": "the first has both forms published; on the second that version still counts (MODEL-22)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-second-suppliers-form",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/printed-journal.md#the-second-sheet"
       ],
       "passes": false
     },
@@ -9799,21 +9943,15 @@
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
-          "given": "the dialog",
-          "when": "1 275,45, 32 410,00 and 9 840,00 are typed by keyboard alone",
-          "then": "it shows the reading before with its day, and heat, heat per day and hours that come out, before anything is saved",
+          "given": "the dialog, for a display that counts in MWh",
+          "when": "8 859,30, 414 603,7 and 45 906 are typed by keyboard alone",
+          "then": "the unit of the display stands beside the field; before anything is saved it shows the reading before with its day, and heat in Gcal, heat per day and hours that come out (KIND-12, KIND-20)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
-          "given": "a total lower than the last one, or more hours than went by",
+          "given": "a total lower than the last one",
           "when": "it is saved",
-          "then": "the field says why, what was typed is still there, and the first leads to recording a reset (KIND-17)",
-          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
-        },
-        {
-          "given": "a display that shows GJ",
-          "when": "a reading is typed in the dialog",
-          "then": "the unit stands beside the field and is the display's; the heat that comes out is in Gcal (KIND-12)",
+          "then": "the field says why, what was typed is still there, and it leads to recording a reset (KIND-17)",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
@@ -9865,7 +10003,7 @@
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
         },
         {
-          "given": "the reading 1 221,38 is typed",
+          "given": "the reading 8 796,43 MWh is typed",
           "when": "both parts are looked at before saving",
           "then": "the page shows the heat of each part with the reading and without it, and they are those of `read_by_hand.json`",
           "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
@@ -9890,6 +10028,54 @@
         "docs/spec/journal/period-days.md#pages",
         "docs/spec/journal/period-days.md#the-days-a-period-has",
         "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-545",
+      "title": "A note when the hours don't fit, and a way to say that the meter failed",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-425",
+        "F-536",
+        "F-543"
+      ],
+      "user_story": "As a journal keeper, I want to read why the hours look odd and decide myself, so that I don't name a cause that isn't true.",
+      "acceptance": [
+        {
+          "given": "the month of `too_many_hours`, and that of `too_few_hours`",
+          "when": "its page and the question before closing are opened",
+          "then": "both say how many hours were counted and how many the days have, and that the meter was probably read on another day; nothing asks for a cause or another day (KIND-21)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "the month of `too_few_hours`",
+          "when": "the keeper chooses by themselves to say that the meter failed, and names 24 to 26 December",
+          "then": "before saving they see the heat that is added and that of the month, as in `failed_three_days` (KIND-22)",
+          "source": "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit"
+        },
+        {
+          "given": "the same after saving",
+          "when": "it is taken back",
+          "then": "the month has its figures of before, and nothing asks for a cause",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        },
+        {
+          "given": "lost hours that nobody knows of",
+          "when": "the table of days is read",
+          "then": "their cells say that there is no value, and show no 0 (PAGE-02, KIND-21)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#hours-that-dont-fit",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
         "docs/design/screens/period/README.md"
       ],
       "passes": false
