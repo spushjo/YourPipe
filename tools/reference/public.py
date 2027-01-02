@@ -1,4 +1,4 @@
-"""The figures of the public pages (docs/spec/public-site.md): one made-up building, counted by the rules of rules.py. The customer's figures never stand there (D-15)."""
+"""The figures of the public pages (docs/spec/pages/public-content.md): made-up buildings, counted by the rules of rules.py. The customer's figures never stand there (D-15)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -19,6 +19,11 @@ READ = """223.2 220.6 70.09 61.31 1.92|219.9 216.7 69.46 60.93 1.84|216.1 213.0 
 CAME = "206.2 203.7 78.64 65.89 2.56|204.1 201.8 77.98 65.54 2.47"  # 22 and 23 November, in the next file
 CHANGED = dt.date(2026, 11, 12)  # the day on which the meter is replaced
 LOST = (dt.date(2026, 11, 4), dt.date(2026, 11, 5))
+# The other buildings of the first page: the readings above, begun some days later and times a factor, without the last days. The factors give the heat on the approved pictures.
+OTHERS = (("ул. Озёрная, 3", 0, "1.1812", 0, "81.92"), ("ул. Парковая, 18", 1, "1.601", 1, "112.07"), ("ул. Полевая, 21", 0, "0.6859", 0, "47.58"), ("ул. Речная, 7", 5, "1.338", 3, "93.14"))
+SLIP = dt.date(2026, 11, 14)  # the day on which the file of ул. Лесная, 4 has ten times the heat
+# Three lines of a file as they stand in it: date, hours, heat, both volumes, both temperatures. Each has one cell that can't be read or be right.
+BAD_LINES = (("10/30/2026", "24", "2.87", "####", "268.4", "71.2", "60.55"), ("11/4/2026", "24", "2.95", "281.7", "279.3", "728", "62.1"), ("11/18/2026", "24", "3.12", "274.5", "272.1", "75.4", ""))
 
 
 def readings(rows: str, first: dt.date) -> list[Reading]:
@@ -39,6 +44,29 @@ def lost(r: Reading) -> Reading:
     return replace(r, hours=D(14), heat=part(r.heat, "0.01"), v1=part(r.v1, "0.1"), v2=part(r.v2, "0.1"))
 
 
+def times(r: Reading, by: str) -> Reading:
+    return replace(r, heat=rounded(r.heat * D(by)), v1=rounded(r.v1 * D(by), D("0.1")), v2=rounded(r.v2 * D(by), D("0.1")))
+
+
+def window(everything: list[Reading], own: Period) -> dict:
+    """The six buildings of the first page, and the day that has to be checked."""
+    slipped = [replace(times(r, "0.768"), heat=D("18.40")) if r.day == SLIP else times(r, "0.7843") for r in everything]
+    wrong = next(r for r in slipped if r.day == SLIP)
+    typed = replace(wrong, heat=rounded(computed_heat(wrong)))
+    before, after = (period(FIRST, LAST, [day if r.day == SLIP else r for r in slipped], OPENING) for day in (wrong, typed))
+    rows = [{"building": "ул. Лесная, 4", "heat": text(after.total("heat")), "estimated_days": 0}]
+    assert (text(before.total("heat")), rows[0]["heat"], typed.heat) == ("70.92", "54.36", D("1.84"))
+    for name, later, by, missing, drawn in OTHERS:
+        read = [times(replace(everything[(i + later) % len(everything)], day=r.day), by) for i, r in enumerate(everything)][:len(everything) - missing]
+        assert all(abs(computed_heat(r) - r.heat) <= r.heat * 3 / 100 for r in read), name
+        p = period(FIRST, LAST, read, OPENING)
+        assert text(p.total("heat")) == drawn, (name, p.total("heat"))
+        rows.append({"building": name, "heat": drawn, "estimated_days": missing})
+    rows.append({"building": "ул. Садовая, 12", "heat": text(own.total("heat")), "estimated_days": 2})
+    return {"buildings": rows, "to_check": {"building": rows[0]["building"], "day": SLIP.isoformat(), "heat_in_file": text(wrong.heat), "computed_heat": text(typed.heat), "period_heat_before": text(before.total("heat")),
+            "period_heat_after": rows[0]["heat"], "daily_heat": {r.day.isoformat(): text(r.heat) for r in slipped}}, "bad_lines": [list(x) for x in BAD_LINES]}
+
+
 def site() -> dict:
     read = readings(READ, FIRST)
     as_drawn(read)
@@ -54,7 +82,7 @@ def site() -> dict:
     fresh = OPENING | {"v1": D("104.20"), "v2": D("102.60"), "heat": D("1.17"), "hours": D(12)}
     old: Period = period(FIRST, CHANGED - DAY1, [r for r in everything if r.day < CHANGED], OPENING)
     new: Period = period(CHANGED + DAY1, LAST, [r for r in everything if r.day > CHANGED], fresh)
-    return {"about": "made up; nothing here is a customer's", "november": period_json(sent),
+    return {"about": "made up; nothing here is a customer's", "november": period_json(sent), "window": window(everything, sent),
             "line_in_december": {"days": [d.isoformat() for d in line.days], **{name: {NAMES[q]: text(f(q)) for q in ("heat", "v1", "v2", "m1", "m2")} for name, f in (("estimated", line.estimated.get), ("measured", line.measured.get), ("difference", line.difference))}},
             "mean_supply_temperature": {"right": text(sent.mean_temperatures()[0]), "empty_rows_as_zero": text(rounded(sum(d.reading.t1 for d in worked) / len(sent.days)))},
             "point_61": {c: period_json(p) for c, p in causes.items()}, "replacement": {"old": period_json(old), "gap": [CHANGED.isoformat()], "new": period_json(new)}}

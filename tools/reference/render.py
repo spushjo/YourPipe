@@ -363,7 +363,9 @@ def site(c: dict) -> str:
     s = c["site"]
     nov, line, t, p61, new = s["november"], s["line_in_december"], s["mean_supply_temperature"], s["point_61"], s["replacement"]
     guess, failed = [d for d in nov["days"] if d["source"] == "estimate"], p61["meter_failed"]
+    check, rows = s["window"]["to_check"], s["window"]["buildings"]
     return table(["Page", "What the example says"], [
+        ["`/`", f"six buildings with {', '.join(n(r['heat']) for r in rows)} Gcal; on {date(check['day'])} the file of the first has {n(check['heat_in_file'])}, and {n(check['computed_heat'])} follow from volume and temperatures: {n(check['period_heat_before'])} before the day is corrected"],
         ["`/spravka/net-pokazaniy/`", f"November is {n(nov['period_heat'])} Gcal, of it {n(line['estimated']['heat'])} for {estimates(nov)}, {n(guess[0]['heat'])} each; the meter later says {n(line['measured']['heat'])}; the line in December is {difference(line['difference']['heat'])}"],
         ["`/spravka/punkt-61/`", f"{n(failed['totals']['hours_lost'], 0)} hours lost on two days, {n(failed['totals']['heat'])} Gcal measured: {n(p61['heat_off']['period_heat'])} if the heat was off, {n(failed['period_heat'])} if the meter failed, of it {n(failed['correction'])} by the formula"],
         ["`/spravka/kuby-i-tonny/`", f"on 21 November {n(nov['days'][28]['supply_volume'], 1)} m³ at {nov['days'][28]['supply_temperature']} °C are {n(nov['days'][28]['supply_mass'])} t"],
