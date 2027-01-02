@@ -17,6 +17,8 @@ OCT = lambda day: dt.date(2026, 10, day)  # noqa: E731
 COLUMNS = ("t1", "t2", "v1", "v2", "m1", "m2", "heat", "hours")
 TITLES = {"t1": ("t1", "°C"), "t2": ("t2", "°C"), "v1": ("V1", "м3"), "v2": ("V2", "м3"), "m1": ("M1", "т"), "m2": ("M2", "т"), "heat": ("Qтв", "ГДж"), "hours": ("Траб", "ч")}
 NOT_READ = (12, 13)  # October days without a line
+OPENING = {1: {"heat": D("155.00"), "v1": D("31200.00"), "v2": D("31190.00"), "m1": D("30300.00"), "m2": D("30300.00"), "hours": D("3266.46")},
+           2: {"heat": D("61.20"), "v1": D("2710.00"), "v2": D("1960.00"), "m1": D("2668.00"), "m2": D("1941.00"), "hours": D("3266.46")}}  # of each input, on 9 October
 
 
 def device() -> dict[int, list[Reading]]:
@@ -39,14 +41,14 @@ def device() -> dict[int, list[Reading]]:
 
 
 def export_second_model() -> str:
-    """The file of that device: one table for each input with the same titles, heat in GJ, units in a line of their own, `----` for nothing, running totals for input 1 only."""
+    """The file of that device: one table for each input with the same titles, heat in GJ, units in a line of their own, `----` for nothing, running totals for input 1 only, which go on from its opening reading."""
     comma = lambda x: "----" if x is None else f"{x:.2f}".replace(".", ",")  # noqa: E731
     out = ["Отчёт о суточных параметрах;Прибор Пример-2 № 004217"]
     for number, rows in device().items():
         totals = ("v1", "v2", "m1", "m2", "heat", "hours") if number == 1 else ()
         out += ["", f"Тепловой ввод {number}", ";".join(["Дата", *(TITLES[c][0] for c in COLUMNS), "Тост", "НС", *(f"{TITLES[c][0]} итог" for c in totals)]),
                 ";".join(["", *(TITLES[c][1] for c in COLUMNS), "ч", "", *(TITLES[c][1] for c in totals)])]
-        total = {c: D(1000) for c in totals}
+        total = {c: rounded(OPENING[number][c] * GJ) if c == "heat" else OPENING[number][c] for c in totals}
         for r in rows:
             values = {c: getattr(r, c) for c in COLUMNS} | {"heat": rounded(r.heat * GJ)}
             total = {c: total[c] + values[c] for c in totals}
@@ -96,10 +98,8 @@ def with_shares(p: Period, spans: list[Span], readings: list[Reading] = ()) -> P
 
 def second_model() -> dict[str, Period]:
     read = read_second_model(export_second_model())
-    opening = {"heat": D("155.00"), "v1": D("31200.00"), "v2": D("31190.00"), "m1": D("30300.00"), "m2": D("30300.00"), "hours": D("3266.46")}
-    heating = with_shares(period(OCT(10), OCT(16), read[1][0], opening, {OCT(15): "heat_off"}), read[1][1])
-    small = {"heat": D("61.20"), "v1": D("2710.00"), "v2": D("1960.00"), "m1": D("2668.00"), "m2": D("1941.00"), "hours": D("3266.46")}
-    return {"1": heating, "2": replace(period(OCT(10), OCT(16), read[2][0], small), system="hot_water")}
+    heating = with_shares(period(OCT(10), OCT(16), read[1][0], OPENING[1], {OCT(15): "heat_off"}), read[1][1])
+    return {"1": heating, "2": replace(period(OCT(10), OCT(16), read[2][0], OPENING[2]), system="hot_water")}
 
 
 def gap_with_totals() -> Period:
@@ -170,4 +170,4 @@ def meter_cases() -> dict[str, object]:
     return {"second_model": {n: period_json(p) for n, p in made.items()}, "october_gap_with_totals": period_json(gap_with_totals()),
             "november_spread_over_end": period_json(spread_over_the_end()),
             "read_by_hand": {n: period_json(p) for n, p in hand.items()}, "october_repeated": period_json(repeated()), "open_system": open_system(),
-            "form_second_model": form(made["1"]), "form_hot_water": form(made["2"]), "form_read_by_hand": form(hand["second_part"], splits=((FIRST, "начало отопления"),)), "form_october_repeated": form(repeated())}
+            "form_second_model": form(made["1"], opening="акт допуска"), "form_hot_water": form(made["2"], opening="акт допуска"), "form_read_by_hand": form(hand["second_part"], splits=((FIRST, "начало отопления"),)), "form_october_repeated": form(repeated(), opening="последний журнал в Excel")}

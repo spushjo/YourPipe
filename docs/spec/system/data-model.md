@@ -67,7 +67,7 @@ stateDiagram-v2
 ```
 
 - **It is taken whole or not at all** (I-12). Bad lines are [named, and don't stop the good ones](../journal/month.md#reading-the-file).
-- **A waiting file always says for what**: a meter, a profile, a choice of the keeper, a building that is archived or locked, or us. It is taken up by itself when that is there, never by a second upload.
+- **A waiting file always says for what**: a meter, a profile, a choice of the keeper, a building that is archived or locked, or us. It is taken up by itself when that is there, never by a second upload; only after a new profile [a person has it read](../meters/models-and-forms.md#an-unknown-meter-model).
 - The same bytes again are no new file ([rule](../journal/month.md#reading-the-file)).
 
 ## The states of a period

@@ -91,8 +91,8 @@ A template is an Excel workbook with placeholders in its cells, and a short defi
 | contract data it names itself, each with a Russian label, and whether a missing one brings a warning | every contract asks for others (D-20) |
 | its own words for the marks, and how many days it has room for | the sample's has 34 |
 
-- `MODEL-18` **The way of estimating belongs to the form** (D-16): the mean of the last three full days, or the last full days repeated in their order, as many as are missing. 22 and 23 October would be the 20th and 21st again. A gap with full days on both sides stays with [D-43](../numbers.md#days-without-readings). Another form or way counts for open periods only.
-- `MODEL-19` An unknown placeholder must be refused with its cell, when the workbook is uploaded.
+- `MODEL-18` **The way of estimating belongs to the form** (D-16): the mean of the last three full days, or the last full days repeated in their order, as many as are missing. 22 and 23 October would be the 20th and 21st again. If fewer full days are in reach than are missing, they begin again with the first (our choice). A gap with full days on both sides stays with [D-43](../numbers.md#days-without-readings). Another form or way counts for open periods only.
+- `MODEL-19` An unknown placeholder must be refused with its cell, when the workbook is uploaded, and so must a form with room for fewer than 34 days, [the longest period](../journal/period-days.md#the-days-a-period-has): otherwise a day could be missing on the paper (our choice).
 - `MODEL-20` **It must be tried on made-up journals that come with the platform; nobody's data is opened.** Between them they have each mark, a settlement, a corrected journal, both kinds of supplier's figure and a full month. Publishing needs a trial of exactly this version.
 - `MODEL-21` A published version must never change; the next replaces it. A withdrawn one goes on for suppliers who have it and can't be chosen any more. A sent journal is never made again from another version (I-02).
 

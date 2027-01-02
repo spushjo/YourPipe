@@ -47,6 +47,7 @@ Who may call whom is in [ADR-0001](../../adr/0001-one-program-made-of-modules.md
 - **The density of water** is needed twice, for the mass of a day and for `heat_mismatch`. The one function for it stands in the contract of `metering`, where `periods` may use it (our choice).
 - The **status codes** of a model are translated by its profile in `ingestion`. What lost hours mean for the figures is decided in `periods`.
 - **"The meter did not work"** for days without a line is a request to `periods`: it has `metering` store the typed days, then keeps the cause.
+- **The way of estimating** belongs to [the form](../meters/models-and-forms.md#a-second-form) and so to `journals`, but `periods` needs it and may not ask. So `journals` tells `periods` which way counts for a building as soon as its supplier or its form changes, in a step that is repeated after a crash. `periods` keeps it and uses it for open periods; until it was told something else, it takes the mean (our choice).
 - **Replacing a meter** is a request to `periods`, which knows the closed periods and then calls `metering`.
 - A **statement** is the frozen result of a period, with the id of the reading behind each value and the version of the rules. A **journal** is the document made from it.
 

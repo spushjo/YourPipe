@@ -7811,12 +7811,2336 @@
         "docs/spec/development/testing.md#the-clock-of-the-journeys"
       ],
       "passes": false
+    },
+    {
+      "id": "F-501",
+      "title": "A point says what it measures, and its heat is checked by that formula",
+      "milestone": "M5",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want the program to know that hot water is not a closed system, so that it stops finding faults in good readings.",
+      "acceptance": [
+        {
+          "given": "a point that is open, with 5 °C cold water, and the day of `open_system.json`",
+          "when": "the day is accepted, and in a second run at a closed point",
+          "then": "the open formula gives the heat of that file and nothing is asked; the closed one makes `heat_mismatch` ask",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "an open point, and days whose heat differs from the open formula by 6 % and 0.04 Gcal, by 4 % and 0.06 Gcal, by 6 % and 0.06 Gcal",
+          "when": "they are accepted",
+          "then": "only the last one is asked about; the heat of all three stays the one the meter gave (KIND-03)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a point of which nobody knows what it is",
+          "when": "days come that fit neither formula",
+          "then": "`heat_mismatch` is silent",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a file with a column for the cold water temperature, and a point with a constant of its own",
+          "when": "a day is checked",
+          "then": "the temperature of that day from the file is used (KIND-01)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "the first days of a new point, which fit the open formula only, and others that fit both",
+          "when": "one asks what the point might be",
+          "then": "the first answer proposes \"open\", the second proposes nothing, and neither sets anything (KIND-04)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a keeper changes what a point measures, and a viewer tries the same",
+          "when": "both requests are answered",
+          "then": "the first is stored with its entry in the record of changes and its event; the second is refused",
+          "source": "docs/spec/customers/access.md#the-record-of-changes"
+        },
+        {
+          "given": "another module has days that aren't stored",
+          "when": "it asks for their checks",
+          "then": "it gets the same answers as on accepting them, and nothing is stored",
+          "source": "docs/spec/system/architecture.md#modules"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#modules",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#mass",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/architecture.md#events",
+        "docs/discovery/glossary.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-502",
+      "title": "A profile can describe units, signs, codes, totals and two tables in a file",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-205"
+      ],
+      "user_story": "As a platform administrator, I want to describe a file I have never seen in data alone, so that a new meter model needs no release.",
+      "acceptance": [
+        {
+          "given": "a profile stored as data while the program runs, and `export_second_model.csv`",
+          "when": "the file is uploaded",
+          "then": "both inputs have the days that stand as readings in `second_model.json`, and no line of the program knows the model",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "the same file",
+          "when": "its heat, its running totals and the code `П` are read",
+          "then": "the heat is in Gcal with 6 decimals as in that file; totals belong to input 1 only; 16 October is marked as a day with a constant (MODEL-08)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "15 October of input 1, with `----` in every column and 0 hours",
+          "when": "it is read",
+          "then": "the meter stood still: heat and volumes are 0 and the temperatures empty, as in `second_model.json`",
+          "source": "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still"
+        },
+        {
+          "given": "profiles with heat in GJ and in MWh, a volume in litres and hours in minutes",
+          "when": "a day with each is read",
+          "then": "the values are divided by 4.1868, 1.163, 1 000 and 60 and rounded to 6 decimals (MODEL-08)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "the profile says GJ, and the title line of the file says Gcal",
+          "when": "the file is uploaded",
+          "then": "it waits and names both units, and nothing is converted (MODEL-07)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "status codes in one column, and in another file one beside each value",
+          "when": "both are read",
+          "then": "each code has the Russian text of the profile, and one that means \"nothing\" isn't shown as a code",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "a model whose name, or another name people type for it, belongs to another model already",
+          "when": "it is stored",
+          "then": "it is refused and names that model (MODEL-09)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/adr/0004-configuration-and-drivers.md#decision",
+        "docs/spec/numbers.md#from-a-cell-to-a-value",
+        "docs/spec/journal/month.md#reading-the-file"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-503",
+      "title": "The last full days are repeated where the supplier wants it",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-106"
+      ],
+      "user_story": "As a journal keeper, I want missing days filled in the way my supplier accepts, so that the journal doesn't come back.",
+      "acceptance": [
+        {
+          "given": "a building for which another module has said that days are repeated, and `history.csv` on 24 October 2026",
+          "when": "October is asked for",
+          "then": "it equals `october_repeated.json`, and the 22nd and 23rd name the days they repeat (NUM-19, MODEL-18)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "the same building without readings of 12 and 13 October",
+          "when": "October is asked for",
+          "then": "these two are the mean of the days beside them, as in `october_gap_inside.json`",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "three days are missing at the end and only two full days stand before them in reach",
+          "when": "the period is asked for",
+          "then": "the third day repeats the first of the two again (MODEL-18)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "no full day before the gap",
+          "when": "the period is asked for",
+          "then": "nothing is repeated, and a person types the days (NUM-16)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        },
+        {
+          "given": "a closed October and an open November",
+          "when": "the way is changed",
+          "then": "November is computed anew, and October keeps its figures and needs no correcting",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a building of which nothing was said",
+          "when": "its period is asked for",
+          "then": "missing days at the end are the mean",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-504",
+      "title": "A form is a workbook with fields, and a wrong field is named with its cell",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-118",
+        "F-421"
+      ],
+      "user_story": "As a platform administrator, I want to prepare a supplier's form in Excel, so that a second form needs no developer.",
+      "acceptance": [
+        {
+          "given": "a made-up form that places the running totals of each day, heat in MWh beside Gcal, words of its own for the marks, and 40 days",
+          "when": "it is filled with the figures of `form_october.json`",
+          "then": "each figure stands at the place the workbook gives it; MWh is Gcal × 1.163, and the totals of the last day are the closing readings",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a workbook with the field `contract_nomer` in M1, which nobody knows",
+          "when": "it is uploaded",
+          "then": "it is refused and names M1 and the field (MODEL-19)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a form that names two contract data of its own, one of them worth a warning",
+          "when": "the contract data of a building with this form are asked for",
+          "then": "both are there with their Russian labels, and only the one is named as missing (BLDG-17)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a workbook with room for 31 days",
+          "when": "it is uploaded",
+          "then": "it is refused and says that a period can have 34 (MODEL-19)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a journal in this form, made from a workbook that was used before",
+          "when": "all its parts are searched",
+          "then": "nothing of another journal and no person's name is in it; what nobody measured is empty, and the second sheet is there (FORM-02, FORM-12, FORM-14)",
+          "source": "docs/spec/journal/printed-journal.md#the-files"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/adr/0009-pdf-from-the-excel-file.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-505",
+      "title": "One device can stand at two points, each with its own opening readings",
+      "milestone": "M5",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-501"
+      ],
+      "user_story": "As a journal keeper, I want heating and hot water of one device kept apart, so that each has its own journal.",
+      "acceptance": [
+        {
+          "given": "a meter of the model Пример-2, number 004217, at a point of its input 1",
+          "when": "input 2 of the same device is added at the same building",
+          "then": "there are two points that name one device; input 1 a second time is refused and names the building that has it (BLDG-01)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "a point whose meter records masses, and one for hot water without a returning pipe",
+          "when": "both are added with the openings a person can read",
+          "then": "the first takes tonnes too, the second no return volume, and what was left out stays empty and isn't 0 (KIND-02, KIND-05)",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the days of both inputs of `second_model.json` in one request",
+          "when": "the process is killed in the middle, and the request comes again",
+          "then": "before there is no day at either point, afterwards all are at both, each once (I-12)",
+          "source": "docs/spec/system/architecture.md#the-path-of-an-event"
+        },
+        {
+          "given": "two requests add the same input of the same device at the same moment",
+          "when": "both are answered",
+          "then": "one succeeds and the other is refused",
+          "source": "docs/spec/system/architecture.md#locks"
+        },
+        {
+          "given": "a model that no profile knows, typed as `пример 2`",
+          "when": "a meter is added with it",
+          "then": "it is stored as typed, 1 to 60 characters",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-506",
+      "title": "Running totals in a file are kept, and two checks look at them",
+      "milestone": "M5",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-101"
+      ],
+      "user_story": "As a journal keeper, I want the meter's own totals kept beside the days, so that what it counted while nobody read it isn't guessed.",
+      "acceptance": [
+        {
+          "given": "the days of input 1 of `export_second_model.csv` with their totals, and the meter's opening readings from `second_model.json`",
+          "when": "they are accepted",
+          "then": "each total is kept with its day, file and line, and no check asks",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a total that is lower than that of the day before, and a first one that is lower than the opening reading",
+          "when": "they are accepted",
+          "then": "`total_restarted` asks at both, and the answer says that recording a reset solves it (KIND-11)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a day whose value and the difference of its totals lie 0.02 of the file's unit apart, and one with 0.03",
+          "when": "they are accepted",
+          "then": "`total_mismatch` asks at the second only (KIND-11)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a day after a gap of two days",
+          "when": "it is accepted",
+          "then": "`total_mismatch` asks nothing, because only neighbouring days are compared (KIND-11)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a cold water meter with the opening reading and the totals of `water.json`",
+          "when": "its totals are accepted and its days asked for",
+          "then": "the volumes of the days are those of that file, and no new table or column was needed for it",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/numbers.md#units-and-rounding",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/scenarios.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-507",
+      "title": "What a file said before gives way to what it says now",
+      "milestone": "M5",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-202"
+      ],
+      "user_story": "As a journal keeper, I want a file that was read wrongly to lose what it brought, so that no wrong day stays behind.",
+      "acceptance": [
+        {
+          "given": "a file brought 34 days",
+          "when": "another module hands over that it says 33 now, one of them with another value",
+          "then": "the changed day has the new value, the day that is gone has no reading of this file any more, and the 32 others are as before (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a newer file with a value for one of these days",
+          "when": "the older one is handed over again",
+          "then": "the newer one still counts, because the moment of upload stays the first one (D-31)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a day that was typed, and the same file now says something else for it",
+          "when": "it is handed over again",
+          "then": "the typed value counts and the choice is open (NUM-11)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        },
+        {
+          "given": "a day that lost its reading",
+          "when": "its values are asked for",
+          "then": "the old one is still there with its file and line, as one that counts no more (I-07)",
+          "source": "docs/spec/invariants.md#what-is-stored-how"
+        },
+        {
+          "given": "the same content again, and the process killed in the middle",
+          "when": "both are done",
+          "then": "nothing changes the first time and no event is published; after the crash the change is there whole or not at all",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-508",
+      "title": "A reading from the display is typed, and changed only with a reason",
+      "milestone": "M5",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-201",
+        "F-501",
+        "F-506"
+      ],
+      "user_story": "As a journal keeper, I want to type what the display showed, so that a building without an archive needs three numbers a month.",
+      "acceptance": [
+        {
+          "given": "a point marked as read by hand, with the opening readings of `read_by_hand.json` on 23 September 2026",
+          "when": "1 275.45, 32 410.00 and 9 840.00 are typed for 23 October, and the request is sent twice",
+          "then": "there is one reading with person and moment, as totals at the end of that day (KIND-12, KIND-13)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the display shows no volume",
+          "when": "the reading is typed without it",
+          "then": "the volume stays empty and isn't 0 (KIND-12)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a reading with more hours than went by since the last one; one with less heat than before; one for a day to come",
+          "when": "each is typed",
+          "then": "each is refused and says why; the second names recording a reset as the way out (KIND-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a reading is there",
+          "when": "it is changed without a reason, and then with one",
+          "then": "the first is refused; after the second the old value is still there with its person, and the record of changes has both (KIND-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a reading that has a later one behind it",
+          "when": "it is changed to more than the later one shows",
+          "then": "it is refused, because the later one would be lower than it (KIND-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a photo of the display, and a file of more than 20 MB",
+          "when": "each is added to a reading",
+          "then": "the photo is kept and handed out as a download only; the large file is refused and says what to do (INST-07, INST-10)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a display that shows GJ",
+          "when": "a reading is typed in that unit",
+          "then": "it is kept as typed with its unit, and its heat in Gcal is the value ÷ 4.1868",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-509",
+      "title": "A workbook in XLSX is read by its stored values, and harms nobody",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-206"
+      ],
+      "user_story": "As a journal keeper, I want to hand in the workbook my program writes, so that I needn't save it as something else first.",
+      "acceptance": [
+        {
+          "given": "the sample's export as a workbook, its days once as dates of Excel and once as text",
+          "when": "both are uploaded",
+          "then": "their days are those of `readings_export.json`",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "a cell that holds 2.876 and shows 2.9, and one whose content can't be read",
+          "when": "the file is read",
+          "then": "the first is 2.876; the second is no value and never 0",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "a workbook named `.csv`, and a CSV named `.xlsx`",
+          "when": "both are uploaded",
+          "then": "both are read by what they are (INST-08)",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "a damaged workbook, and one with a password",
+          "when": "both are uploaded",
+          "then": "nothing is taken, and each has a reason that says what to do",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a workbook that unpacks to more than 200 MB but says less in its own list, and one of more than 2 000 parts",
+          "when": "both are uploaded with a good file behind them",
+          "then": "both are refused with the limit, and the good one is read (INST-07)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "a workbook whose XML names an external entity, and one with a macro, a link and a picture",
+          "when": "both are uploaded",
+          "then": "nothing outside is asked for and nothing of it is opened; the days of the second are read (INST-09)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#files-as-programs-write-them",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/development/testing.md#files-made-to-do-harm",
+        "docs/adr/0004-configuration-and-drivers.md#decision",
+        "docs/spec/numbers.md#from-a-cell-to-a-value"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-510",
+      "title": "The old format XLS is read by its stored values",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-206"
+      ],
+      "user_story": "As a journal keeper, I want the files of older programs read exactly, so that no number is rounded on the way to the bill.",
+      "acceptance": [
+        {
+          "given": "the sample's export saved as XLS",
+          "when": "it is uploaded",
+          "then": "its days are those of `readings_export.json`",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "cells that hold 2.88 and 2.876 and show 2.9, among them some stored in the short form of this format",
+          "when": "the file is read",
+          "then": "they are 2.88 and 2.876, not 0, 2.9 or a binary fraction",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "a cell of a kind the reader doesn't know",
+          "when": "the file is read",
+          "then": "it is named as unreadable and never 0",
+          "source": "docs/spec/meters/models-and-forms.md#files-as-programs-write-them"
+        },
+        {
+          "given": "a damaged file, one cut off in the middle, and one with a password",
+          "when": "each is uploaded with a good file behind it",
+          "then": "each is refused with a reason, the program goes on, and the good one is read (INST-07)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#files-as-programs-write-them",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/development/testing.md#files-made-to-do-harm",
+        "docs/adr/0004-configuration-and-drivers.md#decision",
+        "docs/spec/numbers.md#units-and-rounding"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-511",
+      "title": "Both inputs of a file reach their points, or neither does",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-502",
+        "F-505",
+        "F-506"
+      ],
+      "user_story": "As a journal keeper, I want one file to serve heating and hot water, so that I hand it in once.",
+      "acceptance": [
+        {
+          "given": "two points for the inputs of Пример-2, number 004217, opening day 9 October 2026",
+          "when": "`export_second_model.csv` is uploaded",
+          "then": "each point has the days of its input in `second_model.json`, with totals and the mark of the constant",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "the same",
+          "when": "the process is killed while the file is taken, and starts again",
+          "then": "there was no day at either point before, and all are at both afterwards (MODEL-16, I-12)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "a point for input 1 only",
+          "when": "the file is uploaded",
+          "then": "the days of input 1 are taken, and the file says that input 2 has no point here (MODEL-16)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "the second input is added later",
+          "when": "nothing else is done",
+          "then": "its days are there without a second upload",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-512",
+      "title": "A file of one input finds its point, or asks which it is",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-207",
+        "F-511"
+      ],
+      "user_story": "As a journal keeper, I want a file of the hot water never to land on the heating, so that no month is replaced by another pipe's.",
+      "acceptance": [
+        {
+          "given": "`export_second_model.csv` cut into a file for each input, whose names say which, as the profile describes it",
+          "when": "both are uploaded",
+          "then": "each reaches its point (MODEL-17)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "a file whose name has the number of another meter",
+          "when": "it is uploaded",
+          "then": "the meter is still the one whose number stands inside (MODEL-17)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "a file of one input in which nothing tells which, and a device with two points",
+          "when": "it is uploaded, and the keeper chooses",
+          "then": "it waits until then, and is read by itself afterwards",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "the heating has its days, and the file of the hot water is named like the heating's",
+          "when": "it is uploaded",
+          "then": "it waits and asks whether it is the other input, and no day of the heating has changed (MODEL-17)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        },
+        {
+          "given": "a newer file of the heating with another value on one of its days",
+          "when": "it is uploaded",
+          "then": "it is read and asks nothing",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-513",
+      "title": "The device's number and its model decide which meter a file is for",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-414",
+        "F-502"
+      ],
+      "user_story": "As a journal keeper, I want a file to find its meter whatever the maker, so that I don't choose anything.",
+      "acceptance": [
+        {
+          "given": "a meter typed with another name that the model Эльф-03 is known by",
+          "when": "its file is uploaded",
+          "then": "the profile of the model reads it",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a meter of the model Пример-2 whose number stands in a file of the Эльф-03",
+          "when": "the file is uploaded",
+          "then": "it waits and names both models, and no day was taken",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "two meters with this number, one in use and one that ended",
+          "when": "a file is uploaded, and another after the first ended too",
+          "then": "the first goes to the one in use, the second to the one that ended last",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "two profiles that can read the same file, one of them of the meter's model",
+          "when": "it is uploaded",
+          "then": "that one reads it, and the file names profile and version",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "the same number at two organisations",
+          "when": "a file is uploaded in one",
+          "then": "only its own meter is looked for, and no answer tells of the other (INV-10)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#the-path-of-an-event"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-514",
+      "title": "A file is read again, and its new result replaces the old",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-507"
+      ],
+      "user_story": "As a journal keeper, I want to have a file read again at any time, so that a better description repairs what was read before.",
+      "acceptance": [
+        {
+          "given": "a file that was read with a profile that exchanged the volumes",
+          "when": "the profile has a right version, and a keeper has the file read again",
+          "then": "its days have the right volumes, and the file names the new version (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a line that could be read before and can't now",
+          "when": "the file is read again",
+          "then": "its day has no reading of this file any more (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "no profile can read the file any more",
+          "when": "it is read again",
+          "then": "what it brought stays, and the file says why nothing changed (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "October is closed, and the file has another value for the 21st now",
+          "when": "it is read again",
+          "then": "October needs a corrected journal, and its sent files are what they were (CORR-04)",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        },
+        {
+          "given": "a viewer, and a keeper who asks twice at once",
+          "when": "each has the file read again",
+          "then": "the viewer is refused; for the keeper it is done once, with an entry in the record of changes",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-515",
+      "title": "A profile is tried on a file by the real import, and nothing is stored",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-311",
+        "F-501",
+        "F-502"
+      ],
+      "user_story": "As a platform administrator, I want to see what a profile makes of a file, so that I find a wrong column before a customer does.",
+      "acceptance": [
+        {
+          "given": "a draft for `export_second_model.csv`",
+          "when": "it is tried",
+          "then": "the answer has number, both inputs, days, the lines that are missing or refused, and each value in our unit beside its cell; they equal `second_model.json`, and no reading and no file is stored (MODEL-10)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a draft that takes the heat for Gcal, and one that exchanges t1 and t2",
+          "when": "each is tried",
+          "then": "the answer says on how many days `heat_mismatch` asks (MODEL-10)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "another published profile that reads the same file",
+          "when": "the draft is tried",
+          "then": "it is named, with the values that differ (MODEL-10)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a file that is hourly, damaged or larger than a limit",
+          "when": "a draft is tried on it",
+          "then": "the reason is the one a keeper would get",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "an administrator of an organisation without the mark, and a platform administrator without the second factor",
+          "when": "they try a draft",
+          "then": "both are refused (ACC-04, SIGN-07)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/customers/signing-in.md#second-factor",
+        "docs/spec/operations/installation.md#files-from-outside"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-516",
+      "title": "A profile is published after a good trial, and never changes again",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-513",
+        "F-515"
+      ],
+      "user_story": "As a platform administrator, I want only tried profiles to read customers' files, so that one slip doesn't change everybody's figures.",
+      "acceptance": [
+        {
+          "given": "drafts without hours, without a temperature of a pipe, and with neither volume nor mass of one",
+          "when": "each is published",
+          "then": "each is refused and names what is missing (MODEL-05)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "a draft with a good trial that was changed afterwards, and one whose trial had no day",
+          "when": "each is published",
+          "then": "each is refused until exactly this version has a good trial (MODEL-11)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "another published profile of the same model reads the sample with other results",
+          "when": "the draft is published",
+          "then": "it is refused and names the other and the values (MODEL-11)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "supply and return aren't confirmed, or only some of their titles",
+          "when": "the draft is published",
+          "then": "it is refused and names the titles that are left (MODEL-12)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a published version",
+          "when": "it is changed or deleted, also as the program's role in the database",
+          "then": "both are refused; the next version reads new files, and what was read names the old one (MODEL-13)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "version 2 replaced version 1 and is withdrawn",
+          "when": "a file comes",
+          "then": "it waits; version 1 doesn't come back (MODEL-14)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a person published version 2 of the shipped profile of the Эльф-03",
+          "when": "a release starts that ships version 1",
+          "then": "version 2 goes on reading (MODEL-22)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#who-may-do-what"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-517",
+      "title": "A keeper hands us one file, and we see nothing else",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-313"
+      ],
+      "user_story": "As a journal keeper, I want to give away one file and nothing more, so that my meter gets read without opening our books.",
+      "acceptance": [
+        {
+          "given": "a file that no profile reads",
+          "when": "a keeper hands it over",
+          "then": "platform administrators see the file, its name and the organisation's name; the record of changes has the entry (MODEL-02)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "the same",
+          "when": "a platform administrator without an open access calls every route of that organisation",
+          "then": "each answer is `not_found`; the sample is the only thing they get (I-15)",
+          "source": "docs/spec/customers/access.md#support-access"
+        },
+        {
+          "given": "a file that isn't handed over",
+          "when": "platform administrators ask for the samples",
+          "then": "it isn't among them, neither as a file nor as a count (INV-11)",
+          "source": "docs/spec/invariants.md#data-of-others"
+        },
+        {
+          "given": "a sample that is 30 days old, and one of 29",
+          "when": "the day begins",
+          "then": "the first is gone for us, the second is there; the organisation still has its own file",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "a viewer, and a keeper who sends the request twice",
+          "when": "they hand the file over",
+          "then": "the viewer is refused; for the keeper there is one sample",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [
+        "I-15"
+      ],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/customers/access.md#support-access",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/development/testing.md#the-isolation-suite"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-518",
+      "title": "Once a model can be read, its keeper has the waiting files read",
+      "milestone": "M5",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-514",
+        "F-516",
+        "F-517"
+      ],
+      "user_story": "As a journal keeper, I want to hear when my files can be read, so that one action brings all of them in.",
+      "acceptance": [
+        {
+          "given": "three files of a model wait, one of them was handed over, and its profile is published",
+          "when": "the files are looked at",
+          "then": "each says that it can be read now, and no reading was taken by itself (MODEL-04)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "the same",
+          "when": "a keeper has them read with one action",
+          "then": "all three are read, each once, and their days are at the meter (MODEL-04)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "files of this model at an organisation that handed over nothing",
+          "when": "the profile is published",
+          "then": "nothing of theirs is touched, and a keeper there can have them read too (MODEL-04)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "files of two organisations were read by version 1, which turned out wrong",
+          "when": "a platform administrator looks at version 1",
+          "then": "it says how many files and organisations it read, and names none (MODEL-13)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "the profile is published, and the process dies before anybody heard of it",
+          "when": "it starts again",
+          "then": "`ingestion.profile_published.v1` is there once for each organisation that handed over a file",
+          "source": "docs/spec/system/architecture.md#events"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-519",
+      "title": "An open system has means weighted by mass, and keeps empty what it lacks",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-209",
+        "F-212",
+        "F-501"
+      ],
+      "user_story": "As a journal keeper, I want means that fit a building whose people draw hot water from the pipes, so that the supplier can follow them.",
+      "acceptance": [
+        {
+          "given": "November 2026 of the sample at a closed point, and the same days at an open one",
+          "when": "both are asked for",
+          "then": "their means are the plain and the weighted ones of `open_system.json`; no sum and no heat differs (KIND-03)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "hot water without a returning pipe",
+          "when": "its period is asked for",
+          "then": "V2, М2 and t2 are empty in days, sums, means and running totals, and nowhere 0 (KIND-02)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "an open point where a fifth less comes back than went in, and one where 5 % more comes back",
+          "when": "their periods are asked for after the last day",
+          "then": "`mass_balance` asks at the second only",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a point of which nobody knows what it is",
+          "when": "its period is asked for",
+          "then": "its means are plain, and `mass_balance` is silent",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "an open and a closed period of a point",
+          "when": "it is changed from closed to open",
+          "then": "the open one has the new means; the closed one keeps its figures and needs a corrected journal, because printed numbers differ",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/spec/numbers.md#checks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-520",
+      "title": "A mass the meter recorded goes on as it is, and a constant feeds no estimate",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-505",
+        "F-519"
+      ],
+      "user_story": "As a journal keeper, I want the tonnes the meter itself counted, so that the paper agrees with the device.",
+      "acceptance": [
+        {
+          "given": "input 2 of Пример-2 with the closing day 16, the opening day 9 October 2026 and its days",
+          "when": "its period is asked for",
+          "then": "every figure is that of input `2` in `second_model.json`, recorded masses and weighted means among them",
+          "source": "docs/spec/meters/kinds-of-metering.md#good-when"
+        },
+        {
+          "given": "a meter that evens out its two pipes, so that М1 and М2 are equal",
+          "when": "its period is asked for",
+          "then": "both stand as recorded, and the running total of the tonnes goes on from the typed opening reading (KIND-05)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a meter that gives only tonnes",
+          "when": "its period is asked for",
+          "then": "the cubic metres are empty and nothing is computed backwards (KIND-05)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a day that was counted with a constant, and missing days right after it",
+          "when": "the period is asked for",
+          "then": "the estimates are made from the full days before it; the day itself counts as read, in sums and means",
+          "source": "docs/spec/meters/kinds-of-metering.md#substituted-values"
+        },
+        {
+          "given": "a period whose only days before the gap were counted with a constant",
+          "when": "it is asked for",
+          "then": "nothing is estimated, and the days have to be typed (NUM-16)",
+          "source": "docs/spec/numbers.md#days-without-readings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#good-when",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/meters/kinds-of-metering.md#substituted-values",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/numbers.md#mass",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-521",
+      "title": "A gap between two running totals is spread, and not estimated",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-401",
+        "F-506",
+        "F-520"
+      ],
+      "user_story": "As a journal keeper, I want days that nobody read taken from what the meter counted, so that nothing has to be guessed or settled.",
+      "acceptance": [
+        {
+          "given": "October 2026 without lines for the 12th and 13th, from a meter with totals",
+          "when": "it is asked for",
+          "then": "every figure is that of `october_gap_with_totals.json`; both days are shares, carry no estimate and name the days they were spread over (KIND-07, KIND-08)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "input 1 of Пример-2 with `heat_off` for 15 October",
+          "when": "its period is asked for",
+          "then": "every figure is that of input `1` in `second_model.json`",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a gap of which the file has totals of heat and volumes and none of the hours",
+          "when": "the period is asked for",
+          "then": "the gap is estimated as usual (KIND-06)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a gap of 16 days between two totals",
+          "when": "the period is asked for",
+          "then": "all 16 are shares and it can be closed; the limit of 15 days doesn't hold it up (KIND-08)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a gap that was spread, one day read after it, and then missing days at the end",
+          "when": "the period is asked for",
+          "then": "the estimate is made from full days only and never from a share, and no mean counts one (KIND-08)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a gap over which the meter counted 20 hours less than went by",
+          "when": "the period is asked for, and `meter_failed` is named",
+          "then": "one cause is asked for all days of the gap, and the correction counts the shares among the measured heat and hours (KIND-09, NUM-23)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-522",
+      "title": "Shares that reach over the end of a closed month are settled once",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-521"
+      ],
+      "user_story": "As a journal keeper, I want a gap over the end of a month settled like any reading, so that both months together are what the meter counted.",
+      "acceptance": [
+        {
+          "given": "October was closed with two estimated days, and the next file has totals and begins on 27 October",
+          "when": "November is asked for",
+          "then": "it equals `november_spread_over_end.json`, with the line for the 22nd and 23rd (KIND-10)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a closed October with a gap that was spread inside it",
+          "when": "readings of these days arrive",
+          "then": "October needs no correcting, and November has no line (KIND-10)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a gap that was spread over the end of October, both months closed",
+          "when": "readings of its days arrive",
+          "then": "the difference for October's days is a line in the next open period, and the settlement is made once (KIND-10, I-09)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "the same file twice, and the process killed between two steps",
+          "when": "November is asked for",
+          "then": "the line is there once (I-09)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-523",
+      "title": "A month comes out of two readings of the display",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-405",
+        "F-508",
+        "F-521"
+      ],
+      "user_story": "As a journal keeper, I want the month of a meter read by hand to go like any other, so that nobody invents its days again.",
+      "acceptance": [
+        {
+          "given": "the readings of 23 September and 23 October 2026 from `read_by_hand.json`",
+          "when": "October is asked for",
+          "then": "every figure is that of `whole`: 71.15 Gcal as the meter counted, 30 shares, and empty temperatures (KIND-13)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "no reading from 23 October or later",
+          "when": "October is asked for",
+          "then": "it is open and says that a reading, an earlier end or the supplier's figure solves it; no day is estimated (KIND-14)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the reading was taken on 25 October",
+          "when": "October and November are asked for",
+          "then": "October can be closed with the shares up to the 23rd, and November begins with those of the 24th and 25th (KIND-14)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the display counted 700 of 720 hours",
+          "when": "the keeper names `meter_failed`",
+          "then": "the figures are those of `lost_20_hours_failed`, and one cause was asked for all 30 days (KIND-09)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a temperature somebody read on one day",
+          "when": "October is asked for",
+          "then": "it stands on its day, and the mean is empty (KIND-16)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "October is closed",
+          "when": "its closing reading is changed with a reason",
+          "then": "October keeps its figures and needs a corrected journal",
+          "source": "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program",
+        "docs/spec/system/architecture.md#events"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-524",
+      "title": "A month read by hand is split, with or without a reading between",
+      "milestone": "M5",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-406",
+        "F-523"
+      ],
+      "user_story": "As a journal keeper, I want the heat divided where the tariff changes, so that each part is charged by what the meter counted.",
+      "acceptance": [
+        {
+          "given": "October 2026 from its two readings",
+          "when": "it is split with 6 October as the first day of the second part",
+          "then": "the parts are `first_part` and `second_part` of `read_by_hand.json`, and the answer says that no reading of 5 October exists (KIND-15)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the same",
+          "when": "the reading of 5 October is typed before the split, and in a second run after it",
+          "then": "both times the parts are `first_part_read` and `second_part_read` (KIND-15)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a point read by hand, and a file with readings of some of its days",
+          "when": "it is uploaded",
+          "then": "these days have their own readings, and the rest of what the display counted is spread over the others (KIND-18)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the first part is closed with its shares",
+          "when": "a reading of 5 October is typed",
+          "then": "the first part keeps its figures and needs no correcting; the difference is a line in the second part, once (KIND-10)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-525",
+      "title": "Shares and constants stand on the paper with their mark and their sum",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-421",
+        "F-521"
+      ],
+      "user_story": "As a supplier's inspector, I want to see which days the meter counted together, so that I can check a share with a calculator.",
+      "acceptance": [
+        {
+          "given": "the week of input 1 from `second_model.json`, opened by \"акт допуска\"",
+          "when": "it is closed",
+          "then": "cells and lines of its journal are those of `form_second_model.json`, with `распределено` in column G and empty temperatures (KIND-08)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "a period with a read, a typed, an estimated, a spread and a missing day",
+          "when": "it is closed",
+          "then": "each day has the mark of its one origin, and a read one none (I-03)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "a gap that was spread over the end of October",
+          "when": "November is closed",
+          "then": "the line on the second sheet names all days and sums of the gap, also those of October",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a day on which the meter used a constant",
+          "when": "its journal is made",
+          "then": "the second sheet names day and code, and column G stays empty",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a journal with recorded masses that opened with typed tonnes",
+          "when": "its second sheet is read",
+          "then": "it says where the opening readings come from, and not that the mass begins at 0",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        }
+      ],
+      "covers": [
+        "I-03"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/meters/kinds-of-metering.md#substituted-values"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-526",
+      "title": "The papers of hot water and of a meter read by hand",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-524",
+        "F-525"
+      ],
+      "user_story": "As a supplier's inspector, I want to see what was read and what was divided, so that I know how far the days can be trusted.",
+      "acceptance": [
+        {
+          "given": "the week of input 2 from `second_model.json`",
+          "when": "it is closed",
+          "then": "cells and lines are those of `form_hot_water.json`, and the second sheet says that the temperatures are weighted by mass",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "October 2026 read by hand and split on 6 October for \"начало отопления\"",
+          "when": "its second part is closed",
+          "then": "cells and lines are those of `form_read_by_hand.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "that second sheet alone",
+          "when": "one divides its sum by its days",
+          "then": "one gets the share of a day, as it stands in the table",
+          "source": "docs/spec/meters/kinds-of-metering.md#good-when"
+        },
+        {
+          "given": "hot water without a returning pipe",
+          "when": "its journal is made",
+          "then": "the cells of V2, М2 and t2 are empty in every row, sums and running totals included (FORM-02, KIND-02)",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/meters/kinds-of-metering.md#good-when",
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#marks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-527",
+      "title": "A form is tried on made-up journals, published, and never changed",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-311",
+        "F-504",
+        "F-525"
+      ],
+      "user_story": "As a platform administrator, I want to see a form with every hard case before anybody uses it, so that no supplier sends a journal back for it.",
+      "acceptance": [
+        {
+          "given": "a draft without mistakes",
+          "when": "it is tried",
+          "then": "there are journals as PDF and Excel that have between them each mark, a settlement, a corrected journal, both kinds of supplier's figure and a full month (MODEL-20)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "two organisations with journals",
+          "when": "a form is tried",
+          "then": "no record of either was read, and nothing of them stands in the files (MODEL-20)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a draft whose workbook was replaced after its trial",
+          "when": "it is published",
+          "then": "it is refused until exactly this version was tried (MODEL-20)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a published version",
+          "when": "it is changed or deleted, also as the program's role in the database",
+          "then": "both are refused; the next version replaces it for journals made afterwards (MODEL-21)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a journal that was sent in version 1",
+          "when": "version 2 is published and version 1 withdrawn",
+          "then": "the journal's files are byte for byte what they were (I-02)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a user without the mark of a platform administrator",
+          "when": "they upload, try or publish a form",
+          "then": "each is refused (ACC-04)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/data-model.md#what-may-never-change"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-528",
+      "title": "A supplier has a form, and its buildings get journals in it",
+      "milestone": "M5",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-503",
+        "F-527"
+      ],
+      "user_story": "As a journal keeper, I want to say once which supplier a building has, so that each journal comes out in the right form.",
+      "acceptance": [
+        {
+          "given": "a supplier with a published form, and a building",
+          "when": "the building gets this supplier and a period is closed",
+          "then": "its journal is in that form; one of a building without a supplier is in the standard form (BLDG-14)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a supplier whose form repeats days, and October 2026 of the sample",
+          "when": "October is closed",
+          "then": "cells and lines are those of `form_october_repeated.json` (MODEL-18)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "the process dies after the supplier was stored and before `periods` was told",
+          "when": "it starts again",
+          "then": "open periods are estimated in the supplier's way",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "a closed period with estimated days",
+          "when": "its building gets a supplier with the other way",
+          "then": "nothing needs correcting, and the next open period is estimated the new way (MODEL-18)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "a form that was withdrawn, and a supplier that was archived",
+          "when": "one chooses them for another supplier or building",
+          "then": "both are refused; where they stand already they go on (MODEL-21, BLDG-14)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a supplier of another organisation",
+          "when": "it is given to a building",
+          "then": "it is answered like one that doesn't exist",
+          "source": "docs/spec/invariants.md#data-of-others"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-529",
+      "title": "Our page of the meter models, with the files that wait for one",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-330",
+        "F-516",
+        "F-517"
+      ],
+      "user_story": "As a platform administrator, I want to see which files nobody can read, so that I know what to describe next.",
+      "acceptance": [
+        {
+          "given": "a handed-over file, a published profile and a draft",
+          "when": "`/admin/devices` is opened",
+          "then": "the file stands first with its beginning, the organisation that gave it and until when we keep it; then the models with their other names, versions, states and how much each has read",
+          "source": "docs/spec/pages/journeys-and-pages.md#for-platform-administrators"
+        },
+        {
+          "given": "no file waits",
+          "when": "the page is opened",
+          "then": "it says that no file waits for us, not \"nothing found\" (PAGE-05)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        },
+        {
+          "given": "a new model whose name belongs to another",
+          "when": "it is saved",
+          "then": "the field says which model has it, and what was typed is still there (MODEL-09, PAGE-17)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "the page at 1100 by 530 and in the dark theme",
+          "when": "it is compared with its picture",
+          "then": "each difference is named in the pull request",
+          "source": "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/journeys-and-pages.md#for-platform-administrators",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/components.md",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-530",
+      "title": "The fields of a profile are filled beside the sample",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-529"
+      ],
+      "user_story": "As a platform administrator, I want to click a column and say what it is, so that I describe a file within an hour.",
+      "acceptance": [
+        {
+          "given": "the sample `export_second_model.csv`",
+          "when": "a field is chosen and a title of the sample clicked",
+          "then": "the field has this title, and the column is marked in the sample",
+          "source": "docs/spec/meters/models-and-forms.md#pages"
+        },
+        {
+          "given": "a draft without t2",
+          "when": "it is looked at",
+          "then": "the page says at the top and at the field that t2 is missing, and neither trying nor publishing is possible (MODEL-05)",
+          "source": "docs/spec/meters/models-and-forms.md#pages"
+        },
+        {
+          "given": "the field for heat",
+          "when": "it is looked at",
+          "then": "it asks for all the heat of the input and says that the ТВ7 has `Qтв` for it, beside `Q12` and `Qг` (MODEL-06)",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "a file with two inputs",
+          "when": "its second one is described",
+          "then": "each input has its own columns, and the page says for each what is missing",
+          "source": "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say"
+        },
+        {
+          "given": "everything a profile can say about file, signs, codes and archive",
+          "when": "it is set by keyboard alone and saved",
+          "then": "it is there after the page was loaded again",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        },
+        {
+          "given": "a changed field that wasn't saved",
+          "when": "the connection breaks, or the page is left",
+          "then": "what was typed stays, or the page asks first (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/meters/models-and-forms.md#what-a-profile-has-to-be-able-to-say",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/components.md",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-531",
+      "title": "Trying a profile, comparing it with a report, and publishing it",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-518",
+        "F-530"
+      ],
+      "user_story": "As a platform administrator, I want to compare supply and return one by one, so that no exchanged pipe goes out to everybody.",
+      "acceptance": [
+        {
+          "given": "a draft that is complete",
+          "when": "it is tried",
+          "then": "the page shows number, inputs, days, refused lines and codes, what the checks say, and each value in our unit beside its cell (MODEL-10)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a good trial",
+          "when": "the titles of supply and return are ticked one by one",
+          "then": "publishing is offered only after the last; no single tick confirms them all (MODEL-12)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "another profile reads the file with other values",
+          "when": "the draft is published",
+          "then": "the page shows both values side by side and leads to the other profile (MODEL-11)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "a published version",
+          "when": "its page is opened",
+          "then": "nothing in it can be changed; it says how many files and organisations it read, and offers the next version and withdrawing (MODEL-13)",
+          "source": "docs/spec/meters/models-and-forms.md#trying-and-publishing"
+        },
+        {
+          "given": "withdrawing",
+          "when": "it is asked for",
+          "then": "the question says that new files will wait and that the version before doesn't come back (MODEL-14, PAGE-25)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#trying-and-publishing",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-532",
+      "title": "A file nobody can read says so, is handed over, and read later",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-217",
+        "F-518"
+      ],
+      "user_story": "As a journal keeper, I want to know what you get when I hand you a file, so that I can decide it myself.",
+      "acceptance": [
+        {
+          "given": "a file that no profile reads",
+          "when": "its page is opened",
+          "then": "it says that the file is safe and waits, shows its first rows, and the button says what we get: a serial number and one building's consumption (MODEL-01, MODEL-02)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "the file was handed over",
+          "when": "its page is opened",
+          "then": "it says when and by whom, and what comes next (FLOW-01)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "a profile can read the model now",
+          "when": "the page is opened",
+          "then": "it says so and that nothing changes until somebody has the files read; one action reads all that wait (MODEL-04)",
+          "source": "docs/spec/meters/models-and-forms.md#an-unknown-meter-model"
+        },
+        {
+          "given": "a file that was read",
+          "when": "a keeper has it read again",
+          "then": "the page says so while it lasts, and then what this file means for the journals now (MODEL-15)",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "a file whose number belongs to a meter of another model",
+          "when": "its page is opened",
+          "then": "it names both models",
+          "source": "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter"
+        },
+        {
+          "given": "the page on a phone of 360 px",
+          "when": "it is used",
+          "then": "handing over and reading can be finished",
+          "source": "docs/spec/pages/working-pages.md#on-a-phone"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/meters/models-and-forms.md#which-profile-and-which-meter",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-533",
+      "title": "The page of a building says what each input measures, and changes it",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-119",
+        "F-505",
+        "F-519"
+      ],
+      "user_story": "As a journal keeper, I want to set what an input measures and see what follows, so that the supplier gets the means they expect.",
+      "acceptance": [
+        {
+          "given": "a building with two points",
+          "when": "its page is opened",
+          "then": "each has its own tab with what it measures, its device, opening readings and periods",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "the first file fits only the open formula",
+          "when": "the page is opened",
+          "then": "it proposes \"open\" and asks; nothing is set until somebody confirms (KIND-04)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "the dialog",
+          "when": "hot water is chosen",
+          "then": "it asks for the cold water temperature the meter computes with, and says what becomes of heat, checks and means before it is saved (KIND-01, KIND-03)",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a closed period whose printed means would change",
+          "when": "the change is about to be saved",
+          "then": "the dialog says that this period needs a corrected journal",
+          "source": "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures"
+        },
+        {
+          "given": "a viewer",
+          "when": "they open the page",
+          "then": "they see what a point measures, and nothing offers to change it (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/meters/kinds-of-metering.md#what-the-meter-measures",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/meters/kinds-of-metering.md#good-when",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-534",
+      "title": "A file with two inputs says what it has of each, and adds the second",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-217",
+        "F-433",
+        "F-512",
+        "F-533"
+      ],
+      "user_story": "As a journal keeper, I want the second input added from its file, so that I don't type what the file knows.",
+      "acceptance": [
+        {
+          "given": "`export_second_model.csv` and a point for input 1 only",
+          "when": "the page of the file is opened",
+          "then": "it says for each input what the file has and whether it has a place here, and offers to add input 2 or to leave it",
+          "source": "docs/spec/meters/models-and-forms.md#pages"
+        },
+        {
+          "given": "adding input 2 from there",
+          "when": "the form is opened",
+          "then": "model and number come from the file, and what it measures, opening day and its own opening readings with tonnes are asked for",
+          "source": "docs/spec/customers/first-day.md#the-opening-readings"
+        },
+        {
+          "given": "the input was added",
+          "when": "it is saved",
+          "then": "one comes back to the file, whose second input has its days now (FLOW-02)",
+          "source": "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count"
+        },
+        {
+          "given": "12 and 13 October of input 2, which has no running totals",
+          "when": "the page says what the file brings",
+          "then": "it calls them estimated, and spread only at input 1 (KIND-06)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "a file that looks like the other input",
+          "when": "its page is opened",
+          "then": "it says why it waits, shows values of both, and one choice reads it (MODEL-17)",
+          "source": "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/pages/journeys-and-pages.md#the-six-journeys-that-count",
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/meters/models-and-forms.md#a-meter-with-two-inputs",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/files/README.md",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-535",
+      "title": "Shares and constants are told apart on the page of a period",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-220",
+        "F-521"
+      ],
+      "user_story": "As a journal keeper, I want to see which days the meter counted together, so that I don't take them for readings or guesses.",
+      "acceptance": [
+        {
+          "given": "October without lines for the 12th and 13th, from a meter with totals",
+          "when": "its page is opened",
+          "then": "both days carry the word `распределено` with a sign of its own, and their temperatures are empty and not 0 (KIND-08, PAGE-02)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "one of these days",
+          "when": "it is opened",
+          "then": "the panel says between which two totals the sum was counted, over how many days it was spread, and that nothing was estimated",
+          "source": "docs/spec/journal/month.md#a-day"
+        },
+        {
+          "given": "16 October, counted with a constant",
+          "when": "its day is opened",
+          "then": "the panel says so with the code's Russian text, and that the day feeds no estimate",
+          "source": "docs/spec/meters/kinds-of-metering.md#substituted-values"
+        },
+        {
+          "given": "a check `total_restarted`",
+          "when": "the period is opened",
+          "then": "the question names the day and both totals and leads to recording a reset (KIND-11)",
+          "source": "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals"
+        },
+        {
+          "given": "the table at 320 px and printed in black and white",
+          "when": "the marks are read",
+          "then": "share, estimate and typed day are told apart by their words (PAGE-33)",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#spreading-a-gap-with-running-totals",
+        "docs/spec/journal/month.md#a-day",
+        "docs/spec/meters/kinds-of-metering.md#substituted-values",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-536",
+      "title": "Typing what the display shows, and seeing what it makes of the month",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-222",
+        "F-428",
+        "F-523",
+        "F-533",
+        "F-535"
+      ],
+      "user_story": "As a journal keeper, I want to type three numbers and be done, so that a building without an archive costs me a minute.",
+      "acceptance": [
+        {
+          "given": "October of a meter read by hand, before its reading",
+          "when": "its page is opened",
+          "then": "it says which reading is missing and that one from a later day fits too, and offers the earlier end and the supplier's figure beside it (KIND-14)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the dialog",
+          "when": "1 275,45, 32 410,00 and 9 840,00 are typed by keyboard alone",
+          "then": "it shows the reading before with its day, and heat, heat per day and hours that come out, before anything is saved",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a total lower than the last one, or more hours than went by",
+          "when": "it is saved",
+          "then": "the field says why, what was typed is still there, and the first leads to recording a reset (KIND-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a display that shows GJ",
+          "when": "a reading is typed in the dialog",
+          "then": "the unit stands beside the field and is the display's; the heat that comes out is in Gcal (KIND-12)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the connection breaks",
+          "when": "the reading is saved",
+          "then": "the page says that it isn't saved and keeps every figure in its field (KIND-19, PAGE-16, PAGE-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a reading that was saved",
+          "when": "it is corrected",
+          "then": "a reason is asked for, and the month shows the new figures (KIND-17)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the two readings of October",
+          "when": "somebody types them and closes the month",
+          "then": "it takes less than a minute",
+          "source": "docs/spec/meters/kinds-of-metering.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/meters/kinds-of-metering.md#good-when",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-537",
+      "title": "Splitting a month read by hand asks for the reading of the day before",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-431",
+        "F-524",
+        "F-536"
+      ],
+      "user_story": "As a journal keeper, I want to be asked for the reading of 5 October, so that the tariff changes by the meter and not by counting days.",
+      "acceptance": [
+        {
+          "given": "October read by hand",
+          "when": "it is split with 6 October as the first day of the second part",
+          "then": "the dialog asks for the reading of the 5th and says what happens without one (KIND-15)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the reading 1 221,38 is typed",
+          "when": "both parts are looked at before saving",
+          "then": "the page shows the heat of each part with the reading and without it, and they are those of `read_by_hand.json`",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "no reading is typed",
+          "when": "the split is saved",
+          "then": "it is done, and both parts say that the heat was divided by days (KIND-15)",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "the split is refused, because the day doesn't fit",
+          "when": "the dialog is looked at",
+          "then": "the reason stands at the field, and the typed reading is still there (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-538",
+      "title": "Our page of the forms: mistakes by cell, and the trial journals",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-330",
+        "F-527"
+      ],
+      "user_story": "As a platform administrator, I want to repair a form cell by cell and look at its journals, so that I set one up without a developer.",
+      "acceptance": [
+        {
+          "given": "a published, a new and a withdrawn form",
+          "when": "`/admin/forms` is opened",
+          "then": "each has its version, state and number of suppliers, and no supplier or organisation is named",
+          "source": "docs/spec/pages/journeys-and-pages.md#for-platform-administrators"
+        },
+        {
+          "given": "a workbook with an unknown field in M1",
+          "when": "it is uploaded",
+          "then": "the page names M1 and the field and offers to replace the file; trying and publishing aren't possible (MODEL-19)",
+          "source": "docs/spec/meters/models-and-forms.md#pages"
+        },
+        {
+          "given": "a form without mistakes",
+          "when": "it is tried",
+          "then": "each trial journal stands there with what it shows, as PDF and as Excel, and says that it is made up (MODEL-20)",
+          "source": "docs/spec/meters/models-and-forms.md#pages"
+        },
+        {
+          "given": "the contract data and the way of estimating",
+          "when": "they are set",
+          "then": "each field has its Russian label and whether a missing one warns; the way says what 22 and 23 October would get (MODEL-18)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        },
+        {
+          "given": "withdrawing a form that suppliers have",
+          "when": "it is asked for",
+          "then": "the question says that they keep it and nobody else can choose it (MODEL-21, PAGE-25)",
+          "source": "docs/spec/pages/working-pages.md#confirmations"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/pages/journeys-and-pages.md#for-platform-administrators",
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/design/screens/platform/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-539",
+      "title": "A supplier is added, its form chosen by its look, and given to buildings",
+      "milestone": "M5",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-119",
+        "F-322",
+        "F-528"
+      ],
+      "user_story": "As a journal keeper, I want to recognise my supplier's form when I see it, so that I needn't know what it is called.",
+      "acceptance": [
+        {
+          "given": "two published forms",
+          "when": "a supplier is added in the organisation's tab for suppliers",
+          "then": "each form stands there as a filled page, large enough to recognise, and one of them is chosen (BLDG-15)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "none of them is the right one",
+          "when": "the dialog is read",
+          "then": "it says what to send us, an empty form without names and data, to which address, and that the standard form serves until then (BLDG-15)",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "a supplier that buildings have",
+          "when": "its form is changed",
+          "then": "the page names how many buildings it concerns, and that closed periods stay as they are",
+          "source": "docs/spec/customers/buildings-and-meters.md#pages"
+        },
+        {
+          "given": "the page of a building",
+          "when": "its supplier is changed",
+          "then": "the next journal is in that supplier's form",
+          "source": "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data"
+        },
+        {
+          "given": "no supplier yet, and a viewer",
+          "when": "the tab is opened",
+          "then": "it says that journals come in the standard form; the viewer sees no way to add one (PAGE-05, PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/customers/buildings-and-meters.md#supplier-and-contract-data",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/organisation/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-540",
+      "title": "A browser takes an unknown meter from its file to two journals",
+      "milestone": "M5",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-526",
+        "F-531",
+        "F-532",
+        "F-534"
+      ],
+      "user_story": "As a platform administrator, I want the whole way of a new model proven, so that a customer with another meter needs no release.",
+      "acceptance": [
+        {
+          "given": "a building with a meter of the model Пример-2, which nobody has described",
+          "when": "a keeper uploads `export_second_model.csv` and hands it over; a platform administrator describes, tries and publishes it; the keeper has it read and adds input 2",
+          "then": "both points have the figures of `second_model.json`, and no program was changed (MODEL-01 to MODEL-04)",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same, with `heat_off` named for 15 October",
+          "when": "both periods are closed",
+          "then": "the workbooks equal `form_second_model.json` and `form_hot_water.json`",
+          "source": "docs/spec/meters/models-and-forms.md#good-when"
+        },
+        {
+          "given": "this meter, once its model can be read, and the one of the sample",
+          "when": "a browser takes a file of each to its journal",
+          "then": "the steps and their words are the same for both",
+          "source": "docs/spec/meters/models-and-forms.md#good-when"
+        }
+      ],
+      "covers": [
+        "a second model"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/meters/models-and-forms.md#good-when",
+        "docs/spec/meters/models-and-forms.md#an-unknown-meter-model",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-541",
+      "title": "A browser types two readings, splits the month and fetches the paper",
+      "milestone": "M5",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-526",
+        "F-537"
+      ],
+      "user_story": "As a journal keeper, I want the month of a meter read by hand proven from the display to the paper, so that it never again invents its days.",
+      "acceptance": [
+        {
+          "given": "a meter read by hand with the opening readings of 23 September 2026",
+          "when": "a browser types the reading of 23 October, splits the month on 6 October without one of the 5th, and closes both parts",
+          "then": "the second workbook equals `form_read_by_hand.json`",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "the same month",
+          "when": "the reading of 5 October is typed in the dialog for splitting",
+          "then": "both parts have the heat of `first_part_read` and `second_part_read`",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        },
+        {
+          "given": "a typed total",
+          "when": "it is changed with a reason before closing",
+          "then": "the month has the new figures, and the history names who changed it and why",
+          "source": "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand"
+        }
+      ],
+      "covers": [
+        "a meter read by hand"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/meters/kinds-of-metering.md#good-when",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-542",
+      "title": "A browser sets up a second form, and a journal comes out in it",
+      "milestone": "M5",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-538",
+        "F-539"
+      ],
+      "user_story": "As a platform administrator, I want the whole way of a new form proven, so that the next supplier costs an afternoon and no release.",
+      "acceptance": [
+        {
+          "given": "a made-up second form that repeats days",
+          "when": "a platform administrator uploads it with a wrong field, repairs, tries and publishes it; a keeper gives it to a supplier and the supplier to the building of the sample",
+          "then": "October's journal comes out in this form, with the days of `october_repeated.json`",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "a journal of the same building that was sent in the standard form before",
+          "when": "the supplier is changed",
+          "then": "it can still be fetched, byte for byte as it was (MODEL-21)",
+          "source": "docs/spec/meters/models-and-forms.md#a-second-form"
+        }
+      ],
+      "covers": [
+        "a second form"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/meters/models-and-forms.md#pages",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys"
+      ],
+      "passes": false
     }
   ],
   "left_out": [
     {
       "what": "docs/spec/customers/access.md#handing-over-a-building",
       "why": "Built last, and after an ADR, as the heading itself says: ADR-0007 has no way yet for two organisations to read one building. /architect decides it, then /backlog cuts it."
+    },
+    {
+      "what": "docs/spec/meters/models-and-forms.md#fetching-readings-from-meters",
+      "why": "Not built before the opening (D-11), as the heading itself says. Nothing in M5 stands in its way: a file is read the same way whoever brings it."
     }
   ]
 }
