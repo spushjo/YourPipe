@@ -63,7 +63,7 @@ STATUSES = {"decided", "default", "open"}
 MILESTONES = "milestone/"  # the branches that collect the features of one milestone until a person merges them into main
 TOPICS = [*(d.rpartition("/")[2] for d in DOCUMENTS), "system", "development"]  # what a decision can block besides a stage: a document by its name without the folder
 # What `make verify` has to run, as its dry run prints it. Features add checks to the Makefile; they may not drop these.
-GATE = ["check.py protected", "config_check.py", "unittest discover -s tools/kit/tests", "hooks.test.mjs", "check.py spec",
+GATE = ["check.py protected", "config_check.py", "side_by_side.py", "hooks.test.mjs", "check.py spec",
         "check.py backlog", "slice_check.py imports", "slice_check.py tables"]
 
 

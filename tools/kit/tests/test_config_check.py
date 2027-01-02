@@ -1,16 +1,17 @@
 """config_check.py against a small kit with one silent mistake at a time."""
-import os
-import subprocess
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import config_check  # noqa: E402
 
-from test_tools import KIT, write
+from test_tools import write
 from test_models import MODELS
 
 SKILL, AGENT = ".claude/skills/build/SKILL.md", ".claude/agents/critic.md"
@@ -32,10 +33,12 @@ class ConfigCheck(unittest.TestCase):
     def result(self, **changed):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            write(root, FILES | changed | {f"tools/kit/{f}": (KIT / f).read_text(encoding="utf-8") for f in ("config_check.py", "models.py")})
-            # An empty PATH keeps the claude command out, so that only the checks written here answer.
-            r = subprocess.run([sys.executable, str(root / "tools/kit/config_check.py")], env=os.environ | {"PATH": ""}, capture_output=True, text=True, encoding="utf-8")
-            return r.returncode, r.stdout + r.stderr
+            write(root, FILES | changed)
+            out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", write_through=True)
+            # Without the claude command only the checks written here answer.
+            with mock.patch.object(config_check, "ROOT", root), mock.patch.object(config_check.models, "find_claude", lambda: None), contextlib.redirect_stdout(out):
+                code = config_check.main()
+            return code, out.buffer.getvalue().decode("utf-8")
 
     def test_a_sound_kit_passes(self):
         code, out = self.result()

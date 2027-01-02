@@ -41,7 +41,7 @@ Write down each problem with its occurrences. Act on what happened twice, or onc
 
 If an instruction exists and was not followed, a louder one won't help. Make it a check, move it closer to where it applies, or shorten what surrounds it.
 
-Then look the other way. Which rule has not mattered in this period? Which does the model follow without being told, or can it read from the code? Delete those. Make at most five changes at a time, so that you can tell which one worked.
+Then look the other way. Which rule has not mattered in this period? Which does the model follow without being told, or can it read from the code? Delete those. Look at the tests the same way: which repeats what another already proves, guards something that can't come back, or takes longer than it is worth (`docs/spec/development/testing.md`)? Before one goes, break what it guards and see another test fail. Make at most five changes at a time, so that you can tell which one worked.
 
 ## Prove
 

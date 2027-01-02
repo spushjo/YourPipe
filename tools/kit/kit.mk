@@ -6,11 +6,15 @@ BASE ?= $(shell $(PYTHON) tools/kit/check.py base 2>/dev/null || echo main)
 MODULES = backend/internal/modules
 PUBLIC = contract
 
-.PHONY: kit-check spec-check backlog-check slice-check protected-check github-check prompt-tests night models start usage
+.PHONY: kit-check kit-tests hook-tests spec-check backlog-check slice-check protected-check github-check prompt-tests night models start usage
 
-kit-check: ## The kit itself: settings, skills, agents, prompt-test files, and the tests of its tools and hooks
+kit-check: kit-tests hook-tests ## The kit itself: settings, skills, agents, prompt-test files, and the tests of its tools and hooks
 	$(PYTHON) tools/kit/config_check.py
-	$(PYTHON) -m unittest discover -s tools/kit/tests
+
+kit-tests:
+	$(PYTHON) tools/kit/side_by_side.py
+
+hook-tests:
 	node --test tools/kit/tests/hooks.test.mjs
 
 spec-check: ## Spec, ADRs and design: headers, links, maps, no open decision under a finished text
