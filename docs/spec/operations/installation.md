@@ -70,12 +70,12 @@ Colleagues open each other's files, and [the state's list of measures](../../res
 
 - `INST-12` Every file from a person must be scanned when it arrives: meters' files, old journals, acts, documents, templates. An infected one is refused, says why, and isn't stored.
 - `INST-13` **A scanner that is down must never stop a journal.** The file is read and counts; until it was scanned, only whoever uploaded it can fetch it, and the full download names it as left out.
-- `INST-14` If a stored file is found out later, nobody may fetch it any more, and the uploader is told. Its readings stay: we read numbers from it and run nothing.
+- `INST-14` If a stored file is found out later, nobody may fetch it any more, the full download names it as left out, and the uploader [is told](../journal/notifications.md#messages-and-the-mail-of-the-morning). Its readings stay: we read numbers from it and run nothing.
 - `INST-15` ClamAV's own servers [refuse Russian addresses](../../research/accounts-and-law.md#what-is-missing), so its lists come from a mirror. Which one is tried on the test server. If the lawyer says that an assessed product is needed (Q-42), it takes this place.
 
 ## Limits
 
-They protect everybody else from one heavy customer (S-09) and are far above ordinary use. All are our choice.
+They protect everybody else from one heavy customer (S-09) and are far above ordinary use. All are our choice. A request is one that the program answers: files the proxy hands out don't count.
 
 | What | Limit |
 | --- | --- |

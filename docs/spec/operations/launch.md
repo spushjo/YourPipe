@@ -51,12 +51,13 @@ That is anybody whose name isn't made up: also a keeper who tries the product fo
 | Journals with a wrong mean | 12 of 13 sheets (E-03) | none: the [reference](../development/test-cases.md#where-expected-numbers-come-from), in every release |
 | Working time for a building and month | 4 minutes on average, up to 10, by the owner's estimate | the median not above 4, the settlement included |
 | Sent journals that the supplier returns | not known (Q-08) | after a year at most half of the first full quarter |
-| Where customers come from | none yet | no aim; sign-ups, trials and first payments by the [page they began on](../pages/public-site.md#what-we-measure) |
+| Where customers come from | none yet | no aim; sign-ups by the [page they began on](../pages/public-site.md#what-we-measure), trials and first payments in total |
 
 - `LAUNCH-01` **Working time is the hard one.** By hand, four minutes buy one journal with errors. If it takes longer here, people go back to Excel.
 - `LAUNCH-02` **It must be asked, not counted** (D-56): five keepers after their second month, how long they needed for all their buildings and what held them up. If their answers differ widely, counting it in the product comes back.
 - `LAUNCH-03` **The others are counted by a command on the server**, by month, over all organisations. It must print numbers and never the name of a company, a building or a person.
 - `LAUNCH-04` A journal counts in the month its period ends in, and is counted anew each time, because journals are sent and returned late.
+- `LAUNCH-05` **Nothing may lead from a trial or a payment to the page where the sign-up began** (owner, 2 January 2027): it would say whose sign-up it was, which `SITE-13` doesn't store. So we see which page brings people, and not which one brings customers who pay.
 
 ## Good when
 

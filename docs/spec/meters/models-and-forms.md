@@ -63,6 +63,7 @@ The content decides what a file is, not its name. **What is taken must be the st
 - `MODEL-12` Exchanged volumes set off a check on [14 of 338 days](../numbers.md#checks) only. So the administrator must confirm the titles of supply and return one by one, against a report of the device.
 - `MODEL-13` **A published version must never change.** The next one replaces it for new files. What was read stays and names the version that read it. If the old one was wrong, we see how many organisations used it, without names, and their keepers read their files again.
 - `MODEL-14` A withdrawn version must not bring back the one before: files wait.
+- `MODEL-22` **The profiles of the Эльф-03 and the ТВ-7 (D-21) and both forms (D-12) come with the program**, as data like any other, so a new installation has them from its first start. A release must never replace a version that a person published (our choice).
 
 ### Which profile and which meter
 
@@ -91,8 +92,8 @@ A template is an Excel workbook with placeholders in its cells, and a short defi
 | for the marks, the settlement and whatever is added to the measured heat: its place on the page, or that it stands on the second sheet only; and the line that points there | the second supplier's form has no place for them (D-62) |
 | its own words for the marks, and how many days it has room for | the sample's has 34 |
 
-- `MODEL-18` **The way of estimating belongs to the form** (D-16): the mean of the last three full days, or the last full days repeated in their order, as many as are missing. 22 and 23 October would be the 20th and 21st again. A gap with full days on both sides stays with [D-43](../numbers.md#days-without-readings). Another form or way counts for open periods only.
-- `MODEL-19` An unknown placeholder must be refused with its cell, when the workbook is uploaded.
+- `MODEL-18` **The way of estimating belongs to the form** (D-16): the mean of the last three full days, or the last full days repeated in their order, as many as are missing. 22 and 23 October would be the 20th and 21st again. If fewer full days are in reach than are missing, they begin again with the first (our choice). A gap with full days on both sides stays with [D-43](../numbers.md#days-without-readings). Another form or way counts for open periods only.
+- `MODEL-19` An unknown placeholder must be refused with its cell, when the workbook is uploaded, and so must a form with room for fewer than 34 days, [the longest period](../journal/period-days.md#the-days-a-period-has): otherwise a day could be missing on the paper (our choice).
 - `MODEL-20` **It must be tried on made-up journals that come with the platform; nobody's data is opened.** Between them they have each mark, a settlement, a corrected journal, both kinds of supplier's figure and a full month. Publishing needs a trial of exactly this version.
 - `MODEL-21` A published version must never change; the next replaces it. A withdrawn one goes on for suppliers who have it and can't be chosen any more. A sent journal is never made again from another version (I-02).
 

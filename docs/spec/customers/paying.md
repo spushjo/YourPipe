@@ -85,7 +85,7 @@ D-27: from 5 000 ₽ on, "Получить счёт" stands beside the card.
 At today's prices that is from 34 buildings by the month (5 100.00 ₽) or 4 by the year (6 120.00 ₽).
 <!-- END GENERATED -->
 
-- `PAY-20` The payer sends number, length and [details](#who-pays). A platform administrator is told by mail, makes the invoice in our bookkeeping program and puts it with the request.
+- `PAY-20` The payer sends number, length and [details](#who-pays). A platform administrator is told by mail, makes the invoice in our bookkeeping program and puts it with the request. Until the money is entered the payer may withdraw the request (our choice); if it comes all the same, it is a [late payment](#paying-by-card).
 - `PAY-21` **It must hold its price for 10 calendar days** (our choice, as [Битрикс24](../../research/accounts-and-law.md#invoice-and-closing-documents) does). It prolongs nothing, and a transfer takes days: the page says so.
 - `PAY-22` When the money is there, the administrator enters its day and sum. **The dates must follow the [same rule](subscription.md#terms) as with a card**, computed and shown before saving. A sum that differs is cleared first.
 - `PAY-23` Paying by card meanwhile ends the request. If the transfer comes too, it is a [late payment](#paying-by-card).

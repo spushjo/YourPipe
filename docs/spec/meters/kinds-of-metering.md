@@ -62,7 +62,7 @@ D-43 and D-47. Between two known totals the meter has counted everything, whoeve
 Made up: October was sent with 5.50 estimated for its last two days, and the next file has totals but begins on 27 October. The meter counted 13.89 Gcal from the 22nd to the 26th, 5.56 of it for the 22nd and 23rd: November has the line +0.06.
 <!-- END GENERATED -->
 
-`KIND-11` **Two checks for files with totals** ([ask](../numbers.md#checks)): `total_restarted`, if a total is lower than the one before, the opening reading included, leads to [recording a reset](../journal/period-days.md#a-meter-that-is-replaced-or-reset). `total_mismatch`, if a day's value and the difference of its totals lie more than 0.02 of the file's unit apart, finds a wrong column or a day the file has left out (the limit is our choice).
+`KIND-11` **Two checks for files with totals** ([ask](../numbers.md#checks)): `total_restarted`, if a total is lower than the one before, the opening reading included, leads to [recording a reset](../journal/period-days.md#a-meter-that-is-replaced-or-reset). `total_mismatch`, if a day's value and the difference of its totals lie more than 0.02 of the file's unit apart, finds a wrong column, or heat that the totals have and no day does (the limit is our choice). Only totals of two neighbouring days are compared; days without a line between them are [spread](#spreading-a-gap-with-running-totals) and ask nothing.
 
 Water and electricity (D-13) can be stored and totalled in the same way and have no page and no form. A cold water meter, made up:
 

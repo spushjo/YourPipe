@@ -30,7 +30,6 @@ def main(check: bool) -> int:
     first, corrected = october()[0], october(other_file())[1]
     start = {"opening": "последний журнал в Excel"}
     document = "расчёт № 7 от 30.10.2026"  # made up, like every text a person types in these forms
-    split = ((dt.date(2026, 10, 6), "начало отопления"),)
     shorter = replace(first, last=dt.date(2026, 10, 20), days=first.days[:15])  # the meter turned out to have ended on the 20th
     about_june = {"moved": (dt.date(2026, 6, 23), "по просьбе поставщика"), "opening": "табло прибора"}
     cases |= {"form_october": form(first, **start), "form_october_corrected": form(corrected, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start), "form_november": form(november(first)),
@@ -38,8 +37,8 @@ def main(check: bool) -> int:
               "form_october_shortened": form(shorter, dt.date(2026, 11, 24), replaces=(first, 1, dt.date(2026, 10, 24)), **start),
               "form_june": form(june("meter_failed"), **about_june),
               "form_june_corrected": form(june_corrected(), dt.date(2026, 7, 6), replaces=(june("heat_off"), 1, dt.date(2026, 6, 23)), **about_june),
-              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "40.00"), document=document, splits=split),
-              "form_supplier_heat_corrected": form(october()[1], dt.date(2026, 11, 24), replaces=(missing(dt.date(2026, 10, 8), "40.00"), 1, dt.date(2026, 11, 2)), splits=split),
+              "form_supplier_heat": form(missing(dt.date(2026, 10, 8), "40.00"), document=document, **start),
+              "form_supplier_heat_corrected": form(october()[1], dt.date(2026, 11, 24), replaces=(missing(dt.date(2026, 10, 8), "40.00"), 1, dt.date(2026, 11, 2)), **start),
               "form_failed_10_days": form(failing(dt.date(2026, 10, 14)), **start),
               "form_failed_10_days_supplier": form(failing(dt.date(2026, 10, 14), supplier="26.40", typed="прибор снят в ремонт"), document=document, **start),
               "form_failed_16_days": form(failing(dt.date(2026, 10, 8), supplier="41.00"), document=document, **start),

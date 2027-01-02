@@ -40,7 +40,7 @@ D-28. **Whoever leaves during a paid year gets the days not used**: for each pay
 <!-- END GENERATED -->
 
 - `LEAVE-01` **The payer names their last day, today or later, and must see the sum** before asking. A platform administrator returns it to where it came from, and notes sum, day and reason. The sum counts from the day that was named, however long we take (our choice).
-- `LEAVE-02` That day becomes the paid date, terms bought ahead end, nothing renews, and [the usual days](subscription.md#until-when-everything-works) follow. Until we have noted it, everything stays as it was, except that no card is charged.
+- `LEAVE-02` That day becomes the paid date, terms bought ahead end, nothing renews, and [the usual days](subscription.md#until-when-everything-works) follow. Until we have noted it, everything stays as it was, except that no card is charged, and the payer may withdraw the request. A renewal whose day has passed by then isn't made up for; they pay by hand (our choice).
 - `LEAVE-03` It must never be more than was paid. If the bank refuses, nothing is noted.
 - `LEAVE-04` The receipt for the return is the bank's; which papers a transfer needs is Q-43. The page says "как написано в оферте" and promises no more, until the lawyer has worded it (Q-42).
 

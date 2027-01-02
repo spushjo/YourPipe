@@ -61,15 +61,16 @@ Each answers its question in the first paragraph, then shows an example in figur
 
 A point of the law is quoted only from the law itself or from [our research](../../research/metering-rules.md), with a link to it.
 
-**The words come first:** [Yandex drops a page that nobody searches for](../../research/public-pages.md#being-found), and nobody has looked yet. Before an article is written, its words are looked up in Wordstat, with the owner's account. If nobody asks its question, its content goes into one that is asked for.
+**The words come first:** [Yandex drops a page that nobody searches for](../../research/public-pages.md#being-found), and nobody has looked yet. Before an article or the guide is written, its words are looked up in Wordstat, with the owner's account, and noted [in the research](../../research/public-pages.md#being-found); without them it isn't begun. If nobody asks its question, its content goes into one that is asked for.
 
 ## Where the figures come from
 
-`CLAIM-05` **No figure on a public page is typed, and none is a customer's** (D-15). They belong to a made-up building whose daily readings are those of the pictures. `tools/reference/public.py` counts them by the rules of the product into `site.json`, and the pages take them from there when they are built:
+`CLAIM-05` **No figure on a public page is typed, and none is a customer's** (D-15). They belong to a made-up building whose daily readings are those of the pictures; the first page has five more, and a file with three bad lines. `tools/reference/public.py` counts them by the rules of the product into `site.json`, and the pages take them from there when they are built:
 
 <!-- BEGIN GENERATED: site -->
 | Page | What the example says |
 | --- | --- |
+| `/` | six buildings with 54.36, 81.92, 112.07, 47.58, 93.14, 69.40 Gcal; on 14.11.2026 the file of the first has 18.40, and 1.84 follow from volume and temperatures: 70.92 before the day is corrected |
 | `/spravka/net-pokazaniy/` | November is 69.40 Gcal, of it 5.06 for 22.11 to 23.11 from 19.11, 20.11, 21.11, 2.53 each; the meter later says 5.03; the line in December is −0.03 |
 | `/spravka/punkt-61/` | 20 hours lost on two days, 67.52 Gcal measured: 67.52 if the heat was off, 69.39 if the meter failed, of it 1.87 by the formula |
 | `/spravka/kuby-i-tonny/` | on 21 November 203.3 m³ at 79.53 °C are 197.63 t |

@@ -58,6 +58,8 @@ If files were read under the wrong number, **another device measured what they b
 
 Before that the page must say how many days will go and which journals follow. A number that differs only in case is the same number, and nothing goes.
 
+`BLDG-30` **Two numbers that were exchanged must be corrected in one step** (our choice). Each is in use at the other building, so `BLDG-01` would refuse whichever comes first. The page offers it where it names that building, and says what follows for both.
+
 ## Verification
 
 D-46. A single sensor whose verification (поверка) has run out [makes the whole meter count as failed](../../research/metering-rules.md#a-meter-that-failed-or-whose-verification-expired), and the supplier may bill by the norm, however good the readings are. Nobody notices it in Excel.
@@ -90,6 +92,7 @@ The state register «Аршин» answers a program [without a key](../../resear
 - `BLDG-11` After that a newer verification of this very device is taken over by itself, recorded as "платформа". One that found the device unfit must be told at once and changes nothing.
 - `BLDG-12` A typed date must never be overwritten: if the register says otherwise, both stand there until a keeper chooses.
 - `BLDG-13` If the register doesn't answer, nothing may wait for it, and nothing says that a verification is missing.
+- `BLDG-31` **One question at a time, for all customers together** (our choice): it is an office's server, and third parties speak of a limit. The number is looked for as a part of what stands there, over the last six years: laboratories write `№ 104418`, and [the bare number finds nothing](../../research/metering-rules.md#looking-a-device-up-in-the-register).
 
 ## Supplier and contract data
 
