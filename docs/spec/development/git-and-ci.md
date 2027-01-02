@@ -101,16 +101,15 @@ A rule in a prompt holds until a session overlooks it. These hold always. The fi
 | Forced push, deleting `main` | refused | history can be lost |
 | Text of a squash commit | title and description of the pull request | a list of notes instead of the evidence |
 | Delete merged branches | yes | |
-| Visibility | private (D-15) | a customer's files are public |
+| Visibility | public (D-15) | CI minutes run out |
 
 **How to set it,** as the owner, in the settings of the repository on GitHub:
 
-1. General, Danger Zone: make the repository private.
-2. Rules, Rulesets, New ruleset, Import a ruleset: take `.github/main-ruleset.json`.
-3. General, Pull Requests: allow merge commits and squash merging, both with "Pull request title and description" as the text, not rebase merging, and switch on "Automatically delete head branches".
-4. Run `make github-check`. It has to find nothing.
+1. Rules, Rulesets, New ruleset, Import a ruleset: take `.github/main-ruleset.json`.
+2. General, Pull Requests: allow merge commits and squash merging, both with "Pull request title and description" as the text, not rebase merging, and switch on "Automatically delete head branches".
+3. Run `make github-check`. It has to find nothing.
 
-`make github-check` asks GitHub whether `main` is locked, whether `verify` is required and whether the repository is private. The night runner asks the same and does not start otherwise.
+`make github-check` asks GitHub whether `main` is locked and whether `verify` is required. The night runner asks the same and does not start otherwise.
 
 **Approvals are set to 0 for now.** Agents work with the owner's account, and GitHub lets nobody approve their own pull request: with 1, nothing could be merged. Merging is the approval. Once the agents have an account of their own, with write access and not as administrator, set it to 1.
 
@@ -163,7 +162,7 @@ Never a way to green: skipping or loosening a test, removing a job or a target, 
 
 GitHub charges nothing for a public repository. A private one has [an allowance for each month](https://docs.github.com/en/billing/concepts/product-billing/github-actions), about 2 000 minutes on Linux with the free plan and 3 000 with Pro, looked up on 27 December 2026.
 
-- **Limit: 15 billed minutes for a run of everything, 2 for one that changes only documents.** With three runs for each pull request, 3 000 minutes are enough for about 65 features a month. A private repository's machine has 2 cores instead of 4, so measure this when the jobs are split.
+- **Limit: 15 billed minutes for a run of everything, 2 for one that changes only documents.** With three runs for each pull request, a private one's 3 000 minutes would be enough for about 65 features a month. A private repository's machine has 2 cores instead of 4, so measure this when the jobs are split.
 - When a run needs more, make it faster before splitting it: cached packages, tests side by side in one job.
 - GitHub mails the owner at 90 % of the allowance, if that is switched on, so that the end of the minutes is a decision and not a surprise.
 
