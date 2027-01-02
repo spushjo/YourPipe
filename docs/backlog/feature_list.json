@@ -20010,6 +20010,1967 @@
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
+    },
+    {
+      "id": "F-926",
+      "title": "The database leaves the server every day, and comes back to five minutes before",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-032"
+      ],
+      "user_story": "As an owner, I want copies that somebody has restored, so that a dead server costs us five minutes of work and not a month.",
+      "acceptance": [
+        {
+          "given": "an installation filled with the sample, a daily copy of it, and a day that is typed afterwards",
+          "when": "the database's volume is destroyed 5 minutes after that day was typed, and it is restored on another machine from the storage alone",
+          "then": "the typed day is there, and every stored file has the bytes it had (REC-01)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "what lies in the storage",
+          "when": "it is searched for an address, a serial number and the first line of a file",
+          "then": "none is found, because everything in it is encrypted (REC-01)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "no change in the database for 5 minutes, and then one",
+          "when": "the storage is looked at 5 minutes after the change",
+          "then": "the piece of the log with this change is there (REC-01)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "the settings of production, and the same without them",
+          "when": "the times of the daily copies are listed for a month",
+          "then": "the first lie between 15:00 and 23:00 Moscow time and move with the setting; the second time the installation that isn't production goes on without copies (OPS-02)",
+          "source": "docs/spec/operations/running.md#service-targets"
+        },
+        {
+          "given": "the image of the database",
+          "when": "its version of pgBackRest is asked for",
+          "then": "it is 2.60.2 or later, and the test fails with an older one",
+          "source": "docs/spec/operations/recovery.md#backups"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#purpose",
+        "docs/spec/operations/recovery.md#backups",
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/development/repository.md#pinned-versions",
+        "docs/spec/development/repository.md#repository-layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-927",
+      "title": "No copy is older than 30 days, none can be deleted early, and a full disk stops nobody",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-926"
+      ],
+      "user_story": "As an owner, I want the copies to keep themselves in order, so that neither a burglar nor a storage that is down costs us the data.",
+      "acceptance": [
+        {
+          "given": "a full copy for each of six weeks with the log between them",
+          "when": "the cleaning has run on each day",
+          "then": "on none of these days was a copy or a piece of the log older than 30 days, and each day there was a full copy to restore from (REC-02)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "the access to the storage that lies on the server",
+          "when": "somebody deletes or overwrites the copy of yesterday with it",
+          "then": "the storage refuses both, and the copy can be restored (REC-03)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "a copy that is locked no longer and older than the limit",
+          "when": "the cleaning runs",
+          "then": "it is gone; while one is still locked, the cleaning goes on without an error and takes it the next time",
+          "source": "docs/spec/operations/recovery.md#open-questions"
+        },
+        {
+          "given": "a storage that can't be reached, and a limit for the waiting log that was set low for the test",
+          "when": "more log is written than the limit allows",
+          "then": "the site answers and stores all the time, and the waiting log is dropped (REC-04)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        },
+        {
+          "given": "the same, and the storage is back",
+          "when": "the next look at the copies comes",
+          "then": "a new full copy is made at once, and what was typed after it can be restored (REC-04)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#backups",
+        "docs/spec/operations/recovery.md#open-questions",
+        "docs/spec/operations/running.md#the-list-of-the-morning",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-928",
+      "title": "Settings, images and steps lie beside the copies, and open with one key",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-926"
+      ],
+      "user_story": "As an owner, I want everything one needs in a kit outside the server, so that the second person can begin without calling anybody.",
+      "acceptance": [
+        {
+          "given": "a release of a commit, and then of a newer one",
+          "when": "the storage is looked at after each",
+          "then": "it holds the images of the running release and of the one before, the database and the converter too, each with its `deploy/`",
+          "source": "docs/spec/operations/recovery.md#the-rescue-kit"
+        },
+        {
+          "given": "a setting that was changed",
+          "when": "the change is in force",
+          "then": "the storage has the settings as they are now; without the key they can't be read",
+          "source": "docs/spec/operations/recovery.md#the-rescue-kit"
+        },
+        {
+          "given": "a fresh machine that reaches neither the first server nor the registry of the images",
+          "when": "the installation is started from the kit",
+          "then": "it runs, with the version and the settings of the first",
+          "source": "docs/spec/operations/recovery.md#the-rescue-kit"
+        },
+        {
+          "given": "the steps of the kit",
+          "when": "they are read",
+          "then": "they name everything that only a person can keep, with its place: the key of the backups and the access to their storage, both servers, the domain, mail and the bank (REC-25)",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        },
+        {
+          "given": "the storage, the repository and the images",
+          "when": "they are searched for the key and for the value of each secret setting",
+          "then": "none of them has one that can be read",
+          "source": "docs/spec/operations/installation.md#settings"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#the-rescue-kit",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/development/repository.md#repository-layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-929",
+      "title": "The rules answer for days that nobody has stored",
+      "milestone": "M9",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-106"
+      ],
+      "user_story": "As an owner, I want the real rules asked about a made-up month, so that a check can run on the real server and leave nothing there.",
+      "acceptance": [
+        {
+          "given": "the opening reading and the days of `november` in `site.json` that have the source `reading`",
+          "when": "the period is asked for through the contract of `periods`, without an organisation",
+          "then": "every day, sum, mean and closing reading is that of `november`, its estimated days included",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "the same request",
+          "when": "the database is compared before and after",
+          "then": "nothing was stored, and no event was published",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "the same days, once stored for a point and once given this way",
+          "when": "both periods are compared",
+          "then": "every figure is the same",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "a made-up month that lacks more days than may be estimated",
+          "when": "it is asked for",
+          "then": "the answer says what would keep it open, as for a stored one",
+          "source": "docs/spec/journal/month.md#what-keeps-a-period-open"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/operations/running.md#the-probe",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-930",
+      "title": "Every 15 minutes a made-up archive has to become a journal",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-515",
+        "F-527",
+        "F-929"
+      ],
+      "user_story": "As an owner, I want the whole path tried all day long, so that we know before the keepers do that no journal can be made.",
+      "acceptance": [
+        {
+          "given": "a running installation",
+          "when": "the probe runs",
+          "then": "the days of the made-up building, written as an archive of the Эльф-03, have become a journal in both formats; it has the heat and the estimated part that `site.json` gives for November",
+          "source": "docs/spec/operations/running.md#the-probe"
+        },
+        {
+          "given": "all tables",
+          "when": "they are compared before and after",
+          "then": "nothing was stored",
+          "source": "docs/spec/operations/running.md#the-probe"
+        },
+        {
+          "given": "the converter is stopped; the profile reads heat as another unit; a rule is changed so that the sum differs",
+          "when": "the probe runs after each",
+          "then": "it fails each time, and says whether reading, computing or printing went wrong",
+          "source": "docs/spec/operations/running.md#the-probe"
+        },
+        {
+          "given": "a converter that fails once and then works, and one that fails again a minute later",
+          "when": "the probe runs",
+          "then": "the first time it is good, the second time it has failed",
+          "source": "docs/spec/operations/running.md#the-probe"
+        },
+        {
+          "given": "an installation that was just started",
+          "when": "an hour passes",
+          "then": "the probe has run every 15 minutes",
+          "source": "docs/spec/operations/running.md#the-probe"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#the-probe",
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/pages/public-content.md#where-the-figures-come-from",
+        "docs/spec/operations/installation.md#the-test-server"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-931",
+      "title": "The log says what happened, and never what somebody typed",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-010"
+      ],
+      "user_story": "As an owner, I want a log we can read and hand over, so that searching for a fault never shows us a customer's data.",
+      "acceptance": [
+        {
+          "given": "every route the program declares, with a marked value in each field, in the address and after the `?`",
+          "when": "each is called, once so that it works and once so that it fails",
+          "then": "the log has time, number, pattern, status, duration, the ids of user and organisation and the code of the error, and none of the marked values",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "a new route that the test doesn't know how to call",
+          "when": "the tests run",
+          "then": "they fail and name it",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "an error of the database that quotes a marked value",
+          "when": "it is logged",
+          "then": "its code is there and its text isn't",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "work in the background that fails twice and then succeeds",
+          "when": "the log is read",
+          "then": "it says what ran and which attempt it was",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "a report of a failure from somebody's browser, with a marked text beside its kind and place",
+          "when": "it is sent",
+          "then": "kind and place are kept and the text isn't, neither in the log nor in a table",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "lines of the program's log 29 and 31 days old, and of the proxy's 13 and 15 days old",
+          "when": "the cleaning has run",
+          "then": "the older one of each is gone and the younger one is there",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/system/api.md#errors",
+        "docs/spec/development/testing.md#the-isolation-suite"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-932",
+      "title": "Anybody may ask whether our own checks are well, and learns nothing else",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-513",
+        "F-930"
+      ],
+      "user_story": "As an owner, I want the checks to answer to somebody outside, so that a check that has died doesn't look like a good day.",
+      "acceptance": [
+        {
+          "given": "a file that waits to be read, and a journal that waits to be made, each for 14 and for 16 minutes",
+          "when": "the check runs",
+          "then": "only those of 16 minutes are a finding; a file that waits for its keeper never is",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "a file and a journal that failed by our own fault, and a damaged file",
+          "when": "the check runs",
+          "then": "the first two are findings, the third isn't",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "two organisations whose files were read before, and each brings one that no profile can read, within a day",
+          "when": "the check runs; and again with one organisation that brings two, and with two that bring their first file",
+          "then": "the first time it is a finding, the other two times it isn't",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "a role of the program that gets past the protection of the rows; and a table of customers without protection",
+          "when": "the check runs after each",
+          "then": "each is a finding of its own",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "a last check of 14 minutes ago that found nothing loud, and one of 16 minutes ago",
+          "when": "its state is asked for from outside",
+          "then": "the first is good, the second isn't (OPS-06)",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "findings about a file, a journal and an organisation with marked names, address, email and serial number",
+          "when": "the answers are read from outside, one for each loud thing",
+          "then": "each says only what is wrong and ids (OPS-07)",
+          "source": "docs/spec/operations/running.md#alarms"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/operations/running.md#the-probe",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/data-model.md#the-states-of-a-journal",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/operations/installation.md#settings",
+        "docs/adr/0007-users-and-organisations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-933",
+      "title": "The phone rings for three things, in its hours, until somebody answers",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-928",
+        "F-932"
+      ],
+      "user_story": "As a person who has the phone, I want it to ring for what stops keepers and for nothing else, so that I still believe it on the 25th.",
+      "acceptance": [
+        {
+          "given": "the three rows of the example, played with a moved clock against what `deploy/` tells the service outside",
+          "when": "the converter hangs, and the site is gone, at the moments of the table",
+          "then": "it rings at the times of the table (OPS-03)",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "an installation with everything running",
+          "when": "the program, the converter and the timer of the checks are stopped in turn, and then the way to the mail server",
+          "then": "each of the first three rings, for the program after 3 minutes; the fourth doesn't",
+          "source": "docs/spec/operations/running.md#good-when"
+        },
+        {
+          "given": "an alarm nobody has answered, and one that was answered while 20 more files get stuck for the same reason",
+          "when": "time goes on to the next day",
+          "then": "the first rings again and again; the second is silent for the rest of the day and rings once the next day (OPS-05)",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "stuck files whose alarm was answered",
+          "when": "at 3:00 on 11 November a table of customers has no protection",
+          "then": "it rings at once (OPS-03, OPS-06)",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "each of the three things",
+          "when": "its steps are looked for, and a fourth one is added without any",
+          "then": "each has its steps in Russian: what to look at, what to do, when to stop trying and call whom, the most likely cause first; the one without makes a test fail",
+          "source": "docs/spec/operations/running.md#steps-for-each-finding"
+        },
+        {
+          "given": "a server that is gone",
+          "when": "the steps are opened from the kit",
+          "then": "they can be read",
+          "source": "docs/spec/operations/running.md#steps-for-each-finding"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/operations/running.md#steps-for-each-finding",
+        "docs/spec/operations/running.md#good-when",
+        "docs/spec/operations/running.md#open-questions",
+        "docs/spec/system/targets.md#being-there",
+        "docs/spec/operations/recovery.md#the-rescue-kit",
+        "docs/spec/operations/installation.md#settings"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-934",
+      "title": "A copy of the platform runs silent: no mail, no charge, no question to the register",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-729",
+        "F-836"
+      ],
+      "user_story": "As an owner, I want a restored copy that can't reach anybody, so that a rehearsal never writes to a customer or takes their money.",
+      "acceptance": [
+        {
+          "given": "a copy with a waiting mail, a renewal and a repeat of a failed charge that are due, and devices to look up, started silent",
+          "when": "the clock goes on by 15 days",
+          "then": "the stand-ins of mail, bank and register have got nothing (REC-06, REC-23)",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "the same copy",
+          "when": "a user signs in, opens a month and closes a period",
+          "then": "everything works, and the journal is made",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "a card payment, a question to the register and a forgotten password, each asked for by a person",
+          "when": "the copy is silent",
+          "then": "nothing leaves it",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        },
+        {
+          "given": "a copy that was silent for an hour",
+          "when": "it is opened",
+          "then": "a letter with a link that waited goes out once",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "a new way out of the program that doesn't ask whether it is silent",
+          "when": "the tests run",
+          "then": "they fail and name it (REC-23)",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#the-rehearsal",
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/adr/0008-work-at-a-set-time.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-935",
+      "title": "Each day the real data is checked, and a wrong closing reading is found",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-424",
+        "F-721"
+      ],
+      "user_story": "As an owner, I want our own mistakes found the day they happen, so that none gets into the next month's journals.",
+      "acceptance": [
+        {
+          "given": "a filled copy of the sample with its thirteen months",
+          "when": "one closing reading is changed in the database, one byte of a file, and one reading is deleted",
+          "then": "the next check has three findings, each with its kind, its day and ids (OPS-18, OPS-19, OPS-20)",
+          "source": "docs/spec/operations/running.md#good-when"
+        },
+        {
+          "given": "the sample as it is, and a month whose next one opens with another reading",
+          "when": "the check runs on both",
+          "then": "the first has no finding, the second has one (OPS-18, I-04)",
+          "source": "docs/spec/operations/running.md#the-daily-check-of-the-real-data"
+        },
+        {
+          "given": "a byte changed in a meter's file and in a journal of yesterday, and in an old journal of last year",
+          "when": "the check runs daily, and once for all files",
+          "then": "the first two are found the next day, the third by the run for all files at the latest (OPS-19, I-02)",
+          "source": "docs/spec/operations/running.md#the-daily-check-of-the-real-data"
+        },
+        {
+          "given": "one reading, one meter's file, one closed period and one journal fewer than yesterday",
+          "when": "the check runs after each",
+          "then": "each is a finding, and more of them never is (OPS-20)",
+          "source": "docs/spec/operations/running.md#the-daily-check-of-the-real-data"
+        },
+        {
+          "given": "the check with its findings",
+          "when": "the database is compared before and after",
+          "then": "the customers' records are what they were: it repairs nothing",
+          "source": "docs/spec/operations/running.md#the-daily-check-of-the-real-data"
+        },
+        {
+          "given": "every command of the program, every timer, and every script of `deploy/` that may run in production",
+          "when": "each has run once on the filled sample",
+          "then": "the numbers of readings, files, closed periods and journals haven't fallen (OPS-21)",
+          "source": "docs/spec/operations/running.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#the-daily-check-of-the-real-data",
+        "docs/spec/operations/running.md#must-never-happen",
+        "docs/spec/operations/running.md#good-when",
+        "docs/spec/system/targets.md#safe-and-correct",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-936",
+      "title": "A rehearsal brings everything back on the spare server, from the kit alone",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-927",
+        "F-933",
+        "F-934",
+        "F-935"
+      ],
+      "user_story": "As a person who can open the kit, I want to have done it before, so that the night it counts isn't the first time.",
+      "acceptance": [
+        {
+          "given": "two fresh machines, the first filled and then destroyed 5 minutes after a last reading was typed",
+          "when": "`deploy/rehearse.sh` runs on the second with the kit and the storage",
+          "then": "the platform runs silent with that reading, the daily check passes for all files, and a made-up user signs in and opens a page (REC-05, REC-06, REC-07)",
+          "source": "docs/spec/operations/recovery.md#good-when"
+        },
+        {
+          "given": "a step that asks the first server or the registry for something",
+          "when": "the rehearsal runs while neither can be reached",
+          "then": "it has failed and names the step (REC-05)",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "a copy in which one file is damaged",
+          "when": "the rehearsal runs",
+          "then": "it has failed and says what is missing (REC-07)",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "a rehearsal that got so far",
+          "when": "it rings the phone",
+          "then": "it goes on only when somebody has said whether it rang (REC-08)",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "a rehearsal that is over, and one that failed in the middle",
+          "when": "the spare server is looked at",
+          "then": "no customers' data is left on it, no volume and no file; day, result and how long it took are written down where the next one and the list of the morning find them (REC-09, REC-26)",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        },
+        {
+          "given": "production, the test server, and the spare server on the 22nd",
+          "when": "the script is started on each",
+          "then": "it refuses each time and says why (INST-34, REC-26)",
+          "source": "docs/spec/operations/installation.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#the-rehearsal",
+        "docs/spec/operations/recovery.md#the-rescue-kit",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/operations/recovery.md#good-when",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#must-never-happen",
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/running.md#the-daily-check-of-the-real-data",
+        "docs/spec/system/targets.md#being-there"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-937",
+      "title": "After a restore nothing is charged before the bank's payments were compared with ours",
+      "milestone": "M9",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-836"
+      ],
+      "user_story": "As a payer, I want a payment of the lost minutes found, so that my card isn't charged for it a second time.",
+      "acceptance": [
+        {
+          "given": "a database restored to a moment before a card payment that the bank's stand-in has as paid",
+          "when": "the command is given the bank's payments of that time",
+          "then": "it names this payment with payer, sum and moment, and says that we don't know it (REC-15)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "the same, settled as the command asks",
+          "when": "the day of the renewal comes",
+          "then": "the term that was paid for is there once, and the card isn't charged for it again (REC-15, I-14)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "a payment that is open here and paid at the bank, one refused there, and one that both have as paid",
+          "when": "the command runs, and then once more",
+          "then": "the first counts once, the second buys nothing, the third is left as it is; the second run changes nothing",
+          "source": "docs/spec/customers/paying.md#paying-by-card"
+        },
+        {
+          "given": "a restored platform that isn't silent any more and whose payments weren't compared yet",
+          "when": "renewals and repeats are due",
+          "then": "nothing is charged until they were compared (REC-15)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/customers/paying.md#renewal",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/operations/installation.md#stand-ins"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-938",
+      "title": "The log and the proofs of erasure leave the server while it still stands",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-852",
+        "F-926",
+        "F-931"
+      ],
+      "user_story": "As an owner, I want the traces kept somewhere else, so that whoever breaks in can't remove them with the server.",
+      "acceptance": [
+        {
+          "given": "the program's log of a day",
+          "when": "the daily time for it has come",
+          "then": "it lies in the storage of the backups, and the access on the server can't delete it there",
+          "source": "docs/spec/operations/recovery.md#when-data-has-leaked"
+        },
+        {
+          "given": "an account that is removed",
+          "when": "the server is destroyed 5 minutes later",
+          "then": "its proof is in the storage (REC-14, LEAVE-25)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "copies of the log that are 29 and 31 days old",
+          "when": "the cleaning has run",
+          "then": "the older one is gone from the storage too",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "the storage can't be reached for an hour",
+          "when": "it is back",
+          "then": "what is missing there is sent, and the site went on all the time (REC-04)",
+          "source": "docs/spec/operations/recovery.md#backups"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#when-data-has-leaked",
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/operations/recovery.md#backups",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-939",
+      "title": "The spare server takes over, and the first one can't come back",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-853",
+        "F-936",
+        "F-937",
+        "F-938"
+      ],
+      "user_story": "As a person who can open the kit, I want the move led step by step, so that two platforms never work with the same customers.",
+      "acceptance": [
+        {
+          "given": "a first server that doesn't answer",
+          "when": "the move begins while its access to mail, bank and storage still works",
+          "then": "it goes no further and says what has to be withdrawn first (REC-11)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "a first server that is started again after the move",
+          "when": "its timers run",
+          "then": "it writes to nobody, charges nothing and adds nothing to the storage (REC-11, REC-24)",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        },
+        {
+          "given": "the spare server before the platform is there",
+          "when": "any address of ours is opened",
+          "then": "it says \"Восстанавливаем работу, данные сохранены\" and from when on it will probably work, with every header of the table (REC-12)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "a database from before an erasure, and its proof in the storage",
+          "when": "the move goes on",
+          "then": "it restores silent, erases again, and compares the payments; if one of these fails or was left out, it doesn't open (REC-13, REC-14, REC-15)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "the last step",
+          "when": "the platform is open",
+          "then": "a full copy has begun, and the program answers from when to when work may be missing (REC-16, REC-17)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "two fresh machines, the first filled and destroyed",
+          "when": "the printed steps are followed from the first line on",
+          "then": "the platform is open on the second, the time it took is printed, and no step needed something that the steps don't name",
+          "source": "docs/spec/operations/recovery.md#good-when"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/operations/recovery.md#good-when",
+        "docs/spec/operations/recovery.md#the-rescue-kit",
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/running.md#steps-for-each-finding",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-940",
+      "title": "Everybody reads from when to when their work may be missing",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-822",
+        "F-939"
+      ],
+      "user_story": "As a journal keeper, I want to know which minutes were lost, so that I look at the two files of that time and not at everything.",
+      "acceptance": [
+        {
+          "given": "a platform that was restored with work missing from 10:02 to 10:07",
+          "when": "a signed-in user opens any page",
+          "then": "a strip says \"Работа с 10:02 до 10:07 могла не сохраниться\" and that files and journals of these minutes should be checked (REC-16)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "users in Vladivostok and in Moscow",
+          "when": "each reads the strip",
+          "then": "each has the minutes as the other times on their pages",
+          "source": "docs/spec/pages/working-pages.md#figures-and-dates"
+        },
+        {
+          "given": "an open page, the pointer on a button",
+          "when": "the strip comes",
+          "then": "the button stays where it is until pointer and keys rest (PAGE-28)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "an organisation that has the strip for a lapsed subscription too",
+          "when": "the month is opened at 1100 by 530 and at 320 px",
+          "then": "both can be read, and address, month, state and the next step are there without scrolling",
+          "source": "docs/spec/pages/working-pages.md#good-when"
+        },
+        {
+          "given": "a platform that was never restored",
+          "when": "any page is opened",
+          "then": "there is no strip",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#good-when",
+        "docs/design/components.md",
+        "docs/design/screens/frame/README.md",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-941",
+      "title": "After a leak the program stops, the traces stay, and the steps name the hours",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-933",
+        "F-938"
+      ],
+      "user_story": "As an owner, I want the first day after a leak written down, so that the law's 24 hours aren't spent on finding out what to do.",
+      "acceptance": [
+        {
+          "given": "a running platform",
+          "when": "the script for a leak is started",
+          "then": "the program answers nothing any more; its log, the proxy's and a copy of the database from this moment are kept (REC-19)",
+          "source": "docs/spec/operations/recovery.md#when-data-has-leaked"
+        },
+        {
+          "given": "what was kept",
+          "when": "the days of every cleaning pass",
+          "then": "it is still there",
+          "source": "docs/spec/operations/recovery.md#when-data-has-leaked"
+        },
+        {
+          "given": "the steps, opened without the server",
+          "when": "they are read",
+          "then": "they are in Russian and in this order: stop and keep; call the owner at any hour; Roskomnadzor within 24 hours after it was noticed, with what happened, the supposed cause, the harm and whom to ask; the result within 72 hours; the companies at the same time as the authority (REC-20, REC-21, REC-22)",
+          "source": "docs/spec/operations/recovery.md#when-data-has-leaked"
+        },
+        {
+          "given": "the kept log and copy, and an organisation whose data a stranger's session has read",
+          "when": "somebody asks whom it concerns",
+          "then": "the steps lead to the organisation and its administrators (REC-19)",
+          "source": "docs/spec/operations/recovery.md#when-data-has-leaked"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#when-data-has-leaked",
+        "docs/spec/operations/running.md#steps-for-each-finding",
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/customers/leaving.md#letters-about-personal-data"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-942",
+      "title": "A release needs a fresh copy and a clean check, and the probe judges it",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-701",
+        "F-926",
+        "F-930",
+        "F-935"
+      ],
+      "user_story": "As an owner, I want the script to say no when I am in a hurry, so that a release never costs a keeper the last evening.",
+      "acceptance": [
+        {
+          "given": "production with a last copy of 25 hours ago, one of 27 hours, and an open finding of the daily check",
+          "when": "a release is started each time",
+          "then": "only the first goes on; the others name the reason, and a release that is said to repair the finding goes on (OPS-12)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "10:00 and 16:00 Moscow time on 5 November",
+          "when": "a release is started without a reason",
+          "then": "the first is refused and names the hours, the second goes on (OPS-02)",
+          "source": "docs/spec/operations/running.md#service-targets"
+        },
+        {
+          "given": "a version in which the probe fails, and one in which a table of customers has no protection",
+          "when": "each is released",
+          "then": "the old version serves again with its own rules of the proxy, timers and scripts, and the script says what failed (OPS-10, OPS-14)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a request that reads a table for 9 seconds while a migration wants to change it, and somebody who asks every second",
+          "when": "a good version is released",
+          "then": "no request fails, and at most one is slow (OPS-13, OPS-16)",
+          "source": "docs/spec/operations/running.md#good-when"
+        },
+        {
+          "given": "a migration that builds an index on a table that exists, without the way that doesn't lock it",
+          "when": "`make verify` runs",
+          "then": "it fails and names the file (OPS-16)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a version of the offer that is to hold from the 22nd of a month",
+          "when": "`make verify` runs",
+          "then": "it fails and names the file and the days (OPS-11)",
+          "source": "docs/spec/operations/running.md#releasing"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/running.md#the-probe",
+        "docs/spec/operations/running.md#good-when",
+        "docs/spec/operations/recovery.md#the-rescue-kit",
+        "docs/spec/customers/first-day.md#consent-and-offer",
+        "docs/adr/0005-storage-and-migrations.md#decision"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-943",
+      "title": "The machine keeps itself current, outside the hours of work",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-033"
+      ],
+      "user_story": "As an owner, I want updates of the machine to come by themselves, so that a known hole is closed and no keeper notices.",
+      "acceptance": [
+        {
+          "given": "a machine that was set up with `deploy/`",
+          "when": "Docker's service is stopped and started, as an update does it",
+          "then": "the containers run on, and somebody who asks every second gets every answer (OPS-17)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "the timers of the machine",
+          "when": "their moments for a year are listed",
+          "then": "updates come once a week, between 15:00 and 23:00 Moscow time, and never from the 20th to the 27th (OPS-01, OPS-02, OPS-17)",
+          "source": "docs/spec/operations/running.md#service-targets"
+        },
+        {
+          "given": "the 22nd, and an update for a hole that is open to the outside",
+          "when": "it is started by hand without a reason, and with one",
+          "then": "it is refused, and then done and written down (OPS-11, OPS-17)",
+          "source": "docs/spec/operations/running.md#releasing"
+        },
+        {
+          "given": "a machine where Docker would stop the containers, one that answers from outside on more than the web and SSH, and one that lets in by password over SSH",
+          "when": "`deploy/ready.sh` runs",
+          "then": "it names each (INST-02)",
+          "source": "docs/spec/operations/installation.md#the-servers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#releasing",
+        "docs/spec/operations/running.md#service-targets",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/development/repository.md#repository-layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-944",
+      "title": "A file can be shown to the virus scanner, and a scanner that is down says so",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-029"
+      ],
+      "user_story": "As an administrator, I want every file looked at before a colleague opens it, so that one infected computer doesn't become ten.",
+      "acceptance": [
+        {
+          "given": "the scanner of `deploy/`, an ordinary workbook and the EICAR test file",
+          "when": "both are shown to it through `platform`",
+          "then": "the first is clean, the second isn't (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a scanner that is stopped, one that hangs and one that answers nonsense",
+          "when": "a file is shown to each",
+          "then": "each time the answer is \"not scanned\" in good time, and never \"clean\" (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a file of 20 MB",
+          "when": "it is shown",
+          "then": "the answer is there within the time an upload may take",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a mirror that is set as the source of its lists",
+          "when": "the lists are brought up to date",
+          "then": "they come from the mirror and nothing asks ClamAV's own servers; how old they are can be asked for (INST-15)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the scanner with a limit on its memory",
+          "when": "it goes beyond it",
+          "then": "the scanner is started anew, and database and program have gone on (INST-03)",
+          "source": "docs/spec/operations/installation.md#the-servers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/operations/installation.md#the-servers",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/system/architecture.md#the-system",
+        "docs/spec/development/testing.md#kinds-of-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-945",
+      "title": "Meters' files are scanned, and a scanner that is down stops no journal",
+      "milestone": "M9",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-611",
+        "F-809",
+        "F-944"
+      ],
+      "user_story": "As a journal keeper, I want to close October even while your scanner is down, so that a safeguard never costs me the date.",
+      "acceptance": [
+        {
+          "given": "the EICAR test file, handed in as an archive, and a good file beside it",
+          "when": "both are uploaded",
+          "then": "the first is refused with the reason and none of its bytes is stored; the second is read (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a scanner that is down, and the archive of October",
+          "when": "a keeper uploads it and closes the month",
+          "then": "the days count and the journal is made; the uploader can fetch the file, a colleague gets the journal and not the file (INST-13)",
+          "source": "docs/spec/operations/installation.md#good-when"
+        },
+        {
+          "given": "the same",
+          "when": "the organisation's full download is made, and a platform administrator opens the file that was handed over",
+          "then": "the download names the file as left out and has everything else; the platform administrator doesn't get it (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the scanner is back",
+          "when": "time goes on",
+          "then": "the file was scanned without anybody's doing, and the colleague can fetch it (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a stored file in which newer lists find something",
+          "when": "it was scanned again",
+          "then": "nobody can fetch it, its uploader included; the full download names it as left out, the uploader has a message, and every reading and figure is what it was (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a file that a platform administrator tries a profile on",
+          "when": "it is infected",
+          "then": "it is refused like any other (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/operations/installation.md#good-when",
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#the-system"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-946",
+      "title": "Old journals and forms are scanned before anybody else opens them",
+      "milestone": "M9",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-611",
+        "F-811",
+        "F-944"
+      ],
+      "user_story": "As a journal keeper, I want our old sheets scanned, so that the one with a macro doesn't reach the whole office.",
+      "acceptance": [
+        {
+          "given": "the EICAR test file, added as an old journal and uploaded as a supplier's form",
+          "when": "both are sent",
+          "then": "each is refused with the reason, and nothing of it is stored (INST-12)",
+          "source": "docs/spec/operations/installation.md#good-when"
+        },
+        {
+          "given": "a scanner that is down",
+          "when": "an old journal is added",
+          "then": "it stands in the list; who added it can fetch it, a colleague can't yet, and the full download names it as left out (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the same, and the scanner is back",
+          "when": "it was scanned",
+          "then": "the colleague gets it byte for byte",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a stored old journal in which newer lists find something",
+          "when": "it was scanned again",
+          "then": "nobody can fetch it, the full download names it as left out, and who added it has a message (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the journals the platform made itself",
+          "when": "the scanner is down",
+          "then": "each can be fetched by every member as always (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/operations/installation.md#good-when",
+        "docs/spec/customers/buildings-and-meters.md#old-journals",
+        "docs/spec/meters/models-and-forms.md#a-second-form",
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-947",
+      "title": "The acts of a month are scanned, and the month closes without waiting for it",
+      "milestone": "M9",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-611",
+        "F-810",
+        "F-944"
+      ],
+      "user_story": "As a journal keeper, I want the photo of an act checked and my month not held up, so that both are right in the evening.",
+      "acceptance": [
+        {
+          "given": "an infected file, sent as an act",
+          "when": "it is added to a cause",
+          "then": "it is refused with the reason, and the cause is as it was (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a scanner that is down",
+          "when": "an act is added and the month closed",
+          "then": "the act stands with the cause and the month is closed; only who added it can fetch it, and the full download names it as left out (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the same, and the scanner is back",
+          "when": "it was scanned",
+          "then": "every member of the organisation can fetch it",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a stored act in which newer lists find something",
+          "when": "it was scanned again",
+          "then": "nobody can fetch it, who added it has a message, and the closed month is what it was (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-948",
+      "title": "The photo of a display is scanned, and the typed reading counts at once",
+      "milestone": "M9",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-508",
+        "F-611",
+        "F-808",
+        "F-944"
+      ],
+      "user_story": "As a journal keeper, I want my typed reading to count whatever happens to its photo, so that three numbers are enough for the month.",
+      "acceptance": [
+        {
+          "given": "an infected file, sent as the photo of a reading",
+          "when": "the reading is typed with it",
+          "then": "the photo is refused with the reason and isn't stored; the reading can be kept without it (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a scanner that is down",
+          "when": "a reading is typed with a photo",
+          "then": "the reading counts; only who added the photo can fetch it, and the full download names it as left out (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the same, and the scanner is back",
+          "when": "it was scanned",
+          "then": "every member of the organisation can fetch it",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a stored photo in which newer lists find something",
+          "when": "it was scanned again",
+          "then": "nobody can fetch it, who added it has a message, and the reading is what it was (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/meters/kinds-of-metering.md#a-meter-read-by-hand",
+        "docs/spec/customers/leaving.md#the-full-download",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-949",
+      "title": "Invoices and closing documents are scanned before a payer gets them",
+      "milestone": "M9",
+      "module": "accounts",
+      "risk": "high",
+      "depends_on": [
+        "F-813",
+        "F-944"
+      ],
+      "user_story": "As a payer, I want your documents to be clean, so that our bookkeeping can open what you send.",
+      "acceptance": [
+        {
+          "given": "an infected file",
+          "when": "a platform administrator puts it in as an invoice, and as a closing document",
+          "then": "each is refused with the reason, the payer is told nothing, and the request still waits (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a scanner that is down",
+          "when": "an invoice is put in",
+          "then": "who put it in can fetch it; the payer can't yet, and no mail tells them that it is there (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the same, and the scanner is back",
+          "when": "it was scanned",
+          "then": "the payer has the mail and the file",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a stored document in which newer lists find something",
+          "when": "it was scanned again",
+          "then": "nobody can fetch it, payment and term are what they were, and who put it in is told (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/customers/paying.md#by-invoice",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/operations/running.md#the-list-of-the-morning"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-950",
+      "title": "A page says that a file isn't scanned yet, or was found infected",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-426",
+        "F-536",
+        "F-626",
+        "F-741",
+        "F-821",
+        "F-945",
+        "F-946",
+        "F-947",
+        "F-948",
+        "F-949"
+      ],
+      "user_story": "As a journal keeper, I want to read why I can't open a colleague's file, so that I don't take it for lost.",
+      "acceptance": [
+        {
+          "given": "a file refused for a virus: an archive, an old journal, an act, a photo, a form",
+          "when": "each page is read",
+          "then": "it says at the file what was found and what to do, and what was typed beside it is still there (INST-12, PAGE-17)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "a file nobody has scanned yet",
+          "when": "who uploaded it and a colleague open its page",
+          "then": "the first can fetch it; the second reads that it is being checked, and sees everything else of the page (INST-13)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        },
+        {
+          "given": "the same page, left open",
+          "when": "the file was scanned",
+          "then": "it can be fetched without loading the page anew, and nothing moves under the pointer (PAGE-28)",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        },
+        {
+          "given": "a stored file that was found out later",
+          "when": "its uploader opens the messages and follows the one about it",
+          "then": "it leads to the file, whose page says that nobody can fetch it and that its readings stay (INST-14)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/journal/notifications.md#messages-and-the-mail-of-the-morning",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/design/components.md",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-951",
+      "title": "Whatever the program needs fails once, and the work goes on by itself",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-829",
+        "F-945",
+        "F-946",
+        "F-947",
+        "F-948",
+        "F-949"
+      ],
+      "user_story": "As a journal keeper, I want a fault of yours to end without my help, so that I find my month whole when it is over.",
+      "acceptance": [
+        {
+          "given": "the database, the converter, the scanner and the disk, each made to refuse, to hang, to answer nonsense and to come back",
+          "when": "a keeper hands in a file, types a day and closes a month during each",
+          "then": "after each the data is whole, the person has read a true sentence, and what was begun is finished without them",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        },
+        {
+          "given": "the same for the mail server and the bank",
+          "when": "somebody asks for a new password, and pays",
+          "then": "the same holds, and the card was charged once",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        },
+        {
+          "given": "a disk without space",
+          "when": "a file is uploaded and a day typed",
+          "then": "both are refused with a reason and nothing is half stored; once there is space both work",
+          "source": "docs/spec/development/testing.md#kinds-of-tests"
+        },
+        {
+          "given": "every route that takes a file from a person",
+          "when": "the EICAR test file is sent to each, and a new such route is added that doesn't scan",
+          "then": "each refuses it; with the new one the test fails and names it (INST-12)",
+          "source": "docs/spec/operations/installation.md#viruses"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/testing.md#kinds-of-tests",
+        "docs/spec/operations/installation.md#viruses",
+        "docs/spec/operations/installation.md#stand-ins",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-952",
+      "title": "One heavy caller meets a limit, and nobody beside them notices",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-829"
+      ],
+      "user_story": "As a journal keeper of a small company, I want others held to a measure, so that somebody's script doesn't take my evening.",
+      "acceptance": [
+        {
+          "given": "a user who sends 601 requests within a minute, and a colleague at the same address",
+          "when": "both go on working",
+          "then": "the 601st is refused and says which limit it is and when it goes on; the colleague meets none (INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "an address without a session that sends 61 requests within a minute; 61 messages of the bank from one address; a page with a hundred files",
+          "when": "all are sent",
+          "then": "only the 61st of the first is refused",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a request that would take 31 seconds, a question to the database of 11, and an upload of more than 5 minutes",
+          "when": "each runs",
+          "then": "each is ended at its limit with a reason, nothing is half stored, and the next request is answered",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a full download on a line so slow that it takes 10 minutes",
+          "when": "it is fetched",
+          "then": "it comes whole, because something flows all the time (INST-17)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "these callers",
+          "when": "every table is searched for their addresses",
+          "then": "none is there (LEAVE-24)",
+          "source": "docs/spec/customers/leaving.md#what-we-keep-about-people"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/system/api.md#errors",
+        "docs/spec/system/targets.md#size",
+        "docs/spec/customers/leaving.md#what-we-keep-about-people",
+        "docs/spec/customers/signing-in.md#signing-in",
+        "docs/spec/customers/paying.md#paying-by-card"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-953",
+      "title": "An organisation hands in at most 1 000 files of meters a day",
+      "milestone": "M9",
+      "module": "ingestion",
+      "risk": "normal",
+      "depends_on": [
+        "F-605"
+      ],
+      "user_story": "As a journal keeper, I want to read what stopped my upload and when it goes on, so that I don't drop the folder again and again.",
+      "acceptance": [
+        {
+          "given": "an organisation that handed in 999 different files today",
+          "when": "two more are uploaded",
+          "then": "the first is taken; the second is refused with the limit and when it goes on (INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "the same organisation at its limit",
+          "when": "a file is sent that it handed in before",
+          "then": "the answer is the record that exists, and nothing was counted",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "the same",
+          "when": "somebody of another organisation uploads, and the first one types a day and closes a month",
+          "then": "all of it works",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "the day is over",
+          "when": "the refused file is uploaded again",
+          "then": "it is taken (INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a folder in which some files fit under the limit and some don't",
+          "when": "it is uploaded",
+          "then": "the answer says of each file whether it was taken, and those that were are read",
+          "source": "docs/spec/journal/many-buildings.md#many-files-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/journal/many-buildings.md#many-files-at-once",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-954",
+      "title": "A building has at most 50 metering points that aren't archived",
+      "milestone": "M9",
+      "module": "metering",
+      "risk": "normal",
+      "depends_on": [
+        "F-708"
+      ],
+      "user_story": "As an administrator, I want a slip in an import to stop at a limit, so that one building can't slow down the month of all.",
+      "acceptance": [
+        {
+          "given": "a building with 49 points",
+          "when": "two are added",
+          "then": "the first is there; the second is refused, and the answer names the limit and what to do (INST-16)",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a building with 50 points, one of which is archived",
+          "when": "one is added",
+          "then": "it is there",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a building with 50 points and an archived one",
+          "when": "that one is brought back",
+          "then": "it is refused with the same limit, and nothing has changed",
+          "source": "docs/spec/operations/installation.md#limits"
+        },
+        {
+          "given": "a building with 49 points",
+          "when": "two are added at the same moment",
+          "then": "one is there and the other was refused",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/customers/buildings-and-meters.md#archiving-and-bringing-back"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-955",
+      "title": "At 8:00 one message says what is out of order, or that nothing is",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-936",
+        "F-938",
+        "F-944"
+      ],
+      "user_story": "As an owner, I want one message each morning, so that its absence tells me something too.",
+      "acceptance": [
+        {
+          "given": "for each row about copies, log, rehearsal, scanner's lists, disk, certificate and waiting mail a state just below and just beyond its limit",
+          "when": "the message is made",
+          "then": "only what is beyond stands in it, with its age or size",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "a finding of the daily check, and news between modules that was given up",
+          "when": "the message is made",
+          "then": "both stand in it, with ids",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "a week with made-up customers and no fault",
+          "when": "the clock goes through it",
+          "then": "seven messages have come at 8:00 Moscow time, each with \"nothing\"",
+          "source": "docs/spec/operations/running.md#good-when"
+        },
+        {
+          "given": "the service our customers' mails go through is down",
+          "when": "it is 8:00",
+          "then": "the message arrives, and names the mail that waits",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "findings about records with marked names, addresses and serial numbers",
+          "when": "the message is read",
+          "then": "it has ids and none of these (OPS-07)",
+          "source": "docs/spec/operations/running.md#alarms"
+        },
+        {
+          "given": "each row",
+          "when": "its steps are looked for, and a row is added without any",
+          "then": "each has its steps in Russian; the one without makes a test fail",
+          "source": "docs/spec/operations/running.md#steps-for-each-finding"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#the-list-of-the-morning",
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/operations/running.md#steps-for-each-finding",
+        "docs/spec/operations/running.md#good-when",
+        "docs/spec/operations/recovery.md#backups",
+        "docs/spec/system/targets.md#being-there"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-956",
+      "title": "The message of the morning names our errors, and what customers wait for from us",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-517",
+        "F-847",
+        "F-955"
+      ],
+      "user_story": "As an owner, I want every error of ours on my list, so that \"Мы её уже видим\" is true.",
+      "acceptance": [
+        {
+          "given": "an error by our fault that 3 people met in the program, and one in somebody's browser",
+          "when": "the message is made",
+          "then": "each stands there once, with code, how often, and the number of the newest request",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "the same error on the next day, when nobody met it",
+          "when": "the message is made",
+          "then": "it isn't there",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "a user who asked for 50 different ids within an hour that don't exist for them, and one who asked for 49",
+          "when": "the message is made",
+          "then": "only the first stands there, by their id",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "a payment the bank has left unanswered for 23 hours, and one for 25",
+          "when": "the message is made",
+          "then": "only the second stands there",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "a handed-over file of an unknown meter, a request for an invoice and one for money back",
+          "when": "the message is made",
+          "then": "each stands there with its age, until one of us has dealt with it",
+          "source": "docs/spec/operations/running.md#the-list-of-the-morning"
+        },
+        {
+          "given": "each of these rows",
+          "when": "its steps are looked for",
+          "then": "each has them in Russian",
+          "source": "docs/spec/operations/running.md#steps-for-each-finding"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/running.md#the-list-of-the-morning",
+        "docs/spec/operations/running.md#steps-for-each-finding",
+        "docs/spec/operations/running.md#alarms",
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/customers/paying.md#paying-by-card",
+        "docs/spec/invariants.md#data-of-others"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-957",
+      "title": "A fault in somebody's browser reaches us, without what they typed",
+      "milestone": "M9",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-317",
+        "F-931"
+      ],
+      "user_story": "As a journal keeper, I want you to know of a fault without my writing to you, so that it is gone next month.",
+      "acceptance": [
+        {
+          "given": "a part of the page that fails while a day is half typed",
+          "when": "it fails",
+          "then": "what reaches the program is the kind of failure and the place in our code, and nothing of the page's texts, of what was typed or of the address after the `?`",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "the same",
+          "when": "the page is looked at",
+          "then": "in the place of this part it says that the fault is ours and that we see it, with a way to try again; the rest works, and the typed day can be saved (PAGE-07)",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        },
+        {
+          "given": "a failure on a public page, and one before anybody has signed in",
+          "when": "each happens",
+          "then": "each is reported in the same way",
+          "source": "docs/spec/operations/installation.md#what-is-logged"
+        },
+        {
+          "given": "the report itself can't be sent",
+          "when": "the part fails",
+          "then": "the page behaves as with a report",
+          "source": "docs/spec/system/frontend.md#the-states-of-a-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/installation.md#what-is-logged",
+        "docs/spec/operations/running.md#the-list-of-the-morning",
+        "docs/spec/system/frontend.md#the-states-of-a-page",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-958",
+      "title": "One organisation gets back what is missing, and nobody else is touched",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-812",
+        "F-936"
+      ],
+      "user_story": "As an owner, I want to bring back one company's readings alone, so that a mistake there doesn't cost all others their day.",
+      "acceptance": [
+        {
+          "given": "a copy that holds the made-up organisation and two customers",
+          "when": "the made-up one is taken out and put into the test server",
+          "then": "everything that belongs to it is there, compared table by table, and not a row of the others (REC-10)",
+          "source": "docs/spec/operations/recovery.md#the-rehearsal"
+        },
+        {
+          "given": "the same copy",
+          "when": "a customer is named for the test server",
+          "then": "it is refused, and nothing was written (REC-26)",
+          "source": "docs/spec/operations/recovery.md#must-never-happen"
+        },
+        {
+          "given": "production, where readings and a file of one organisation are missing since yesterday, and work went on",
+          "when": "what is missing is taken from a copy restored on the spare server",
+          "then": "the missing rows are back; what was done since is there, and no other organisation has a changed row (REC-18)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "a member who was removed since the copy, and one whose role was changed",
+          "when": "the same is done",
+          "then": "both have the rights of today (REC-18)",
+          "source": "docs/spec/operations/recovery.md#when-the-server-is-lost"
+        },
+        {
+          "given": "the same step",
+          "when": "it is done a second time",
+          "then": "nothing is there twice",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/recovery.md#the-rehearsal",
+        "docs/spec/operations/recovery.md#when-the-server-is-lost",
+        "docs/spec/operations/recovery.md#must-never-happen",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-959",
+      "title": "One script prints what is missing before real people come in, and who sees to it",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-701",
+        "F-908",
+        "F-936",
+        "F-943",
+        "F-952"
+      ],
+      "user_story": "As an owner, I want one page that says what is still open, so that I open the doors once and without a fine.",
+      "acceptance": [
+        {
+          "given": "a server with one wrong header, `SITE_INDEXED=no` and a consent that is a draft",
+          "when": "`deploy/ready.sh` runs against its address",
+          "then": "it names all three",
+          "source": "docs/spec/operations/launch.md#good-when"
+        },
+        {
+          "given": "the rows of both tables",
+          "when": "it runs",
+          "then": "each stands in one of the two lists with who sees to it; what the script can't see it asks a person for, and keeps the answer with its day",
+          "source": "docs/spec/operations/launch.md#purpose"
+        },
+        {
+          "given": "a limit or a setting that differs from its table, and the server as it should be",
+          "when": "it runs against each",
+          "then": "the first is named, the second isn't",
+          "source": "docs/spec/operations/launch.md#before-the-first-real-person"
+        },
+        {
+          "given": "no rehearsal yet, or one that failed",
+          "when": "it runs",
+          "then": "the row about backups and the kit is open",
+          "source": "docs/spec/operations/launch.md#before-the-first-real-person"
+        },
+        {
+          "given": "nobody has gone through the six journeys in Yandex Browser",
+          "when": "it runs",
+          "then": "this stands among what it asks a person for (PAGE-42)",
+          "source": "docs/spec/pages/working-pages.md#speed-and-browsers"
+        },
+        {
+          "given": "nothing is open any more",
+          "when": "it runs",
+          "then": "it says so and leaves `SIGN_UP` as it is: setting it is the owner's",
+          "source": "docs/spec/operations/launch.md#purpose"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/launch.md#purpose",
+        "docs/spec/operations/launch.md#before-the-first-real-person",
+        "docs/spec/operations/launch.md#before-the-first-customer",
+        "docs/spec/operations/launch.md#good-when",
+        "docs/spec/operations/installation.md#settings",
+        "docs/spec/operations/installation.md#limits",
+        "docs/spec/operations/installation.md#headers-of-every-answer",
+        "docs/spec/pages/working-pages.md#speed-and-browsers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-960",
+      "title": "The script also sees whether our mail, our names and our pages are in order",
+      "milestone": "M9",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-909",
+        "F-959"
+      ],
+      "user_story": "As an owner, I want to know that letters and addresses work before a customer needs them, so that nobody waits for a link in vain.",
+      "acceptance": [
+        {
+          "given": "a domain without SPF, one without DKIM and one without DMARC",
+          "when": "`deploy/ready.sh` runs against each",
+          "then": "each is named (INST-27)",
+          "source": "docs/spec/operations/installation.md#mail"
+        },
+        {
+          "given": "a sender whose address isn't of our own domain",
+          "when": "it runs",
+          "then": "it is named (INST-27)",
+          "source": "docs/spec/operations/installation.md#mail"
+        },
+        {
+          "given": "three mailboxes the owner names, at Яндекс, Mail.ru and Gmail",
+          "when": "it runs",
+          "then": "each gets a letter by the way customers' mail goes, and the script asks whether it came and where it lay",
+          "source": "docs/spec/operations/launch.md#before-the-first-customer"
+        },
+        {
+          "given": "an address of the sitemap that answers 404, and `http` and `www.` that don't lead on",
+          "when": "it runs",
+          "then": "each is named",
+          "source": "docs/spec/operations/launch.md#before-the-first-customer"
+        },
+        {
+          "given": "no price for a building, or no one who has noted a real payment, its receipt and its return",
+          "when": "it runs",
+          "then": "these rows are open, with who sees to them",
+          "source": "docs/spec/operations/launch.md#before-the-first-customer"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/launch.md#before-the-first-customer",
+        "docs/spec/operations/launch.md#good-when",
+        "docs/spec/operations/installation.md#mail",
+        "docs/spec/pages/public-site.md#being-found",
+        "docs/spec/pages/public-site.md#addresses"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-961",
+      "title": "A command counts whether journals are honest now, and names nobody",
+      "milestone": "M9",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-216",
+        "F-424",
+        "F-903"
+      ],
+      "user_story": "As an owner, I want the same faults counted that we found in the old journal, so that I know whether the product does its work.",
+      "acceptance": [
+        {
+          "given": "the thirteen months of the sample and October with two estimated days, closed through the product",
+          "when": "the command runs",
+          "then": "it says 2 estimated days and none without a mark",
+          "source": "docs/spec/operations/launch.md#good-when"
+        },
+        {
+          "given": "the same, with one mark taken out of a copy of the sheet",
+          "when": "the command reads this copy",
+          "then": "it says 1 without a mark",
+          "source": "docs/spec/operations/launch.md#good-when"
+        },
+        {
+          "given": "November closed with the line for October, and a copy of its journal without this line",
+          "when": "the command runs on both",
+          "then": "the first has no estimated day that wasn't settled, the second has 2",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        },
+        {
+          "given": "an estimated day whose reading hadn't arrived when the next journal was made",
+          "when": "the command runs",
+          "then": "it isn't counted as a fault",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        },
+        {
+          "given": "a journal of October that is sent in November and returned in January",
+          "when": "the command runs before and after",
+          "then": "it stands in October each time, and October's number of returned journals has changed (LAUNCH-04)",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        },
+        {
+          "given": "organisations, buildings and people with marked names, and sign-ups that began on two pages",
+          "when": "what it prints is read",
+          "then": "it has numbers by month over all organisations, the sign-ups by page, and none of the names (LAUNCH-03)",
+          "source": "docs/spec/operations/launch.md#whether-it-succeeds"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/operations/launch.md#whether-it-succeeds",
+        "docs/spec/operations/launch.md#good-when",
+        "docs/spec/journal/month.md#the-journey",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/pages/public-site.md#what-we-measure",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+      ],
+      "passes": false
     }
   ],
   "left_out": [
@@ -20020,6 +21981,30 @@
     {
       "what": "docs/spec/meters/models-and-forms.md#fetching-readings-from-meters",
       "why": "Not built before the opening (D-11), as the heading itself says. Nothing in M5 stands in its way: a file is read the same way whoever brings it."
+    },
+    {
+      "what": "docs/spec/development/git-and-ci.md#the-path-of-a-change",
+      "why": "Describes how a session and the owner work, which the skills and the kit's hooks already hold in place. Nothing of it is a part of the product."
+    },
+    {
+      "what": "docs/spec/development/git-and-ci.md#where-progress-stands",
+      "why": "Says where to look, and asks for no progress file on purpose. The commands it names exist."
+    },
+    {
+      "what": "docs/spec/development/git-and-ci.md#branches",
+      "why": "Already held in place by the kit: `protected-check` reads the branch's name, and GitHub deletes merged branches."
+    },
+    {
+      "what": "docs/spec/development/git-and-ci.md#when-main-has-moved",
+      "why": "What a session does when `main` has moved on. The ruleset on GitHub demands it, and there is nothing to build."
+    },
+    {
+      "what": "docs/spec/development/git-and-ci.md#what-github-enforces",
+      "why": "The owner sets it on GitHub once, and `make github-check`, which exists, tells whether it holds."
+    },
+    {
+      "what": "docs/spec/system/scenarios.md#what-was-left-out",
+      "why": "Lists what the architecture was not chosen for. It demands nothing."
     }
   ]
 }
