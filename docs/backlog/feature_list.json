@@ -5975,6 +5975,1842 @@
         "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works"
       ],
       "passes": false
+    },
+    {
+      "id": "F-401",
+      "title": "Lost hours get a cause, and the heat of the month follows from it",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to say why the meter lost hours, so that the supplier adds heat only where the meter failed.",
+      "acceptance": [
+        {
+          "given": "a meter with the opening day 25 May 2026, the closing day 22 and the `opening` of `june_heat_off.json`, and the days of `history.csv`",
+          "when": "its June is asked for, and closed without an answer",
+          "then": "the eight days that lost more than 1 hour are named as needing a cause, and closing is refused for it (HARD-01)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "the same June",
+          "when": "`heat_off` is named for all eight days, and in a second run `meter_failed`",
+          "then": "every figure is that of `june_heat_off.json`, and in the second run that of `june_meter_failed.json` (HARD-02, NUM-23, NUM-24)",
+          "source": "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure"
+        },
+        {
+          "given": "24 September to 5 October 2026, in which six days lost hours",
+          "when": "its causes are named",
+          "then": "only 30 September asks for one, and with each of the two the figures are those of `september_heat_off.json` and `september_meter_failed.json` (HARD-01)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "no cause is named yet",
+          "when": "the request asks what each of the two would make of the period",
+          "then": "the answer has both heats and prefers neither, and nothing was stored (HARD-03)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "a day with the cause `meter_failed`",
+          "when": "a newer file has a value for it that lost at most 1 hour",
+          "then": "the cause adds nothing any more (HARD-05)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "two keepers",
+          "when": "they name different causes for the same day, one after the other",
+          "then": "the later one counts, and the record of changes has both (INV-07)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-402",
+      "title": "A day on which the meter did not work can be stored without a line",
+      "milestone": "M4",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-202"
+      ],
+      "user_story": "As a journal keeper, I want days of a dead meter kept as my own statement, so that nobody takes them for a reading of the meter.",
+      "acceptance": [
+        {
+          "given": "14 to 23 October 2026 have no reading",
+          "when": "another module hands over these days with 0 hours, a person and a reason",
+          "then": "each counts with no heat and no volume, empty temperatures and 24 lost hours, and names person, moment and reason (HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the same request",
+          "when": "it comes a second time",
+          "then": "each day is there once",
+          "source": "docs/spec/invariants.md#a-repeat"
+        },
+        {
+          "given": "one of the days has got a reading since the keeper looked",
+          "when": "the days are handed over",
+          "then": "it is refused, and the answer has the new value (INV-05)",
+          "source": "docs/spec/invariants.md#two-at-once"
+        },
+        {
+          "given": "such a day",
+          "when": "a file brings a line with hours and heat for it",
+          "then": "the typed day counts until the keeper has chosen, and the choice is open (HARD-07, NUM-11)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "such a day",
+          "when": "it is taken back with a reason",
+          "then": "the day has no reading again, and both steps are kept (NUM-12)",
+          "source": "docs/spec/numbers.md#which-value-counts"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter",
+        "docs/spec/numbers.md#which-value-counts",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/invariants.md#what-is-stored-how",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-403",
+      "title": "A meter ends, and another chain of totals begins at the same place",
+      "milestone": "M4",
+      "module": "metering",
+      "risk": "high",
+      "depends_on": [
+        "F-201"
+      ],
+      "user_story": "As a journal keeper, I want the old and the new device kept apart at one place, so that no reading counts for the wrong one.",
+      "acceptance": [
+        {
+          "given": "the meter of the sample with the opening day 23 September 2025",
+          "when": "another module ends it on 23 March 2026 and begins it anew with the opening day 25 May and the `opening` of `06.26` in `journals.json`",
+          "then": "the place has two meters with the same number, each with its own opening readings, and `metering.meter_replaced.v1` is published once",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "the same",
+          "when": "all days of `history.csv` are accepted for this place",
+          "then": "those up to 23 March count for the first, those from 26 May on for the second, and none for the days between (DAYS-16)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a device that was replaced by one with another number",
+          "when": "readings of the old one come for a day after its last",
+          "then": "they count on no day (DAYS-16)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "the number of a device that is in use at another building of the organisation",
+          "when": "it is given as the new one",
+          "then": "it is refused, the building that has it is named, and the old device goes on (BLDG-01)",
+          "source": "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device"
+        },
+        {
+          "given": "a device that was replaced, with typed days of the new one",
+          "when": "the replacement is taken back with a reason",
+          "then": "the old one goes on, the days typed for the new one count no more, and the record has both steps; after a reset the typed days go on counting (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/system/data-model.md#the-main-records",
+        "docs/spec/system/data-model.md#what-may-never-change",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-404",
+      "title": "The paper says why a month ended on another day",
+      "milestone": "M4",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-111",
+        "F-211"
+      ],
+      "user_story": "As a supplier's inspector, I want to read why a month is shorter, so that I don't take it for a mistake.",
+      "acceptance": [
+        {
+          "given": "October, whose end was moved to 21 October 2026 with a reason",
+          "when": "it is closed",
+          "then": "the second sheet has the line for a moved end with both days and the reason as it was typed, and B10 is the new last day",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a month of which every day was read and whose end was moved",
+          "when": "it is closed",
+          "then": "there is a second sheet because of this line, and B51 points to it",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "an end that was moved and moved back",
+          "when": "the period is closed",
+          "then": "there is no such line",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/journal/period-days.md#the-days-a-period-has"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-405",
+      "title": "The supplier's figure stands for days that nobody read",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to enter what the supplier worked out for unread days, so that I can close the month without inventing heat.",
+      "acceptance": [
+        {
+          "given": "October 2026 with readings of the 6th and 7th only, on 24 October",
+          "when": "it is asked for, and closed",
+          "then": "none of the 16 days is estimated, the heat of the period is not known, and closing is refused and names the days the figure has to be for (NUM-20, NUM-30)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the same",
+          "when": "40.00 Gcal are entered with the name of the document",
+          "then": "every figure is that of `over_15_days.json`, the 16 days stay empty, and the closing reading holds only what was measured (HARD-14, NUM-25)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the figure is entered on 22 October; or is −1, 100 000.01 or 1.234; or has no document",
+          "when": "each is sent",
+          "then": "each is refused and says why, and nothing is stored (HARD-10)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the figure for 16 days",
+          "when": "readings of two of them arrive",
+          "then": "the other 14 are estimated, the figure stays on record and counts no more (HARD-12)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "a figure for 17 days",
+          "when": "a reading of one of them arrives",
+          "then": "the figure counts no more, and one is asked for again for the 16 that are left (HARD-12)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the first day of a meter has no reading, and nobody can type it",
+          "when": "a figure for this one day is entered",
+          "then": "the period can be closed",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#two-at-once",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-406",
+      "title": "A month is split where the heating begins, and joined again",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-211"
+      ],
+      "user_story": "As a journal keeper, I want two journals for a month in which the tariff changes, so that each day is billed by its own.",
+      "acceptance": [
+        {
+          "given": "a meter with the opening day 23 September 2026 and the `opening` of `10.26` in `journals.json`, closing day 23, and the days of `history.csv`",
+          "when": "its period is split with 6 October as the first day of the second part, and a reason",
+          "then": "both parts are called October 2026; days, sums, means and the readings of heat, volumes and hours are those of `10.26` and `10.26 2`, and the second part opens with the tonnes the first one closed with (DAYS-05, DAYS-08, NUM-29)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the same",
+          "when": "the border is moved to 4 October",
+          "then": "the first part ends on the 3rd, and the second begins on the 4th (DAYS-08)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "both parts are open",
+          "when": "the split is undone, and in a second run after the first part was closed",
+          "then": "there is one period with all its days again; in the second run it is refused",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "24 September as the first day of the second part, a day outside the period, and no reason",
+          "when": "each is sent",
+          "then": "each is refused, the days with those that would fit (DAYS-06)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the process dies while a period is split",
+          "when": "the periods are asked for",
+          "then": "every day lies in exactly one of them (DAYS-21)",
+          "source": "docs/spec/journal/period-days.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-407",
+      "title": "A jump of the heat makes the month offer to split",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "normal",
+      "depends_on": [
+        "F-109"
+      ],
+      "user_story": "As a journal keeper, I want to be told on which day the heating began, so that I think of the tariff before I close.",
+      "acceptance": [
+        {
+          "given": "all days of `history.csv` and of the sample CSV",
+          "when": "their periods are asked for",
+          "then": "the jumps they name are those of `heat_jumps.json` and no others, each with both heats (DAYS-09)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "two neighbouring days whose heat differs by more than half, one of which lost more than 1 hour",
+          "when": "their period is asked for",
+          "then": "it names no jump (DAYS-09)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "a period with a jump",
+          "when": "it is closed without an answer",
+          "then": "nothing holds it up, and no day was proposed for a split (DAYS-09)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-408",
+      "title": "The signed act is kept with the month",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-401"
+      ],
+      "user_story": "As a journal keeper, I want the act beside the cause it proves, so that I find it when the supplier asks.",
+      "acceptance": [
+        {
+          "given": "a period with a named cause",
+          "when": "an act is added as a photo and another as a PDF, each request sent twice",
+          "then": "each is there once, and a viewer of the organisation fetches the same bytes as a download, never as a page (HARD-04, INST-10)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        },
+        {
+          "given": "no act",
+          "when": "the period is asked for before closing",
+          "then": "it says that the act is missing, and nothing keeps the period open (HARD-04)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "a journal that was sent",
+          "when": "an act is added",
+          "then": "it is kept with the period; the journal, its files and its state are what they were (HARD-04)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "a file of more than 20 MB",
+          "when": "it is sent as an act",
+          "then": "it is refused with a reason that says what to do (INST-07)",
+          "source": "docs/spec/operations/installation.md#files-from-outside"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/operations/installation.md#files-from-outside",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/invariants.md#data-of-others",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/customers/access.md#the-record-of-changes",
+        "docs/spec/system/architecture.md#modules"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-409",
+      "title": "Nobody estimates heat for days on which the meter was dead",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-401",
+        "F-402"
+      ],
+      "user_story": "As a journal keeper, I want to say that the meter did not work, so that residents do not pay for a guess.",
+      "acceptance": [
+        {
+          "given": "October 2026, whose file ends on the 13th",
+          "when": "the keeper says for 14 to 23 October that the meter did not work, with `meter_failed` and a reason",
+          "then": "sums, means, correction, closing readings and heat are those of `failed_10_days.json`, and no day is estimated or missing (HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the same with `heat_off`",
+          "when": "the period is asked for",
+          "then": "nothing is added, and the heat is what was measured (HARD-02, HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the process dies after `metering` has stored the days and before the cause is kept",
+          "when": "the same request comes again",
+          "then": "each day is there once and has its cause",
+          "source": "docs/spec/system/architecture.md#which-module-does-what"
+        },
+        {
+          "given": "a day that has a reading is among them",
+          "when": "the request is sent",
+          "then": "it is refused and names the day, and nothing was stored (HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "such days",
+          "when": "a file brings lines for two of them",
+          "then": "the period stays open until the keeper has chosen for both (HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#a-repeat",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-410",
+      "title": "Beside a standstill the month asks whether the meter ran again",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-409"
+      ],
+      "user_story": "As a journal keeper, I want to be asked about missing days beside a dead meter, so that no estimate is made from a wrong guess.",
+      "acceptance": [
+        {
+          "given": "October 2026, in which the meter stood still from the 14th to the 21st and the file ends there",
+          "when": "the period is asked for, and closed",
+          "then": "it asks about the 22nd and 23rd, and closing is refused until it is answered (HARD-08, NUM-21)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the same, with `meter_failed` for the eight days",
+          "when": "the answer is that it ran again",
+          "then": "every figure is that of `failed_then_unread.json`",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the same",
+          "when": "the answer is that it went on like that",
+          "then": "sums, means, correction and heat are those of `failed_10_days.json`, and the two days name whoever answered (HARD-08)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the day before a gap has 24 hours of work and no flow",
+          "when": "the answer is that it went on like that",
+          "then": "the days of the gap have 24 hours, no heat, no volume and no temperatures, and are in no mean (HARD-08, NUM-27)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "a gap with an idle day before it and full days before that",
+          "when": "the answer is that it ran again",
+          "then": "the estimate is made from the full days and never from the idle one (I-06)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [
+        "I-06"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter",
+        "docs/spec/numbers.md#days-without-readings",
+        "docs/spec/numbers.md#a-day-on-which-the-meter-stood-still",
+        "docs/spec/numbers.md#sums-and-means",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-411",
+      "title": "For a failed meter the supplier's figure takes the place of the formula",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-401",
+        "F-405"
+      ],
+      "user_story": "As a journal keeper, I want the supplier's own figure to count instead of point 61, so that our journal and their bill agree.",
+      "acceptance": [
+        {
+          "given": "October 2026 with a meter that failed from the 14th on",
+          "when": "26.40 Gcal are entered for these days",
+          "then": "every figure is that of `failed_10_days_supplier.json` (HARD-11, NUM-25)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the readings of `failed_15_days.json`, `failed_16_days.json` and `failed_16_half_days.json`, with `meter_failed`",
+          "when": "each is asked for",
+          "then": "every figure is that of its file: the first and third have the formula, the second waits for a figure and can't be closed (HARD-09)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "a period in which the meter never worked, with `meter_failed`",
+          "when": "it is closed without a figure",
+          "then": "it is refused and names the days the figure has to be for",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the readings of `failed_16_half_days.json`",
+          "when": "a figure is entered",
+          "then": "what these days measured stays in the heat, and the answer says how much it is (HARD-11)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "a figure for ten failed days",
+          "when": "one of them gets the cause `heat_off`, and in a second run leaves the period because its end is moved",
+          "then": "the figure stays on record and counts no more, and the formula counts for the days that are left (HARD-12)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "a period with more than 15 unread days and others on which the meter failed",
+          "when": "the whole figure is entered for the one kind and 0 for the other",
+          "then": "the heat of the period has it once, and no correction (HARD-13, HARD-16)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/journal/hard-months.md#must-never-happen",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/numbers.md#running-totals-and-the-heat-of-the-period",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-412",
+      "title": "Another closing day counts from the period after the running one",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-406"
+      ],
+      "user_story": "As an administrator, I want to change the day on which our months end, so that the journals fit a new contract.",
+      "acceptance": [
+        {
+          "given": "closing day 23, October closed, 10 November 2026",
+          "when": "28 is asked about, and then set",
+          "then": "the answer before had the three periods that stand under the heading, and the running one and the next two are these (DAYS-10)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the opening day 23 September 2026, closing day 23, nothing closed, and a split on 6 October",
+          "when": "28 is set",
+          "then": "the part from 24 September is the same period and ends on the 28th, the other part is gone, and the next one is 29 September to 28 October (DAYS-10, DAYS-11)",
+          "source": "docs/spec/development/test-cases.md#cases-from-the-real-files"
+        },
+        {
+          "given": "open periods with a moved end, a split, typed days and causes",
+          "when": "another closing day is asked about, and then set",
+          "then": "the answer before names the move and the split as lost; the typed days and causes are still there (DAYS-11)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "0, 29 and the last day of the month",
+          "when": "each is set",
+          "then": "the first two are refused, the third is taken (DAYS-01)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they set a closing day",
+          "then": "it is refused, and nothing has changed (DAYS-01)",
+          "source": "docs/spec/customers/access.md#who-may-do-what"
+        },
+        {
+          "given": "the process dies while periods are made anew",
+          "when": "they are asked for",
+          "then": "every day lies in exactly one of them (DAYS-21)",
+          "source": "docs/spec/journal/period-days.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/development/test-cases.md#cases-from-the-real-files",
+        "docs/spec/customers/first-day.md#the-opening-day",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-413",
+      "title": "A reset or another device ends one period, leaves a gap and begins a new one",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-211",
+        "F-403"
+      ],
+      "user_story": "As a journal keeper, I want to record that the meter began anew, so that no day is paid twice and the missing ones are seen.",
+      "acceptance": [
+        {
+          "given": "the sample with the opening day 23 September 2025, closing day 23, and nothing closed",
+          "when": "a reset is recorded with the last day 23 March 2026, the opening day 25 May, the `opening` of `06.26` in `journals.json` and a reason",
+          "then": "one period ends on 23 March, 24 March to 25 May is a gap, and the next begins on 26 May with the typed readings and 0 t (DAYS-04, DAYS-12 to DAYS-14)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a device that is changed at noon on 14 October 2026",
+          "when": "its last whole day is the 13th, and the opening day the 14th; in a second run both are the 13th",
+          "then": "the 14th is a gap; in the second run there is none (DAYS-14)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a change that isn't saved yet",
+          "when": "it is asked what follows",
+          "then": "the answer has the period that ends, the gap and the new first period, and nothing has changed",
+          "source": "docs/spec/journal/period-days.md#pages"
+        },
+        {
+          "given": "the last period of the old meter is open",
+          "when": "the first one of the new meter is closed",
+          "then": "it can be closed (DAYS-12)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "the process dies after each step of the change, and meanwhile somebody closes a period and moves an end there",
+          "when": "all have ended",
+          "then": "the change is finished or was never begun, and neither of the two went through in between (DAYS-22)",
+          "source": "docs/spec/journal/period-days.md#must-never-happen"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/system/api.md#the-requests-that-count",
+        "docs/spec/system/architecture.md#which-module-does-what",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-414",
+      "title": "A file finds the right device after a reset or a replacement",
+      "milestone": "M4",
+      "module": "ingestion",
+      "risk": "high",
+      "depends_on": [
+        "F-207",
+        "F-403"
+      ],
+      "user_story": "As a journal keeper, I want to hand in one archive that spans a change of the meter, so that I need not cut it up.",
+      "acceptance": [
+        {
+          "given": "a file with the number of a new device waits, because no meter has it",
+          "when": "the replacement is recorded",
+          "then": "the file is read by itself, and its days stand at the new device",
+          "source": "docs/spec/system/architecture.md#events"
+        },
+        {
+          "given": "the sample with its reset",
+          "when": "`history.csv` is handed in",
+          "then": "it is taken as one file; its days up to 23 March 2026 stand at the first meter and those from 26 May on at the second (DAYS-16)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a file of the old device, handed in after the replacement",
+          "when": "it is read",
+          "then": "the days up to its last one are taken, and the file says which were not (DAYS-16)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "news of the replacement",
+          "when": "it comes twice, and once after the file",
+          "then": "the days are there once (INV-04)",
+          "source": "docs/spec/invariants.md#a-repeat"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/customers/buildings-and-meters.md#the-place-and-the-device",
+        "docs/spec/journal/month.md#reading-the-file",
+        "docs/spec/system/data-model.md#the-states-of-a-file",
+        "docs/spec/system/architecture.md#the-path-of-an-event",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#a-repeat"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-415",
+      "title": "A cause, a figure or readings known too late lead to a corrected journal",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-210",
+        "F-411"
+      ],
+      "user_story": "As a journal keeper, I want a month to ask for correction when I learn later what happened, so that the supplier gets what is true.",
+      "acceptance": [
+        {
+          "given": "June and July were closed, June with `heat_off`",
+          "when": "all eight causes become `meter_failed`",
+          "then": "June needs correcting and keeps its figures until it is closed anew; July needs none, because the closing reading stays",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "the same, and 2 June is typed as in `june_corrected.json`",
+          "when": "June is closed anew",
+          "then": "every figure is that of `june_corrected.json`",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "October was closed with the formula, and in two more runs with a supplier's figure",
+          "when": "a figure is entered; it is changed; it is taken away",
+          "then": "each time October needs correcting",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "October was closed as in `over_15_days.json`",
+          "when": "readings of all 16 days arrive, and it is closed anew",
+          "then": "it needed correcting, its figures are those of `october_remade.json`, the supplier's figure counts no more, and November has no line for these days",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "a cause that was changed after closing",
+          "when": "it is changed back before the period is closed anew",
+          "then": "it needs no correcting, and nothing of it is left (I-09)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-416",
+      "title": "An estimated day that turns out to have lost hours asks for its cause",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-415"
+      ],
+      "user_story": "As a journal keeper, I want to be asked why hours were lost on a day I had estimated, so that the next journal settles it or the old one is corrected.",
+      "acceptance": [
+        {
+          "given": "October was sent with two estimated days, and the later file has 22 October as in the table of this heading",
+          "when": "November is asked for, and closed",
+          "then": "it names 22 October as needing a cause, and closing is refused until it has one (HARD-15, I-10)",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "the same",
+          "when": "`heat_off` is named",
+          "then": "October needs no correcting, and every figure of November is that of `november_lost_hours.json` (HARD-15)",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "the same",
+          "when": "`meter_failed` is named, and October is closed anew",
+          "then": "every figure is that of `october_lost_hours.json`, and November that of `november_after_lost_hours.json`, without a line (HARD-15)",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "no cause is named yet",
+          "when": "it is asked what each would make of it",
+          "then": "the answer has both months for each of the two causes, and nothing was stored (HARD-03)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "each question of a hard month: a cause, a figure of each kind, days beside a standstill, a cause for an estimated day",
+          "when": "a period with exactly this one open is closed",
+          "then": "it is refused, and the reason is named (I-10)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [
+        "I-10"
+      ],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/invariants.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-417",
+      "title": "A meter that ended inside a closed month makes that month shorter",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-210",
+        "F-413"
+      ],
+      "user_story": "As a journal keeper, I want a closed month to end where its meter did, so that the days after it are not billed from a dead device.",
+      "acceptance": [
+        {
+          "given": "October was closed with 18 days",
+          "when": "a replacement is recorded with the last day 20 October 2026",
+          "then": "October needs correcting; closed anew it has the days, sums and readings of `form_october_shortened.json` (DAYS-17)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "October is the newest closed period",
+          "when": "the last day is given as one in September",
+          "then": "it is refused and says why, and nothing has changed (DAYS-17)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "October was closed with two estimated days, and the meter was replaced with the last day 23 October",
+          "when": "the readings of the two days arrive",
+          "then": "October needs correcting and closed anew equals `october_remade.json`; the first period of the new meter has no line for them",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "a change that would shorten a closed month, not saved yet",
+          "when": "it is asked what follows",
+          "then": "the answer names the closed period with its heat before and after",
+          "source": "docs/spec/journal/period-days.md#pages"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending",
+        "docs/spec/numbers.md#settling-an-estimate",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-418",
+      "title": "A reset or a replacement entered by mistake is taken back",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-406",
+        "F-417"
+      ],
+      "user_story": "As a journal keeper, I want to undo a reset I recorded at the wrong building, so that its months go on as if nothing had happened.",
+      "acceptance": [
+        {
+          "given": "the reset of the sample, and no period of the new meter closed",
+          "when": "it is taken back with a reason, and then recorded again",
+          "then": "after the first step the old meter's periods go on without a gap; after the second every day lies in one period or in the gap (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#good-when"
+        },
+        {
+          "given": "open periods of the new meter with a moved end, a split and typed days",
+          "when": "it is asked what taking back would lose",
+          "then": "after a replacement the answer names all three, after a reset the move and the split, and nothing has changed (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a period of the new meter is closed; or the shortened one of the old meter was closed anew",
+          "when": "it is taken back",
+          "then": "it is refused and says why (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "October needs correcting because the meter ended on the 20th",
+          "when": "the replacement is taken back before October is closed anew",
+          "then": "October needs no correcting and has its 18 days (I-09)",
+          "source": "docs/spec/invariants.md#invariants"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/journal/period-days.md#good-when",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/system/data-model.md#the-states-of-a-period",
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/system/architecture.md#locks",
+        "docs/spec/system/architecture.md#events",
+        "docs/spec/customers/access.md#the-record-of-changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-419",
+      "title": "Whatever is done to its days, each lies in one month or in a gap",
+      "milestone": "M4",
+      "module": "periods",
+      "risk": "high",
+      "depends_on": [
+        "F-412",
+        "F-418"
+      ],
+      "user_story": "As a supplier's inspector, I want each day in exactly one journal, so that residents pay for it once.",
+      "acceptance": [
+        {
+          "given": "a meter with a year of days",
+          "when": "its ends are moved, periods split and joined, the meter replaced, reset and that taken back, the closing day changed and periods closed, in 1 000 random orders with a seed that is printed",
+          "then": "after every step each day after the opening day lies in exactly one period or in one gap that is shown (I-05, DAYS-21)",
+          "source": "docs/spec/invariants.md#invariants"
+        },
+        {
+          "given": "the same orders",
+          "when": "after every step the length of each period is looked at",
+          "then": "none has less than 1 or more than 34 days (DAYS-06)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the same orders",
+          "when": "periods of one meter that follow each other are compared",
+          "then": "each opens with the closing reading of the one before, and the first after a gap with the typed readings (DAYS-13, I-04)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "two of these changes at one place at the same moment",
+          "when": "both have ended",
+          "then": "both were done one after the other, or one was refused; no day is in two periods",
+          "source": "docs/spec/system/architecture.md#locks"
+        }
+      ],
+      "covers": [
+        "I-05"
+      ],
+      "spec_refs": [
+        "docs/spec/invariants.md#invariants",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#must-never-happen",
+        "docs/spec/development/test-cases.md#which-test-holds-each-invariant",
+        "docs/spec/system/architecture.md#locks"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-420",
+      "title": "Lost hours, their cause and the correction stand on the paper",
+      "milestone": "M4",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-401",
+        "F-404"
+      ],
+      "user_story": "As a supplier's inspector, I want lost hours and point 61 written out, so that I can check the added heat with a calculator.",
+      "acceptance": [
+        {
+          "given": "June 2026 with `meter_failed` and its moved end",
+          "when": "it is closed",
+          "then": "cells and lines of its journal are those of `form_june.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the same June with `heat_off`",
+          "when": "it is closed",
+          "then": "the eight days carry `отключено`, T55 is 0, and there is no line of point 61",
+          "source": "docs/spec/journal/printed-journal.md#marks"
+        },
+        {
+          "given": "October 2026 with a meter that failed from the 14th on",
+          "when": "it is closed",
+          "then": "cells and lines are those of `form_failed_10_days.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "a day that lost 1 hour or less",
+          "when": "its journal is filled",
+          "then": "the hours stand in columns E and F, and the day has no mark",
+          "source": "docs/spec/journal/printed-journal.md#marks"
+        },
+        {
+          "given": "each of these papers",
+          "when": "T49, T50, T55 and T57 are added up",
+          "then": "they give T58 (FORM-01)",
+          "source": "docs/spec/journal/printed-journal.md#the-form"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/numbers.md#lost-hours-and-the-suppliers-figure",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-421",
+      "title": "The supplier's figure stands on the paper with its document",
+      "milestone": "M4",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-406",
+        "F-409",
+        "F-411",
+        "F-420"
+      ],
+      "user_story": "As a supplier's inspector, I want to find my own figure and its document in the journal, so that I see that it was taken over.",
+      "acceptance": [
+        {
+          "given": "October 2026 with 16 unread days and a figure",
+          "when": "it is closed",
+          "then": "cells and lines are those of `form_supplier_heat.json`: empty days with `нет данных`, and the figure with its document (HARD-14)",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "ten days of which the keeper said that the meter did not work, and a figure for them",
+          "when": "the period is closed",
+          "then": "cells and lines are those of `form_failed_10_days_supplier.json`, the days carry `вручную, отказ`, and the line of point 61 is left out",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "16 days of a failed meter, and a figure",
+          "when": "the period is closed",
+          "then": "cells and lines are those of `form_failed_16_days.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "a period with a figure of each kind",
+          "when": "its journal is filled",
+          "then": "T57 is their sum, and the second sheet has a line for each",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a month that was split on 6 October 2026 with a reason",
+          "when": "its parts are closed",
+          "then": "the second sheet of each has the line for a split, with the day and the reason",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        },
+        {
+          "given": "a figure that is on record and counts no more",
+          "when": "the period is closed",
+          "then": "row 57 is empty, and no line names it (HARD-12)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#the-form",
+        "docs/spec/journal/printed-journal.md#marks",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/journal/hard-months.md#the-suppliers-figure"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-422",
+      "title": "A corrected paper names the cause or figure that was different",
+      "milestone": "M4",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-215",
+        "F-416",
+        "F-421"
+      ],
+      "user_story": "As a supplier's inspector, I want a corrected journal to say which cause or figure changed, so that I can follow the new sum.",
+      "acceptance": [
+        {
+          "given": "June was sent with `heat_off`, then corrected as in `june_corrected.json`",
+          "when": "its corrected journal is made",
+          "then": "cells and lines are those of `form_june_corrected.json`, each other cause after its day (FORM-07)",
+          "source": "docs/spec/journal/printed-journal.md#what-changed"
+        },
+        {
+          "given": "October was sent with the supplier's figure for 16 days, and their readings came",
+          "when": "its corrected journal is made",
+          "then": "cells and lines are those of `form_supplier_heat_corrected.json` (FORM-08)",
+          "source": "docs/spec/journal/printed-journal.md#what-changed"
+        },
+        {
+          "given": "22 October turns out to have lost 14 hours because the meter failed",
+          "when": "October's corrected journal is made",
+          "then": "cells and lines are those of `form_october_lost_hours.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the same, but the heat was off",
+          "when": "November is closed",
+          "then": "cells and lines are those of `form_november_lost_hours.json`, and October's files are byte for byte what they were",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#what-changed",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/journal/corrections.md#readings-that-arrive-after-sending"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-423",
+      "title": "The papers of a month cut short, and of a new meter's first month",
+      "milestone": "M4",
+      "module": "journals",
+      "risk": "high",
+      "depends_on": [
+        "F-215",
+        "F-417"
+      ],
+      "user_story": "As a supplier's inspector, I want the corrected journal to name its new last day, so that I know from when on the building has no readings.",
+      "acceptance": [
+        {
+          "given": "October was sent with 18 days, and its meter ended on the 20th",
+          "when": "its corrected journal is made",
+          "then": "cells and lines are those of `form_october_shortened.json`; the days that left have no line (FORM-06)",
+          "source": "docs/spec/journal/printed-journal.md#what-changed"
+        },
+        {
+          "given": "October was sent with two estimated days, its meter was replaced, and their readings came",
+          "when": "its corrected journal is made",
+          "then": "cells and lines are those of `form_october_last_of_meter.json`",
+          "source": "docs/spec/journal/printed-journal.md#what-a-test-compares"
+        },
+        {
+          "given": "the first period of the new device",
+          "when": "it is closed",
+          "then": "model and number on the paper and in the file's name are those of the new one, and the second sheet says where the opening readings were read and that the mass counts from 0",
+          "source": "docs/spec/journal/printed-journal.md#the-second-sheet"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/printed-journal.md#what-changed",
+        "docs/spec/journal/printed-journal.md#the-second-sheet",
+        "docs/spec/journal/printed-journal.md#what-a-test-compares",
+        "docs/spec/journal/printed-journal.md#the-files",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-424",
+      "title": "The sample stands there with its thirteen months, figure for figure",
+      "milestone": "M4",
+      "module": "platform",
+      "risk": "high",
+      "depends_on": [
+        "F-028",
+        "F-401",
+        "F-406",
+        "F-413",
+        "F-414"
+      ],
+      "user_story": "As an owner, I want the customer's whole year made by the product itself, so that I can lay it beside their old journals.",
+      "acceptance": [
+        {
+          "given": "an empty installation",
+          "when": "`world.Sample` goes the five steps of this heading over HTTP",
+          "then": "all days of `history.csv` are taken, no check asks, and all 13 periods can be closed in their order",
+          "source": "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+        },
+        {
+          "given": "the 13 closed periods",
+          "when": "they are compared with `journals.json`",
+          "then": "every value of every day, every sum, mean and reading is the same",
+          "source": "docs/spec/development/test-cases.md#cases-from-the-real-files"
+        },
+        {
+          "given": "a running installation without data",
+          "when": "`make sample` runs, and runs again",
+          "then": "the 13 months and the gap between March and May 2026 can be opened there, and nothing is there twice (INST-06)",
+          "source": "docs/spec/operations/installation.md#the-test-server"
+        },
+        {
+          "given": "the tests of the month",
+          "when": "they start their world",
+          "then": "they still begin with the opening readings of 5 October 2026",
+          "source": "docs/spec/development/test-cases.md#the-sample-as-a-customer"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer",
+        "docs/spec/development/test-cases.md#cases-from-the-real-files",
+        "docs/spec/development/test-cases.md#a-reference-file-against-the-program",
+        "docs/spec/operations/installation.md#the-test-server",
+        "docs/spec/development/repository.md#make-targets",
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-425",
+      "title": "Naming a cause for many days, and seeing what each makes of the heat",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-220",
+        "F-401"
+      ],
+      "user_story": "As a journal keeper, I want to name the cause for eight days at once and see what follows, so that I can answer for the added heat.",
+      "acceptance": [
+        {
+          "given": "June 2026 with eight days that lost more than an hour",
+          "when": "the dialog is opened",
+          "then": "each day has its lost hours, both temperatures and the codes in words; no cause is chosen, and beside each stands what it makes of the period's heat, as in `june_heat_off.json` and `june_meter_failed.json` (HARD-03)",
+          "source": "docs/spec/journal/hard-months.md#pages"
+        },
+        {
+          "given": "the same",
+          "when": "five of the days are ticked by keyboard, a cause is chosen and saved",
+          "then": "these five have its mark in the table, and the page still asks for the other three",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "all eight days have `meter_failed`",
+          "when": "the page is read",
+          "then": "measured heat, hours worked, hours lost and the correction stand there as one calculation, and beside them the heat of the period",
+          "source": "docs/spec/journal/hard-months.md#good-when"
+        },
+        {
+          "given": "another keeper has typed one of the days meanwhile",
+          "when": "the page is brought up to date while the dialog is open",
+          "then": "what was ticked and chosen is still there, and the heats are the new ones",
+          "source": "docs/spec/pages/working-pages.md#updates-on-an-open-page"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/journal/hard-months.md#good-when",
+        "docs/spec/journal/month.md#the-period",
+        "docs/spec/pages/working-pages.md#updates-on-an-open-page",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/behaviour.md#rows-one-can-tick",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-426",
+      "title": "Adding the act, at once or after the journal has gone out",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-408",
+        "F-425"
+      ],
+      "user_story": "As a journal keeper, I want to add a photo of the act from my phone, so that it lies with the month before I lose the paper.",
+      "acceptance": [
+        {
+          "given": "the dialog for a cause",
+          "when": "a photo is added and the cause saved",
+          "then": "the page of the period names the act, and a click fetches it (HARD-04)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "a cause without an act",
+          "when": "the period is looked at and closed",
+          "then": "the page and the question before closing say that it is missing, and closing works (HARD-04)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "a month whose journal was sent",
+          "when": "an act is added on its page",
+          "then": "it stands there, and the journal is still marked as sent (HARD-04)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "the connection is cut while an act is sent",
+          "when": "it comes back",
+          "then": "the page has said that the act isn't saved, the chosen cause is still there, and the act is kept once (PAGE-18)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#on-a-phone",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/system/frontend.md#changing-data",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-427",
+      "title": "Saying that the meter did not work, or that it ran again",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-410",
+        "F-425"
+      ],
+      "user_story": "As a journal keeper, I want the page to offer \"the meter did not work\" beside the estimate, so that I don't close with heat that never flowed.",
+      "acceptance": [
+        {
+          "given": "October 2026, whose file ends on the 13th",
+          "when": "its page is opened",
+          "then": "beside a newer file, an earlier end and the estimate it offers to say that the meter did not work (HARD-07)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the same",
+          "when": "days, a cause and a reason are given",
+          "then": "before saving, each cause has the heat it leads to; after it, the days stand in the table as typed with their cause, and no estimate is left",
+          "source": "docs/spec/journal/hard-months.md#pages"
+        },
+        {
+          "given": "the meter stood still from the 14th to the 21st, and the 22nd and 23rd are missing",
+          "when": "the page is opened, and the question answered",
+          "then": "it asks whether the meter ran again, neither answer is chosen, and each says what it makes of the two days and of the heat (HARD-08)",
+          "source": "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter"
+        },
+        {
+          "given": "the dialog half filled",
+          "when": "Esc is pressed, or a click falls beside it",
+          "then": "it asks before anything typed is lost (PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#days-without-lines-from-a-broken-meter",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/journal/month.md#missing-days-at-the-end",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-428",
+      "title": "Entering the supplier's figure, and seeing which days it is for",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-222",
+        "F-411"
+      ],
+      "user_story": "As a journal keeper, I want to see for which days I need the supplier's figure, so that I ask them for the right one.",
+      "acceptance": [
+        {
+          "given": "October 2026 with 16 unread days",
+          "when": "its page is opened",
+          "then": "it says for which days a figure is needed, and shows no sum as the heat of the period (HARD-14)",
+          "source": "docs/spec/journal/hard-months.md#good-when"
+        },
+        {
+          "given": "the same",
+          "when": "40,00 and the document are typed",
+          "then": "before saving stands: measured, plus the figure, gives the heat of the period; afterwards the page shows the same three",
+          "source": "docs/spec/journal/hard-months.md#pages"
+        },
+        {
+          "given": "a failed meter with the formula",
+          "when": "a figure is entered for these days",
+          "then": "the page says which correction it takes the place of, and how much these days measured themselves (HARD-11)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "a figure that counts no more, because readings of its days came",
+          "when": "the page is opened",
+          "then": "the figure stands there with its days and document, and the page says that it is no part of the heat (HARD-12)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        },
+        {
+          "given": "the period's last day hasn't come",
+          "when": "the page is opened",
+          "then": "it offers no figure (HARD-10)",
+          "source": "docs/spec/journal/hard-months.md#the-suppliers-figure"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-suppliers-figure",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/journal/hard-months.md#good-when",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/behaviour.md#field-for-a-figure-or-a-date",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-429",
+      "title": "A cause that is asked for after the journal was sent",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-223",
+        "F-416",
+        "F-425"
+      ],
+      "user_story": "As a journal keeper, I want to see what a late cause does to both months, so that I know whether October goes out again.",
+      "acceptance": [
+        {
+          "given": "October was sent, and 22 October turns out to have lost 14 hours",
+          "when": "November's page is opened",
+          "then": "it names this day of October as what keeps November open, and leads to the question (HARD-15)",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "the question",
+          "when": "it is opened",
+          "then": "each cause says what it makes of October and of November, and whether October needs a corrected journal; none is chosen (HARD-03)",
+          "source": "docs/spec/journal/hard-months.md#pages"
+        },
+        {
+          "given": "`meter_failed` is chosen",
+          "when": "it is saved",
+          "then": "November says that October comes first and leads there, and October shows what changed",
+          "source": "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing"
+        },
+        {
+          "given": "June was sent",
+          "when": "its cause is changed",
+          "then": "the page says what follows before it is saved, and June shows \"было\", \"стало\" and the difference afterwards",
+          "source": "docs/spec/journal/corrections.md#a-closed-period-that-needs-correcting"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#causes-and-figures-known-after-closing",
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/journal/corrections.md#a-closed-period-that-needs-correcting",
+        "docs/spec/journal/month.md#what-keeps-a-period-open",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-430",
+      "title": "A file says at once on which days the meter stood still",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-217",
+        "F-425"
+      ],
+      "user_story": "As a journal keeper, I want to learn from the uploaded file that the meter stood still, so that I report it within a day.",
+      "acceptance": [
+        {
+          "given": "a file in which the meter stood still on ten days",
+          "when": "its page is opened",
+          "then": "it names the days first, says to report a broken meter to the supplier and the servicing firm within a day, and leads to naming the cause (HARD-06)",
+          "source": "docs/spec/journal/hard-months.md#the-cause-of-lost-hours"
+        },
+        {
+          "given": "the causes of these days are named",
+          "when": "the page of the file is opened again",
+          "then": "it asks for nothing any more",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        },
+        {
+          "given": "a file without such days",
+          "when": "its page is opened",
+          "then": "nothing of this stands there",
+          "source": "docs/spec/journal/month.md#what-a-file-has-done"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/hard-months.md#the-cause-of-lost-hours",
+        "docs/spec/journal/month.md#what-a-file-has-done",
+        "docs/spec/journal/hard-months.md#pages",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/components.md",
+        "docs/design/screens/files/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-431",
+      "title": "Splitting a month from the offer or by choice, and joining it",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-222",
+        "F-406",
+        "F-407"
+      ],
+      "user_story": "As a journal keeper, I want to see both halves before I split a month, so that I pick the day the contract means.",
+      "acceptance": [
+        {
+          "given": "a period with a jump of the heat on 5 October 2026",
+          "when": "its page is opened",
+          "then": "it names the day and both heats and offers to split, and closing is offered all the same (DAYS-09)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the dialog opened from the offer",
+          "when": "it is looked at",
+          "then": "the day is empty and not filled in; once one is picked, days and heat of both parts stand there, and which days fit (DAYS-09)",
+          "source": "docs/spec/journal/period-days.md#pages"
+        },
+        {
+          "given": "a split month",
+          "when": "one of its parts is opened",
+          "then": "it says which part it is and why it was split, leads to the other, and offers to join them while both are open (DAYS-08)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "the dialogs for splitting and joining at 320 px and by keyboard",
+          "when": "they are used",
+          "then": "both can be finished",
+          "source": "docs/spec/pages/working-pages.md#keyboard-and-screen-readers"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/pages/working-pages.md#keyboard-and-screen-readers",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/components.md",
+        "docs/design/screens/period/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-432",
+      "title": "The page of a building changes the day on which its months end",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-119",
+        "F-323",
+        "F-412"
+      ],
+      "user_story": "As an administrator, I want to see the next three periods before I change the closing day, so that no journal surprises me.",
+      "acceptance": [
+        {
+          "given": "closing day 23",
+          "when": "28 is chosen on 10 November 2026",
+          "then": "before saving, the dialog has the next three periods with their days, as under the heading (DAYS-10)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "open periods with a split or a moved end",
+          "when": "another day is chosen",
+          "then": "the dialog names what will be lost before it can be saved (DAYS-11)",
+          "source": "docs/spec/journal/period-days.md#the-days-a-period-has"
+        },
+        {
+          "given": "a journal keeper",
+          "when": "they open the page of the building",
+          "then": "they can read the closing day, and nothing offers to change it (PAGE-06)",
+          "source": "docs/spec/pages/working-pages.md#what-every-page-shows"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#the-days-a-period-has",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/customers/buildings-and-meters.md#pages",
+        "docs/spec/customers/access.md#who-may-do-what",
+        "docs/spec/pages/working-pages.md#what-every-page-shows",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-433",
+      "title": "Recording a reset or another device, with what follows beside it",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-119",
+        "F-417"
+      ],
+      "user_story": "As a journal keeper, I want to see what a new meter does to my months while I type, so that I notice a wrong day before it costs money.",
+      "acceptance": [
+        {
+          "given": "the building of the sample",
+          "when": "a reset is typed with its last day and opening day",
+          "then": "beside the fields stand the period that ends, the gap with its days, and the new first period, and they follow each change",
+          "source": "docs/spec/journal/period-days.md#pages"
+        },
+        {
+          "given": "October is closed and the last day lies in it",
+          "when": "it is typed",
+          "then": "the page says that October needs a corrected journal, with its heat before and after (DAYS-17)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "another device",
+          "when": "the form is filled in",
+          "then": "it asks also for number and model, and advises to take the opening readings on the day the act of admission is signed (DAYS-15)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a last day that is refused",
+          "when": "it is saved",
+          "then": "the field says why, and everything else is still there (DAYS-17, PAGE-17)",
+          "source": "docs/spec/pages/working-pages.md#keeping-what-was-typed"
+        },
+        {
+          "given": "the change is saved",
+          "when": "the page of the building is opened",
+          "then": "it lists both meters with their days and opening readings, and the gap between them (DAYS-14)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/customers/first-day.md#the-opening-readings",
+        "docs/spec/pages/working-pages.md#figures-and-dates",
+        "docs/spec/pages/working-pages.md#keeping-what-was-typed",
+        "docs/spec/pages/journeys-and-pages.md#for-the-members-of-an-organisation",
+        "docs/spec/system/frontend.md#forms",
+        "docs/design/components.md",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-434",
+      "title": "Taking a wrong reset back from the page of the building",
+      "milestone": "M4",
+      "module": "frontend",
+      "risk": "normal",
+      "depends_on": [
+        "F-418",
+        "F-433"
+      ],
+      "user_story": "As a journal keeper, I want to read what I lose before I take a reset back, so that I don't throw away somebody's work.",
+      "acceptance": [
+        {
+          "given": "a reset, and open periods after it with a moved end and a split",
+          "when": "taking it back is opened",
+          "then": "the question names the moved end and the split as lost and the typed days as kept, and asks for a reason (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "a replacement with days typed for the new device",
+          "when": "taking it back is opened",
+          "then": "these days are named as lost too (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "the new meter has a closed period",
+          "when": "the page of the building is opened",
+          "then": "it doesn't offer to take the change back (DAYS-19)",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        },
+        {
+          "given": "it was taken back",
+          "when": "the page is looked at",
+          "then": "the old meter goes on, and the gap is gone",
+          "source": "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset"
+        }
+      ],
+      "covers": [],
+      "spec_refs": [
+        "docs/spec/journal/period-days.md#a-meter-that-is-replaced-or-reset",
+        "docs/spec/journal/period-days.md#pages",
+        "docs/spec/pages/working-pages.md#confirmations",
+        "docs/spec/pages/working-pages.md#wording",
+        "docs/design/behaviour.md#question-before-closing",
+        "docs/design/screens/buildings/README.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-435",
+      "title": "A browser goes through June with each cause, and two broken Octobers",
+      "milestone": "M4",
+      "module": "platform",
+      "risk": "normal",
+      "depends_on": [
+        "F-422",
+        "F-423",
+        "F-426",
+        "F-427",
+        "F-428",
+        "F-429",
+        "F-430",
+        "F-431",
+        "F-432",
+        "F-434"
+      ],
+      "user_story": "As an owner, I want the hard months tried before each merge, so that the rare case works on the day it comes.",
+      "acceptance": [
+        {
+          "given": "the building of the sample before its reset",
+          "when": "a browser records the reset, hands in `history.csv`, moves June's end, names a cause and closes June, once with each cause",
+          "then": "with `meter_failed` the workbook equals `form_june.json`, and with `heat_off` the figures are those of `june_heat_off.json`",
+          "source": "docs/spec/development/test-cases.md#the-journeys"
+        },
+        {
+          "given": "October's file cut after 13 October",
+          "when": "the keeper says that the meter did not work, and enters the supplier's 26,40",
+          "then": "the workbook equals `form_failed_10_days_supplier.json`",
+          "source": "docs/spec/journal/hard-months.md#good-when"
+        },
+        {
+          "given": "October with 16 missing days",
+          "when": "40,00 is entered, the journal sent, and then the readings are handed in",
+          "then": "the workbooks equal `form_supplier_heat.json` and `form_supplier_heat_corrected.json`",
+          "source": "docs/spec/journal/hard-months.md#good-when"
+        },
+        {
+          "given": "the reset of the sample",
+          "when": "it is taken back on the page and recorded again",
+          "then": "every day lies in one period or in the gap",
+          "source": "docs/spec/journal/period-days.md#good-when"
+        }
+      ],
+      "covers": [
+        "hard months"
+      ],
+      "spec_refs": [
+        "docs/spec/development/test-cases.md#the-journeys",
+        "docs/spec/development/test-cases.md#the-sample-as-a-customer",
+        "docs/spec/journal/hard-months.md#good-when",
+        "docs/spec/journal/period-days.md#good-when",
+        "docs/spec/pages/journeys-and-pages.md#4-a-month-with-something-wrong",
+        "docs/spec/development/testing.md#how-a-session-proves-that-a-screen-works",
+        "docs/spec/development/testing.md#the-clock-of-the-journeys"
+      ],
+      "passes": false
     }
   ],
   "left_out": [

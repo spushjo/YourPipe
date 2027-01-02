@@ -70,7 +70,7 @@ Of 313 days with real readings in the 13 sheets 34 have lost hours, and only 10 
 An estimate would invent heat for its days. So (our choice, after D-42 and D-44):
 
 - `HARD-07` For days without a reading the keeper may say **"the meter did not work"**, with the cause and a reason. Each then counts like a line with 0 hours, typed by a person: no heat, no volume, temperatures empty, 24 hours lost. It is no missing day. If a file brings something else later, [the keeper chooses](../numbers.md#which-value-counts).
-- `HARD-08` **If a missing day lies next to one on which the meter stood still or no water flowed, the platform must ask** before the period can be closed: did it go on like that, or did it run again? "Like that" repeats that day's hours and cause, with no heat and no volume. "Ran again" leaves the estimate. The first and third row of the table are the two answers.
+- `HARD-08` **If a missing day lies next to one on which the meter stood still or no water flowed, the platform must ask** before the period can be closed: did it go on like that, or did it run again? "Like that" repeats that day's hours and cause, with no heat, no volume and no temperatures; such a day counts as typed by whoever answered, and the answer is its reason (our choice, because [every value names its person](../invariants.md#invariants)). "Ran again" leaves the estimate. The first and third row of the table are the two answers.
 
 ## The supplier's figure
 
