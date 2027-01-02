@@ -289,9 +289,9 @@ Confidence: high for the manuals, medium that the service's website gives out th
 ### Megawatt-hours
 
 Source: the maker's manual of the [КАРАТ-Компакт](https://www.logika-consortium.ru/wp-content/uploads/2016/03/Rukovodstvo-po-ekspluatatsii-3.pdf), which shows MWh; our [evidence](../discovery/evidence.md#two-more-buildings).
-What it says: MWh × 0.8598 = Gcal. That is 1 ÷ 1.163, rounded. The journal of the building read by hand uses 0.86, which is 0.02 % more: 71.15 Gcal would be 71.14.
+What it says: MWh × 0.8598 = Gcal. That is 1 ÷ 1.163, rounded. The journal of the building read by hand uses 0.86, which is 0.02 % more: 71.15 Gcal would be 71.13.
 For us: we found no rule that names a factor. The methodology allows Gcal, GJ and MWh and gives none.
-Do: divide by 1.163. **For the owner:** whether the second supplier's form keeps its 0.86.
+Do: divide by 1.163, in the second supplier's form too ([D-60](../discovery/decisions.md)).
 Confidence: high for the arithmetic, low that no supplier prescribes a factor.
 
 ## Assumed so far without a source
